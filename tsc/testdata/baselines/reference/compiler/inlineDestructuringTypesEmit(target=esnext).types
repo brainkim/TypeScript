@@ -5,49 +5,40 @@ interface R { z?: number }
 >z : number | undefined
 
 export function f({ a:: string, b: c?: number, d:: number = 0, ...rest: R }, [x: number, y?: string, ...zs: boolean[]]) {
->f : ({ a: , string, b: c }?: number, d: any, number?: number, ...rest: R, [x, number, y]?: string, ...zs: boolean[]) => any
+>f : ({ a, b: c, d, ...rest }: { [x: string]: any; a: any; b: any; d?: number | undefined; }, [x, y, ...zs]: [any, any, ...any[]]) => readonly [any, any, number, { [x: string]: any; }, any, any, any[]]
 >a : any
-> : any
->string : any
 >b : any
 >c : any
->d : any
->number : number
+>d : number
 >0 : 0
->rest : R
->x : string
->number : string
->y : string
->zs : boolean[]
-
-    return [a, c, d, rest, x, y, zs] as const;
->[a, c, d, rest, x, y, zs] as const : readonly [any, any, any, any, any, any, any]
->[a, c, d, rest, x, y, zs] : readonly [any, any, any, any, any, any, any]
->a : any
->c : any
->d : any
->rest : any
+>rest : { [x: string]: any; }
 >x : any
 >y : any
->zs : any
+>zs : any[]
+
+    return [a, c, d, rest, x, y, zs] as const;
+>[a, c, d, rest, x, y, zs] as const : readonly [any, any, number, { [x: string]: any; }, any, any, any[]]
+>[a, c, d, rest, x, y, zs] : readonly [any, any, number, { [x: string]: any; }, any, any, any[]]
+>a : any
+>c : any
+>d : number
+>rest : { [x: string]: any; }
+>x : any
+>y : any
+>zs : any[]
 }
 
 export const g = ({ a: { b:: string } }) => b;
->g : ({ a: { b: , string } }: { a: { b: any; string: any; }; }) => any
->({ a: { b:: string } }) => b : ({ a: { b: , string } }: { a: { b: any; string: any; }; }) => any
+>g : ({ a: { b } }: { a: { b: any; }; }) => any
+>({ a: { b:: string } }) => b : ({ a: { b } }: { a: { b: any; }; }) => any
 >a : any
 >b : any
-> : any
->string : any
 >b : any
 
 export const { p:: string, q: [r: number] } = { p: "", q: [1] as [number] };
->p : any
-> : string
->string : any
+>p : string
 >q : any
 >r : number
->number : undefined
 >{ p: "", q: [1] as [number] } : { p: string; q: [number]; }
 >p : string
 >"" : ""
@@ -62,7 +53,5 @@ export class C {
     constructor(public x: number, { a:: string }) {}
 >x : number
 >a : any
-> : any
->string : any
 }
 

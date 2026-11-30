@@ -118,7 +118,7 @@ func getChildrenPropertyMask(node *ast.Node) uint8 {
 		return (boolToByte(hasModifiers(n.Modifiers())) << 0) | (boolToByte(n.DotDotDotToken != nil) << 1) | (boolToByte(n.Name() != nil) << 2) | (boolToByte(n.QuestionToken != nil) << 3) | (boolToByte(n.Type != nil) << 4) | (boolToByte(n.Initializer != nil) << 5)
 	case ast.KindBindingElement:
 		n := node.AsBindingElement()
-		return (boolToByte(n.DotDotDotToken != nil) << 0) | (boolToByte(n.PropertyName != nil) << 1) | (boolToByte(n.Name() != nil) << 2) | (boolToByte(n.Initializer != nil) << 3)
+		return (boolToByte(n.DotDotDotToken != nil) << 0) | (boolToByte(n.PropertyName != nil) << 1) | (boolToByte(n.Name() != nil) << 2) | (boolToByte(n.InlineQuestionToken != nil) << 3) | (boolToByte(n.InlineType != nil) << 4) | (boolToByte(n.Initializer != nil) << 5)
 	case ast.KindMissingDeclaration:
 		n := node.AsMissingDeclaration()
 		return (boolToByte(hasModifiers(n.Modifiers())) << 0)

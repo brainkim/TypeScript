@@ -1105,8 +1105,8 @@ func TestEmitTrailingArrayHoles(t *testing.T) {
 				factory.NewNodeList([]*ast.Node{
 					factory.NewVariableDeclaration(
 						factory.NewBindingPattern(ast.KindArrayBindingPattern, factory.NewNodeList([]*ast.Node{
-							factory.NewBindingElement(nil, nil, factory.NewIdentifier("a"), nil),
-							factory.NewBindingElement(nil, nil, nil, nil),
+							factory.NewBindingElement(nil, nil, factory.NewIdentifier("a"), nil, nil, nil),
+							factory.NewBindingElement(nil, nil, nil, nil, nil, nil),
 						})),
 						nil, /*exclamationToken*/
 						nil, /*typeNode*/

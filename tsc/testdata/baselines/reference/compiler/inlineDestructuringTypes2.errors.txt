@@ -1,222 +1,66 @@
 inlineDestructuringTypes2.ts(2,14): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(2,15): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(2,17): error TS7031: Binding element 'string' implicitly has an 'any' type.
 inlineDestructuringTypes2.ts(2,25): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(2,26): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(2,28): error TS7031: Binding element 'number' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(7,10): error TS7010: 'f2', which lacks return-type annotation, implicitly has an 'any' return type.
-inlineDestructuringTypes2.ts(7,13): error TS2488: Type 'number' must have a '[Symbol.iterator]()' method that returns an iterator.
-inlineDestructuringTypes2.ts(7,13): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypes2.ts(7,15): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(7,26): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(7,35): error TS1005: ')' expected.
-inlineDestructuringTypes2.ts(7,36): error TS1128: Declaration or statement expected.
-inlineDestructuringTypes2.ts(8,13): error TS2448: Block-scoped variable 'a' used before its declaration.
-inlineDestructuringTypes2.ts(8,16): error TS2448: Block-scoped variable 'b' used before its declaration.
+inlineDestructuringTypes2.ts(7,14): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypes2.ts(7,25): error TS7031: Binding element 'b' implicitly has an 'any' type.
 inlineDestructuringTypes2.ts(12,14): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(12,15): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(12,17): error TS7031: Binding element 'string' implicitly has an 'any' type.
 inlineDestructuringTypes2.ts(12,28): error TS7031: Binding element 'xs' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(12,30): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(12,32): error TS7031: Binding element 'number' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(12,38): error TS1005: ',' expected.
 inlineDestructuringTypes2.ts(17,14): error TS7031: Binding element 'x' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(17,15): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(17,17): error TS7031: Binding element 'number' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(17,29): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(17,29): error TS1003: Identifier expected.
-inlineDestructuringTypes2.ts(17,31): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes2.ts(17,27): error TS7031: Binding element 'a' implicitly has an 'any' type.
 inlineDestructuringTypes2.ts(22,19): error TS7031: Binding element 'x' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(22,20): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(22,22): error TS2300: Duplicate identifier 'number'.
-inlineDestructuringTypes2.ts(22,22): error TS7031: Binding element 'number' implicitly has an 'any' type.
 inlineDestructuringTypes2.ts(22,30): error TS7031: Binding element 'y' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(22,31): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(22,33): error TS2300: Duplicate identifier 'number'.
-inlineDestructuringTypes2.ts(22,33): error TS7031: Binding element 'number' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(27,14): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(27,15): error TS1005: ',' expected.
 inlineDestructuringTypes2.ts(27,31): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(27,32): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(27,34): error TS7031: Binding element 'number' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(32,10): error TS7010: 'f7', which lacks return-type annotation, implicitly has an 'any' return type.
-inlineDestructuringTypes2.ts(32,13): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypes2.ts(32,15): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(32,35): error TS1005: ')' expected.
-inlineDestructuringTypes2.ts(32,36): error TS1128: Declaration or statement expected.
-inlineDestructuringTypes2.ts(33,13): error TS2448: Block-scoped variable 'a' used before its declaration.
-inlineDestructuringTypes2.ts(33,16): error TS2448: Block-scoped variable 'b' used before its declaration.
+inlineDestructuringTypes2.ts(32,14): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypes2.ts(32,26): error TS7031: Binding element 'b' implicitly has an 'any' type.
 inlineDestructuringTypes2.ts(37,14): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(37,15): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(37,17): error TS7031: Binding element 'string' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(37,25): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(37,26): error TS1005: ',' expected.
 inlineDestructuringTypes2.ts(42,16): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(42,17): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(42,19): error TS7031: Binding element 'number' implicitly has an 'any' type.
 inlineDestructuringTypes2.ts(47,16): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(47,17): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(47,19): error TS7031: Binding element 'string' implicitly has an 'any' type.
 inlineDestructuringTypes2.ts(47,32): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(47,33): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(47,35): error TS7031: Binding element 'number' implicitly has an 'any' type.
 inlineDestructuringTypes2.ts(47,43): error TS7031: Binding element 'c' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(47,44): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(47,46): error TS7031: Binding element 'boolean' implicitly has an 'any' type.
 inlineDestructuringTypes2.ts(52,15): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(52,16): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(52,18): error TS7031: Binding element 'string' implicitly has an 'any' type.
 inlineDestructuringTypes2.ts(52,29): error TS7031: Binding element 'xs' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(57,10): error TS7010: 'f12', which lacks return-type annotation, implicitly has an 'any' return type.
-inlineDestructuringTypes2.ts(57,14): error TS2488: Type '() => void' must have a '[Symbol.iterator]()' method that returns an iterator.
-inlineDestructuringTypes2.ts(57,14): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypes2.ts(57,16): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(57,31): error TS2371: A parameter initializer is only allowed in a function or constructor implementation.
-inlineDestructuringTypes2.ts(57,71): error TS1005: ')' expected.
-inlineDestructuringTypes2.ts(57,72): error TS1128: Declaration or statement expected.
-inlineDestructuringTypes2.ts(58,13): error TS2304: Cannot find name 'f'.
-inlineDestructuringTypes2.ts(58,16): error TS2304: Cannot find name 'g'.
-inlineDestructuringTypes2.ts(58,19): error TS2304: Cannot find name 'h'.
-inlineDestructuringTypes2.ts(61,10): error TS7010: 'first', which lacks return-type annotation, implicitly has an 'any' return type.
-inlineDestructuringTypes2.ts(61,16): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypes2.ts(61,19): error TS2339: Property 'id' does not exist on type 'String'.
-inlineDestructuringTypes2.ts(61,22): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypes2.ts(61,22): error TS2842: '(Missing)' is an unused renaming of 'id'. Did you intend to use it as a type annotation?
-inlineDestructuringTypes2.ts(61,22): error TS1003: Identifier expected.
-inlineDestructuringTypes2.ts(61,24): error TS2339: Property 'number' does not exist on type 'String'.
-inlineDestructuringTypes2.ts(61,32): error TS2339: Property 'label' does not exist on type 'String'.
-inlineDestructuringTypes2.ts(61,38): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypes2.ts(61,38): error TS2842: '(Missing)' is an unused renaming of 'label'. Did you intend to use it as a type annotation?
-inlineDestructuringTypes2.ts(61,38): error TS1003: Identifier expected.
-inlineDestructuringTypes2.ts(61,48): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(61,49): error TS1138: Parameter declaration expected.
-inlineDestructuringTypes2.ts(61,70): error TS1005: ')' expected.
-inlineDestructuringTypes2.ts(61,71): error TS1128: Declaration or statement expected.
-inlineDestructuringTypes2.ts(62,13): error TS2304: Cannot find name 'id'.
-inlineDestructuringTypes2.ts(62,17): error TS2304: Cannot find name 'label'.
-inlineDestructuringTypes2.ts(62,24): error TS2304: Cannot find name 'others'.
+inlineDestructuringTypes2.ts(57,15): error TS7031: Binding element 'f' implicitly has an 'any' type.
+inlineDestructuringTypes2.ts(57,62): error TS7031: Binding element 'h' implicitly has an 'any' type.
+inlineDestructuringTypes2.ts(61,19): error TS7031: Binding element 'id' implicitly has an 'any' type.
+inlineDestructuringTypes2.ts(61,32): error TS7031: Binding element 'label' implicitly has an 'any' type.
+inlineDestructuringTypes2.ts(61,54): error TS7031: Binding element 'others' implicitly has an 'any' type.
 inlineDestructuringTypes2.ts(66,17): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(66,18): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(66,20): error TS7031: Binding element 'string' implicitly has an 'any' type.
 inlineDestructuringTypes2.ts(66,28): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(66,29): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(66,31): error TS7031: Binding element 'number' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(67,25): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(67,25): error TS1003: Identifier expected.
-inlineDestructuringTypes2.ts(67,27): error TS7031: Binding element 'number' implicitly has an 'any' type.
-inlineDestructuringTypes2.ts(69,4): error TS2345: Argument of type '[string, number]' is not assignable to parameter of type '[any, any, any, any]'.
-  Source has 2 element(s) but target requires 4.
-inlineDestructuringTypes2.ts(70,4): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number'.
-inlineDestructuringTypes2.ts(71,4): error TS2345: Argument of type '[string, number, number, number]' is not assignable to parameter of type '[any, any, any, any, Iterable<any, void, undefined>]'.
-  Source has 4 element(s) but target requires 5.
-inlineDestructuringTypes2.ts(72,4): error TS2345: Argument of type '[number, { a: string; }]' is not assignable to parameter of type '[any, any, { a: any; string: any; }]'.
-  Source has 2 element(s) but target requires 3.
-inlineDestructuringTypes2.ts(73,6): error TS2322: Type '[number, number]' is not assignable to type '[any, any, any, any]'.
-  Source has 2 element(s) but target requires 4.
-inlineDestructuringTypes2.ts(74,16): error TS2322: Type 'number' is not assignable to type 'string'.
-inlineDestructuringTypes2.ts(75,1): error TS2554: Expected 2 arguments, but got 1.
-inlineDestructuringTypes2.ts(76,4): error TS2345: Argument of type '[string]' is not assignable to parameter of type '[any, any, any, (number | undefined)?]'.
-  Source has 1 element(s) but target requires 3.
-inlineDestructuringTypes2.ts(77,4): error TS2345: Argument of type '[null, number]' is not assignable to parameter of type '[any, any, any]'.
-  Source has 2 element(s) but target requires 3.
-inlineDestructuringTypes2.ts(78,6): error TS2322: Type '[string]' is not assignable to type '[any, any]'.
+inlineDestructuringTypes2.ts(67,18): error TS7031: Binding element 'length' implicitly has an 'any' type.
+inlineDestructuringTypes2.ts(70,4): error TS2345: Argument of type '[string]' is not assignable to parameter of type '[any, any]'.
   Source has 1 element(s) but target requires 2.
-inlineDestructuringTypes2.ts(80,1): error TS2554: Expected 3 arguments, but got 1.
-inlineDestructuringTypes2.ts(81,7): error TS2345: Argument of type '(string | { id: number; })[]' is not assignable to parameter of type 'string'.
-inlineDestructuringTypes2.ts(82,1): error TS2554: Expected 4 arguments, but got 2.
-inlineDestructuringTypes2.ts(83,1): error TS2741: Property 'number' is missing in type '[]' but required in type '{ length: any; number: any; }'.
-inlineDestructuringTypes2.ts(86,4): error TS2345: Argument of type '[number, string]' is not assignable to parameter of type '[any, any, any, any]'.
-  Source has 2 element(s) but target requires 4.
-inlineDestructuringTypes2.ts(87,4): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number'.
-inlineDestructuringTypes2.ts(88,4): error TS2345: Argument of type '[string, string]' is not assignable to parameter of type '[any, any, any, any, Iterable<any, void, undefined>]'.
-  Source has 2 element(s) but target requires 5.
-inlineDestructuringTypes2.ts(89,4): error TS2345: Argument of type '[number, { a: number; }]' is not assignable to parameter of type '[any, any, { a: any; string: any; }]'.
-  Source has 2 element(s) but target requires 3.
-inlineDestructuringTypes2.ts(90,4): error TS2345: Argument of type '[number]' is not assignable to parameter of type '[any, string | undefined, any, any]'.
-  Source has 1 element(s) but target requires 4.
-inlineDestructuringTypes2.ts(91,7): error TS2345: Argument of type '{ label: string; }[]' is not assignable to parameter of type 'string'.
-inlineDestructuringTypes2.ts(92,1): error TS2554: Expected 4 arguments, but got 2.
-inlineDestructuringTypes2.ts(97,9): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(97,11): error TS2451: Cannot redeclare block-scoped variable 'string'.
-inlineDestructuringTypes2.ts(97,25): error TS2493: Tuple type '[string | undefined, number]' of length '2' has no element at index '2'.
-inlineDestructuringTypes2.ts(97,26): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(97,28): error TS2451: Cannot redeclare block-scoped variable 'number'.
-inlineDestructuringTypes2.ts(97,28): error TS2493: Tuple type '[string | undefined, number]' of length '2' has no element at index '3'.
-inlineDestructuringTypes2.ts(98,9): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(98,11): error TS2451: Cannot redeclare block-scoped variable 'number'.
-inlineDestructuringTypes2.ts(98,19): error TS2493: Tuple type '[number, number]' of length '2' has no element at index '2'.
-inlineDestructuringTypes2.ts(98,20): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(98,22): error TS2451: Cannot redeclare block-scoped variable 'number'.
-inlineDestructuringTypes2.ts(98,22): error TS2493: Tuple type '[number, number]' of length '2' has no element at index '3'.
-inlineDestructuringTypes2.ts(99,7): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(99,9): error TS2451: Cannot redeclare block-scoped variable 'string'.
-inlineDestructuringTypes2.ts(99,22): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(99,24): error TS2451: Cannot redeclare block-scoped variable 'number'.
-inlineDestructuringTypes2.ts(99,24): error TS2493: Tuple type '[string, number, number]' of length '3' has no element at index '3'.
-inlineDestructuringTypes2.ts(99,30): error TS1005: ',' expected.
-inlineDestructuringTypes2.ts(99,30): error TS2488: Type 'undefined' must have a '[Symbol.iterator]()' method that returns an iterator.
-inlineDestructuringTypes2.ts(99,30): error TS2493: Tuple type '[string, number, number]' of length '3' has no element at index '4'.
+inlineDestructuringTypes2.ts(78,5): error TS2345: Argument of type '[[string], number, boolean]' is not assignable to parameter of type '[[any], ...[any, any][]]'.
+  Type at positions 1 through 2 in source is not compatible with type at position 1 in target.
+    Type 'number' is not assignable to type '[any, any]'.
+inlineDestructuringTypes2.ts(81,8): error TS2741: Property 'label' is missing in type '{ id: number; }' but required in type '{ id: any; label: any; }'.
+inlineDestructuringTypes2.ts(90,5): error TS2322: Type 'number' is not assignable to type 'string'.
+inlineDestructuringTypes2.ts(91,8): error TS2741: Property 'id' is missing in type '{ label: string; }' but required in type '{ id: any; label: any; }'.
 
 
-==== inlineDestructuringTypes2.ts (147 errors) ====
+==== inlineDestructuringTypes2.ts (33 errors) ====
     // array elements
     function f1([a: string, b: number]) {
                  ~
 !!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                  ~
-!!! error TS1005: ',' expected.
-                    ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
                             ~
 !!! error TS7031: Binding element 'b' implicitly has an 'any' type.
-                             ~
-!!! error TS1005: ',' expected.
-                               ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
         return [a, b] as const;
     }
     
     // optional array element
     function f2([a: string, b?: number]) {
-             ~~
-!!! error TS7010: 'f2', which lacks return-type annotation, implicitly has an 'any' return type.
-                ~~~~~~~~~~~~~
-!!! error TS2488: Type 'number' must have a '[Symbol.iterator]()' method that returns an iterator.
-                ~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-                  ~
-!!! error TS1005: ',' expected.
-                             ~
-!!! error TS1005: ',' expected.
-                                      ~
-!!! error TS1005: ')' expected.
-                                       ~
-!!! error TS1128: Declaration or statement expected.
+                 ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                            ~
+!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
         return [a, b] as const;
-                ~
-!!! error TS2448: Block-scoped variable 'a' used before its declaration.
-!!! related TS2728 inlineDestructuringTypes2.ts:97:8: 'a' is declared here.
-                   ~
-!!! error TS2448: Block-scoped variable 'b' used before its declaration.
-!!! related TS2728 inlineDestructuringTypes2.ts:97:25: 'b' is declared here.
     }
     
     // array rest
     function f3([a: string, ...xs: number[]]) {
                  ~
 !!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                  ~
-!!! error TS1005: ',' expected.
-                    ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
                                ~~
 !!! error TS7031: Binding element 'xs' implicitly has an 'any' type.
-                                 ~
-!!! error TS1005: ',' expected.
-                                   ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
-                                         ~
-!!! error TS1005: ',' expected.
         return [a, xs] as const;
     }
     
@@ -224,16 +68,8 @@ inlineDestructuringTypes2.ts(99,30): error TS2493: Tuple type '[string, number, 
     function f4([x: number, { a:: string }]) {
                  ~
 !!! error TS7031: Binding element 'x' implicitly has an 'any' type.
-                  ~
-!!! error TS1005: ',' expected.
-                    ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
-                                
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                                ~
-!!! error TS1003: Identifier expected.
-                                  ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                              ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
         return [x, a] as const;
     }
     
@@ -241,71 +77,31 @@ inlineDestructuringTypes2.ts(99,30): error TS2493: Tuple type '[string, number, 
     function f5({ k: [x: number, y: number] }) {
                       ~
 !!! error TS7031: Binding element 'x' implicitly has an 'any' type.
-                       ~
-!!! error TS1005: ',' expected.
-                         ~~~~~~
-!!! error TS2300: Duplicate identifier 'number'.
-                         ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
                                  ~
 !!! error TS7031: Binding element 'y' implicitly has an 'any' type.
-                                  ~
-!!! error TS1005: ',' expected.
-                                    ~~~~~~
-!!! error TS2300: Duplicate identifier 'number'.
-                                    ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
         return x + y;
     }
     
     // default before a required element
     function f6([a: string = "x", b: number]) {
-                 ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                  ~
-!!! error TS1005: ',' expected.
                                   ~
 !!! error TS7031: Binding element 'b' implicitly has an 'any' type.
-                                   ~
-!!! error TS1005: ',' expected.
-                                     ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
         return [a, b] as const;
     }
     
     // optional before a required element
     function f7([a?: string, b: number]) {
-             ~~
-!!! error TS7010: 'f7', which lacks return-type annotation, implicitly has an 'any' return type.
-                ~~~~~~~~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-                  ~
-!!! error TS1005: ',' expected.
-                                      ~
-!!! error TS1005: ')' expected.
-                                       ~
-!!! error TS1128: Declaration or statement expected.
+                 ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                             ~
+!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
         return [a, b] as const;
-                ~
-!!! error TS2448: Block-scoped variable 'a' used before its declaration.
-!!! related TS2728 inlineDestructuringTypes2.ts:97:8: 'a' is declared here.
-                   ~
-!!! error TS2448: Block-scoped variable 'b' used before its declaration.
-!!! related TS2728 inlineDestructuringTypes2.ts:97:25: 'b' is declared here.
     }
     
     // trailing default
     function f8([a: string, b: number = 1]) {
                  ~
 !!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                  ~
-!!! error TS1005: ',' expected.
-                    ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
-                            ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
-                             ~
-!!! error TS1005: ',' expected.
         return [a, b] as const;
     }
     
@@ -313,10 +109,6 @@ inlineDestructuringTypes2.ts(99,30): error TS2493: Tuple type '[string, number, 
     function f9([, b: number]) {
                    ~
 !!! error TS7031: Binding element 'b' implicitly has an 'any' type.
-                    ~
-!!! error TS1005: ',' expected.
-                      ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
         return b;
     }
     
@@ -324,22 +116,10 @@ inlineDestructuringTypes2.ts(99,30): error TS2493: Tuple type '[string, number, 
     function f10([[a: string], ...[b: number, c: boolean]]) {
                    ~
 !!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                    ~
-!!! error TS1005: ',' expected.
-                      ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
                                    ~
 !!! error TS7031: Binding element 'b' implicitly has an 'any' type.
-                                    ~
-!!! error TS1005: ',' expected.
-                                      ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
                                               ~
 !!! error TS7031: Binding element 'c' implicitly has an 'any' type.
-                                               ~
-!!! error TS1005: ',' expected.
-                                                 ~~~~~~~
-!!! error TS7031: Binding element 'boolean' implicitly has an 'any' type.
         return [a, b, c] as const;
     }
     
@@ -347,10 +127,6 @@ inlineDestructuringTypes2.ts(99,30): error TS2493: Tuple type '[string, number, 
     function f11([a: string, ...xs]) {
                   ~
 !!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                   ~
-!!! error TS1005: ',' expected.
-                     ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
                                 ~~
 !!! error TS7031: Binding element 'xs' implicitly has an 'any' type.
         return xs;
@@ -358,217 +134,77 @@ inlineDestructuringTypes2.ts(99,30): error TS2493: Tuple type '[string, number, 
     
     // optional function types
     function f12([f?: () => void, g: (() => void) | null = null, h: number]) {
-             ~~~
-!!! error TS7010: 'f12', which lacks return-type annotation, implicitly has an 'any' return type.
-                 ~~
-!!! error TS2488: Type '() => void' must have a '[Symbol.iterator]()' method that returns an iterator.
-                 ~~~~~~~~~~~~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-                   ~
-!!! error TS1005: ',' expected.
-                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2371: A parameter initializer is only allowed in a function or constructor implementation.
-                                                                          ~
-!!! error TS1005: ')' expected.
-                                                                           ~
-!!! error TS1128: Declaration or statement expected.
+                  ~
+!!! error TS7031: Binding element 'f' implicitly has an 'any' type.
+                                                                 ~
+!!! error TS7031: Binding element 'h' implicitly has an 'any' type.
         return [f, g, h] as const;
-                ~
-!!! error TS2304: Cannot find name 'f'.
-                   ~
-!!! error TS2304: Cannot find name 'g'.
-                      ~
-!!! error TS2304: Cannot find name 'h'.
     }
     
     function first([{ id:: number, label:?: string }, ...others: string[]]) {
-             ~~~~~
-!!! error TS7010: 'first', which lacks return-type annotation, implicitly has an 'any' return type.
-                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
                       ~~
-!!! error TS2339: Property 'id' does not exist on type 'String'.
-                         
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                         
-!!! error TS2842: '(Missing)' is an unused renaming of 'id'. Did you intend to use it as a type annotation?
-                         ~
-!!! error TS1003: Identifier expected.
-                           ~~~~~~
-!!! error TS2339: Property 'number' does not exist on type 'String'.
+!!! error TS7031: Binding element 'id' implicitly has an 'any' type.
                                    ~~~~~
-!!! error TS2339: Property 'label' does not exist on type 'String'.
-                                         
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                                         
-!!! error TS2842: '(Missing)' is an unused renaming of 'label'. Did you intend to use it as a type annotation?
-                                         ~
-!!! error TS1003: Identifier expected.
-                                                   ~
-!!! error TS1005: ',' expected.
-                                                    ~
-!!! error TS1138: Parameter declaration expected.
-                                                                         ~
-!!! error TS1005: ')' expected.
-                                                                          ~
-!!! error TS1128: Declaration or statement expected.
+!!! error TS7031: Binding element 'label' implicitly has an 'any' type.
+                                                         ~~~~~~
+!!! error TS7031: Binding element 'others' implicitly has an 'any' type.
         return [id, label, others] as const;
-                ~~
-!!! error TS2304: Cannot find name 'id'.
-                    ~~~~~
-!!! error TS2304: Cannot find name 'label'.
-                           ~~~~~~
-!!! error TS2304: Cannot find name 'others'.
     }
     
     // rest parameter holding a pattern
     const r1 = (...[a: string, b: number]) => a + b;
                     ~
 !!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                     ~
-!!! error TS1005: ',' expected.
-                       ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
                                ~
 !!! error TS7031: Binding element 'b' implicitly has an 'any' type.
-                                ~
-!!! error TS1005: ',' expected.
-                                  ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
     const r2 = (...{ length:: number }) => length;
-                            
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                            ~
-!!! error TS1003: Identifier expected.
-                              ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+                     ~~~~~~
+!!! error TS7031: Binding element 'length' implicitly has an 'any' type.
     
     f1(["", 1]);
-       ~~~~~~~
-!!! error TS2345: Argument of type '[string, number]' is not assignable to parameter of type '[any, any, any, any]'.
-!!! error TS2345:   Source has 2 element(s) but target requires 4.
     f2([""]);
        ~~~~
-!!! error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number'.
+!!! error TS2345: Argument of type '[string]' is not assignable to parameter of type '[any, any]'.
+!!! error TS2345:   Source has 1 element(s) but target requires 2.
     f3(["", 1, 2, 3]);
-       ~~~~~~~~~~~~~
-!!! error TS2345: Argument of type '[string, number, number, number]' is not assignable to parameter of type '[any, any, any, any, Iterable<any, void, undefined>]'.
-!!! error TS2345:   Source has 4 element(s) but target requires 5.
     f4([1, { a: "" }]);
-       ~~~~~~~~~~~~~~
-!!! error TS2345: Argument of type '[number, { a: string; }]' is not assignable to parameter of type '[any, any, { a: any; string: any; }]'.
-!!! error TS2345:   Source has 2 element(s) but target requires 3.
     f5({ k: [1, 2] });
-         ~
-!!! error TS2322: Type '[number, number]' is not assignable to type '[any, any, any, any]'.
-!!! error TS2322:   Source has 2 element(s) but target requires 4.
     f6([undefined, 1]);
-                   ~
-!!! error TS2322: Type 'number' is not assignable to type 'string'.
     f7([undefined, 1]);
-    ~~
-!!! error TS2554: Expected 2 arguments, but got 1.
-!!! related TS6210 inlineDestructuringTypes2.ts:32:26: An argument for 'b' was not provided.
     f8([""]);
-       ~~~~
-!!! error TS2345: Argument of type '[string]' is not assignable to parameter of type '[any, any, any, (number | undefined)?]'.
-!!! error TS2345:   Source has 1 element(s) but target requires 3.
     f9([null, 1]);
-       ~~~~~~~~~
-!!! error TS2345: Argument of type '[null, number]' is not assignable to parameter of type '[any, any, any]'.
-!!! error TS2345:   Source has 2 element(s) but target requires 3.
     f10([[""], 1, true]);
-         ~~~~
-!!! error TS2322: Type '[string]' is not assignable to type '[any, any]'.
-!!! error TS2322:   Source has 1 element(s) but target requires 2.
+        ~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type '[[string], number, boolean]' is not assignable to parameter of type '[[any], ...[any, any][]]'.
+!!! error TS2345:   Type at positions 1 through 2 in source is not compatible with type at position 1 in target.
+!!! error TS2345:     Type 'number' is not assignable to type '[any, any]'.
     f11(["", 1, true]);
     f12([undefined, undefined, 1]);
-    ~~~
-!!! error TS2554: Expected 3 arguments, but got 1.
-!!! related TS6210 inlineDestructuringTypes2.ts:57:31: An argument for 'g' was not provided.
     first([{ id: 1 }, "a", "b"]);
-          ~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2345: Argument of type '(string | { id: number; })[]' is not assignable to parameter of type 'string'.
+           ~~~~~~~~~
+!!! error TS2741: Property 'label' is missing in type '{ id: number; }' but required in type '{ id: any; label: any; }'.
     r1("", 1);
-    ~~
-!!! error TS2554: Expected 4 arguments, but got 2.
     r2();
-    ~~~~
-!!! error TS2741: Property 'number' is missing in type '[]' but required in type '{ length: any; number: any; }'.
     
     // Errors
     f1([1, ""]);
-       ~~~~~~~
-!!! error TS2345: Argument of type '[number, string]' is not assignable to parameter of type '[any, any, any, any]'.
-!!! error TS2345:   Source has 2 element(s) but target requires 4.
     f2(["", ""]);
-       ~~~~~~~~
-!!! error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number'.
     f3(["", ""]);
-       ~~~~~~~~
-!!! error TS2345: Argument of type '[string, string]' is not assignable to parameter of type '[any, any, any, any, Iterable<any, void, undefined>]'.
-!!! error TS2345:   Source has 2 element(s) but target requires 5.
     f4([1, { a: 1 }]);
-       ~~~~~~~~~~~~~
-!!! error TS2345: Argument of type '[number, { a: number; }]' is not assignable to parameter of type '[any, any, { a: any; string: any; }]'.
-!!! error TS2345:   Source has 2 element(s) but target requires 3.
     f6([1]);
-       ~~~
-!!! error TS2345: Argument of type '[number]' is not assignable to parameter of type '[any, string | undefined, any, any]'.
-!!! error TS2345:   Source has 1 element(s) but target requires 4.
+        ~
+!!! error TS2322: Type 'number' is not assignable to type 'string'.
     first([{ label: "" }]);
-          ~~~~~~~~~~~~~~~
-!!! error TS2345: Argument of type '{ label: string; }[]' is not assignable to parameter of type 'string'.
+           ~~~~~~~~~~~~~
+!!! error TS2741: Property 'id' is missing in type '{ label: string; }' but required in type '{ id: any; label: any; }'.
     r1(1, "");
-    ~~
-!!! error TS2554: Expected 4 arguments, but got 2.
     
     // Variable declarations
     declare const pair: [string | undefined, number];
     declare const pt: [number, number];
     const [a: string = "x", b: number] = pair;
-            ~
-!!! error TS1005: ',' expected.
-              ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
-                            ~
-!!! error TS2493: Tuple type '[string | undefined, number]' of length '2' has no element at index '2'.
-                             ~
-!!! error TS1005: ',' expected.
-                               ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'number'.
-                               ~~~~~~
-!!! error TS2493: Tuple type '[string | undefined, number]' of length '2' has no element at index '3'.
     const [x: number, y: number] = pt;
-            ~
-!!! error TS1005: ',' expected.
-              ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'number'.
-                      ~
-!!! error TS2493: Tuple type '[number, number]' of length '2' has no element at index '2'.
-                       ~
-!!! error TS1005: ',' expected.
-                         ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'number'.
-                         ~~~~~~
-!!! error TS2493: Tuple type '[number, number]' of length '2' has no element at index '3'.
     let [s: string, ...ns: number[]] = ["", 1, 2];
-          ~
-!!! error TS1005: ',' expected.
-            ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
-                         ~
-!!! error TS1005: ',' expected.
-                           ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'number'.
-                           ~~~~~~
-!!! error TS2493: Tuple type '[string, number, number]' of length '3' has no element at index '3'.
-                                 ~
-!!! error TS1005: ',' expected.
-                                 ~~
-!!! error TS2488: Type 'undefined' must have a '[Symbol.iterator]()' method that returns an iterator.
-                                 ~~
-!!! error TS2493: Tuple type '[string, number, number]' of length '3' has no element at index '4'.
     
     export { a, b, x, y, s, ns, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, first, r1, r2 };
     

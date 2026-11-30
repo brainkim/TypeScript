@@ -9023,5 +9023,17 @@
     "File '{0}' has a registered content mapper extension but does not match any content mapper's 'include'.": {
         "category": "Error",
         "code": 18140
+    },
+    "Inline type annotations can only be used in a variable or parameter declaration.": {
+        "category": "Error",
+        "code": 18150
+    },
+    "Catch clause variable cannot use an inline type annotation.": {
+        "category": "Error",
+        "code": 18151
+    },
+    "A rest element cannot be optional.": {
+        "category": "Error",
+        "code": 18155
     }
 }

@@ -3951,6 +3951,64 @@ func IsDeclarationBindingElement(bindingElement *Node) bool {
 	}
 }
 
+// Indicates whether any element of the given binding pattern, at any depth, has an inline type annotation, as in
+// `{ a:: string }`, `{ a: b: string }` or `[a: string]`.
+func HasInlineTypes(pattern *Node) bool {
+	for _, element := range pattern.AsBindingPattern().Elements.Nodes {
+		if element.AsBindingElement().InlineType != nil {
+			return true
+		}
+		if name := element.Name(); name != nil && IsBindingPattern(name) && HasInlineTypes(name) {
+			return true
+		}
+	}
+	return false
+}
+
+// Indicates whether every binding of a binding pattern is given a type by an inline type annotation, as in
+// `{ a:: string, b: { c:: number } }`. A pattern with a binding that has no type of its own, such as the `b` of
+// `{ a:: string, b }`, does not have complete inline types.
+func HasCompleteInlineTypes(pattern *Node) bool {
+	for _, element := range pattern.AsBindingPattern().Elements.Nodes {
+		name := element.Name()
+		if name == nil || element.AsBindingElement().InlineType != nil {
+			continue
+		}
+		if !IsBindingPattern(name) || !HasCompleteInlineTypes(name) {
+			return false
+		}
+	}
+	return HasInlineTypes(pattern)
+}
+
+// Indicates whether a parameter is typed by the inline type annotations of its binding pattern alone, as in
+// `function f({ a:: string }) {}`. This is the case when the parameter has no type annotation of its own and every
+// binding of its pattern has an inline type. Such a parameter is as much an annotated parameter as `p: { a: string }`.
+// A pattern with some bindings left untyped doesn't declare the type of its parameter. That parameter gets its type
+// the way a parameter with no annotations at all does, and the inline types only declare their own bindings.
+func HasPatternAnnotation(declaration *Node) bool {
+	if IsParameterDeclaration(declaration) && declaration.Type() == nil {
+		if name := declaration.Name(); name != nil && IsBindingPattern(name) {
+			return HasCompleteInlineTypes(name)
+		}
+	}
+	return false
+}
+
+// A binding element with an inline type annotation in an object binding pattern (e.g. `{ a: b: string }`) declares
+// two things: its variable (`b`) and a property (`a`) of the object type that the pattern declares. This returns the
+// binding element when the given symbol is such a property, and nil for any other symbol. Note that the name of the
+// declaration, as given by GetNameOfDeclaration, is that of the variable, whereas the name of the property is given by
+// the PropertyNameOrName of the element.
+func GetBindingElementDeclarationOfProperty(symbol *Symbol) *Node {
+	if symbol.Flags()&SymbolFlagsProperty != 0 && symbol.Flags()&SymbolFlagsVariable == 0 {
+		if declarations := symbol.Declarations(); len(declarations) == 1 && IsBindingElement(declarations[0]) {
+			return declarations[0]
+		}
+	}
+	return nil
+}
+
 /**
  * Gets the name of an BindingOrAssignmentElement.
  */
@@ -4305,7 +4363,7 @@ func HasContextSensitiveParameters(node *Node) bool {
 	// Functions with type parameters are not context sensitive.
 	if node.TypeParameters() == nil {
 		// Functions with any parameters that lack type annotations are context sensitive.
-		if core.Some(node.Parameters(), func(p *Node) bool { return p.Type() == nil }) {
+		if core.Some(node.Parameters(), func(p *Node) bool { return p.Type() == nil && !HasPatternAnnotation(p) }) {
 			return true
 		}
 		if !IsArrowFunction(node) {

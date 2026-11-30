@@ -2,5 +2,6 @@
 
 === objectBindingPattern_restElementWithPropertyName.ts ===
 const { ...a: b } = {};
->b : Symbol(b, Decl(objectBindingPattern_restElementWithPropertyName.ts, 0, 7))
+>a : Symbol(a, Decl(objectBindingPattern_restElementWithPropertyName.ts, 0, 7))
+>b : Symbol(b)
 

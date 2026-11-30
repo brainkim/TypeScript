@@ -1719,14 +1719,17 @@ func (p *Parser) parseArrayBindingElement() *ast.Node {
 	pos := p.nodePos()
 	var dotDotDotToken *ast.Node
 	var name *ast.Node
+	var questionToken *ast.Node
+	var typeNode *ast.TypeNode
 	var initializer *ast.Expression
 	if p.token != ast.KindCommaToken {
 		// These are all nil for a missing element
 		dotDotDotToken = p.parseOptionalToken(ast.KindDotDotDotToken)
 		name = p.parseIdentifierOrPattern()
+		questionToken, typeNode = p.parseInlineType(false /*allowElidedName*/)
 		initializer = p.parseInitializer()
 	}
-	return p.finishNode(p.factory.NewBindingElement(dotDotDotToken, nil /*propertyName*/, name, initializer), pos)
+	return p.checkJSSyntax(p.finishNode(p.factory.NewBindingElement(dotDotDotToken, nil /*propertyName*/, name, questionToken, typeNode, initializer), pos))
 }
 
 func (p *Parser) parseObjectBindingPattern() *ast.Node {
@@ -1746,15 +1749,75 @@ func (p *Parser) parseObjectBindingElement() *ast.Node {
 	tokenIsIdentifier := p.isBindingIdentifier()
 	propertyName := p.parsePropertyName()
 	var name *ast.Node
-	if tokenIsIdentifier && p.token != ast.KindColonToken {
+	var questionToken *ast.Node
+	var typeNode *ast.TypeNode
+	switch {
+	case tokenIsIdentifier && dotDotDotToken != nil:
+		// { ...rest } and { ...rest: T }
 		name = propertyName
 		propertyName = nil
-	} else {
+		questionToken, typeNode = p.parseInlineType(true /*allowElidedName*/)
+	case tokenIsIdentifier && p.token != ast.KindColonToken:
+		// { a }
+		name = propertyName
+		propertyName = nil
+	default:
 		p.parseExpected(ast.KindColonToken)
-		name = p.parseIdentifierOrPattern()
+		if tokenIsIdentifier && p.isStartOfInlineType() {
+			// { a:: T } and { a:?: T }, where the rename slot between the colons is elided
+			name = propertyName
+			propertyName = nil
+		} else {
+			// { k: b }, { k: b: T } and { k: b?: T }
+			name = p.parseIdentifierOrPattern()
+		}
+		questionToken, typeNode = p.parseInlineType(true /*allowElidedName*/)
 	}
 	initializer := p.parseInitializer()
-	return p.finishNode(p.factory.NewBindingElement(dotDotDotToken, propertyName, name, initializer), pos)
+	return p.checkJSSyntax(p.finishNode(p.factory.NewBindingElement(dotDotDotToken, propertyName, name, questionToken, typeNode, initializer), pos))
+}
+
+func (p *Parser) isStartOfInlineType() bool {
+	return p.token == ast.KindColonToken || p.token == ast.KindQuestionToken && p.lookAhead((*Parser).nextTokenIsColon)
+}
+
+func (p *Parser) nextTokenIsColon() bool {
+	return p.nextToken() == ast.KindColonToken
+}
+
+// Parses the optional inline type annotation of a binding element:
+//
+//	InlineType :
+//	    : Type
+//	    ? : Type
+//
+// An element of an array binding pattern has no name to elide, so there `[a:: T]` is an error.
+func (p *Parser) parseInlineType(allowElidedName bool) (questionToken *ast.Node, typeNode *ast.TypeNode) {
+	if !p.isStartOfInlineType() {
+		return nil, nil
+	}
+	questionToken = p.parseOptionalToken(ast.KindQuestionToken)
+	p.parseExpected(ast.KindColonToken)
+	if !allowElidedName && p.token == ast.KindColonToken {
+		p.parseErrorAtCurrentToken(diagnostics.Type_expected)
+		p.nextToken()
+	}
+	typeNode = p.parseType()
+	return questionToken, typeNode
+}
+
+// Reports an error if the parser is positioned, in a property of an object literal, at what looks like the inline
+// type annotation of a binding element, as in `({ a:: T } = obj)` or `({ a: b: T } = obj)`. Inline type annotations
+// are only permitted in the binding patterns of declarations, not in the targets of destructuring assignments.
+func (p *Parser) skipInlineTypesInAssignmentPattern() bool {
+	if !p.isStartOfInlineType() {
+		return false
+	}
+	p.parseErrorAtCurrentToken(diagnostics.Inline_type_annotations_can_only_be_used_in_a_variable_or_parameter_declaration)
+	p.parseOptional(ast.KindQuestionToken)
+	p.parseExpected(ast.KindColonToken)
+	p.parseType()
+	return true
 }
 
 func (p *Parser) parseInitializer() *ast.Expression {
@@ -5880,7 +5943,15 @@ func (p *Parser) parseObjectLiteralElement() *ast.Node {
 		node = p.factory.NewShorthandPropertyAssignment(modifiers, name, postfixToken, nil /*typeNode*/, equalsToken, initializer)
 	} else {
 		p.parseExpected(ast.KindColonToken)
-		initializer := p.doInContext(ast.NodeFlagsDisallowInContext, false, (*Parser).parseAssignmentExpressionOrHigher)
+		var initializer *ast.Expression
+		if tokenIsIdentifier && p.skipInlineTypesInAssignmentPattern() {
+			// { a:: T } = ...
+			initializer = p.createMissingIdentifier()
+		} else {
+			initializer = p.doInContext(ast.NodeFlagsDisallowInContext, false, (*Parser).parseAssignmentExpressionOrHigher)
+			// { a: b: T } = ...
+			p.skipInlineTypesInAssignmentPattern()
+		}
 		node = p.factory.NewPropertyAssignment(modifiers, name, postfixToken, nil /*typeNode*/, initializer)
 	}
 	p.finishNode(node, pos)
@@ -6938,6 +7009,10 @@ func (p *Parser) checkJSSyntax(node *ast.Node) *ast.Node {
 		if ast.IsFunctionLike(node) && node.Body() == nil {
 			p.jsErrorAtRange(node.Loc, diagnostics.Signature_declarations_can_only_be_used_in_TypeScript_files)
 		} else if t := node.Type(); t != nil && t.Flags&ast.NodeFlagsReparsed == 0 {
+			p.jsErrorAtRange(t.Loc, diagnostics.Type_annotations_can_only_be_used_in_TypeScript_files)
+		}
+	case ast.KindBindingElement:
+		if t := node.AsBindingElement().InlineType; t != nil {
 			p.jsErrorAtRange(t.Loc, diagnostics.Type_annotations_can_only_be_used_in_TypeScript_files)
 		}
 	case ast.KindImportDeclaration:

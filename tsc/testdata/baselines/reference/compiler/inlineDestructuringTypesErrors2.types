@@ -19,74 +19,55 @@ interface T { a: string }
 try {}
 catch ({ message:: string }) {}
 >message : any
-> : any
->string : any
 
 // IDA3: an annotated pattern is the head of a for-in or for-of
 for (const { a:: string } of xs) {}
->a : any
-> : string
->string : any
+>a : string
 >xs : { a: string; }[]
 
 for (const [c: string] of [arr]) {}
 >c : string
->string : undefined
 >[arr] : [string][]
 >arr : [string]
 
 for (const { a:: string } in obj) {}
 >a : any
-> : any
->string : any
 >obj : { a: string; }
 
 // An inline type must be consistent with the type annotation of the whole pattern
 const f1 = ({ a:: number }: T) => {};
->f1 : ({ a: , number }: T) => void
->({ a:: number }: T) => {} : ({ a: , number }: T) => void
->a : any
-> : string
->number : any
+>f1 : ({ a }: T) => void
+>({ a:: number }: T) => {} : ({ a }: T) => void
+>a : string
 
 function f2([a: number]: [string]) {}
->f2 : ([a, number]: [string]) => void
+>f2 : ([a]: [string]) => void
 >a : string
->number : undefined
 
 const { a: a2: number }: T = obj;
 >a : any
 >a2 : string
->number : any
 >obj : { a: string; }
 
 function f3({ a:: string }: { a?: string }) {}
->f3 : ({ a: , string }: { a?: string; }) => void
->a : any
-> : string | undefined
->string : any
+>f3 : ({ a }: { a?: string; }) => void
+>a : string | undefined
 >a : string | undefined
 
 // An inline type must be consistent with the type of a nested pattern
 function f4({ k: { a:: number }: T }) {}
->f4 : ({ k: { a: , number }, T }: { T: any; k: { a: any; number: any; }; }) => void
+>f4 : ({ k: { a } }: { k: { a: any; }; }) => void
 >k : any
 >a : any
-> : any
->number : any
->T : any
 
 function f5([[x: number]: [string]]) {}
->f5 : ([[x, number], [string]]: [[any, any], [any]]) => void
+>f5 : ([[x]]: [[any]]) => void
 >x : any
->number : any
->string : any
 
 // An inline type must be consistent with the initializer of a variable declaration
 const { a: a3: number, b } = { a: "", b: 1 };
 >a : any
 >a3 : string
->number : any
 >b : number
 >{ a: "", b: 1 } : { a: string; b: number; }
 >a : string
@@ -96,9 +77,7 @@ const { a: a3: number, b } = { a: "", b: 1 };
 
 const [e0: string, e1: string] = ["", 1];
 >e0 : string
->string : number
->e1 : undefined
->string : undefined
+>e1 : number
 >["", 1] : [string, number]
 >"" : ""
 >1 : 1
@@ -115,21 +94,16 @@ declare function call(cb: (o: { a: string; b: number }, t: [string, number]) => 
 call(({ a:: number, b }, [x: number, y]) => {});
 >call(({ a:: number, b }, [x: number, y]) => {}) : void
 >call : (cb: (o: { a: string; b: number; }, t: [string, number]) => void) => void
->({ a:: number, b }, [x: number, y]) => {} : ({ a: , number, b }: { a: string; b: number; }, [x, number, y]: [string, number]) => void
->a : any
-> : string
->number : any
+>({ a:: number, b }, [x: number, y]) => {} : ({ a, b }: { a: string; b: number; }, [x, y]: [string, number]) => void
+>a : string
 >b : number
 >x : string
->number : number
->y : undefined
+>y : number
 
 // An inline type must be consistent with the initializer of a parameter
 function f6({ a:: number, b } = { a: "", b: 1 }) {}
->f6 : ({ a: , number, b }?: { a: string; b: number; }) => void
->a : any
-> : string
->number : any
+>f6 : ({ a, b }?: { a: string; b: number; }) => void
+>a : string
 >b : number
 >{ a: "", b: 1 } : { a: string; b: number; }
 >a : string
@@ -139,27 +113,22 @@ function f6({ a:: number, b } = { a: "", b: 1 }) {}
 
 // A binding that nothing gives a type is implicitly 'any'
 function f7({ a:: string, b = 1, c }, [d: string, e]) {}
->f7 : ({ a: , string, b, c }: { a: any; b?: number | undefined; c: any; string: any; }, [d, string, e]: [any, any, any]) => void
+>f7 : ({ a, b, c }: { a: any; b?: number | undefined; c: any; }, [d, e]: [any, any]) => void
 >a : any
-> : any
->string : any
 >b : number
 >1 : 1
 >c : any
 >d : any
->string : any
 >e : any
 
 // A rest element cannot be optional
 function f8([...a?: string[]]) {}
->f8 : ([...a]?: string[]) => any
->a : string[]
+>f8 : ([...a]: Iterable<any, void, undefined>) => void
+>a : any[]
 
 function f9({ a:: string, ...rest?: { b: number } }) {}
->f9 : ({ a: , string, ...rest }?: { b: number; }) => void
+>f9 : ({ a, ...rest }: { [x: string]: any; a: any; }) => void
 >a : any
-> : any
->string : any
->rest : { b: number; }
+>rest : { [x: string]: any; }
 >b : number
 

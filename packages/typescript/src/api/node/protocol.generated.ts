@@ -32,7 +32,7 @@ export const childProperties: Readonly<Partial<Record<SyntaxKind, readonly (stri
     [SyntaxKind.ObjectBindingPattern]: ["elements"],
     [SyntaxKind.ArrayBindingPattern]: ["elements"],
     [SyntaxKind.Parameter]: ["modifiers", "dotDotDotToken", "name", "questionToken", "type", "initializer"],
-    [SyntaxKind.BindingElement]: ["dotDotDotToken", "propertyName", "name", "initializer"],
+    [SyntaxKind.BindingElement]: ["dotDotDotToken", "propertyName", "name", "inlineQuestionToken", "inlineType", "initializer"],
     [SyntaxKind.MissingDeclaration]: ["modifiers"],
     [SyntaxKind.FunctionDeclaration]: ["modifiers", "asteriskToken", "name", "typeParameters", "parameters", "type", "body"],
     [SyntaxKind.ClassDeclaration]: ["modifiers", "name", "typeParameters", "heritageClauses", "members"],

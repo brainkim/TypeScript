@@ -452,6 +452,12 @@ export class NodeObject {
     get initializer(): any {
         return this._data?.initializer;
     }
+    get inlineQuestionToken(): any {
+        return this._data?.inlineQuestionToken;
+    }
+    get inlineType(): any {
+        return this._data?.inlineType;
+    }
     get isArrayType(): any {
         return this._data?.isArrayType;
     }
@@ -867,7 +873,7 @@ function cloneNodeData(node: Node): any {
         case SyntaxKind.Parameter:
             return { modifiers: n.modifiers, dotDotDotToken: n.dotDotDotToken, name: n.name, questionToken: n.questionToken, type: n.type, initializer: n.initializer };
         case SyntaxKind.BindingElement:
-            return { dotDotDotToken: n.dotDotDotToken, propertyName: n.propertyName, name: n.name, initializer: n.initializer };
+            return { dotDotDotToken: n.dotDotDotToken, propertyName: n.propertyName, name: n.name, inlineQuestionToken: n.inlineQuestionToken, inlineType: n.inlineType, initializer: n.initializer };
         case SyntaxKind.MissingDeclaration:
             return { modifiers: n.modifiers };
         case SyntaxKind.FunctionDeclaration:
@@ -1255,6 +1261,8 @@ const forEachChildTable: Record<number, ForEachChildFunction> = {
         visitNode(cbNode, data.dotDotDotToken) ||
         visitNode(cbNode, data.propertyName) ||
         visitNode(cbNode, data.name) ||
+        visitNode(cbNode, data.inlineQuestionToken) ||
+        visitNode(cbNode, data.inlineType) ||
         visitNode(cbNode, data.initializer),
     [SyntaxKind.MissingDeclaration]: (data, cbNode, cbNodes) => visitNodes(cbNode, cbNodes, data.modifiers),
     [SyntaxKind.FunctionDeclaration]: (data, cbNode, cbNodes) =>
@@ -1993,6 +2001,14 @@ const yieldEachChildTable: Record<number, YieldEachChildFunction> = {
         }
         if (data.name) {
             const res = yield data.name;
+            if (res) return res;
+        }
+        if (data.inlineQuestionToken) {
+            const res = yield data.inlineQuestionToken;
+            if (res) return res;
+        }
+        if (data.inlineType) {
+            const res = yield data.inlineType;
             if (res) return res;
         }
         if (data.initializer) {
@@ -4161,11 +4177,13 @@ export function createParameterDeclaration(modifiers: readonly ModifierLike[] | 
     }) as unknown as ParameterDeclaration;
 }
 
-export function createBindingElement(dotDotDotToken?: DotDotDotToken, propertyName?: PropertyName, name?: BindingName, initializer?: Expression): BindingElement {
+export function createBindingElement(dotDotDotToken?: DotDotDotToken, propertyName?: PropertyName, name?: BindingName, inlineQuestionToken?: QuestionToken, inlineType?: TypeNode, initializer?: Expression): BindingElement {
     return new NodeObject(SyntaxKind.BindingElement, {
         dotDotDotToken,
         propertyName,
         name,
+        inlineQuestionToken,
+        inlineType,
         initializer,
     }) as unknown as BindingElement;
 }
@@ -5508,8 +5526,8 @@ export function updateParameterDeclaration(node: ParameterDeclaration, modifiers
     return node.modifiers !== modifiers || node.dotDotDotToken !== dotDotDotToken || node.name !== name || node.questionToken !== questionToken || node.type !== type || node.initializer !== initializer ? update(createParameterDeclaration(modifiers, dotDotDotToken, name, questionToken, type, initializer), node) : node;
 }
 
-export function updateBindingElement(node: BindingElement, dotDotDotToken?: DotDotDotToken, propertyName?: PropertyName, name?: BindingName, initializer?: Expression): BindingElement {
-    return node.dotDotDotToken !== dotDotDotToken || node.propertyName !== propertyName || node.name !== name || node.initializer !== initializer ? update(createBindingElement(dotDotDotToken, propertyName, name, initializer), node) : node;
+export function updateBindingElement(node: BindingElement, dotDotDotToken?: DotDotDotToken, propertyName?: PropertyName, name?: BindingName, inlineQuestionToken?: QuestionToken, inlineType?: TypeNode, initializer?: Expression): BindingElement {
+    return node.dotDotDotToken !== dotDotDotToken || node.propertyName !== propertyName || node.name !== name || node.inlineQuestionToken !== inlineQuestionToken || node.inlineType !== inlineType || node.initializer !== initializer ? update(createBindingElement(dotDotDotToken, propertyName, name, inlineQuestionToken, inlineType, initializer), node) : node;
 }
 
 export function updateMissingDeclaration(node: MissingDeclaration, modifiers?: readonly ModifierLike[]): MissingDeclaration {

@@ -11,11 +11,10 @@ interface ConnectOptions {
 // type, no rename
 function f1({ a:: string }) {
 >f1 : Symbol(f1, Decl(inlineDestructuringTypes1.ts, 2, 1))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 5, 13))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 5, 17))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 5, 13))
 
     return a;
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 5, 13))
 }
 
 // rename and type
@@ -23,7 +22,6 @@ function f2({ a: b: string }) {
 >f2 : Symbol(f2, Decl(inlineDestructuringTypes1.ts, 7, 1))
 >a : Symbol(a)
 >b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 10, 13))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 10, 19))
 
     return b;
 >b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 10, 13))
@@ -32,14 +30,16 @@ function f2({ a: b: string }) {
 // optional
 function f3({ a:?: string }) {
 >f3 : Symbol(f3, Decl(inlineDestructuringTypes1.ts, 12, 1))
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 15, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 15, 13))
 
     return a;
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 15, 13))
 }
 
 // optional, renamed
 function f4({ a: b?: string }) {
 >f4 : Symbol(f4, Decl(inlineDestructuringTypes1.ts, 17, 1))
+>a : Symbol(a)
 >b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 20, 13))
 
     return b;
@@ -49,38 +49,37 @@ function f4({ a: b?: string }) {
 // typed with default
 function f5({ a:: number = 0 }) {
 >f5 : Symbol(f5, Decl(inlineDestructuringTypes1.ts, 22, 1))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 25, 13))
->number : Symbol(number, Decl(inlineDestructuringTypes1.ts, 25, 17))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 25, 13))
 
     return a;
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 25, 13))
 }
 
 // typed rest
 function f6({ a:: string, ...rest: ConnectOptions }) {
 >f6 : Symbol(f6, Decl(inlineDestructuringTypes1.ts, 27, 1))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 30, 13))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 30, 17))
->ConnectOptions : Symbol(ConnectOptions, Decl(inlineDestructuringTypes1.ts, 30, 25))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 30, 13))
+>rest : Symbol(rest, Decl(inlineDestructuringTypes1.ts, 30, 25))
+>ConnectOptions : Symbol(ConnectOptions, Decl(inlineDestructuringTypes1.ts, 0, 0))
 
     return rest.timeout;
+>rest : Symbol(rest, Decl(inlineDestructuringTypes1.ts, 30, 25))
 }
 
 // only a typed rest
 function f7({ ...rest: ConnectOptions }) {
 >f7 : Symbol(f7, Decl(inlineDestructuringTypes1.ts, 32, 1))
->ConnectOptions : Symbol(ConnectOptions, Decl(inlineDestructuringTypes1.ts, 35, 13))
+>rest : Symbol(rest, Decl(inlineDestructuringTypes1.ts, 35, 13))
+>ConnectOptions : Symbol(ConnectOptions, Decl(inlineDestructuringTypes1.ts, 0, 0))
 
     return rest.timeout;
+>rest : Symbol(rest, Decl(inlineDestructuringTypes1.ts, 35, 13))
 }
 
 // untyped rest
 function f8({ a:: string, ...rest }) {
 >f8 : Symbol(f8, Decl(inlineDestructuringTypes1.ts, 37, 1))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 40, 13))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 40, 17))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 40, 13))
 >rest : Symbol(rest, Decl(inlineDestructuringTypes1.ts, 40, 25))
 
     return rest;
@@ -91,23 +90,23 @@ function f8({ a:: string, ...rest }) {
 function f9({ a: { b:: string } }) {
 >f9 : Symbol(f9, Decl(inlineDestructuringTypes1.ts, 42, 1))
 >a : Symbol(a)
->b : Symbol(b)
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 45, 18))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 45, 22))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 45, 18))
 
     return b;
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 45, 18))
 }
 
 // whitespace and comments between the colons
 function f10({ a : : string, b : /* no rename */ : number, c : ? : boolean }) {
 >f10 : Symbol(f10, Decl(inlineDestructuringTypes1.ts, 47, 1))
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 50, 14))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 50, 20))
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 50, 28))
->number : Symbol(number, Decl(inlineDestructuringTypes1.ts, 50, 50))
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 50, 58))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 50, 14))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 50, 28))
+>c : Symbol(c, Decl(inlineDestructuringTypes1.ts, 50, 58))
 
     return [a, b, c] as const;
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 50, 14))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 50, 28))
+>c : Symbol(c, Decl(inlineDestructuringTypes1.ts, 50, 58))
 >const : Symbol(const)
 }
 
@@ -118,12 +117,9 @@ const key = "k";
 function f11({ "x y": xy: string, 0: zero: number, [key]: k: boolean }) {
 >f11 : Symbol(f11, Decl(inlineDestructuringTypes1.ts, 55, 16))
 >xy : Symbol(xy, Decl(inlineDestructuringTypes1.ts, 56, 14))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 56, 25))
 >zero : Symbol(zero, Decl(inlineDestructuringTypes1.ts, 56, 33))
->number : Symbol(number, Decl(inlineDestructuringTypes1.ts, 56, 42))
 >key : Symbol(key, Decl(inlineDestructuringTypes1.ts, 55, 5))
 >k : Symbol(k, Decl(inlineDestructuringTypes1.ts, 56, 50))
->boolean : Symbol(boolean, Decl(inlineDestructuringTypes1.ts, 56, 60))
 
     return [xy, zero, k] as const;
 >xy : Symbol(xy, Decl(inlineDestructuringTypes1.ts, 56, 14))
@@ -136,31 +132,28 @@ function f11({ "x y": xy: string, 0: zero: number, [key]: k: boolean }) {
 function f12({ a: { b:: string } = { b: "" } }) {
 >f12 : Symbol(f12, Decl(inlineDestructuringTypes1.ts, 58, 1))
 >a : Symbol(a)
->b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 61, 36))
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 61, 19))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 61, 23))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 61, 19))
 >b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 61, 36))
 
     return b;
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 61, 19))
 }
 
 function connect({
 >connect : Symbol(connect, Decl(inlineDestructuringTypes1.ts, 63, 1))
 
     host:: string,
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 65, 18))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 66, 10))
+>host : Symbol(host, Decl(inlineDestructuringTypes1.ts, 65, 18))
 
     port:: number = 5432,
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 66, 18))
->number : Symbol(number, Decl(inlineDestructuringTypes1.ts, 67, 10))
+>port : Symbol(port, Decl(inlineDestructuringTypes1.ts, 66, 18))
 
     user: username: string,
+>user : Symbol(user)
 >username : Symbol(username, Decl(inlineDestructuringTypes1.ts, 67, 25))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 68, 19))
 
     password:?: string,
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 68, 27))
+>password : Symbol(password, Decl(inlineDestructuringTypes1.ts, 68, 27))
 
     ...options: ConnectOptions
 >options : Symbol(options, Decl(inlineDestructuringTypes1.ts, 69, 23))
@@ -255,36 +248,30 @@ connect({ host: "localhost" });
 // Arrow functions, methods, constructors, setters, signatures
 const g1 = ({ a:: string }) => a;
 >g1 : Symbol(g1, Decl(inlineDestructuringTypes1.ts, 97, 5))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 97, 13))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 97, 17))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 97, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 97, 13))
 
 const g2 = async ({ a:: string }, [b: number]) => a + b;
 >g2 : Symbol(g2, Decl(inlineDestructuringTypes1.ts, 98, 5))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 98, 19))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 98, 23))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 98, 19))
 >b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 98, 35))
->number : Symbol(number, Decl(inlineDestructuringTypes1.ts, 98, 37))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 98, 19))
 >b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 98, 35))
 
 const g3 = ({ a: b: string } = { a: "" }) => b;
 >g3 : Symbol(g3, Decl(inlineDestructuringTypes1.ts, 99, 5))
 >a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 99, 32))
 >b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 99, 13))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 99, 19))
 >a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 99, 32))
 >b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 99, 13))
 
 const g4 = cond() ? ({ a:: string }) => a : ({ a: b: number }) => b;
 >g4 : Symbol(g4, Decl(inlineDestructuringTypes1.ts, 100, 5))
 >cond : Symbol(cond, Decl(inlineDestructuringTypes1.ts, 100, 68))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 100, 22))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 100, 26))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 100, 22))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 100, 22))
 >a : Symbol(a)
 >b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 100, 46))
->number : Symbol(number, Decl(inlineDestructuringTypes1.ts, 100, 52))
 >b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 100, 46))
 
 declare function cond(): boolean;
@@ -292,36 +279,28 @@ declare function cond(): boolean;
 
 declare function d1({ a:: string }): void;
 >d1 : Symbol(d1, Decl(inlineDestructuringTypes1.ts, 102, 33))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 103, 21))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 103, 25))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 103, 21))
 
 declare function d2([a: string, b?: number]): void;
 >d2 : Symbol(d2, Decl(inlineDestructuringTypes1.ts, 103, 42))
 >a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 104, 21))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 104, 23))
 >b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 104, 31))
 
 class C {
 >C : Symbol(C, Decl(inlineDestructuringTypes1.ts, 104, 51))
 
     constructor({ a:: string }) {}
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 107, 17))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 107, 21))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 107, 17))
 
     m({ a: b: string }) { return b; }
 >m : Symbol(C.m, Decl(inlineDestructuringTypes1.ts, 107, 34))
 >a : Symbol(a)
 >b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 108, 7))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 108, 13))
 >b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 108, 7))
 
     set s({ a:: string }) {}
 >s : Symbol(C.s, Decl(inlineDestructuringTypes1.ts, 108, 37))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 109, 11))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 109, 15))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 109, 11))
 }
 
 interface I {
@@ -329,41 +308,32 @@ interface I {
 
     m({ a:: string }): void;
 >m : Symbol(I.m, Decl(inlineDestructuringTypes1.ts, 112, 13))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 113, 7))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 113, 11))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 113, 7))
 
     ({ a:: string }): void;
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 114, 6))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 114, 10))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 114, 6))
 
     new ({ a:: string }): I;
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 115, 10))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 115, 14))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 115, 10))
 >I : Symbol(I, Decl(inlineDestructuringTypes1.ts, 110, 1))
 }
 
 type F = ({ a:: string }) => void;
 >F : Symbol(F, Decl(inlineDestructuringTypes1.ts, 116, 1))
 >a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 118, 11))
-> : Symbol(unknown)
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 118, 15))
 
 // Types that contain function types with annotated patterns of their own
 function h1({ cb:: ({ x:: number }) => void }) {
 >h1 : Symbol(h1, Decl(inlineDestructuringTypes1.ts, 118, 34))
->cb : Symbol(cb)
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 121, 13))
->x : Symbol(x)
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 121, 21))
->number : Symbol(number, Decl(inlineDestructuringTypes1.ts, 121, 25))
+>cb : Symbol(cb, Decl(inlineDestructuringTypes1.ts, 121, 13))
+>x : Symbol(x, Decl(inlineDestructuringTypes1.ts, 121, 21))
 
     cb({ x: 1 });
+>cb : Symbol(cb, Decl(inlineDestructuringTypes1.ts, 121, 13))
 >x : Symbol(x, Decl(inlineDestructuringTypes1.ts, 122, 8))
 
     cb({ x: "" });
+>cb : Symbol(cb, Decl(inlineDestructuringTypes1.ts, 121, 13))
 >x : Symbol(x, Decl(inlineDestructuringTypes1.ts, 123, 8))
 }
 
@@ -372,28 +342,23 @@ declare function load(): any;
 >load : Symbol(load, Decl(inlineDestructuringTypes1.ts, 124, 1))
 
 interface Extra { extra: boolean }
->Extra : Symbol(Extra, Decl(inlineDestructuringTypes1.ts, 127, 29), Decl(inlineDestructuringTypes1.ts, 129, 47))
+>Extra : Symbol(Extra, Decl(inlineDestructuringTypes1.ts, 127, 29))
 >extra : Symbol(Extra.extra, Decl(inlineDestructuringTypes1.ts, 128, 17))
 
 const { id:: string, meta: { tags:: string[] }, ...rest: Extra } = load();
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 129, 7))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 129, 12))
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 129, 28))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 129, 35))
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 129, 42))
->Extra : Symbol(Extra, Decl(inlineDestructuringTypes1.ts, 127, 29), Decl(inlineDestructuringTypes1.ts, 129, 47))
+>id : Symbol(id, Decl(inlineDestructuringTypes1.ts, 129, 7))
+>tags : Symbol(tags, Decl(inlineDestructuringTypes1.ts, 129, 28))
+>rest : Symbol(rest, Decl(inlineDestructuringTypes1.ts, 129, 47))
+>Extra : Symbol(Extra, Decl(inlineDestructuringTypes1.ts, 127, 29))
 >load : Symbol(load, Decl(inlineDestructuringTypes1.ts, 124, 1))
 
 let { p:: number = 1, q: r?: string } = load();
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 130, 5))
->number : Symbol(number, Decl(inlineDestructuringTypes1.ts, 130, 9))
+>p : Symbol(p, Decl(inlineDestructuringTypes1.ts, 130, 5))
 >r : Symbol(r, Decl(inlineDestructuringTypes1.ts, 130, 21))
->string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 130, 28))
 >load : Symbol(load, Decl(inlineDestructuringTypes1.ts, 124, 1))
 
 var { v:: boolean } = load();
-> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 131, 5))
->boolean : Symbol(boolean, Decl(inlineDestructuringTypes1.ts, 131, 9))
+>v : Symbol(v, Decl(inlineDestructuringTypes1.ts, 131, 5))
 >load : Symbol(load, Decl(inlineDestructuringTypes1.ts, 124, 1))
 
 export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, I, F, h1 };
