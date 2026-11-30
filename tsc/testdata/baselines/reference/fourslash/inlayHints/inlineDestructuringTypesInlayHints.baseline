@@ -1,0 +1,150 @@
+// === Inlay Hints ===
+call(({ a:: string, b }) => {});
+                       ^
+{
+  "position": {
+    "line": 1,
+    "character": 23
+  },
+  "label": [
+    {
+      "value": ": "
+    },
+    {
+      "value": "{"
+    },
+    {
+      "value": " "
+    },
+    {
+      "value": "a",
+      "location": {
+        "uri": "file:///inlineDestructuringTypesInlayHints.ts",
+        "range": {
+          "start": {
+            "line": 0,
+            "character": 32
+          },
+          "end": {
+            "line": 0,
+            "character": 33
+          }
+        }
+      }
+    },
+    {
+      "value": ": "
+    },
+    {
+      "value": "string"
+    },
+    {
+      "value": "; "
+    },
+    {
+      "value": "b",
+      "location": {
+        "uri": "file:///inlineDestructuringTypesInlayHints.ts",
+        "range": {
+          "start": {
+            "line": 0,
+            "character": 43
+          },
+          "end": {
+            "line": 0,
+            "character": 44
+          }
+        }
+      }
+    },
+    {
+      "value": ": "
+    },
+    {
+      "value": "number"
+    },
+    {
+      "value": " "
+    },
+    {
+      "value": "}"
+    }
+  ],
+  "kind": 1,
+  "paddingLeft": true
+}
+
+call(({ a, b }) => {});
+              ^
+{
+  "position": {
+    "line": 2,
+    "character": 14
+  },
+  "label": [
+    {
+      "value": ": "
+    },
+    {
+      "value": "{"
+    },
+    {
+      "value": " "
+    },
+    {
+      "value": "a",
+      "location": {
+        "uri": "file:///inlineDestructuringTypesInlayHints.ts",
+        "range": {
+          "start": {
+            "line": 0,
+            "character": 32
+          },
+          "end": {
+            "line": 0,
+            "character": 33
+          }
+        }
+      }
+    },
+    {
+      "value": ": "
+    },
+    {
+      "value": "string"
+    },
+    {
+      "value": "; "
+    },
+    {
+      "value": "b",
+      "location": {
+        "uri": "file:///inlineDestructuringTypesInlayHints.ts",
+        "range": {
+          "start": {
+            "line": 0,
+            "character": 43
+          },
+          "end": {
+            "line": 0,
+            "character": 44
+          }
+        }
+      }
+    },
+    {
+      "value": ": "
+    },
+    {
+      "value": "number"
+    },
+    {
+      "value": " "
+    },
+    {
+      "value": "}"
+    }
+  ],
+  "kind": 1,
+  "paddingLeft": true
+}

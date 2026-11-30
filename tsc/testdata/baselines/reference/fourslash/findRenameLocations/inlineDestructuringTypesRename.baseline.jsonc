@@ -1,0 +1,131 @@
+// === findRenameLocations ===
+// === /inlineDestructuringTypesRename.ts ===
+// interface Options { timeout?: number }
+// type /*RENAME*/[|IdRENAME|] = string;
+// function connect({
+//     host:: [|IdRENAME|],
+//     user: username: [|IdRENAME|],
+//     password:?: string,
+//     cb:: ({ x:: [|IdRENAME|] }) => void,
+//     ...rest: Options
+// }, [first: [|IdRENAME|], ...others: [|IdRENAME|][]]) {
+//     return [host, username, password, cb, rest.timeout, first, others];
+// }
+// connect({ host: "", user: "", cb: ({ x }) => {} }, [""]);
+
+
+
+// === findRenameLocations ===
+// === /inlineDestructuringTypesRename.ts ===
+// interface Options { timeout?: number }
+// type [|IdRENAME|] = string;
+// function connect({
+//     host:: [|IdRENAME|],
+//     user: username: [|IdRENAME|],
+//     password:?: string,
+//     cb:: ({ x:: /*RENAME*/[|IdRENAME|] }) => void,
+//     ...rest: Options
+// }, [first: [|IdRENAME|], ...others: [|IdRENAME|][]]) {
+//     return [host, username, password, cb, rest.timeout, first, others];
+// }
+// connect({ host: "", user: "", cb: ({ x }) => {} }, [""]);
+
+
+
+// === findRenameLocations ===
+// === /inlineDestructuringTypesRename.ts ===
+// interface Options { timeout?: number }
+// type Id = string;
+// function connect({
+//     /*START PREFIX*/host: /*RENAME*/[|host:RENAME|]: Id,
+//     user: username: Id,
+//     password:?: string,
+//     cb:: ({ x:: Id }) => void,
+//     ...rest: Options
+// }, [first: Id, ...others: Id[]]) {
+//     return [[|hostRENAME|], username, password, cb, rest.timeout, first, others];
+// }
+// connect({ host: "", user: "", cb: ({ x }) => {} }, [""]);
+
+
+
+// === findRenameLocations ===
+// === /inlineDestructuringTypesRename.ts ===
+// interface Options { timeout?: number }
+// type Id = string;
+// function connect({
+//     host:: Id,
+//     /*RENAME*/[|userRENAME|]: username: Id,
+//     password:?: string,
+//     cb:: ({ x:: Id }) => void,
+//     ...rest: Options
+// }, [first: Id, ...others: Id[]]) {
+//     return [host, username, password, cb, rest.timeout, first, others];
+// }
+// connect({ host: "", [|userRENAME|]: "", cb: ({ x }) => {} }, [""]);
+
+
+
+// === findRenameLocations ===
+// === /inlineDestructuringTypesRename.ts ===
+// interface Options { timeout?: number }
+// type Id = string;
+// function connect({
+//     host:: Id,
+//     user: /*RENAME*/[|usernameRENAME|]: Id,
+//     password:?: string,
+//     cb:: ({ x:: Id }) => void,
+//     ...rest: Options
+// }, [first: Id, ...others: Id[]]) {
+//     return [host, [|usernameRENAME|], password, cb, rest.timeout, first, others];
+// }
+// connect({ host: "", user: "", cb: ({ x }) => {} }, [""]);
+
+
+
+// === findRenameLocations ===
+// === /inlineDestructuringTypesRename.ts ===
+// --- (line: 3) skipped ---
+//     host:: Id,
+//     user: username: Id,
+//     password:?: string,
+//     cb:: ({ /*START PREFIX*/x: /*RENAME*/[|x:RENAME|]: Id }) => void,
+//     ...rest: Options
+// }, [first: Id, ...others: Id[]]) {
+//     return [host, username, password, cb, rest.timeout, first, others];
+// }
+// connect({ host: "", user: "", cb: ({ x }) => {} }, [""]);
+
+
+
+// === findRenameLocations ===
+// === /inlineDestructuringTypesRename.ts ===
+// interface Options { timeout?: number }
+// type Id = string;
+// function connect({
+//     [|host:RENAME|]: host/*END SUFFIX*/: Id,
+//     user: username: Id,
+//     password:?: string,
+//     cb:: ({ x:: Id }) => void,
+//     ...rest: Options
+// }, [first: Id, ...others: Id[]]) {
+//     return [host, username, password, cb, rest.timeout, first, others];
+// }
+// connect({ /*RENAME*/[|hostRENAME|]: "", user: "", cb: ({ x }) => {} }, [""]);
+
+
+
+// === findRenameLocations ===
+// === /inlineDestructuringTypesRename.ts ===
+// interface Options { timeout?: number }
+// type Id = string;
+// function connect({
+//     host:: Id,
+//     [|userRENAME|]: username: Id,
+//     password:?: string,
+//     cb:: ({ x:: Id }) => void,
+//     ...rest: Options
+// }, [first: Id, ...others: Id[]]) {
+//     return [host, username, password, cb, rest.timeout, first, others];
+// }
+// connect({ host: "", /*RENAME*/[|userRENAME|]: "", cb: ({ x }) => {} }, [""]);

@@ -1,0 +1,148 @@
+// === findAllReferences ===
+// === /inlineDestructuringTypesFindAllReferences.ts ===
+// interface Options { timeout?: number }
+// type /*FIND ALL REFS*/[|Id|] = string;
+// function connect({
+//     host:: [|Id|],
+//     user: username: [|Id|],
+//     password:?: string,
+//     cb:: ({ x:: [|Id|] }) => void,
+//     ...rest: Options
+// }, [first: [|Id|], ...others: [|Id|][]]) {
+//     return [host, username, password, cb, rest.timeout, first, others];
+// }
+// connect({ host: "", user: "", cb: ({ x }) => {} }, [""]);
+
+
+
+// === findAllReferences ===
+// === /inlineDestructuringTypesFindAllReferences.ts ===
+// interface /*FIND ALL REFS*/[|Options|] { timeout?: number }
+// type Id = string;
+// function connect({
+//     host:: Id,
+//     user: username: Id,
+//     password:?: string,
+//     cb:: ({ x:: Id }) => void,
+//     ...rest: [|Options|]
+// }, [first: Id, ...others: Id[]]) {
+//     return [host, username, password, cb, rest.timeout, first, others];
+// }
+// connect({ host: "", user: "", cb: ({ x }) => {} }, [""]);
+
+
+
+// === findAllReferences ===
+// === /inlineDestructuringTypesFindAllReferences.ts ===
+// interface Options { timeout?: number }
+// type [|Id|] = string;
+// function connect({
+//     host:: [|Id|],
+//     user: username: [|Id|],
+//     password:?: string,
+//     cb:: ({ x:: /*FIND ALL REFS*/[|Id|] }) => void,
+//     ...rest: Options
+// }, [first: [|Id|], ...others: [|Id|][]]) {
+//     return [host, username, password, cb, rest.timeout, first, others];
+// }
+// connect({ host: "", user: "", cb: ({ x }) => {} }, [""]);
+
+
+
+// === findAllReferences ===
+// === /inlineDestructuringTypesFindAllReferences.ts ===
+// interface Options { timeout?: number }
+// type Id = string;
+// function connect({
+//     /*FIND ALL REFS*/[|host|]:: Id,
+//     user: username: Id,
+//     password:?: string,
+//     cb:: ({ x:: Id }) => void,
+//     ...rest: Options
+// }, [first: Id, ...others: Id[]]) {
+//     return [[|host|], username, password, cb, rest.timeout, first, others];
+// }
+// connect({ [|host|]: "", user: "", cb: ({ x }) => {} }, [""]);
+
+
+
+// === findAllReferences ===
+// === /inlineDestructuringTypesFindAllReferences.ts ===
+// interface Options { timeout?: number }
+// type Id = string;
+// function connect({
+//     host:: Id,
+//     /*FIND ALL REFS*/[|user|]: username: Id,
+//     password:?: string,
+//     cb:: ({ x:: Id }) => void,
+//     ...rest: Options
+// }, [first: Id, ...others: Id[]]) {
+//     return [host, username, password, cb, rest.timeout, first, others];
+// }
+// connect({ host: "", [|user|]: "", cb: ({ x }) => {} }, [""]);
+
+
+
+// === findAllReferences ===
+// === /inlineDestructuringTypesFindAllReferences.ts ===
+// interface Options { timeout?: number }
+// type Id = string;
+// function connect({
+//     host:: Id,
+//     user: /*FIND ALL REFS*/[|username|]: Id,
+//     password:?: string,
+//     cb:: ({ x:: Id }) => void,
+//     ...rest: Options
+// }, [first: Id, ...others: Id[]]) {
+//     return [host, [|username|], password, cb, rest.timeout, first, others];
+// }
+// connect({ host: "", user: "", cb: ({ x }) => {} }, [""]);
+
+
+
+// === findAllReferences ===
+// === /inlineDestructuringTypesFindAllReferences.ts ===
+// --- (line: 3) skipped ---
+//     host:: Id,
+//     user: username: Id,
+//     password:?: string,
+//     cb:: ({ /*FIND ALL REFS*/[|x|]:: Id }) => void,
+//     ...rest: Options
+// }, [first: Id, ...others: Id[]]) {
+//     return [host, username, password, cb, rest.timeout, first, others];
+// }
+// connect({ host: "", user: "", cb: ({ [|x|] }) => {} }, [""]);
+
+
+
+// === findAllReferences ===
+// === /inlineDestructuringTypesFindAllReferences.ts ===
+// interface Options { timeout?: number }
+// type Id = string;
+// function connect({
+//     [|host|]:: Id,
+//     user: username: Id,
+//     password:?: string,
+//     cb:: ({ x:: Id }) => void,
+//     ...rest: Options
+// }, [first: Id, ...others: Id[]]) {
+//     return [host, username, password, cb, rest.timeout, first, others];
+// }
+// connect({ /*FIND ALL REFS*/[|host|]: "", user: "", cb: ({ x }) => {} }, [""]);
+
+
+
+// === findAllReferences ===
+// === /inlineDestructuringTypesFindAllReferences.ts ===
+// interface Options { timeout?: number }
+// type Id = string;
+// function connect({
+//     host:: Id,
+//     [|user|]: username: Id,
+//     password:?: string,
+//     cb:: ({ x:: Id }) => void,
+//     ...rest: Options
+// }, [first: Id, ...others: Id[]]) {
+//     return [host, username, password, cb, rest.timeout, first, others];
+// }
+// connect({ host: "", /*FIND ALL REFS*/[|user|]: "", cb: ({ x }) => {} }, [""]);

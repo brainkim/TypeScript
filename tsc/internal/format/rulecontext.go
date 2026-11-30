@@ -209,6 +209,16 @@ func isTypeAnnotationContext(context *FormattingContext) bool {
 		ast.IsFunctionLikeKind(contextKind)
 }
 
+// A non-rest element of an object binding pattern that has an inline type, e.g. `a:: T` or `k: b?: T`.
+func isInlineTypedBindingPropertyContext(context *FormattingContext) bool {
+	node := context.contextNode
+	if !ast.IsBindingElement(node) || node.Parent == nil || !ast.IsObjectBindingPattern(node.Parent) {
+		return false
+	}
+	element := node.AsBindingElement()
+	return element.InlineType != nil && element.DotDotDotToken == nil
+}
+
 func isOptionalPropertyContext(context *FormattingContext) bool {
 	return ast.IsPropertyDeclaration(context.contextNode) && ast.HasQuestionToken(context.contextNode)
 }

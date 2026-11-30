@@ -112,43 +112,45 @@ import { Opts, Id } from "./types";
 import type { Other } from "./types";
 export declare function f({ o, p, q: r }: {
     o: Opts;
-    p: Other;
+    p: import("./types").Other;
     q: Other;
-}, [id]: [string]): readonly [number, string, string, string];
+}, [id]: [Id]): readonly [number, string, string, string];
 export declare function g<T, K extends keyof T>({ obj, keys }: {
     obj: T;
     keys: K[];
 }, [first, ...others]: [K, ...K[]]): readonly [T[K], K[], K[]];
+declare const picked: readonly [string | number, ("a" | "b")[], ("a" | "b")[]];
 export declare const n: string | number;
 export declare function h({ fn, lit, cond, q, }: {
     fn: <U>(value: U) => U;
     lit: {
         readonly [key: string]: number;
     };
-    cond: Opts;
-    q: readonly [string | number, ("a" | "b")[], ("a" | "b")[]];
+    cond: Opts extends infer V ? V : never;
+    q: typeof picked;
 }): readonly [1, number, number, readonly [string | number, ("a" | "b")[], ("a" | "b")[]]];
 export declare class C {
     readonly opts: Opts;
     constructor(opts: Opts, { a }: {
-        a: string;
+        a: Id;
     });
     a: Id;
     static s({ a: { b } }: {
         a: {
-            b: string;
+            b: Id;
         };
-    }, ...[c, d]: [number, (string | undefined)?]): readonly [string, number, string | undefined];
+    }, ...[c, d]: [number, Id?]): readonly [string, number, string | undefined];
 }
 export declare function unused({ a, b: c }: {
     a: string;
     b: number;
 }, [d]: [boolean]): void;
 export declare function selfRef1({ a, b }: {
-    a: number;
+    a: typeof b;
     b: number;
 }): number;
 export declare function selfRef2({ next, v }: {
-    next?: /*elided*/ any | undefined;
+    next?: Parameters<typeof selfRef2>[0];
     v: string;
 }): string;
+export {};
