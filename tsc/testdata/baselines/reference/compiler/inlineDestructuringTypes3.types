@@ -20,102 +20,102 @@ import type { Other } from "./types";
 >Other : Other
 
 export function f({ o:: Opts, p:: import("./types").Other, q: r: Other }, [id: Id]) {
->f : ({ o, p, q: r }: { o: any; p: any; q: any; }, [id]: [any]) => readonly [any, any, any, any]
->o : any
->p : any
+>f : ({ o, p, q: r }: { o: Opts; p: Other; q: Other; }, [id]: [string]) => readonly [number, string, string, string]
+>o : Opts
+>p : Other
 >q : any
->r : any
->id : any
+>r : Other
+>id : string
 
     return [o.x, p.y, r.y, id] as const;
->[o.x, p.y, r.y, id] as const : readonly [any, any, any, any]
->[o.x, p.y, r.y, id] : readonly [any, any, any, any]
->o.x : any
->o : any
->x : any
->p.y : any
->p : any
->y : any
->r.y : any
->r : any
->y : any
->id : any
+>[o.x, p.y, r.y, id] as const : readonly [number, string, string, string]
+>[o.x, p.y, r.y, id] : readonly [number, string, string, string]
+>o.x : number
+>o : Opts
+>x : number
+>p.y : string
+>p : Other
+>y : string
+>r.y : string
+>r : Other
+>y : string
+>id : string
 }
 
 // Type parameters
 export function g<T, K extends keyof T>({ obj:: T, keys:: K[] }, [first: K, ...others: K[]]) {
->g : <T, K extends keyof T>({ obj, keys }: { keys: any; obj: any; }, [first, ...others]: [any, ...any[]]) => readonly [any, any, any[]]
->obj : any
->keys : any
->first : any
->others : any[]
+>g : <T, K extends keyof T>({ obj, keys }: { obj: T; keys: K[]; }, [first, ...others]: [K, ...K[]]) => readonly [T[K], K[], K[]]
+>obj : T
+>keys : K[]
+>first : K
+>others : K[]
 
     return [obj[first], keys, others] as const;
->[obj[first], keys, others] as const : readonly [any, any, any[]]
->[obj[first], keys, others] : readonly [any, any, any[]]
->obj[first] : any
->obj : any
->first : any
->keys : any
->others : any[]
+>[obj[first], keys, others] as const : readonly [T[K], K[], K[]]
+>[obj[first], keys, others] : readonly [T[K], K[], K[]]
+>obj[first] : T[K]
+>obj : T
+>first : K
+>keys : K[]
+>others : K[]
 }
 
 const picked = g({ obj: { a: 1, b: "" }, keys: ["a"] }, ["b"]);
->picked : readonly [any, any, any[]]
->g({ obj: { a: 1, b: "" }, keys: ["a"] }, ["b"]) : readonly [any, any, any[]]
->g : <T, K extends keyof T>({ obj, keys }: { keys: any; obj: any; }, [first, ...others]: [any, ...any[]]) => readonly [any, any, any[]]
->{ obj: { a: 1, b: "" }, keys: ["a"] } : { obj: { a: number; b: string; }; keys: string[]; }
+>picked : readonly [string | number, ("a" | "b")[], ("a" | "b")[]]
+>g({ obj: { a: 1, b: "" }, keys: ["a"] }, ["b"]) : readonly [string | number, ("a" | "b")[], ("a" | "b")[]]
+>g : <T, K extends keyof T>({ obj, keys }: { obj: T; keys: K[]; }, [first, ...others]: [K, ...K[]]) => readonly [T[K], K[], K[]]
+>{ obj: { a: 1, b: "" }, keys: ["a"] } : { obj: { a: number; b: string; }; keys: "a"[]; }
 >obj : { a: number; b: string; }
 >{ a: 1, b: "" } : { a: number; b: string; }
 >a : number
 >1 : 1
 >b : string
 >"" : ""
->keys : string[]
->["a"] : string[]
+>keys : "a"[]
+>["a"] : "a"[]
 >"a" : "a"
->["b"] : [string]
+>["b"] : ["b"]
 >"b" : "b"
 
 export const n: string | number = picked[0];
 >n : string | number
->picked[0] : any
->picked : readonly [any, any, any[]]
+>picked[0] : string | number
+>picked : readonly [string | number, ("a" | "b")[], ("a" | "b")[]]
 >0 : 0
 
 // Types that declare their own names
 export function h({
->h : ({ fn, lit, cond, q, }: { cond: any; fn: any; lit: any; q: any; }) => readonly [any, any, any, any]
+>h : ({ fn, lit, cond, q, }: { fn: <U>(value: U) => U; lit: { readonly [key: string]: number; }; cond: Opts; q: readonly [string | number, ("a" | "b")[], ("a" | "b")[]]; }) => readonly [1, number, number, readonly [string | number, ("a" | "b")[], ("a" | "b")[]]]
 
     fn:: <U>(value: U) => U,
->fn : any
+>fn : <U>(value: U) => U
 >value : U
 
     lit:: { readonly [key: string]: number },
->lit : any
+>lit : { readonly [key: string]: number; }
 >key : string
 
     cond:: Opts extends infer V ? V : never,
->cond : any
+>cond : Opts
 
     q:: typeof picked,
->q : any
->picked : readonly [any, any, any[]]
+>q : readonly [string | number, ("a" | "b")[], ("a" | "b")[]]
+>picked : readonly [string | number, ("a" | "b")[], ("a" | "b")[]]
 
 }) {
     return [fn(1), lit.x, cond.x, q] as const;
->[fn(1), lit.x, cond.x, q] as const : readonly [any, any, any, any]
->[fn(1), lit.x, cond.x, q] : readonly [any, any, any, any]
->fn(1) : any
->fn : any
+>[fn(1), lit.x, cond.x, q] as const : readonly [1, number, number, readonly [string | number, ("a" | "b")[], ("a" | "b")[]]]
+>[fn(1), lit.x, cond.x, q] : readonly [1, number, number, readonly [string | number, ("a" | "b")[], ("a" | "b")[]]]
+>fn(1) : 1
+>fn : <U>(value: U) => U
 >1 : 1
->lit.x : any
->lit : any
->x : any
->cond.x : any
->cond : any
->x : any
->q : any
+>lit.x : number
+>lit : { readonly [key: string]: number; }
+>x : number
+>cond.x : number
+>cond : Opts
+>x : number
+>q : readonly [string | number, ("a" | "b")[], ("a" | "b")[]]
 }
 
 // Contextually typed callbacks and overload resolution
@@ -132,12 +132,12 @@ each([{ a: 1 }], ({ a:: number }) => a.toFixed());
 >{ a: 1 } : { a: number; }
 >a : number
 >1 : 1
->({ a:: number }) => a.toFixed() : ({ a }: { a: any; }) => any
->a : any
->a.toFixed() : any
->a.toFixed : any
->a : any
->toFixed : any
+>({ a:: number }) => a.toFixed() : ({ a }: { a: number; }) => string
+>a : number
+>a.toFixed() : string
+>a.toFixed : (fractionDigits?: number) => string
+>a : number
+>toFixed : (fractionDigits?: number) => string
 
 each([{ a: 1 }], ({ a:: string }) => a);
 >each([{ a: 1 }], ({ a:: string }) => a) : void
@@ -146,9 +146,9 @@ each([{ a: 1 }], ({ a:: string }) => a);
 >{ a: 1 } : { a: number; }
 >a : number
 >1 : 1
->({ a:: string }) => a : ({ a }: { a: any; }) => any
->a : any
->a : any
+>({ a:: string }) => a : ({ a }: { a: string; }) => string
+>a : string
+>a : string
 
 each([[1, ""] as [number, string]], ([x: number, y: string]) => x.toFixed() + y);
 >each([[1, ""] as [number, string]], ([x: number, y: string]) => x.toFixed() + y) : void
@@ -158,15 +158,15 @@ each([[1, ""] as [number, string]], ([x: number, y: string]) => x.toFixed() + y)
 >[1, ""] : [number, string]
 >1 : 1
 >"" : ""
->([x: number, y: string]) => x.toFixed() + y : ([x, y]: [any, any]) => any
->x : any
->y : any
->x.toFixed() + y : any
->x.toFixed() : any
->x.toFixed : any
->x : any
->toFixed : any
->y : any
+>([x: number, y: string]) => x.toFixed() + y : ([x, y]: [number, string]) => string
+>x : number
+>y : string
+>x.toFixed() + y : string
+>x.toFixed() : string
+>x.toFixed : (fractionDigits?: number) => string
+>x : number
+>toFixed : (fractionDigits?: number) => string
+>y : string
 
 // Class members and parameter properties
 export class C {
@@ -174,65 +174,65 @@ export class C {
 
     constructor(readonly opts: Opts, { a:: Id }) {
 >opts : Opts
->a : any
+>a : string
 
         this.a = a;
->this.a = a : any
+>this.a = a : string
 >this.a : string
 >this : this
 >a : string
->a : any
+>a : string
     }
     a: Id;
 >a : string
 
     static s({ a: { b:: Id } }, ...[c: number, d?: Id]) { return [b, c, d] as const; }
->s : ({ a: { b } }: { a: { b: any; }; }, c: any, d: any) => readonly [any, any, any]
+>s : ({ a: { b } }: { a: { b: string; }; }, c: number, d?: string | undefined) => readonly [string, number, string | undefined]
 >a : any
->b : any
->c : any
->d : any
->[b, c, d] as const : readonly [any, any, any]
->[b, c, d] : readonly [any, any, any]
->b : any
->c : any
->d : any
+>b : string
+>c : number
+>d : string | undefined
+>[b, c, d] as const : readonly [string, number, string | undefined]
+>[b, c, d] : readonly [string, number, string | undefined]
+>b : string
+>c : number
+>d : string | undefined
 }
 
 // Unused bindings in annotated patterns are still reported
 export function unused({ a:: string, b: c: number }, [d: boolean]) {}
->unused : ({ a, b: c }: { a: any; b: any; }, [d]: [any]) => void
->a : any
+>unused : ({ a, b: c }: { a: string; b: number; }, [d]: [boolean]) => void
+>a : string
 >b : any
->c : any
->d : any
+>c : number
+>d : boolean
 
 // The type of an element may refer to the declaration it is part of
 export function selfRef1({ a:: typeof b, b:: number }) {
->selfRef1 : ({ a, b }: { a: any; b: any; }) => any
->a : any
->b : any
->b : any
+>selfRef1 : ({ a, b }: { a: number; b: number; }) => number
+>a : number
+>b : number
+>b : number
 
     return a + b;
->a + b : any
->a : any
->b : any
+>a + b : number
+>a : number
+>b : number
 }
 export function selfRef2({ next:?: Parameters<typeof selfRef2>[0], v:: string }): string {
->selfRef2 : ({ next, v }: { next: any; v: any; }) => string
->next : any
->selfRef2 : ({ next, v }: { next: any; v: any; }) => string
->v : any
+>selfRef2 : ({ next, v }: { next?: any | undefined; v: string; }) => string
+>next : { next?: any | undefined; v: string; } | undefined
+>selfRef2 : ({ next, v }: { next?: any | undefined; v: string; }) => string
+>v : string
 
     return v + (next?.v ?? "");
->v + (next?.v ?? "") : any
->v : any
->(next?.v ?? "") : any
->next?.v ?? "" : any
->next?.v : any
->next : any
->v : any
+>v + (next?.v ?? "") : string
+>v : string
+>(next?.v ?? "") : string
+>next?.v ?? "" : string
+>next?.v : string | undefined
+>next : { next?: any | undefined; v: string; } | undefined
+>v : string | undefined
 >"" : ""
 }
 

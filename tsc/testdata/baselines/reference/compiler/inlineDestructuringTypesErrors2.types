@@ -18,7 +18,7 @@ interface T { a: string }
 // IDA2: an annotated pattern is a catch binding
 try {}
 catch ({ message:: string }) {}
->message : any
+>message : string
 
 // IDA3: an annotated pattern is the head of a for-in or for-of
 for (const { a:: string } of xs) {}
@@ -31,43 +31,43 @@ for (const [c: string] of [arr]) {}
 >arr : [string]
 
 for (const { a:: string } in obj) {}
->a : any
+>a : string
 >obj : { a: string; }
 
 // An inline type must be consistent with the type annotation of the whole pattern
 const f1 = ({ a:: number }: T) => {};
 >f1 : ({ a }: T) => void
 >({ a:: number }: T) => {} : ({ a }: T) => void
->a : string
+>a : number
 
 function f2([a: number]: [string]) {}
 >f2 : ([a]: [string]) => void
->a : string
+>a : number
 
 const { a: a2: number }: T = obj;
 >a : any
->a2 : string
+>a2 : number
 >obj : { a: string; }
 
 function f3({ a:: string }: { a?: string }) {}
 >f3 : ({ a }: { a?: string; }) => void
->a : string | undefined
+>a : string
 >a : string | undefined
 
 // An inline type must be consistent with the type of a nested pattern
 function f4({ k: { a:: number }: T }) {}
->f4 : ({ k: { a } }: { k: { a: any; }; }) => void
+>f4 : ({ k: { a } }: { k: T; }) => void
 >k : any
->a : any
+>a : number
 
 function f5([[x: number]: [string]]) {}
->f5 : ([[x]]: [[any]]) => void
->x : any
+>f5 : ([[x]]: [[string]]) => void
+>x : number
 
 // An inline type must be consistent with the initializer of a variable declaration
 const { a: a3: number, b } = { a: "", b: 1 };
 >a : any
->a3 : string
+>a3 : number
 >b : number
 >{ a: "", b: 1 } : { a: string; b: number; }
 >a : string
@@ -77,7 +77,7 @@ const { a: a3: number, b } = { a: "", b: 1 };
 
 const [e0: string, e1: string] = ["", 1];
 >e0 : string
->e1 : number
+>e1 : string
 >["", 1] : [string, number]
 >"" : ""
 >1 : 1
@@ -95,15 +95,15 @@ call(({ a:: number, b }, [x: number, y]) => {});
 >call(({ a:: number, b }, [x: number, y]) => {}) : void
 >call : (cb: (o: { a: string; b: number; }, t: [string, number]) => void) => void
 >({ a:: number, b }, [x: number, y]) => {} : ({ a, b }: { a: string; b: number; }, [x, y]: [string, number]) => void
->a : string
+>a : number
 >b : number
->x : string
+>x : number
 >y : number
 
 // An inline type must be consistent with the initializer of a parameter
 function f6({ a:: number, b } = { a: "", b: 1 }) {}
 >f6 : ({ a, b }?: { a: string; b: number; }) => void
->a : string
+>a : number
 >b : number
 >{ a: "", b: 1 } : { a: string; b: number; }
 >a : string
@@ -113,22 +113,22 @@ function f6({ a:: number, b } = { a: "", b: 1 }) {}
 
 // A binding that nothing gives a type is implicitly 'any'
 function f7({ a:: string, b = 1, c }, [d: string, e]) {}
->f7 : ({ a, b, c }: { a: any; b?: number | undefined; c: any; }, [d, e]: [any, any]) => void
->a : any
+>f7 : ({ a, b, c }: { a: string; b?: number | undefined; c: any; }, [d, e]: [string, any]) => void
+>a : string
 >b : number
 >1 : 1
 >c : any
->d : any
+>d : string
 >e : any
 
 // A rest element cannot be optional
 function f8([...a?: string[]]) {}
->f8 : ([...a]: Iterable<any, void, undefined>) => void
->a : any[]
+>f8 : ([...a]: string[]) => void
+>a : string[] | undefined
 
 function f9({ a:: string, ...rest?: { b: number } }) {}
->f9 : ({ a, ...rest }: { [x: string]: any; a: any; }) => void
->a : any
->rest : { [x: string]: any; }
+>f9 : ({ a, ...rest }: { a: string; } & { b: number; }) => void
+>a : string
+>rest : { b: number; } | undefined
 >b : number
 

@@ -8,7 +8,7 @@ interface R { z?: number }
 export function f({ a:: string, b: c?: number, d:: number = 0, ...rest: R }, [x: number, y?: string, ...zs: boolean[]]) {
 >f : Symbol(f, Decl(inlineDestructuringTypesEmit.ts, 0, 26))
 >a : Symbol(a, Decl(inlineDestructuringTypesEmit.ts, 2, 19))
->b : Symbol(b)
+>b : Symbol(b, Decl(inlineDestructuringTypesEmit.ts, 2, 31))
 >c : Symbol(c, Decl(inlineDestructuringTypesEmit.ts, 2, 31))
 >d : Symbol(d, Decl(inlineDestructuringTypesEmit.ts, 2, 46))
 >rest : Symbol(rest, Decl(inlineDestructuringTypesEmit.ts, 2, 62))
@@ -30,7 +30,7 @@ export function f({ a:: string, b: c?: number, d:: number = 0, ...rest: R }, [x:
 
 export const g = ({ a: { b:: string } }) => b;
 >g : Symbol(g, Decl(inlineDestructuringTypesEmit.ts, 6, 12))
->a : Symbol(a)
+>a : Symbol(a, Decl(inlineDestructuringTypesEmit.ts, 6, 19))
 >b : Symbol(b, Decl(inlineDestructuringTypesEmit.ts, 6, 24))
 >b : Symbol(b, Decl(inlineDestructuringTypesEmit.ts, 6, 24))
 

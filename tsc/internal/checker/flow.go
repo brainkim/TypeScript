@@ -1500,7 +1500,7 @@ func (c *Checker) getCandidateDiscriminantPropertyAccess(f *FlowState, expr *ast
 }
 
 func getCandidateVariableDeclarationInitializer(node *ast.Node) *ast.Node {
-	if ast.IsVariableDeclaration(node) && node.Type() == nil {
+	if ast.IsVariableDeclaration(node) && !hasTypeOrPatternAnnotation(node) {
 		if initializer := node.Initializer(); initializer != nil {
 			return ast.SkipParentheses(initializer)
 		}
@@ -2213,7 +2213,7 @@ func (c *Checker) getExplicitTypeOfSymbol(symbol *ast.Symbol, diagnostic *ast.Di
 }
 
 func (c *Checker) isDeclarationWithExplicitTypeAnnotation(node *ast.Node) bool {
-	return (ast.IsVariableDeclaration(node) || ast.IsPropertyDeclaration(node) || ast.IsPropertySignatureDeclaration(node) || ast.IsParameterDeclaration(node)) && node.Type() != nil ||
+	return (ast.IsVariableDeclaration(node) || ast.IsPropertyDeclaration(node) || ast.IsPropertySignatureDeclaration(node) || ast.IsParameterDeclaration(node)) && hasTypeOrPatternAnnotation(node) ||
 		c.isExpandoPropertyFunctionWithReturnTypeAnnotation(node)
 }
 

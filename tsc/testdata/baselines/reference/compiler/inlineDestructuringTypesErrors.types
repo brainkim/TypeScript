@@ -52,33 +52,33 @@ let a: string;
 
 // An array element has no rename slot
 function f6([a:: string]) {}
->f6 : ([a]: [any]) => void
->a : any
+>f6 : ([a]: [string]) => void
+>a : string
 
 // Unannotated elements of an annotated parameter pattern are implicitly 'any'
 function f8({ a:: string, b, c: { d }, e: [f], ...rest }) {}
->f8 : ({ a, b, c: { d }, e: [f], ...rest }: { [x: string]: any; a: any; b: any; c: { d: any; }; e: [any]; }) => void
->a : any
+>f8 : ({ a, b, c: { d }, e: [f], ...rest }: { a: string; b: any; c: { d: any; }; e: [any]; }) => void
+>a : string
 >b : any
 >c : any
 >d : any
 >e : any
 >f : any
->rest : { [x: string]: any; }
+>rest : {}
 
 function f9([a: string, b, ...c]) {}
->f9 : ([a, b, ...c]: [any, any, ...any[]]) => void
->a : any
+>f9 : ([a, b, ...c]: [string, any, ...any[]]) => void
+>a : string
 >b : any
 >c : any[]
 
 function f10({ a:: string, k: { b, ...r } }, [x: number, [y, ...z]]) {}
->f10 : ({ a, k: { b, ...r } }: { a: any; k: { [x: string]: any; b: any; }; }, [x, [y, ...z]]: [any, [any, ...any[]]]) => void
->a : any
+>f10 : ({ a, k: { b, ...r } }: { a: string; k: { [x: string]: any; b: any; }; }, [x, [y, ...z]]: [number, [any, ...any[]]]) => void
+>a : string
 >k : any
 >b : any
 >r : { [x: string]: any; }
->x : any
+>x : number
 >y : any
 >z : any[]
 

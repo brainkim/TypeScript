@@ -1004,7 +1004,7 @@ func (b *NodeBuilderImpl) getNameOfSymbolAsWritten(symbol *ast.Symbol) string {
 			(b.ctx.enclosingDeclaration != nil && ast.FindAncestor(symbol.Declarations()[0], isDefaultBindingContext) != ast.FindAncestor(b.ctx.enclosingDeclaration, isDefaultBindingContext))) {
 		return "default"
 	}
-	if len(symbol.Declarations()) > 0 {
+	if len(symbol.Declarations()) > 0 && ast.GetBindingElementDeclarationOfProperty(symbol) == nil {
 		name := core.FirstNonNil(symbol.Declarations(), ast.GetNameOfDeclaration) // Try using a declaration with a name, first
 		if name != nil {
 			// !!! TODO: JS Object.defineProperty declarations

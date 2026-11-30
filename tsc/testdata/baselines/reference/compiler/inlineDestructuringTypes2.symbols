@@ -52,7 +52,7 @@ function f4([x: number, { a:: string }]) {
 // array pattern as the rename target
 function f5({ k: [x: number, y: number] }) {
 >f5 : Symbol(f5, Decl(inlineDestructuringTypes2.ts, 18, 1))
->k : Symbol(k)
+>k : Symbol(k, Decl(inlineDestructuringTypes2.ts, 21, 13))
 >x : Symbol(x, Decl(inlineDestructuringTypes2.ts, 21, 18))
 >y : Symbol(y, Decl(inlineDestructuringTypes2.ts, 21, 28))
 

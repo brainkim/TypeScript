@@ -8,40 +8,40 @@ interface ConnectOptions {
 
 // type, no rename
 function f1({ a:: string }) {
->f1 : ({ a }: { a: any; }) => any
->a : any
+>f1 : ({ a }: { a: string; }) => string
+>a : string
 
     return a;
->a : any
+>a : string
 }
 
 // rename and type
 function f2({ a: b: string }) {
->f2 : ({ a: b }: { a: any; }) => any
+>f2 : ({ a: b }: { a: string; }) => string
 >a : any
->b : any
+>b : string
 
     return b;
->b : any
+>b : string
 }
 
 // optional
 function f3({ a:?: string }) {
->f3 : ({ a }: { a: any; }) => any
->a : any
+>f3 : ({ a }: { a?: string | undefined; }) => string | undefined
+>a : string | undefined
 
     return a;
->a : any
+>a : string | undefined
 }
 
 // optional, renamed
 function f4({ a: b?: string }) {
->f4 : ({ a: b }: { a: any; }) => any
+>f4 : ({ a: b }: { a?: string | undefined; }) => string | undefined
 >a : any
->b : any
+>b : string | undefined
 
     return b;
->b : any
+>b : string | undefined
 }
 
 // typed with default
@@ -56,60 +56,60 @@ function f5({ a:: number = 0 }) {
 
 // typed rest
 function f6({ a:: string, ...rest: ConnectOptions }) {
->f6 : ({ a, ...rest }: { [x: string]: any; a: any; }) => any
->a : any
->rest : { [x: string]: any; }
+>f6 : ({ a, ...rest }: { a: string; } & ConnectOptions) => number | undefined
+>a : string
+>rest : ConnectOptions
 
     return rest.timeout;
->rest.timeout : any
->rest : { [x: string]: any; }
->timeout : any
+>rest.timeout : number | undefined
+>rest : ConnectOptions
+>timeout : number | undefined
 }
 
 // only a typed rest
 function f7({ ...rest: ConnectOptions }) {
->f7 : ({ ...rest }: { [x: string]: any; }) => any
->rest : { [x: string]: any; }
+>f7 : ({ ...rest }: ConnectOptions) => number | undefined
+>rest : ConnectOptions
 
     return rest.timeout;
->rest.timeout : any
->rest : { [x: string]: any; }
->timeout : any
+>rest.timeout : number | undefined
+>rest : ConnectOptions
+>timeout : number | undefined
 }
 
 // untyped rest
 function f8({ a:: string, ...rest }) {
->f8 : ({ a, ...rest }: { [x: string]: any; a: any; }) => { [x: string]: any; }
->a : any
->rest : { [x: string]: any; }
+>f8 : ({ a, ...rest }: { a: string; }) => {}
+>a : string
+>rest : {}
 
     return rest;
->rest : { [x: string]: any; }
+>rest : {}
 }
 
 // nested object pattern
 function f9({ a: { b:: string } }) {
->f9 : ({ a: { b } }: { a: { b: any; }; }) => any
+>f9 : ({ a: { b } }: { a: { b: string; }; }) => string
 >a : any
->b : any
+>b : string
 
     return b;
->b : any
+>b : string
 }
 
 // whitespace and comments between the colons
 function f10({ a : : string, b : /* no rename */ : number, c : ? : boolean }) {
->f10 : ({ a, b, c }: { a: any; b: any; c: any; }) => readonly [any, any, any]
->a : any
->b : any
->c : any
+>f10 : ({ a, b, c }: { a: string; b: number; c?: boolean | undefined; }) => readonly [string, number, boolean | undefined]
+>a : string
+>b : number
+>c : boolean | undefined
 
     return [a, b, c] as const;
->[a, b, c] as const : readonly [any, any, any]
->[a, b, c] : readonly [any, any, any]
->a : any
->b : any
->c : any
+>[a, b, c] as const : readonly [string, number, boolean | undefined]
+>[a, b, c] : readonly [string, number, boolean | undefined]
+>a : string
+>b : number
+>c : boolean | undefined
 }
 
 // string, numeric and computed keys
@@ -118,18 +118,18 @@ const key = "k";
 >"k" : "k"
 
 function f11({ "x y": xy: string, 0: zero: number, [key]: k: boolean }) {
->f11 : ({ "x y": xy, 0: zero, [key]: k }: { 0: any; k: any; "x y": any; }) => readonly [any, any, any]
->xy : any
->zero : any
+>f11 : ({ "x y": xy, 0: zero, [key]: k }: { "x y": string; 0: number; k: boolean; }) => readonly [string, number, boolean]
+>xy : string
+>zero : number
 >key : "k"
->k : any
+>k : boolean
 
     return [xy, zero, k] as const;
->[xy, zero, k] as const : readonly [any, any, any]
->[xy, zero, k] : readonly [any, any, any]
->xy : any
->zero : any
->k : any
+>[xy, zero, k] as const : readonly [string, number, boolean]
+>[xy, zero, k] : readonly [string, number, boolean]
+>xy : string
+>zero : number
+>k : boolean
 }
 
 // nested pattern with default
@@ -146,10 +146,10 @@ function f12({ a: { b:: string } = { b: "" } }) {
 }
 
 function connect({
->connect : ({ host, port, user: username, password, ...options }: { [x: string]: any; host: any; password: any; port?: number | undefined; user: any; }) => { host: any; port: number; username: any; password: any; options: { [x: string]: any; }; }
+>connect : ({ host, port, user: username, password, ...options }: { host: string; port?: number | undefined; user: string; password?: string | undefined; } & ConnectOptions) => { host: string; port: number; username: string; password: string | undefined; options: ConnectOptions; }
 
     host:: string,
->host : any
+>host : string
 
     port:: number = 5432,
 >port : number
@@ -157,46 +157,46 @@ function connect({
 
     user: username: string,
 >user : any
->username : any
+>username : string
 
     password:?: string,
->password : any
+>password : string | undefined
 
     ...options: ConnectOptions
->options : { [x: string]: any; }
+>options : ConnectOptions
 
 }) {
     return { host, port, username, password, options };
->{ host, port, username, password, options } : { host: any; port: number; username: any; password: any; options: { [x: string]: any; }; }
->host : any
+>{ host, port, username, password, options } : { host: string; port: number; username: string; password: string | undefined; options: ConnectOptions; }
+>host : string
 >port : number
->username : any
->password : any
->options : { [x: string]: any; }
+>username : string
+>password : string | undefined
+>options : ConnectOptions
 }
 
 f1({ a: "" });
->f1({ a: "" }) : any
->f1 : ({ a }: { a: any; }) => any
+>f1({ a: "" }) : string
+>f1 : ({ a }: { a: string; }) => string
 >{ a: "" } : { a: string; }
 >a : string
 >"" : ""
 
 f2({ a: "" });
->f2({ a: "" }) : any
->f2 : ({ a: b }: { a: any; }) => any
+>f2({ a: "" }) : string
+>f2 : ({ a: b }: { a: string; }) => string
 >{ a: "" } : { a: string; }
 >a : string
 >"" : ""
 
 f3({});
->f3({}) : any
->f3 : ({ a }: { a: any; }) => any
+>f3({}) : string | undefined
+>f3 : ({ a }: { a?: string | undefined; }) => string | undefined
 >{} : {}
 
 f4({});
->f4({}) : any
->f4 : ({ a: b }: { a: any; }) => any
+>f4({}) : string | undefined
+>f4 : ({ a: b }: { a?: string | undefined; }) => string | undefined
 >{} : {}
 
 f5({});
@@ -205,8 +205,8 @@ f5({});
 >{} : {}
 
 f6({ a: "", timeout: 1 });
->f6({ a: "", timeout: 1 }) : any
->f6 : ({ a, ...rest }: { [x: string]: any; a: any; }) => any
+>f6({ a: "", timeout: 1 }) : number | undefined
+>f6 : ({ a, ...rest }: { a: string; } & ConnectOptions) => number | undefined
 >{ a: "", timeout: 1 } : { a: string; timeout: number; }
 >a : string
 >"" : ""
@@ -214,22 +214,22 @@ f6({ a: "", timeout: 1 });
 >1 : 1
 
 f7({ timeout: 1 });
->f7({ timeout: 1 }) : any
->f7 : ({ ...rest }: { [x: string]: any; }) => any
+>f7({ timeout: 1 }) : number | undefined
+>f7 : ({ ...rest }: ConnectOptions) => number | undefined
 >{ timeout: 1 } : { timeout: number; }
 >timeout : number
 >1 : 1
 
 f8({ a: "" });
->f8({ a: "" }) : { [x: string]: any; }
->f8 : ({ a, ...rest }: { [x: string]: any; a: any; }) => { [x: string]: any; }
+>f8({ a: "" }) : {}
+>f8 : ({ a, ...rest }: { a: string; }) => {}
 >{ a: "" } : { a: string; }
 >a : string
 >"" : ""
 
 f9({ a: { b: "" } });
->f9({ a: { b: "" } }) : any
->f9 : ({ a: { b } }: { a: { b: any; }; }) => any
+>f9({ a: { b: "" } }) : string
+>f9 : ({ a: { b } }: { a: { b: string; }; }) => string
 >{ a: { b: "" } } : { a: { b: string; }; }
 >a : { b: string; }
 >{ b: "" } : { b: string; }
@@ -237,8 +237,8 @@ f9({ a: { b: "" } });
 >"" : ""
 
 f10({ a: "", b: 1 });
->f10({ a: "", b: 1 }) : readonly [any, any, any]
->f10 : ({ a, b, c }: { a: any; b: any; c: any; }) => readonly [any, any, any]
+>f10({ a: "", b: 1 }) : readonly [string, number, boolean | undefined]
+>f10 : ({ a, b, c }: { a: string; b: number; c?: boolean | undefined; }) => readonly [string, number, boolean | undefined]
 >{ a: "", b: 1 } : { a: string; b: number; }
 >a : string
 >"" : ""
@@ -246,14 +246,14 @@ f10({ a: "", b: 1 });
 >1 : 1
 
 f11({ "x y": "", 0: 0, k: true });
->f11({ "x y": "", 0: 0, k: true }) : readonly [any, any, any]
->f11 : ({ "x y": xy, 0: zero, [key]: k }: { 0: any; k: any; "x y": any; }) => readonly [any, any, any]
->{ "x y": "", 0: 0, k: true } : { "x y": string; 0: number; k: boolean; }
+>f11({ "x y": "", 0: 0, k: true }) : readonly [string, number, boolean]
+>f11 : ({ "x y": xy, 0: zero, [key]: k }: { "x y": string; 0: number; k: boolean; }) => readonly [string, number, boolean]
+>{ "x y": "", 0: 0, k: true } : { "x y": string; 0: number; k: true; }
 >"x y" : string
 >"" : ""
 >0 : number
 >0 : 0
->k : boolean
+>k : true
 >true : true
 
 f12({});
@@ -262,8 +262,8 @@ f12({});
 >{} : {}
 
 connect({ host: "localhost", user: "me" });
->connect({ host: "localhost", user: "me" }) : { host: any; port: number; username: any; password: any; options: { [x: string]: any; }; }
->connect : ({ host, port, user: username, password, ...options }: { [x: string]: any; host: any; password: any; port?: number | undefined; user: any; }) => { host: any; port: number; username: any; password: any; options: { [x: string]: any; }; }
+>connect({ host: "localhost", user: "me" }) : { host: string; port: number; username: string; password: string | undefined; options: ConnectOptions; }
+>connect : ({ host, port, user: username, password, ...options }: { host: string; port?: number | undefined; user: string; password?: string | undefined; } & ConnectOptions) => { host: string; port: number; username: string; password: string | undefined; options: ConnectOptions; }
 >{ host: "localhost", user: "me" } : { host: string; user: string; }
 >host : string
 >"localhost" : "localhost"
@@ -272,22 +272,22 @@ connect({ host: "localhost", user: "me" });
 
 // Errors
 f1({ a: 1 });
->f1({ a: 1 }) : any
->f1 : ({ a }: { a: any; }) => any
+>f1({ a: 1 }) : string
+>f1 : ({ a }: { a: string; }) => string
 >{ a: 1 } : { a: number; }
 >a : number
 >1 : 1
 
 f2({ b: "" });
->f2({ b: "" }) : any
->f2 : ({ a: b }: { a: any; }) => any
+>f2({ b: "" }) : string
+>f2 : ({ a: b }: { a: string; }) => string
 >{ b: "" } : { b: string; }
 >b : string
 >"" : ""
 
 f6({ a: "", timeout: "" });
->f6({ a: "", timeout: "" }) : any
->f6 : ({ a, ...rest }: { [x: string]: any; a: any; }) => any
+>f6({ a: "", timeout: "" }) : number | undefined
+>f6 : ({ a, ...rest }: { a: string; } & ConnectOptions) => number | undefined
 >{ a: "", timeout: "" } : { a: string; timeout: string; }
 >a : string
 >"" : ""
@@ -295,8 +295,8 @@ f6({ a: "", timeout: "" });
 >"" : ""
 
 f9({ a: { b: 1 } });
->f9({ a: { b: 1 } }) : any
->f9 : ({ a: { b } }: { a: { b: any; }; }) => any
+>f9({ a: { b: 1 } }) : string
+>f9 : ({ a: { b } }: { a: { b: string; }; }) => string
 >{ a: { b: 1 } } : { a: { b: number; }; }
 >a : { b: number; }
 >{ b: 1 } : { b: number; }
@@ -304,27 +304,27 @@ f9({ a: { b: 1 } });
 >1 : 1
 
 connect({ host: "localhost" });
->connect({ host: "localhost" }) : { host: any; port: number; username: any; password: any; options: { [x: string]: any; }; }
->connect : ({ host, port, user: username, password, ...options }: { [x: string]: any; host: any; password: any; port?: number | undefined; user: any; }) => { host: any; port: number; username: any; password: any; options: { [x: string]: any; }; }
+>connect({ host: "localhost" }) : { host: string; port: number; username: string; password: string | undefined; options: ConnectOptions; }
+>connect : ({ host, port, user: username, password, ...options }: { host: string; port?: number | undefined; user: string; password?: string | undefined; } & ConnectOptions) => { host: string; port: number; username: string; password: string | undefined; options: ConnectOptions; }
 >{ host: "localhost" } : { host: string; }
 >host : string
 >"localhost" : "localhost"
 
 // Arrow functions, methods, constructors, setters, signatures
 const g1 = ({ a:: string }) => a;
->g1 : ({ a }: { a: any; }) => any
->({ a:: string }) => a : ({ a }: { a: any; }) => any
->a : any
->a : any
+>g1 : ({ a }: { a: string; }) => string
+>({ a:: string }) => a : ({ a }: { a: string; }) => string
+>a : string
+>a : string
 
 const g2 = async ({ a:: string }, [b: number]) => a + b;
->g2 : ({ a }: { a: any; }, [b]: [any]) => Promise<any>
->async ({ a:: string }, [b: number]) => a + b : ({ a }: { a: any; }, [b]: [any]) => Promise<any>
->a : any
->b : any
->a + b : any
->a : any
->b : any
+>g2 : ({ a }: { a: string; }, [b]: [number]) => Promise<string>
+>async ({ a:: string }, [b: number]) => a + b : ({ a }: { a: string; }, [b]: [number]) => Promise<string>
+>a : string
+>b : number
+>a + b : string
+>a : string
+>b : number
 
 const g3 = ({ a: b: string } = { a: "" }) => b;
 >g3 : ({ a: b }?: { a: string; }) => string
@@ -337,79 +337,79 @@ const g3 = ({ a: b: string } = { a: "" }) => b;
 >b : string
 
 const g4 = cond() ? ({ a:: string }) => a : ({ a: b: number }) => b;
->g4 : ({ a }: { a: any; }) => any
->cond() ? ({ a:: string }) => a : ({ a: b: number }) => b : ({ a }: { a: any; }) => any
+>g4 : (({ a }: { a: string; }) => string) | (({ a: b }: { a: number; }) => number)
+>cond() ? ({ a:: string }) => a : ({ a: b: number }) => b : (({ a }: { a: string; }) => string) | (({ a: b }: { a: number; }) => number)
 >cond() : boolean
 >cond : () => boolean
->({ a:: string }) => a : ({ a }: { a: any; }) => any
+>({ a:: string }) => a : ({ a }: { a: string; }) => string
+>a : string
+>a : string
+>({ a: b: number }) => b : ({ a: b }: { a: number; }) => number
 >a : any
->a : any
->({ a: b: number }) => b : ({ a: b }: { a: any; }) => any
->a : any
->b : any
->b : any
+>b : number
+>b : number
 
 declare function cond(): boolean;
 >cond : () => boolean
 
 declare function d1({ a:: string }): void;
->d1 : ({ a }: { a: any; }) => void
->a : any
+>d1 : ({ a }: { a: string; }) => void
+>a : string
 
 declare function d2([a: string, b?: number]): void;
->d2 : ([a, b]: [any, any]) => void
->a : any
->b : any
+>d2 : ([a, b]: [string, (number | undefined)?]) => void
+>a : string
+>b : number | undefined
 
 class C {
 >C : C
 
     constructor({ a:: string }) {}
->a : any
+>a : string
 
     m({ a: b: string }) { return b; }
->m : ({ a: b }: { a: any; }) => any
+>m : ({ a: b }: { a: string; }) => string
 >a : any
->b : any
->b : any
+>b : string
+>b : string
 
     set s({ a:: string }) {}
->s : any
->a : any
+>s : { a: string; }
+>a : string
 }
 
 interface I {
     m({ a:: string }): void;
->m : ({ a }: { a: any; }) => void
->a : any
+>m : ({ a }: { a: string; }) => void
+>a : string
 
     ({ a:: string }): void;
->a : any
+>a : string
 
     new ({ a:: string }): I;
->a : any
+>a : string
 }
 
 type F = ({ a:: string }) => void;
 >F : F
->a : any
+>a : string
 
 // Types that contain function types with annotated patterns of their own
 function h1({ cb:: ({ x:: number }) => void }) {
->h1 : ({ cb }: { cb: any; }) => void
->cb : any
->x : any
+>h1 : ({ cb }: { cb: ({ x }: { x: number; }) => void; }) => void
+>cb : ({ x }: { x: number; }) => void
+>x : number
 
     cb({ x: 1 });
->cb({ x: 1 }) : any
->cb : any
+>cb({ x: 1 }) : void
+>cb : ({ x }: { x: number; }) => void
 >{ x: 1 } : { x: number; }
 >x : number
 >1 : 1
 
     cb({ x: "" });
->cb({ x: "" }) : any
->cb : any
+>cb({ x: "" }) : void
+>cb : ({ x }: { x: number; }) => void
 >{ x: "" } : { x: string; }
 >x : string
 >"" : ""
@@ -423,52 +423,52 @@ interface Extra { extra: boolean }
 >extra : boolean
 
 const { id:: string, meta: { tags:: string[] }, ...rest: Extra } = load();
->id : any
+>id : string
 >meta : any
->tags : any
->rest : any
+>tags : string[]
+>rest : Extra
 >load() : any
 >load : () => any
 
 let { p:: number = 1, q: r?: string } = load();
->p : any
+>p : number
 >1 : 1
 >q : any
->r : any
+>r : string | undefined
 >load() : any
 >load : () => any
 
 var { v:: boolean } = load();
->v : any
+>v : boolean
 >load() : any
 >load : () => any
 
 export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, I, F, h1 };
->id : any
->tags : any
->rest : any
->p : any
->r : any
->v : any
->f1 : ({ a }: { a: any; }) => any
->f2 : ({ a: b }: { a: any; }) => any
->f3 : ({ a }: { a: any; }) => any
->f4 : ({ a: b }: { a: any; }) => any
+>id : string
+>tags : string[]
+>rest : Extra
+>p : number
+>r : string | undefined
+>v : boolean
+>f1 : ({ a }: { a: string; }) => string
+>f2 : ({ a: b }: { a: string; }) => string
+>f3 : ({ a }: { a?: string | undefined; }) => string | undefined
+>f4 : ({ a: b }: { a?: string | undefined; }) => string | undefined
 >f5 : ({ a }: { a?: number | undefined; }) => number
->f6 : ({ a, ...rest }: { [x: string]: any; a: any; }) => any
->f7 : ({ ...rest }: { [x: string]: any; }) => any
->f8 : ({ a, ...rest }: { [x: string]: any; a: any; }) => { [x: string]: any; }
->f9 : ({ a: { b } }: { a: { b: any; }; }) => any
->f10 : ({ a, b, c }: { a: any; b: any; c: any; }) => readonly [any, any, any]
->f11 : ({ "x y": xy, 0: zero, [key]: k }: { 0: any; k: any; "x y": any; }) => readonly [any, any, any]
+>f6 : ({ a, ...rest }: { a: string; } & ConnectOptions) => number | undefined
+>f7 : ({ ...rest }: ConnectOptions) => number | undefined
+>f8 : ({ a, ...rest }: { a: string; }) => {}
+>f9 : ({ a: { b } }: { a: { b: string; }; }) => string
+>f10 : ({ a, b, c }: { a: string; b: number; c?: boolean | undefined; }) => readonly [string, number, boolean | undefined]
+>f11 : ({ "x y": xy, 0: zero, [key]: k }: { "x y": string; 0: number; k: boolean; }) => readonly [string, number, boolean]
 >f12 : ({ a: { b } }: { a?: { b: string; } | undefined; }) => string
->connect : ({ host, port, user: username, password, ...options }: { [x: string]: any; host: any; password: any; port?: number | undefined; user: any; }) => { host: any; port: number; username: any; password: any; options: { [x: string]: any; }; }
->g1 : ({ a }: { a: any; }) => any
->g2 : ({ a }: { a: any; }, [b]: [any]) => Promise<any>
+>connect : ({ host, port, user: username, password, ...options }: { host: string; port?: number | undefined; user: string; password?: string | undefined; } & ConnectOptions) => { host: string; port: number; username: string; password: string | undefined; options: ConnectOptions; }
+>g1 : ({ a }: { a: string; }) => string
+>g2 : ({ a }: { a: string; }, [b]: [number]) => Promise<string>
 >g3 : ({ a: b }?: { a: string; }) => string
->g4 : ({ a }: { a: any; }) => any
+>g4 : (({ a }: { a: string; }) => string) | (({ a: b }: { a: number; }) => number)
 >C : typeof C
 >I : any
 >F : any
->h1 : ({ cb }: { cb: any; }) => void
+>h1 : ({ cb }: { cb: ({ x }: { x: number; }) => void; }) => void
 

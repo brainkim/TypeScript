@@ -319,7 +319,7 @@ func (c *Checker) isOptionalParameter(node *ast.Node) bool {
 	iife := ast.GetImmediatelyInvokedFunctionExpression(node.Parent)
 	if iife != nil {
 		parameterIndex := core.FindIndex(node.Parent.Parameters(), func(p *ast.ParameterDeclarationNode) bool { return p == node })
-		return node.Type() == nil &&
+		return !hasTypeOrPatternAnnotation(node) &&
 			node.AsParameterDeclaration().DotDotDotToken == nil &&
 			parameterIndex >= len(c.getEffectiveCallArguments(iife))
 	}
