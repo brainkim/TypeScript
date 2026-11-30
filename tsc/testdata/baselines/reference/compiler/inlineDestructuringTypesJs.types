@@ -1,0 +1,19 @@
+//// [tests/cases/compiler/inlineDestructuringTypesJs.ts] ////
+
+=== a.js ===
+function f({ a:: string }, [b: number]) {}
+>f : ({ a: , string }: { a: any; string: any; }, [b, number]: [any, any]) => void
+>a : any
+> : any
+>string : any
+>b : any
+>number : any
+
+const { c: d: string } = { c: "" };
+>c : any
+>d : string
+>string : any
+>{ c: "" } : { c: string; }
+>c : string
+>"" : ""
+

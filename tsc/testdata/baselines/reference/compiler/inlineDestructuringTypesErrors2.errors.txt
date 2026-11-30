@@ -1,0 +1,249 @@
+inlineDestructuringTypesErrors2.ts(8,10): error TS2339: Property 'message' does not exist on type 'unknown'.
+inlineDestructuringTypesErrors2.ts(8,18): error TS1003: Identifier expected.
+inlineDestructuringTypesErrors2.ts(8,20): error TS2339: Property 'string' does not exist on type 'unknown'.
+inlineDestructuringTypesErrors2.ts(11,16): error TS1003: Identifier expected.
+inlineDestructuringTypesErrors2.ts(11,18): error TS2339: Property 'string' does not exist on type '{ a: string; }'.
+inlineDestructuringTypesErrors2.ts(12,14): error TS1005: ',' expected.
+inlineDestructuringTypesErrors2.ts(12,16): error TS2493: Tuple type '[string]' of length '1' has no element at index '1'.
+inlineDestructuringTypesErrors2.ts(13,12): error TS2491: The left-hand side of a 'for...in' statement cannot be a destructuring pattern.
+inlineDestructuringTypesErrors2.ts(13,14): error TS2339: Property 'a' does not exist on type 'String'.
+inlineDestructuringTypesErrors2.ts(13,16): error TS1003: Identifier expected.
+inlineDestructuringTypesErrors2.ts(13,18): error TS2339: Property 'string' does not exist on type 'String'.
+inlineDestructuringTypesErrors2.ts(16,17): error TS1003: Identifier expected.
+inlineDestructuringTypesErrors2.ts(16,19): error TS2339: Property 'number' does not exist on type 'T'.
+inlineDestructuringTypesErrors2.ts(17,15): error TS1005: ',' expected.
+inlineDestructuringTypesErrors2.ts(17,17): error TS2493: Tuple type '[string]' of length '1' has no element at index '1'.
+inlineDestructuringTypesErrors2.ts(18,14): error TS1005: ',' expected.
+inlineDestructuringTypesErrors2.ts(18,16): error TS2339: Property 'number' does not exist on type 'T'.
+inlineDestructuringTypesErrors2.ts(18,16): error TS2451: Cannot redeclare block-scoped variable 'number'.
+inlineDestructuringTypesErrors2.ts(19,17): error TS1003: Identifier expected.
+inlineDestructuringTypesErrors2.ts(19,19): error TS2339: Property 'string' does not exist on type '{ a?: string | undefined; }'.
+inlineDestructuringTypesErrors2.ts(22,22): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesErrors2.ts(22,22): error TS1003: Identifier expected.
+inlineDestructuringTypesErrors2.ts(22,24): error TS7031: Binding element 'number' implicitly has an 'any' type.
+inlineDestructuringTypesErrors2.ts(22,32): error TS1005: ',' expected.
+inlineDestructuringTypesErrors2.ts(22,34): error TS7031: Binding element 'T' implicitly has an 'any' type.
+inlineDestructuringTypesErrors2.ts(23,15): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesErrors2.ts(23,16): error TS1005: ',' expected.
+inlineDestructuringTypesErrors2.ts(23,18): error TS7031: Binding element 'number' implicitly has an 'any' type.
+inlineDestructuringTypesErrors2.ts(23,25): error TS1005: ',' expected.
+inlineDestructuringTypesErrors2.ts(23,28): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesErrors2.ts(26,14): error TS1005: ',' expected.
+inlineDestructuringTypesErrors2.ts(26,16): error TS2339: Property 'number' does not exist on type '{ a: string; b: number; }'.
+inlineDestructuringTypesErrors2.ts(26,16): error TS2451: Cannot redeclare block-scoped variable 'number'.
+inlineDestructuringTypesErrors2.ts(27,10): error TS1005: ',' expected.
+inlineDestructuringTypesErrors2.ts(27,12): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesErrors2.ts(27,20): error TS2493: Tuple type '[string, number]' of length '2' has no element at index '2'.
+inlineDestructuringTypesErrors2.ts(27,22): error TS1005: ',' expected.
+inlineDestructuringTypesErrors2.ts(27,24): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesErrors2.ts(27,24): error TS2493: Tuple type '[string, number]' of length '2' has no element at index '3'.
+inlineDestructuringTypesErrors2.ts(31,11): error TS1003: Identifier expected.
+inlineDestructuringTypesErrors2.ts(31,13): error TS2300: Duplicate identifier 'number'.
+inlineDestructuringTypesErrors2.ts(31,13): error TS2339: Property 'number' does not exist on type '{ a: string; b: number; }'.
+inlineDestructuringTypesErrors2.ts(31,28): error TS1005: ',' expected.
+inlineDestructuringTypesErrors2.ts(31,30): error TS2300: Duplicate identifier 'number'.
+inlineDestructuringTypesErrors2.ts(31,38): error TS2493: Tuple type '[string, number]' of length '2' has no element at index '2'.
+inlineDestructuringTypesErrors2.ts(34,17): error TS1003: Identifier expected.
+inlineDestructuringTypesErrors2.ts(34,19): error TS2339: Property 'number' does not exist on type '{ a: string; b: number; }'.
+inlineDestructuringTypesErrors2.ts(37,17): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesErrors2.ts(37,17): error TS1003: Identifier expected.
+inlineDestructuringTypesErrors2.ts(37,19): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesErrors2.ts(37,19): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesErrors2.ts(37,34): error TS7031: Binding element 'c' implicitly has an 'any' type.
+inlineDestructuringTypesErrors2.ts(37,40): error TS7031: Binding element 'd' implicitly has an 'any' type.
+inlineDestructuringTypesErrors2.ts(37,41): error TS1005: ',' expected.
+inlineDestructuringTypesErrors2.ts(37,43): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesErrors2.ts(37,43): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesErrors2.ts(37,51): error TS7031: Binding element 'e' implicitly has an 'any' type.
+inlineDestructuringTypesErrors2.ts(40,10): error TS7010: 'f8', which lacks return-type annotation, implicitly has an 'any' return type.
+inlineDestructuringTypesErrors2.ts(40,13): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypesErrors2.ts(40,18): error TS1005: ',' expected.
+inlineDestructuringTypesErrors2.ts(40,29): error TS1005: ')' expected.
+inlineDestructuringTypesErrors2.ts(40,30): error TS1128: Declaration or statement expected.
+inlineDestructuringTypesErrors2.ts(41,13): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypesErrors2.ts(41,15): error TS2339: Property 'a' does not exist on type '{ b: number; }'.
+inlineDestructuringTypesErrors2.ts(41,17): error TS1003: Identifier expected.
+inlineDestructuringTypesErrors2.ts(41,19): error TS2339: Property 'string' does not exist on type '{ b: number; }'.
+inlineDestructuringTypesErrors2.ts(41,34): error TS1005: ',' expected.
+inlineDestructuringTypesErrors2.ts(41,51): error TS1005: ',' expected.
+
+
+==== inlineDestructuringTypesErrors2.ts (68 errors) ====
+    declare const obj: { a: string };
+    declare const xs: { a: string }[];
+    declare const arr: [string];
+    interface T { a: string }
+    
+    // IDA2: an annotated pattern is a catch binding
+    try {}
+    catch ({ message:: string }) {}
+             ~~~~~~~
+!!! error TS2339: Property 'message' does not exist on type 'unknown'.
+                     ~
+!!! error TS1003: Identifier expected.
+                       ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type 'unknown'.
+    
+    // IDA3: an annotated pattern is the head of a for-in or for-of
+    for (const { a:: string } of xs) {}
+                   ~
+!!! error TS1003: Identifier expected.
+                     ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type '{ a: string; }'.
+    for (const [c: string] of [arr]) {}
+                 ~
+!!! error TS1005: ',' expected.
+                   ~~~~~~
+!!! error TS2493: Tuple type '[string]' of length '1' has no element at index '1'.
+    for (const { a:: string } in obj) {}
+               ~~~~~~~~~~~~~~
+!!! error TS2491: The left-hand side of a 'for...in' statement cannot be a destructuring pattern.
+                 ~
+!!! error TS2339: Property 'a' does not exist on type 'String'.
+                   ~
+!!! error TS1003: Identifier expected.
+                     ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type 'String'.
+    
+    // An inline type must be consistent with the type annotation of the whole pattern
+    const f1 = ({ a:: number }: T) => {};
+                    ~
+!!! error TS1003: Identifier expected.
+                      ~~~~~~
+!!! error TS2339: Property 'number' does not exist on type 'T'.
+    function f2([a: number]: [string]) {}
+                  ~
+!!! error TS1005: ',' expected.
+                    ~~~~~~
+!!! error TS2493: Tuple type '[string]' of length '1' has no element at index '1'.
+    const { a: a2: number }: T = obj;
+                 ~
+!!! error TS1005: ',' expected.
+                   ~~~~~~
+!!! error TS2339: Property 'number' does not exist on type 'T'.
+                   ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'number'.
+    function f3({ a:: string }: { a?: string }) {}
+                    ~
+!!! error TS1003: Identifier expected.
+                      ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type '{ a?: string | undefined; }'.
+    
+    // An inline type must be consistent with the type of a nested pattern
+    function f4({ k: { a:: number }: T }) {}
+                         
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                         ~
+!!! error TS1003: Identifier expected.
+                           ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+                                   ~
+!!! error TS1005: ',' expected.
+                                     ~
+!!! error TS7031: Binding element 'T' implicitly has an 'any' type.
+    function f5([[x: number]: [string]]) {}
+                  ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                   ~
+!!! error TS1005: ',' expected.
+                     ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+                            ~
+!!! error TS1005: ',' expected.
+                               ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    
+    // An inline type must be consistent with the initializer of a variable declaration
+    const { a: a3: number, b } = { a: "", b: 1 };
+                 ~
+!!! error TS1005: ',' expected.
+                   ~~~~~~
+!!! error TS2339: Property 'number' does not exist on type '{ a: string; b: number; }'.
+                   ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'number'.
+    const [e0: string, e1: string] = ["", 1];
+             ~
+!!! error TS1005: ',' expected.
+               ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+                       ~~
+!!! error TS2493: Tuple type '[string, number]' of length '2' has no element at index '2'.
+                         ~
+!!! error TS1005: ',' expected.
+                           ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+                           ~~~~~~
+!!! error TS2493: Tuple type '[string, number]' of length '2' has no element at index '3'.
+    
+    // An inline type must be consistent with the type that the context of a function gives its parameter
+    declare function call(cb: (o: { a: string; b: number }, t: [string, number]) => void): void;
+    call(({ a:: number, b }, [x: number, y]) => {});
+              ~
+!!! error TS1003: Identifier expected.
+                ~~~~~~
+!!! error TS2300: Duplicate identifier 'number'.
+                ~~~~~~
+!!! error TS2339: Property 'number' does not exist on type '{ a: string; b: number; }'.
+                               ~
+!!! error TS1005: ',' expected.
+                                 ~~~~~~
+!!! error TS2300: Duplicate identifier 'number'.
+                                         ~
+!!! error TS2493: Tuple type '[string, number]' of length '2' has no element at index '2'.
+    
+    // An inline type must be consistent with the initializer of a parameter
+    function f6({ a:: number, b } = { a: "", b: 1 }) {}
+                    ~
+!!! error TS1003: Identifier expected.
+                      ~~~~~~
+!!! error TS2339: Property 'number' does not exist on type '{ a: string; b: number; }'.
+    
+    // A binding that nothing gives a type is implicitly 'any'
+    function f7({ a:: string, b = 1, c }, [d: string, e]) {}
+                    
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                    ~
+!!! error TS1003: Identifier expected.
+                      ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                      ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                     ~
+!!! error TS7031: Binding element 'c' implicitly has an 'any' type.
+                                           ~
+!!! error TS7031: Binding element 'd' implicitly has an 'any' type.
+                                            ~
+!!! error TS1005: ',' expected.
+                                              ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                                              ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                                      ~
+!!! error TS7031: Binding element 'e' implicitly has an 'any' type.
+    
+    // A rest element cannot be optional
+    function f8([...a?: string[]]) {}
+             ~~
+!!! error TS7010: 'f8', which lacks return-type annotation, implicitly has an 'any' return type.
+                ~~~~~~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+                     ~
+!!! error TS1005: ',' expected.
+                                ~
+!!! error TS1005: ')' expected.
+                                 ~
+!!! error TS1128: Declaration or statement expected.
+    function f9({ a:: string, ...rest?: { b: number } }) {}
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+                  ~
+!!! error TS2339: Property 'a' does not exist on type '{ b: number; }'.
+                    ~
+!!! error TS1003: Identifier expected.
+                      ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type '{ b: number; }'.
+                                     ~
+!!! error TS1005: ',' expected.
+                                                      ~
+!!! error TS1005: ',' expected.
+    

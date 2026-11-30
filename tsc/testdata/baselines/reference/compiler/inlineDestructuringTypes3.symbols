@@ -1,0 +1,201 @@
+//// [tests/cases/compiler/inlineDestructuringTypes3.ts] ////
+
+=== types.ts ===
+export interface Opts { x: number }
+>Opts : Symbol(Opts, Decl(types.ts, 0, 0))
+>x : Symbol(Opts.x, Decl(types.ts, 0, 23))
+
+export interface Other { y: string }
+>Other : Symbol(Other, Decl(types.ts, 0, 35))
+>y : Symbol(Other.y, Decl(types.ts, 1, 24))
+
+export type Id = string;
+>Id : Symbol(Id, Decl(types.ts, 1, 36))
+
+=== main.ts ===
+// Imports that are only used in inline types are used, and are elided from the output
+import { Opts, Id } from "./types";
+>Opts : Symbol(Opts, Decl(main.ts, 1, 8))
+>Id : Symbol(Id, Decl(main.ts, 1, 14))
+
+import type { Other } from "./types";
+>Other : Symbol(Other, Decl(main.ts, 2, 13))
+
+export function f({ o:: Opts, p:: import("./types").Other, q: r: Other }, [id: Id]) {
+>f : Symbol(f, Decl(main.ts, 2, 37))
+>o : Symbol(o)
+> : Symbol((Missing), Decl(main.ts, 4, 19))
+>Opts : Symbol(Opts, Decl(main.ts, 4, 23))
+>p : Symbol(p)
+> : Symbol((Missing), Decl(main.ts, 4, 29))
+>import : Symbol(import)
+> : Symbol((Missing), Decl(main.ts, 4, 33))
+
+    return [o.x, p.y, r.y, id] as const;
+>const : Symbol(const)
+}
+
+// Type parameters
+export function g<T, K extends keyof T>({ obj:: T, keys:: K[] }, [first: K, ...others: K[]]) {
+>g : Symbol(g, Decl(main.ts, 6, 1))
+>T : Symbol(T, Decl(main.ts, 9, 18), Decl(main.ts, 9, 47))
+>K : Symbol(K, Decl(main.ts, 9, 20), Decl(main.ts, 9, 57))
+>T : Symbol(T, Decl(main.ts, 9, 18), Decl(main.ts, 9, 47))
+>obj : Symbol(obj)
+> : Symbol((Missing), Decl(main.ts, 9, 41))
+>T : Symbol(T, Decl(main.ts, 9, 18), Decl(main.ts, 9, 47))
+>keys : Symbol(keys)
+> : Symbol((Missing), Decl(main.ts, 9, 50))
+>K : Symbol(K, Decl(main.ts, 9, 20), Decl(main.ts, 9, 57))
+> : Symbol((Missing), Decl(main.ts, 9, 59))
+>first : Symbol(first, Decl(main.ts, 9, 66))
+>K : Symbol(K, Decl(main.ts, 9, 72))
+>others : Symbol(others, Decl(main.ts, 9, 75))
+>K : Symbol(K, Decl(main.ts, 9, 86))
+
+    return [obj[first], keys, others] as const;
+>first : Symbol(first, Decl(main.ts, 9, 66))
+>others : Symbol(others, Decl(main.ts, 9, 75))
+>const : Symbol(const)
+}
+
+const picked = g({ obj: { a: 1, b: "" }, keys: ["a"] }, ["b"]);
+>picked : Symbol(picked, Decl(main.ts, 13, 5))
+>g : Symbol(g, Decl(main.ts, 6, 1))
+>obj : Symbol(obj, Decl(main.ts, 13, 18))
+>a : Symbol(a, Decl(main.ts, 13, 25))
+>b : Symbol(b, Decl(main.ts, 13, 31))
+>keys : Symbol(keys, Decl(main.ts, 13, 40))
+
+export const n: string | number = picked[0];
+>n : Symbol(n, Decl(main.ts, 14, 12))
+>picked : Symbol(picked, Decl(main.ts, 13, 5))
+>0 : Symbol(0)
+
+// Types that declare their own names
+export function h({
+>h : Symbol(h, Decl(main.ts, 14, 44))
+
+    fn:: <U>(value: U) => U,
+>fn : Symbol(fn)
+> : Symbol((Missing), Decl(main.ts, 17, 19))
+> : Symbol((Missing), Decl(main.ts, 18, 8))
+>U : Symbol(U, Decl(main.ts, 18, 10))
+
+    lit:: { readonly [key: string]: number },
+    cond:: Opts extends infer V ? V : never,
+    q:: typeof picked,
+>picked : Symbol(picked, Decl(main.ts, 13, 5))
+
+}) {
+    return [fn(1), lit.x, cond.x, q] as const;
+>const : Symbol(const)
+}
+
+// Contextually typed callbacks and overload resolution
+declare function each<T>(items: T[], cb: (item: T) => void): void;
+>each : Symbol(each, Decl(main.ts, 24, 1))
+>T : Symbol(T, Decl(main.ts, 27, 22))
+>items : Symbol(items, Decl(main.ts, 27, 25))
+>T : Symbol(T, Decl(main.ts, 27, 22))
+>cb : Symbol(cb, Decl(main.ts, 27, 36))
+>item : Symbol(item, Decl(main.ts, 27, 42))
+>T : Symbol(T, Decl(main.ts, 27, 22))
+
+each([{ a: 1 }], ({ a:: number }) => a.toFixed());
+>each : Symbol(each, Decl(main.ts, 24, 1))
+>a : Symbol(a, Decl(main.ts, 28, 7))
+>a : Symbol(a, Decl(main.ts, 28, 7))
+> : Symbol((Missing), Decl(main.ts, 28, 19))
+>number : Symbol(number, Decl(main.ts, 28, 23))
+
+each([{ a: 1 }], ({ a:: string }) => a);
+>each : Symbol(each, Decl(main.ts, 24, 1))
+>a : Symbol(a, Decl(main.ts, 29, 7))
+>a : Symbol(a, Decl(main.ts, 29, 7))
+> : Symbol((Missing), Decl(main.ts, 29, 19))
+>string : Symbol(string, Decl(main.ts, 29, 23))
+
+each([[1, ""] as [number, string]], ([x: number, y: string]) => x.toFixed() + y);
+>each : Symbol(each, Decl(main.ts, 24, 1))
+>x : Symbol(x, Decl(main.ts, 30, 38))
+>number : Symbol(number, Decl(main.ts, 30, 40))
+>y : Symbol(y, Decl(main.ts, 30, 48))
+>string : Symbol(string, Decl(main.ts, 30, 51))
+>x.toFixed : Symbol(Number.toFixed, Decl(lib.es5.d.ts, --, --))
+>x : Symbol(x, Decl(main.ts, 30, 38))
+>toFixed : Symbol(Number.toFixed, Decl(lib.es5.d.ts, --, --))
+>y : Symbol(y, Decl(main.ts, 30, 48))
+
+// Class members and parameter properties
+export class C {
+>C : Symbol(C, Decl(main.ts, 30, 81))
+
+    constructor(readonly opts: Opts, { a:: Id }) {
+>opts : Symbol(C.opts, Decl(main.ts, 34, 16))
+>Opts : Symbol(Opts, Decl(main.ts, 1, 8))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(main.ts, 34, 38))
+>Id : Symbol(Id, Decl(main.ts, 34, 42))
+
+        this.a = a;
+>this.a : Symbol(C.a, Decl(main.ts, 36, 5))
+>this : Symbol(C, Decl(main.ts, 30, 81))
+>a : Symbol(C.a, Decl(main.ts, 36, 5))
+    }
+    a: Id;
+>a : Symbol(C.a, Decl(main.ts, 36, 5))
+>Id : Symbol(Id, Decl(main.ts, 1, 14))
+
+    static s({ a: { b:: Id } }, ...[c: number, d?: Id]) { return [b, c, d] as const; }
+>s : Symbol(C.s, Decl(main.ts, 37, 10))
+>a : Symbol(a)
+>b : Symbol(b)
+> : Symbol((Missing), Decl(main.ts, 38, 19))
+>Id : Symbol(Id, Decl(main.ts, 38, 23))
+>c : Symbol(c, Decl(main.ts, 38, 36))
+>number : Symbol(number, Decl(main.ts, 38, 38))
+>d : Symbol(d, Decl(main.ts, 38, 46))
+>Id : Symbol(Id, Decl(main.ts, 1, 14))
+>const : Symbol(const)
+}
+
+// Unused bindings in annotated patterns are still reported
+export function unused({ a:: string, b: c: number }, [d: boolean]) {}
+>unused : Symbol(unused, Decl(main.ts, 39, 1))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(main.ts, 42, 24))
+>string : Symbol(string, Decl(main.ts, 42, 28))
+>b : Symbol(b)
+>c : Symbol(c, Decl(main.ts, 42, 36))
+>number : Symbol(number, Decl(main.ts, 42, 42))
+>d : Symbol(d, Decl(main.ts, 42, 54))
+>boolean : Symbol(boolean, Decl(main.ts, 42, 56))
+
+// The type of an element may refer to the declaration it is part of
+export function selfRef1({ a:: typeof b, b:: number }) {
+>selfRef1 : Symbol(selfRef1, Decl(main.ts, 42, 69))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(main.ts, 45, 26))
+>typeof : Symbol(typeof)
+>b : Symbol(b, Decl(main.ts, 45, 30))
+>b : Symbol(b)
+> : Symbol((Missing), Decl(main.ts, 45, 40))
+>number : Symbol(number, Decl(main.ts, 45, 44))
+
+    return a + b;
+>b : Symbol(b, Decl(main.ts, 45, 30))
+}
+export function selfRef2({ next:?: Parameters<typeof selfRef2>[0], v:: string }): string {
+>selfRef2 : Symbol(selfRef2, Decl(main.ts, 47, 1))
+> : Symbol((Missing), Decl(main.ts, 48, 26))
+>Parameters : Symbol(Parameters, Decl(lib.es5.d.ts, --, --))
+>selfRef2 : Symbol(selfRef2, Decl(main.ts, 47, 1))
+>v : Symbol(v, Decl(main.ts, 48, 66))
+> : Symbol(unknown)
+>string : Symbol(string, Decl(main.ts, 48, 70))
+
+    return v + (next?.v ?? "");
+>v : Symbol(v, Decl(main.ts, 48, 66))
+}
+

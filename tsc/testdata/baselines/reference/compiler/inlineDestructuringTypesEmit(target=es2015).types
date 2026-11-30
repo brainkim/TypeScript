@@ -1,0 +1,68 @@
+//// [tests/cases/compiler/inlineDestructuringTypesEmit.ts] ////
+
+=== inlineDestructuringTypesEmit.ts ===
+interface R { z?: number }
+>z : number | undefined
+
+export function f({ a:: string, b: c?: number, d:: number = 0, ...rest: R }, [x: number, y?: string, ...zs: boolean[]]) {
+>f : ({ a: , string, b: c }?: number, d: any, number?: number, ...rest: R, [x, number, y]?: string, ...zs: boolean[]) => any
+>a : any
+> : any
+>string : any
+>b : any
+>c : any
+>d : any
+>number : number
+>0 : 0
+>rest : R
+>x : string
+>number : string
+>y : string
+>zs : boolean[]
+
+    return [a, c, d, rest, x, y, zs] as const;
+>[a, c, d, rest, x, y, zs] as const : readonly [any, any, any, any, any, any, any]
+>[a, c, d, rest, x, y, zs] : readonly [any, any, any, any, any, any, any]
+>a : any
+>c : any
+>d : any
+>rest : any
+>x : any
+>y : any
+>zs : any
+}
+
+export const g = ({ a: { b:: string } }) => b;
+>g : ({ a: { b: , string } }: { a: { b: any; string: any; }; }) => any
+>({ a: { b:: string } }) => b : ({ a: { b: , string } }: { a: { b: any; string: any; }; }) => any
+>a : any
+>b : any
+> : any
+>string : any
+>b : any
+
+export const { p:: string, q: [r: number] } = { p: "", q: [1] as [number] };
+>p : any
+> : string
+>string : any
+>q : any
+>r : number
+>number : undefined
+>{ p: "", q: [1] as [number] } : { p: string; q: [number]; }
+>p : string
+>"" : ""
+>q : [number]
+>[1] as [number] : [number]
+>[1] : [number]
+>1 : 1
+
+export class C {
+>C : C
+
+    constructor(public x: number, { a:: string }) {}
+>x : number
+>a : any
+> : any
+>string : any
+}
+

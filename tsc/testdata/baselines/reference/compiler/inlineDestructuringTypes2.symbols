@@ -1,0 +1,316 @@
+//// [tests/cases/compiler/inlineDestructuringTypes2.ts] ////
+
+=== inlineDestructuringTypes2.ts ===
+// array elements
+function f1([a: string, b: number]) {
+>f1 : Symbol(f1, Decl(inlineDestructuringTypes2.ts, 0, 0))
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 1, 13))
+>string : Symbol(string, Decl(inlineDestructuringTypes2.ts, 1, 15))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 1, 23))
+>number : Symbol(number, Decl(inlineDestructuringTypes2.ts, 1, 26))
+
+    return [a, b] as const;
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 1, 13))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 1, 23))
+>const : Symbol(const)
+}
+
+// optional array element
+function f2([a: string, b?: number]) {
+>f2 : Symbol(f2, Decl(inlineDestructuringTypes2.ts, 3, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 6, 13))
+>string : Symbol(string, Decl(inlineDestructuringTypes2.ts, 6, 15))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 6, 23))
+
+    return [a, b] as const;
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 96, 7))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 96, 23))
+>const : Symbol(const)
+}
+
+// array rest
+function f3([a: string, ...xs: number[]]) {
+>f3 : Symbol(f3, Decl(inlineDestructuringTypes2.ts, 8, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 11, 13))
+>string : Symbol(string, Decl(inlineDestructuringTypes2.ts, 11, 15))
+>xs : Symbol(xs, Decl(inlineDestructuringTypes2.ts, 11, 23))
+>number : Symbol(number, Decl(inlineDestructuringTypes2.ts, 11, 30))
+
+    return [a, xs] as const;
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 11, 13))
+>xs : Symbol(xs, Decl(inlineDestructuringTypes2.ts, 11, 23))
+>const : Symbol(const)
+}
+
+// object pattern inside an array
+function f4([x: number, { a:: string }]) {
+>f4 : Symbol(f4, Decl(inlineDestructuringTypes2.ts, 13, 1))
+>x : Symbol(x, Decl(inlineDestructuringTypes2.ts, 16, 13))
+>number : Symbol(number, Decl(inlineDestructuringTypes2.ts, 16, 15))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypes2.ts, 16, 25))
+>string : Symbol(string, Decl(inlineDestructuringTypes2.ts, 16, 29))
+
+    return [x, a] as const;
+>x : Symbol(x, Decl(inlineDestructuringTypes2.ts, 16, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 96, 7))
+>const : Symbol(const)
+}
+
+// array pattern as the rename target
+function f5({ k: [x: number, y: number] }) {
+>f5 : Symbol(f5, Decl(inlineDestructuringTypes2.ts, 18, 1))
+>k : Symbol(k)
+>x : Symbol(x, Decl(inlineDestructuringTypes2.ts, 21, 18))
+>number : Symbol(number, Decl(inlineDestructuringTypes2.ts, 21, 20))
+>y : Symbol(y, Decl(inlineDestructuringTypes2.ts, 21, 28))
+>number : Symbol(number, Decl(inlineDestructuringTypes2.ts, 21, 31))
+
+    return x + y;
+>x : Symbol(x, Decl(inlineDestructuringTypes2.ts, 21, 18))
+>y : Symbol(y, Decl(inlineDestructuringTypes2.ts, 21, 28))
+}
+
+// default before a required element
+function f6([a: string = "x", b: number]) {
+>f6 : Symbol(f6, Decl(inlineDestructuringTypes2.ts, 23, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 26, 13))
+>string : Symbol(string, Decl(inlineDestructuringTypes2.ts, 26, 15))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 26, 29))
+>number : Symbol(number, Decl(inlineDestructuringTypes2.ts, 26, 32))
+
+    return [a, b] as const;
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 26, 13))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 26, 29))
+>const : Symbol(const)
+}
+
+// optional before a required element
+function f7([a?: string, b: number]) {
+>f7 : Symbol(f7, Decl(inlineDestructuringTypes2.ts, 28, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 31, 13))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 31, 24))
+
+    return [a, b] as const;
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 96, 7))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 96, 23))
+>const : Symbol(const)
+}
+
+// trailing default
+function f8([a: string, b: number = 1]) {
+>f8 : Symbol(f8, Decl(inlineDestructuringTypes2.ts, 33, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 36, 13))
+>string : Symbol(string, Decl(inlineDestructuringTypes2.ts, 36, 15))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 36, 23))
+>number : Symbol(number, Decl(inlineDestructuringTypes2.ts, 36, 26))
+
+    return [a, b] as const;
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 36, 13))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 36, 23))
+>const : Symbol(const)
+}
+
+// holes
+function f9([, b: number]) {
+>f9 : Symbol(f9, Decl(inlineDestructuringTypes2.ts, 38, 1))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 41, 14))
+>number : Symbol(number, Decl(inlineDestructuringTypes2.ts, 41, 17))
+
+    return b;
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 41, 14))
+}
+
+// nested array patterns and nested rest patterns
+function f10([[a: string], ...[b: number, c: boolean]]) {
+>f10 : Symbol(f10, Decl(inlineDestructuringTypes2.ts, 43, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 46, 15))
+>string : Symbol(string, Decl(inlineDestructuringTypes2.ts, 46, 17))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 46, 31))
+>number : Symbol(number, Decl(inlineDestructuringTypes2.ts, 46, 33))
+>c : Symbol(c, Decl(inlineDestructuringTypes2.ts, 46, 41))
+>boolean : Symbol(boolean, Decl(inlineDestructuringTypes2.ts, 46, 44))
+
+    return [a, b, c] as const;
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 46, 15))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 46, 31))
+>c : Symbol(c, Decl(inlineDestructuringTypes2.ts, 46, 41))
+>const : Symbol(const)
+}
+
+// untyped rest
+function f11([a: string, ...xs]) {
+>f11 : Symbol(f11, Decl(inlineDestructuringTypes2.ts, 48, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 51, 14))
+>string : Symbol(string, Decl(inlineDestructuringTypes2.ts, 51, 16))
+>xs : Symbol(xs, Decl(inlineDestructuringTypes2.ts, 51, 24))
+
+    return xs;
+>xs : Symbol(xs, Decl(inlineDestructuringTypes2.ts, 51, 24))
+}
+
+// optional function types
+function f12([f?: () => void, g: (() => void) | null = null, h: number]) {
+>f12 : Symbol(f12, Decl(inlineDestructuringTypes2.ts, 53, 1))
+>f : Symbol(f, Decl(inlineDestructuringTypes2.ts, 56, 14))
+>g : Symbol(g, Decl(inlineDestructuringTypes2.ts, 56, 29))
+>h : Symbol(h, Decl(inlineDestructuringTypes2.ts, 56, 60))
+
+    return [f, g, h] as const;
+>const : Symbol(const)
+}
+
+function first([{ id:: number, label:?: string }, ...others: string[]]) {
+>first : Symbol(first, Decl(inlineDestructuringTypes2.ts, 58, 1))
+> : Symbol((Missing), Decl(inlineDestructuringTypes2.ts, 60, 17))
+>number : Symbol(number, Decl(inlineDestructuringTypes2.ts, 60, 22))
+> : Symbol((Missing), Decl(inlineDestructuringTypes2.ts, 60, 30))
+>others : Symbol(others, Decl(inlineDestructuringTypes2.ts, 60, 49))
+
+    return [id, label, others] as const;
+>const : Symbol(const)
+}
+
+// rest parameter holding a pattern
+const r1 = (...[a: string, b: number]) => a + b;
+>r1 : Symbol(r1, Decl(inlineDestructuringTypes2.ts, 65, 5))
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 65, 16))
+>string : Symbol(string, Decl(inlineDestructuringTypes2.ts, 65, 18))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 65, 26))
+>number : Symbol(number, Decl(inlineDestructuringTypes2.ts, 65, 29))
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 65, 16))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 65, 26))
+
+const r2 = (...{ length:: number }) => length;
+>r2 : Symbol(r2, Decl(inlineDestructuringTypes2.ts, 66, 5))
+>length : Symbol(length)
+> : Symbol((Missing), Decl(inlineDestructuringTypes2.ts, 66, 16))
+>number : Symbol(number, Decl(inlineDestructuringTypes2.ts, 66, 25))
+>length : Symbol(length, Decl(lib.dom.d.ts, --, --))
+
+f1(["", 1]);
+>f1 : Symbol(f1, Decl(inlineDestructuringTypes2.ts, 0, 0))
+
+f2([""]);
+>f2 : Symbol(f2, Decl(inlineDestructuringTypes2.ts, 3, 1))
+
+f3(["", 1, 2, 3]);
+>f3 : Symbol(f3, Decl(inlineDestructuringTypes2.ts, 8, 1))
+
+f4([1, { a: "" }]);
+>f4 : Symbol(f4, Decl(inlineDestructuringTypes2.ts, 13, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 71, 8))
+
+f5({ k: [1, 2] });
+>f5 : Symbol(f5, Decl(inlineDestructuringTypes2.ts, 18, 1))
+>k : Symbol(k, Decl(inlineDestructuringTypes2.ts, 72, 4))
+
+f6([undefined, 1]);
+>f6 : Symbol(f6, Decl(inlineDestructuringTypes2.ts, 23, 1))
+>undefined : Symbol(undefined)
+
+f7([undefined, 1]);
+>f7 : Symbol(f7, Decl(inlineDestructuringTypes2.ts, 28, 1))
+>undefined : Symbol(undefined)
+
+f8([""]);
+>f8 : Symbol(f8, Decl(inlineDestructuringTypes2.ts, 33, 1))
+
+f9([null, 1]);
+>f9 : Symbol(f9, Decl(inlineDestructuringTypes2.ts, 38, 1))
+
+f10([[""], 1, true]);
+>f10 : Symbol(f10, Decl(inlineDestructuringTypes2.ts, 43, 1))
+
+f11(["", 1, true]);
+>f11 : Symbol(f11, Decl(inlineDestructuringTypes2.ts, 48, 1))
+
+f12([undefined, undefined, 1]);
+>f12 : Symbol(f12, Decl(inlineDestructuringTypes2.ts, 53, 1))
+>undefined : Symbol(undefined)
+>undefined : Symbol(undefined)
+
+first([{ id: 1 }, "a", "b"]);
+>first : Symbol(first, Decl(inlineDestructuringTypes2.ts, 58, 1))
+>id : Symbol(id, Decl(inlineDestructuringTypes2.ts, 80, 8))
+
+r1("", 1);
+>r1 : Symbol(r1, Decl(inlineDestructuringTypes2.ts, 65, 5))
+
+r2();
+>r2 : Symbol(r2, Decl(inlineDestructuringTypes2.ts, 66, 5))
+
+// Errors
+f1([1, ""]);
+>f1 : Symbol(f1, Decl(inlineDestructuringTypes2.ts, 0, 0))
+
+f2(["", ""]);
+>f2 : Symbol(f2, Decl(inlineDestructuringTypes2.ts, 3, 1))
+
+f3(["", ""]);
+>f3 : Symbol(f3, Decl(inlineDestructuringTypes2.ts, 8, 1))
+
+f4([1, { a: 1 }]);
+>f4 : Symbol(f4, Decl(inlineDestructuringTypes2.ts, 13, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 88, 8))
+
+f6([1]);
+>f6 : Symbol(f6, Decl(inlineDestructuringTypes2.ts, 23, 1))
+
+first([{ label: "" }]);
+>first : Symbol(first, Decl(inlineDestructuringTypes2.ts, 58, 1))
+>label : Symbol(label, Decl(inlineDestructuringTypes2.ts, 90, 8))
+
+r1(1, "");
+>r1 : Symbol(r1, Decl(inlineDestructuringTypes2.ts, 65, 5))
+
+// Variable declarations
+declare const pair: [string | undefined, number];
+>pair : Symbol(pair, Decl(inlineDestructuringTypes2.ts, 94, 13))
+
+declare const pt: [number, number];
+>pt : Symbol(pt, Decl(inlineDestructuringTypes2.ts, 95, 13))
+
+const [a: string = "x", b: number] = pair;
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 96, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypes2.ts, 96, 9))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 96, 23))
+>number : Symbol(number, Decl(inlineDestructuringTypes2.ts, 96, 26))
+>pair : Symbol(pair, Decl(inlineDestructuringTypes2.ts, 94, 13))
+
+const [x: number, y: number] = pt;
+>x : Symbol(x, Decl(inlineDestructuringTypes2.ts, 97, 7))
+>number : Symbol(number, Decl(inlineDestructuringTypes2.ts, 97, 9))
+>y : Symbol(y, Decl(inlineDestructuringTypes2.ts, 97, 17))
+>number : Symbol(number, Decl(inlineDestructuringTypes2.ts, 97, 20))
+>pt : Symbol(pt, Decl(inlineDestructuringTypes2.ts, 95, 13))
+
+let [s: string, ...ns: number[]] = ["", 1, 2];
+>s : Symbol(s, Decl(inlineDestructuringTypes2.ts, 98, 5))
+>string : Symbol(string, Decl(inlineDestructuringTypes2.ts, 98, 7))
+>ns : Symbol(ns, Decl(inlineDestructuringTypes2.ts, 98, 15))
+>number : Symbol(number, Decl(inlineDestructuringTypes2.ts, 98, 22))
+
+export { a, b, x, y, s, ns, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, first, r1, r2 };
+>a : Symbol(a, Decl(inlineDestructuringTypes2.ts, 100, 8))
+>b : Symbol(b, Decl(inlineDestructuringTypes2.ts, 100, 11))
+>x : Symbol(x, Decl(inlineDestructuringTypes2.ts, 100, 14))
+>y : Symbol(y, Decl(inlineDestructuringTypes2.ts, 100, 17))
+>s : Symbol(s, Decl(inlineDestructuringTypes2.ts, 100, 20))
+>ns : Symbol(ns, Decl(inlineDestructuringTypes2.ts, 100, 23))
+>f1 : Symbol(f1, Decl(inlineDestructuringTypes2.ts, 100, 27))
+>f2 : Symbol(f2, Decl(inlineDestructuringTypes2.ts, 100, 31))
+>f3 : Symbol(f3, Decl(inlineDestructuringTypes2.ts, 100, 35))
+>f4 : Symbol(f4, Decl(inlineDestructuringTypes2.ts, 100, 39))
+>f5 : Symbol(f5, Decl(inlineDestructuringTypes2.ts, 100, 43))
+>f6 : Symbol(f6, Decl(inlineDestructuringTypes2.ts, 100, 47))
+>f7 : Symbol(f7, Decl(inlineDestructuringTypes2.ts, 100, 51))
+>f8 : Symbol(f8, Decl(inlineDestructuringTypes2.ts, 100, 55))
+>f9 : Symbol(f9, Decl(inlineDestructuringTypes2.ts, 100, 59))
+>f10 : Symbol(f10, Decl(inlineDestructuringTypes2.ts, 100, 63))
+>f11 : Symbol(f11, Decl(inlineDestructuringTypes2.ts, 100, 68))
+>f12 : Symbol(f12, Decl(inlineDestructuringTypes2.ts, 100, 73))
+>first : Symbol(first, Decl(inlineDestructuringTypes2.ts, 100, 78))
+>r1 : Symbol(r1, Decl(inlineDestructuringTypes2.ts, 100, 85))
+>r2 : Symbol(r2, Decl(inlineDestructuringTypes2.ts, 100, 89))
+

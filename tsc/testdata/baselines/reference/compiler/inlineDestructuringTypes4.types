@@ -1,0 +1,283 @@
+//// [tests/cases/compiler/inlineDestructuringTypes4.ts] ////
+
+=== inlineDestructuringTypes4.ts ===
+interface T { a: string; b: number; c?: boolean }
+>a : string
+>b : number
+>c : boolean | undefined
+
+declare const obj: T;
+>obj : T
+
+declare function load(): any;
+>load : () => any
+
+// A pattern with inline types may also have a type annotation. The annotation is the type of the parameter, an
+// inline type is the type of its own binding, and a binding with no inline type is typed by the annotation.
+export function f1({ a:: string, b }: T) {
+>f1 : ({ a: , string, b }: T) => readonly [any, number]
+>a : any
+> : string
+>string : any
+>b : number
+
+    return [a, b] as const;
+>[a, b] as const : readonly [any, number]
+>[a, b] : readonly [any, number]
+>a : any
+>b : number
+}
+export function f2({ a:: string | number, c:?: boolean }: T) {
+>f2 : ({ a: , string }: { a: any; string: any; }, : any, number: any, c: any | null, boolean: any, T: any) => readonly [any, any]
+>a : any
+> : any
+>string : any
+> : any
+>number : any
+>c : any
+>boolean : any
+>T : any
+
+    return [a, c] as const;
+>[a, c] as const : readonly [any, any]
+>[a, c] : readonly [any, any]
+>a : any
+>c : any
+}
+export function f3({ c:: boolean = true }: T, [x: number | string, y]: [number, boolean]) {
+>f3 : ({ c: , boolean }: T, [x, number]: [any, any], : any, string: any, y: any) => any
+>c : any
+> : boolean | undefined
+>boolean : any
+>true : true
+>x : any
+>number : any
+> : any
+>string : any
+>y : any
+>[number, boolean] : any[]
+>number : any
+>boolean : any
+
+    return [c, x, y] as const;
+>[c, x, y] as const : readonly [any, any, any]
+>[c, x, y] : readonly [any, any, any]
+>c : any
+>x : any
+>y : any
+}
+f1(obj);
+>f1(obj) : readonly [any, number]
+>f1 : ({ a: , string, b }: T) => readonly [any, number]
+>obj : T
+
+f1({ a: "", b: 1, c: true });
+>f1({ a: "", b: 1, c: true }) : readonly [any, number]
+>f1 : ({ a: , string, b }: T) => readonly [any, number]
+>{ a: "", b: 1, c: true } : { a: string; b: number; c: true; }
+>a : string
+>"" : ""
+>b : number
+>1 : 1
+>c : true
+>true : true
+
+// A nested pattern may have a type of its own
+export function f4({ k: { a:: string | undefined, b }: T }) {
+>f4 : ({ k: { a: , string } }: { k: { a: any; string: any; }; }, : any, undefined: any, b: any, T: any) => readonly [any, any]
+>k : any
+>a : any
+> : any
+>string : any
+> : any
+>undefined : any
+>b : any
+>T : any
+
+    return [a, b] as const;
+>[a, b] as const : readonly [any, any]
+>[a, b] : readonly [any, any]
+>a : any
+>b : any
+}
+f4({ k: obj });
+>f4({ k: obj }) : readonly [any, any]
+>f4 : ({ k: { a: , string } }: { k: { a: any; string: any; }; }, : any, undefined: any, b: any, T: any) => readonly [any, any]
+>{ k: obj } : { k: T; }
+>k : T
+>obj : T
+
+// In a variable declaration the initializer gives the bindings with no inline type their types
+export const { a:: string | undefined, b } = obj;
+>a : any
+> : any
+>string : any
+>| undefined, b : any
+>| undefined : number
+> : any
+>undefined : undefined
+>b : any
+>obj : T
+
+export const { x:: "p" | "q", y, z = true } = { x: "p", y: 1 };
+>x : any
+> : any
+> : any
+>| "q", y, z = true : true
+>| "q", y : any
+>| "q" : number
+> : any
+>"q" : "q"
+>y : any
+>z = true : true
+>z : any
+>true : true
+>x : any
+>"p", y : any
+>"p" : "p"
+>y : any
+>1 : 1
+
+export const [t0: unknown, t1] = ["", 1];
+>t0 : string
+>unknown : number
+>t1 : undefined
+>["", 1] : [string, number]
+>"" : ""
+>1 : 1
+
+export let { m:: number, n: { o:: string[] } } = load();
+>m : any
+> : any
+>number : any
+>n : any
+>o : any
+> : any
+>string : any
+> : any
+> : any
+>load() : any
+>load : () => any
+
+m = 1;
+>m = 1 : 1
+>m : any
+>1 : 1
+
+o = [a ?? x];
+>o = [a ?? x] : any[]
+>o : any
+>[a ?? x] : any[]
+>a ?? x : any
+>a : any
+>x : any
+
+// In a function expression the context gives the bindings with no inline type their types
+declare function call(cb: (o: { a: string; b: number }, t: [string, number]) => void): void;
+>call : (cb: (o: { a: string; b: number; }, t: [string, number]) => void) => void
+>cb : (o: { a: string; b: number; }, t: [string, number]) => void
+>o : { a: string; b: number; }
+>a : string
+>b : number
+>t : [string, number]
+
+call(({ a:: string, b }, [s: unknown, n]) => {
+>call(({ a:: string, b }, [s: unknown, n]) => {    const r: [string, number, unknown, number] = [a, b, s, n];}) : void
+>call : (cb: (o: { a: string; b: number; }, t: [string, number]) => void) => void
+>({ a:: string, b }, [s: unknown, n]) => {    const r: [string, number, unknown, number] = [a, b, s, n];} : ({ a: , string, b }: { a: string; b: number; }, [s, unknown, n]: [string, number]) => void
+>a : any
+> : string
+>string : any
+>b : number
+>s : string
+>unknown : number
+>n : undefined
+
+    const r: [string, number, unknown, number] = [a, b, s, n];
+>r : [string, number, unknown, number]
+>[a, b, s, n] : [any, number, string, undefined]
+>a : any
+>b : number
+>s : string
+>n : undefined
+
+});
+
+// A pattern that gives every binding a type declares the type of its parameter, which inference can use
+declare function infer<U>(cb: (o: U) => void): U;
+>infer : <U>(cb: (o: U) => void) => U
+>cb : (o: U) => void
+>o : U
+
+export const inferred = infer(({ a:: string, b: { c:: number } }) => {});
+>inferred : unknown
+>infer(({ a:: string, b: { c:: number } }) => {}) : unknown
+>infer : <U>(cb: (o: U) => void) => U
+>({ a:: string, b: { c:: number } }) => {} : ({ a: , string, b: { c: , number } }: { a: any; b: { c: any; number: any; }; string: any; }) => void
+>a : any
+> : any
+>string : any
+>b : any
+>c : any
+> : any
+>number : any
+
+// With nothing else to go by, a binding with a default has the type of the default
+export function f5({ a:: string, b = 1, c: [d = ""] = [] }) {
+>f5 : ({ a: , string, b, c: [d] }: { a: any; b?: number | undefined; c?: [(string | undefined)?] | undefined; string: any; }) => readonly [any, number, string]
+>a : any
+> : any
+>string : any
+>b : number
+>1 : 1
+>c : any
+>d : string
+>"" : ""
+>[] : []
+
+    return [a, b, d] as const;
+>[a, b, d] as const : readonly [any, number, string]
+>[a, b, d] : readonly [any, number, string]
+>a : any
+>b : number
+>d : string
+}
+f5({ a: "" });
+>f5({ a: "" }) : readonly [any, number, string]
+>f5 : ({ a: , string, b, c: [d] }: { a: any; b?: number | undefined; c?: [(string | undefined)?] | undefined; string: any; }) => readonly [any, number, string]
+>{ a: "" } : { a: string; }
+>a : string
+>"" : ""
+
+f5({ a: "", b: 2, c: ["x"] });
+>f5({ a: "", b: 2, c: ["x"] }) : readonly [any, number, string]
+>f5 : ({ a: , string, b, c: [d] }: { a: any; b?: number | undefined; c?: [(string | undefined)?] | undefined; string: any; }) => readonly [any, number, string]
+>{ a: "", b: 2, c: ["x"] } : { a: string; b: number; c: [string]; }
+>a : string
+>"" : ""
+>b : number
+>2 : 2
+>c : [string]
+>["x"] : [string]
+>"x" : "x"
+
+// The initializer of a parameter gives the bindings with no inline type their types
+export function f6({ a:: string, b } = { a: "", b: 1 }) {
+>f6 : ({ a: , string, b }?: { a: string; b: number; }) => readonly [any, number]
+>a : any
+> : string
+>string : any
+>b : number
+>{ a: "", b: 1 } : { a: string; b: number; }
+>a : string
+>"" : ""
+>b : number
+>1 : 1
+
+    return [a, b] as const;
+>[a, b] as const : readonly [any, number]
+>[a, b] : readonly [any, number]
+>a : any
+>b : number
+}
+

@@ -1,0 +1,427 @@
+//// [tests/cases/compiler/inlineDestructuringTypes1.ts] ////
+
+=== inlineDestructuringTypes1.ts ===
+interface ConnectOptions {
+>ConnectOptions : Symbol(ConnectOptions, Decl(inlineDestructuringTypes1.ts, 0, 0))
+
+    timeout?: number;
+>timeout : Symbol(ConnectOptions.timeout, Decl(inlineDestructuringTypes1.ts, 0, 26))
+}
+
+// type, no rename
+function f1({ a:: string }) {
+>f1 : Symbol(f1, Decl(inlineDestructuringTypes1.ts, 2, 1))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 5, 13))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 5, 17))
+
+    return a;
+}
+
+// rename and type
+function f2({ a: b: string }) {
+>f2 : Symbol(f2, Decl(inlineDestructuringTypes1.ts, 7, 1))
+>a : Symbol(a)
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 10, 13))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 10, 19))
+
+    return b;
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 10, 13))
+}
+
+// optional
+function f3({ a:?: string }) {
+>f3 : Symbol(f3, Decl(inlineDestructuringTypes1.ts, 12, 1))
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 15, 13))
+
+    return a;
+}
+
+// optional, renamed
+function f4({ a: b?: string }) {
+>f4 : Symbol(f4, Decl(inlineDestructuringTypes1.ts, 17, 1))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 20, 13))
+
+    return b;
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 20, 13))
+}
+
+// typed with default
+function f5({ a:: number = 0 }) {
+>f5 : Symbol(f5, Decl(inlineDestructuringTypes1.ts, 22, 1))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 25, 13))
+>number : Symbol(number, Decl(inlineDestructuringTypes1.ts, 25, 17))
+
+    return a;
+}
+
+// typed rest
+function f6({ a:: string, ...rest: ConnectOptions }) {
+>f6 : Symbol(f6, Decl(inlineDestructuringTypes1.ts, 27, 1))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 30, 13))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 30, 17))
+>ConnectOptions : Symbol(ConnectOptions, Decl(inlineDestructuringTypes1.ts, 30, 25))
+
+    return rest.timeout;
+}
+
+// only a typed rest
+function f7({ ...rest: ConnectOptions }) {
+>f7 : Symbol(f7, Decl(inlineDestructuringTypes1.ts, 32, 1))
+>ConnectOptions : Symbol(ConnectOptions, Decl(inlineDestructuringTypes1.ts, 35, 13))
+
+    return rest.timeout;
+}
+
+// untyped rest
+function f8({ a:: string, ...rest }) {
+>f8 : Symbol(f8, Decl(inlineDestructuringTypes1.ts, 37, 1))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 40, 13))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 40, 17))
+>rest : Symbol(rest, Decl(inlineDestructuringTypes1.ts, 40, 25))
+
+    return rest;
+>rest : Symbol(rest, Decl(inlineDestructuringTypes1.ts, 40, 25))
+}
+
+// nested object pattern
+function f9({ a: { b:: string } }) {
+>f9 : Symbol(f9, Decl(inlineDestructuringTypes1.ts, 42, 1))
+>a : Symbol(a)
+>b : Symbol(b)
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 45, 18))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 45, 22))
+
+    return b;
+}
+
+// whitespace and comments between the colons
+function f10({ a : : string, b : /* no rename */ : number, c : ? : boolean }) {
+>f10 : Symbol(f10, Decl(inlineDestructuringTypes1.ts, 47, 1))
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 50, 14))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 50, 20))
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 50, 28))
+>number : Symbol(number, Decl(inlineDestructuringTypes1.ts, 50, 50))
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 50, 58))
+
+    return [a, b, c] as const;
+>const : Symbol(const)
+}
+
+// string, numeric and computed keys
+const key = "k";
+>key : Symbol(key, Decl(inlineDestructuringTypes1.ts, 55, 5))
+
+function f11({ "x y": xy: string, 0: zero: number, [key]: k: boolean }) {
+>f11 : Symbol(f11, Decl(inlineDestructuringTypes1.ts, 55, 16))
+>xy : Symbol(xy, Decl(inlineDestructuringTypes1.ts, 56, 14))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 56, 25))
+>zero : Symbol(zero, Decl(inlineDestructuringTypes1.ts, 56, 33))
+>number : Symbol(number, Decl(inlineDestructuringTypes1.ts, 56, 42))
+>key : Symbol(key, Decl(inlineDestructuringTypes1.ts, 55, 5))
+>k : Symbol(k, Decl(inlineDestructuringTypes1.ts, 56, 50))
+>boolean : Symbol(boolean, Decl(inlineDestructuringTypes1.ts, 56, 60))
+
+    return [xy, zero, k] as const;
+>xy : Symbol(xy, Decl(inlineDestructuringTypes1.ts, 56, 14))
+>zero : Symbol(zero, Decl(inlineDestructuringTypes1.ts, 56, 33))
+>k : Symbol(k, Decl(inlineDestructuringTypes1.ts, 56, 50))
+>const : Symbol(const)
+}
+
+// nested pattern with default
+function f12({ a: { b:: string } = { b: "" } }) {
+>f12 : Symbol(f12, Decl(inlineDestructuringTypes1.ts, 58, 1))
+>a : Symbol(a)
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 61, 36))
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 61, 19))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 61, 23))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 61, 36))
+
+    return b;
+}
+
+function connect({
+>connect : Symbol(connect, Decl(inlineDestructuringTypes1.ts, 63, 1))
+
+    host:: string,
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 65, 18))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 66, 10))
+
+    port:: number = 5432,
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 66, 18))
+>number : Symbol(number, Decl(inlineDestructuringTypes1.ts, 67, 10))
+
+    user: username: string,
+>username : Symbol(username, Decl(inlineDestructuringTypes1.ts, 67, 25))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 68, 19))
+
+    password:?: string,
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 68, 27))
+
+    ...options: ConnectOptions
+>options : Symbol(options, Decl(inlineDestructuringTypes1.ts, 69, 23))
+>ConnectOptions : Symbol(ConnectOptions, Decl(inlineDestructuringTypes1.ts, 0, 0))
+
+}) {
+    return { host, port, username, password, options };
+>host : Symbol(host, Decl(inlineDestructuringTypes1.ts, 72, 12))
+>port : Symbol(port, Decl(inlineDestructuringTypes1.ts, 72, 18))
+>username : Symbol(username, Decl(inlineDestructuringTypes1.ts, 72, 24))
+>password : Symbol(password, Decl(inlineDestructuringTypes1.ts, 72, 34))
+>options : Symbol(options, Decl(inlineDestructuringTypes1.ts, 72, 44))
+}
+
+f1({ a: "" });
+>f1 : Symbol(f1, Decl(inlineDestructuringTypes1.ts, 2, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 75, 4))
+
+f2({ a: "" });
+>f2 : Symbol(f2, Decl(inlineDestructuringTypes1.ts, 7, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 76, 4))
+
+f3({});
+>f3 : Symbol(f3, Decl(inlineDestructuringTypes1.ts, 12, 1))
+
+f4({});
+>f4 : Symbol(f4, Decl(inlineDestructuringTypes1.ts, 17, 1))
+
+f5({});
+>f5 : Symbol(f5, Decl(inlineDestructuringTypes1.ts, 22, 1))
+
+f6({ a: "", timeout: 1 });
+>f6 : Symbol(f6, Decl(inlineDestructuringTypes1.ts, 27, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 80, 4))
+>timeout : Symbol(timeout, Decl(inlineDestructuringTypes1.ts, 80, 11))
+
+f7({ timeout: 1 });
+>f7 : Symbol(f7, Decl(inlineDestructuringTypes1.ts, 32, 1))
+>timeout : Symbol(timeout, Decl(inlineDestructuringTypes1.ts, 81, 4))
+
+f8({ a: "" });
+>f8 : Symbol(f8, Decl(inlineDestructuringTypes1.ts, 37, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 82, 4))
+
+f9({ a: { b: "" } });
+>f9 : Symbol(f9, Decl(inlineDestructuringTypes1.ts, 42, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 83, 4))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 83, 9))
+
+f10({ a: "", b: 1 });
+>f10 : Symbol(f10, Decl(inlineDestructuringTypes1.ts, 47, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 84, 5))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 84, 12))
+
+f11({ "x y": "", 0: 0, k: true });
+>f11 : Symbol(f11, Decl(inlineDestructuringTypes1.ts, 55, 16))
+>"x y" : Symbol("x y", Decl(inlineDestructuringTypes1.ts, 85, 5))
+>0 : Symbol(0, Decl(inlineDestructuringTypes1.ts, 85, 16))
+>k : Symbol(k, Decl(inlineDestructuringTypes1.ts, 85, 22))
+
+f12({});
+>f12 : Symbol(f12, Decl(inlineDestructuringTypes1.ts, 58, 1))
+
+connect({ host: "localhost", user: "me" });
+>connect : Symbol(connect, Decl(inlineDestructuringTypes1.ts, 63, 1))
+>host : Symbol(host, Decl(inlineDestructuringTypes1.ts, 87, 9))
+>user : Symbol(user, Decl(inlineDestructuringTypes1.ts, 87, 28))
+
+// Errors
+f1({ a: 1 });
+>f1 : Symbol(f1, Decl(inlineDestructuringTypes1.ts, 2, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 90, 4))
+
+f2({ b: "" });
+>f2 : Symbol(f2, Decl(inlineDestructuringTypes1.ts, 7, 1))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 91, 4))
+
+f6({ a: "", timeout: "" });
+>f6 : Symbol(f6, Decl(inlineDestructuringTypes1.ts, 27, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 92, 4))
+>timeout : Symbol(timeout, Decl(inlineDestructuringTypes1.ts, 92, 11))
+
+f9({ a: { b: 1 } });
+>f9 : Symbol(f9, Decl(inlineDestructuringTypes1.ts, 42, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 93, 4))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 93, 9))
+
+connect({ host: "localhost" });
+>connect : Symbol(connect, Decl(inlineDestructuringTypes1.ts, 63, 1))
+>host : Symbol(host, Decl(inlineDestructuringTypes1.ts, 94, 9))
+
+// Arrow functions, methods, constructors, setters, signatures
+const g1 = ({ a:: string }) => a;
+>g1 : Symbol(g1, Decl(inlineDestructuringTypes1.ts, 97, 5))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 97, 13))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 97, 17))
+
+const g2 = async ({ a:: string }, [b: number]) => a + b;
+>g2 : Symbol(g2, Decl(inlineDestructuringTypes1.ts, 98, 5))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 98, 19))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 98, 23))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 98, 35))
+>number : Symbol(number, Decl(inlineDestructuringTypes1.ts, 98, 37))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 98, 35))
+
+const g3 = ({ a: b: string } = { a: "" }) => b;
+>g3 : Symbol(g3, Decl(inlineDestructuringTypes1.ts, 99, 5))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 99, 32))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 99, 13))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 99, 19))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 99, 32))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 99, 13))
+
+const g4 = cond() ? ({ a:: string }) => a : ({ a: b: number }) => b;
+>g4 : Symbol(g4, Decl(inlineDestructuringTypes1.ts, 100, 5))
+>cond : Symbol(cond, Decl(inlineDestructuringTypes1.ts, 100, 68))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 100, 22))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 100, 26))
+>a : Symbol(a)
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 100, 46))
+>number : Symbol(number, Decl(inlineDestructuringTypes1.ts, 100, 52))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 100, 46))
+
+declare function cond(): boolean;
+>cond : Symbol(cond, Decl(inlineDestructuringTypes1.ts, 100, 68))
+
+declare function d1({ a:: string }): void;
+>d1 : Symbol(d1, Decl(inlineDestructuringTypes1.ts, 102, 33))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 103, 21))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 103, 25))
+
+declare function d2([a: string, b?: number]): void;
+>d2 : Symbol(d2, Decl(inlineDestructuringTypes1.ts, 103, 42))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 104, 21))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 104, 23))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 104, 31))
+
+class C {
+>C : Symbol(C, Decl(inlineDestructuringTypes1.ts, 104, 51))
+
+    constructor({ a:: string }) {}
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 107, 17))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 107, 21))
+
+    m({ a: b: string }) { return b; }
+>m : Symbol(C.m, Decl(inlineDestructuringTypes1.ts, 107, 34))
+>a : Symbol(a)
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 108, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 108, 13))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 108, 7))
+
+    set s({ a:: string }) {}
+>s : Symbol(C.s, Decl(inlineDestructuringTypes1.ts, 108, 37))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 109, 11))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 109, 15))
+}
+
+interface I {
+>I : Symbol(I, Decl(inlineDestructuringTypes1.ts, 110, 1))
+
+    m({ a:: string }): void;
+>m : Symbol(I.m, Decl(inlineDestructuringTypes1.ts, 112, 13))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 113, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 113, 11))
+
+    ({ a:: string }): void;
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 114, 6))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 114, 10))
+
+    new ({ a:: string }): I;
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 115, 10))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 115, 14))
+>I : Symbol(I, Decl(inlineDestructuringTypes1.ts, 110, 1))
+}
+
+type F = ({ a:: string }) => void;
+>F : Symbol(F, Decl(inlineDestructuringTypes1.ts, 116, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 118, 11))
+> : Symbol(unknown)
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 118, 15))
+
+// Types that contain function types with annotated patterns of their own
+function h1({ cb:: ({ x:: number }) => void }) {
+>h1 : Symbol(h1, Decl(inlineDestructuringTypes1.ts, 118, 34))
+>cb : Symbol(cb)
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 121, 13))
+>x : Symbol(x)
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 121, 21))
+>number : Symbol(number, Decl(inlineDestructuringTypes1.ts, 121, 25))
+
+    cb({ x: 1 });
+>x : Symbol(x, Decl(inlineDestructuringTypes1.ts, 122, 8))
+
+    cb({ x: "" });
+>x : Symbol(x, Decl(inlineDestructuringTypes1.ts, 123, 8))
+}
+
+// Variable declarations
+declare function load(): any;
+>load : Symbol(load, Decl(inlineDestructuringTypes1.ts, 124, 1))
+
+interface Extra { extra: boolean }
+>Extra : Symbol(Extra, Decl(inlineDestructuringTypes1.ts, 127, 29), Decl(inlineDestructuringTypes1.ts, 129, 47))
+>extra : Symbol(Extra.extra, Decl(inlineDestructuringTypes1.ts, 128, 17))
+
+const { id:: string, meta: { tags:: string[] }, ...rest: Extra } = load();
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 129, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 129, 12))
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 129, 28))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 129, 35))
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 129, 42))
+>Extra : Symbol(Extra, Decl(inlineDestructuringTypes1.ts, 127, 29), Decl(inlineDestructuringTypes1.ts, 129, 47))
+>load : Symbol(load, Decl(inlineDestructuringTypes1.ts, 124, 1))
+
+let { p:: number = 1, q: r?: string } = load();
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 130, 5))
+>number : Symbol(number, Decl(inlineDestructuringTypes1.ts, 130, 9))
+>r : Symbol(r, Decl(inlineDestructuringTypes1.ts, 130, 21))
+>string : Symbol(string, Decl(inlineDestructuringTypes1.ts, 130, 28))
+>load : Symbol(load, Decl(inlineDestructuringTypes1.ts, 124, 1))
+
+var { v:: boolean } = load();
+> : Symbol((Missing), Decl(inlineDestructuringTypes1.ts, 131, 5))
+>boolean : Symbol(boolean, Decl(inlineDestructuringTypes1.ts, 131, 9))
+>load : Symbol(load, Decl(inlineDestructuringTypes1.ts, 124, 1))
+
+export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, I, F, h1 };
+>id : Symbol(id, Decl(inlineDestructuringTypes1.ts, 133, 8))
+>tags : Symbol(tags, Decl(inlineDestructuringTypes1.ts, 133, 12))
+>rest : Symbol(rest, Decl(inlineDestructuringTypes1.ts, 133, 18))
+>p : Symbol(p, Decl(inlineDestructuringTypes1.ts, 133, 24))
+>r : Symbol(r, Decl(inlineDestructuringTypes1.ts, 133, 27))
+>v : Symbol(v, Decl(inlineDestructuringTypes1.ts, 133, 30))
+>f1 : Symbol(f1, Decl(inlineDestructuringTypes1.ts, 133, 33))
+>f2 : Symbol(f2, Decl(inlineDestructuringTypes1.ts, 133, 37))
+>f3 : Symbol(f3, Decl(inlineDestructuringTypes1.ts, 133, 41))
+>f4 : Symbol(f4, Decl(inlineDestructuringTypes1.ts, 133, 45))
+>f5 : Symbol(f5, Decl(inlineDestructuringTypes1.ts, 133, 49))
+>f6 : Symbol(f6, Decl(inlineDestructuringTypes1.ts, 133, 53))
+>f7 : Symbol(f7, Decl(inlineDestructuringTypes1.ts, 133, 57))
+>f8 : Symbol(f8, Decl(inlineDestructuringTypes1.ts, 133, 61))
+>f9 : Symbol(f9, Decl(inlineDestructuringTypes1.ts, 133, 65))
+>f10 : Symbol(f10, Decl(inlineDestructuringTypes1.ts, 133, 69))
+>f11 : Symbol(f11, Decl(inlineDestructuringTypes1.ts, 133, 74))
+>f12 : Symbol(f12, Decl(inlineDestructuringTypes1.ts, 133, 79))
+>connect : Symbol(connect, Decl(inlineDestructuringTypes1.ts, 133, 84))
+>g1 : Symbol(g1, Decl(inlineDestructuringTypes1.ts, 133, 93))
+>g2 : Symbol(g2, Decl(inlineDestructuringTypes1.ts, 133, 97))
+>g3 : Symbol(g3, Decl(inlineDestructuringTypes1.ts, 133, 101))
+>g4 : Symbol(g4, Decl(inlineDestructuringTypes1.ts, 133, 105))
+>C : Symbol(C, Decl(inlineDestructuringTypes1.ts, 133, 109))
+>I : Symbol(I, Decl(inlineDestructuringTypes1.ts, 133, 112))
+>F : Symbol(F, Decl(inlineDestructuringTypes1.ts, 133, 115))
+>h1 : Symbol(h1, Decl(inlineDestructuringTypes1.ts, 133, 118))
+

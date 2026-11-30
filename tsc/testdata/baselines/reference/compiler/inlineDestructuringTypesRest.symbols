@@ -1,0 +1,100 @@
+//// [tests/cases/compiler/inlineDestructuringTypesRest.ts] ////
+
+=== inlineDestructuringTypesRest.ts ===
+// A rest element destructured by a pattern with inline types
+export function r1([a: string, ...[b: number, c?: string]]) { return [a, b, c]; }
+>r1 : Symbol(r1, Decl(inlineDestructuringTypesRest.ts, 0, 0))
+>a : Symbol(a, Decl(inlineDestructuringTypesRest.ts, 1, 20))
+>string : Symbol(string, Decl(inlineDestructuringTypesRest.ts, 1, 22))
+>b : Symbol(b, Decl(inlineDestructuringTypesRest.ts, 1, 35))
+>number : Symbol(number, Decl(inlineDestructuringTypesRest.ts, 1, 37))
+>c : Symbol(c, Decl(inlineDestructuringTypesRest.ts, 1, 45))
+
+r1(["", 1]);
+>r1 : Symbol(r1, Decl(inlineDestructuringTypesRest.ts, 0, 0))
+
+r1(["", 1, ""]);
+>r1 : Symbol(r1, Decl(inlineDestructuringTypesRest.ts, 0, 0))
+
+r1(["", ""]);
+>r1 : Symbol(r1, Decl(inlineDestructuringTypesRest.ts, 0, 0))
+
+export function r2([a: string, ...[b: number, ...cs: boolean[]]]) { return [a, b, cs]; }
+>r2 : Symbol(r2, Decl(inlineDestructuringTypesRest.ts, 4, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypesRest.ts, 5, 20))
+>string : Symbol(string, Decl(inlineDestructuringTypesRest.ts, 5, 22))
+>b : Symbol(b, Decl(inlineDestructuringTypesRest.ts, 5, 35))
+>number : Symbol(number, Decl(inlineDestructuringTypesRest.ts, 5, 37))
+>cs : Symbol(cs, Decl(inlineDestructuringTypesRest.ts, 5, 45))
+>boolean : Symbol(boolean, Decl(inlineDestructuringTypesRest.ts, 5, 52))
+>a : Symbol(a, Decl(inlineDestructuringTypesRest.ts, 5, 20))
+>b : Symbol(b, Decl(inlineDestructuringTypesRest.ts, 5, 35))
+>cs : Symbol(cs, Decl(inlineDestructuringTypesRest.ts, 5, 45))
+
+r2(["", 1, true, false]);
+>r2 : Symbol(r2, Decl(inlineDestructuringTypesRest.ts, 4, 13))
+
+export const [x1: string, ...[y1: number]] = ["", 1] as [string, number];
+>x1 : Symbol(x1, Decl(inlineDestructuringTypesRest.ts, 7, 14))
+>string : Symbol(string, Decl(inlineDestructuringTypesRest.ts, 7, 17))
+>y1 : Symbol(y1, Decl(inlineDestructuringTypesRest.ts, 7, 30))
+>number : Symbol(number, Decl(inlineDestructuringTypesRest.ts, 7, 33))
+
+// A rest element with both a nested pattern and a type of its own
+export function r3([...[x: string]: [string]]) { return x; }
+>r3 : Symbol(r3, Decl(inlineDestructuringTypesRest.ts, 7, 73))
+>x : Symbol(x, Decl(inlineDestructuringTypesRest.ts, 10, 24))
+>string : Symbol(string, Decl(inlineDestructuringTypesRest.ts, 10, 26))
+>string : Symbol(string, Decl(inlineDestructuringTypesRest.ts, 10, 37))
+>x : Symbol(x, Decl(inlineDestructuringTypesRest.ts, 10, 24))
+
+export function r4([...[x: number]: string[]]) { return x; }
+>r4 : Symbol(r4, Decl(inlineDestructuringTypesRest.ts, 10, 60))
+>x : Symbol(x, Decl(inlineDestructuringTypesRest.ts, 11, 24))
+>number : Symbol(number, Decl(inlineDestructuringTypesRest.ts, 11, 26))
+>string : Symbol(string, Decl(inlineDestructuringTypesRest.ts, 11, 35))
+>x : Symbol(x, Decl(inlineDestructuringTypesRest.ts, 11, 24))
+
+// A rest parameter destructured by a pattern with inline types
+export function p1(...[a: string, b?: number]) { return [a, b]; }
+>p1 : Symbol(p1, Decl(inlineDestructuringTypesRest.ts, 11, 60))
+>a : Symbol(a, Decl(inlineDestructuringTypesRest.ts, 14, 23))
+>string : Symbol(string, Decl(inlineDestructuringTypesRest.ts, 14, 25))
+>b : Symbol(b, Decl(inlineDestructuringTypesRest.ts, 14, 33))
+
+p1("");
+>p1 : Symbol(p1, Decl(inlineDestructuringTypesRest.ts, 11, 60))
+
+p1("", 1);
+>p1 : Symbol(p1, Decl(inlineDestructuringTypesRest.ts, 11, 60))
+
+p1(1);
+>p1 : Symbol(p1, Decl(inlineDestructuringTypesRest.ts, 11, 60))
+
+export const p2 = (...[a: string, ...bs: number[]]) => [a, bs];
+>p2 : Symbol(p2, Decl(inlineDestructuringTypesRest.ts, 18, 12))
+>a : Symbol(a, Decl(inlineDestructuringTypesRest.ts, 18, 23))
+>string : Symbol(string, Decl(inlineDestructuringTypesRest.ts, 18, 25))
+>bs : Symbol(bs, Decl(inlineDestructuringTypesRest.ts, 18, 33))
+>number : Symbol(number, Decl(inlineDestructuringTypesRest.ts, 18, 40))
+>a : Symbol(a, Decl(inlineDestructuringTypesRest.ts, 18, 23))
+>bs : Symbol(bs, Decl(inlineDestructuringTypesRest.ts, 18, 33))
+
+p2("", 1, 2);
+>p2 : Symbol(p2, Decl(inlineDestructuringTypesRest.ts, 18, 12))
+
+export function p3(...{ length:: number }) { return length; }
+>p3 : Symbol(p3, Decl(inlineDestructuringTypesRest.ts, 19, 13))
+>length : Symbol(length)
+> : Symbol((Missing), Decl(inlineDestructuringTypesRest.ts, 20, 23))
+>number : Symbol(number, Decl(inlineDestructuringTypesRest.ts, 20, 32))
+>length : Symbol(length, Decl(lib.dom.d.ts, --, --))
+
+export function p4(...[a: string, b]) { return [a, b]; }
+>p4 : Symbol(p4, Decl(inlineDestructuringTypesRest.ts, 20, 61))
+>a : Symbol(a, Decl(inlineDestructuringTypesRest.ts, 21, 23))
+>string : Symbol(string, Decl(inlineDestructuringTypesRest.ts, 21, 25))
+>b : Symbol(b, Decl(inlineDestructuringTypesRest.ts, 21, 33))
+>a : Symbol(a, Decl(inlineDestructuringTypesRest.ts, 21, 23))
+>b : Symbol(b, Decl(inlineDestructuringTypesRest.ts, 21, 33))
+

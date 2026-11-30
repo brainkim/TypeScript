@@ -1,0 +1,718 @@
+inlineDestructuringTypes1.ts(6,17): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(6,17): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(6,19): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(7,12): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypes1.ts(11,18): error TS7031: Binding element 'b' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(11,19): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(11,21): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(16,13): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypes1.ts(16,15): error TS2339: Property 'a' does not exist on type 'String'.
+inlineDestructuringTypes1.ts(16,17): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(16,27): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(17,12): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypes1.ts(21,13): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypes1.ts(21,15): error TS2339: Property 'a' does not exist on type 'String'.
+inlineDestructuringTypes1.ts(21,19): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(21,29): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(26,17): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(26,17): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(27,12): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypes1.ts(31,17): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(31,17): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(31,19): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(32,12): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypes1.ts(37,12): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypes1.ts(41,17): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(41,17): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(41,19): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(46,22): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(46,22): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(46,24): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(47,12): error TS2304: Cannot find name 'b'.
+inlineDestructuringTypes1.ts(51,14): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypes1.ts(51,16): error TS2339: Property 'a' does not exist on type 'Boolean'.
+inlineDestructuringTypes1.ts(51,19): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypes1.ts(51,20): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(51,22): error TS2339: Property 'string' does not exist on type 'Boolean'.
+inlineDestructuringTypes1.ts(51,30): error TS2339: Property 'b' does not exist on type 'Boolean'.
+inlineDestructuringTypes1.ts(51,33): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypes1.ts(51,50): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(51,52): error TS2339: Property 'number' does not exist on type 'Boolean'.
+inlineDestructuringTypes1.ts(51,60): error TS2339: Property 'c' does not exist on type 'Boolean'.
+inlineDestructuringTypes1.ts(51,63): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypes1.ts(51,64): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(51,76): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(52,13): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypes1.ts(52,16): error TS2304: Cannot find name 'b'.
+inlineDestructuringTypes1.ts(52,19): error TS2552: Cannot find name 'c'. Did you mean 'C'?
+inlineDestructuringTypes1.ts(57,23): error TS7031: Binding element 'xy' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(57,25): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(57,27): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(57,38): error TS7031: Binding element 'zero' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(57,42): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(57,44): error TS7031: Binding element 'number' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(57,59): error TS7031: Binding element 'k' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(57,60): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(57,62): error TS7031: Binding element 'boolean' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(62,23): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(62,25): error TS2339: Property 'string' does not exist on type '{ b: string; }'.
+inlineDestructuringTypes1.ts(63,12): error TS2304: Cannot find name 'b'.
+inlineDestructuringTypes1.ts(66,18): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypes1.ts(67,5): error TS2339: Property 'host' does not exist on type 'String'.
+inlineDestructuringTypes1.ts(67,10): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypes1.ts(67,10): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(67,12): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypes1.ts(67,12): error TS2339: Property 'string' does not exist on type 'String'.
+inlineDestructuringTypes1.ts(68,5): error TS2339: Property 'port' does not exist on type 'String'.
+inlineDestructuringTypes1.ts(68,10): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypes1.ts(68,10): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(68,12): error TS2339: Property 'number' does not exist on type 'String'.
+inlineDestructuringTypes1.ts(69,5): error TS2339: Property 'user' does not exist on type 'String'.
+inlineDestructuringTypes1.ts(69,19): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(69,21): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypes1.ts(69,21): error TS2339: Property 'string' does not exist on type 'String'.
+inlineDestructuringTypes1.ts(70,5): error TS2339: Property 'password' does not exist on type 'String'.
+inlineDestructuringTypes1.ts(70,14): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypes1.ts(70,14): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(71,5): error TS2370: A rest parameter must be of an array type.
+inlineDestructuringTypes1.ts(72,1): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(73,14): error TS18004: No value exists in scope for the shorthand property 'host'. Either declare one or provide an initializer.
+inlineDestructuringTypes1.ts(73,20): error TS18004: No value exists in scope for the shorthand property 'port'. Either declare one or provide an initializer.
+inlineDestructuringTypes1.ts(73,36): error TS18004: No value exists in scope for the shorthand property 'password'. Either declare one or provide an initializer.
+inlineDestructuringTypes1.ts(76,4): error TS2741: Property 'string' is missing in type '{ a: string; }' but required in type '{ a: any; string: any; }'.
+inlineDestructuringTypes1.ts(77,4): error TS2741: Property 'string' is missing in type '{ a: string; }' but required in type '{ a: any; string: any; }'.
+inlineDestructuringTypes1.ts(78,4): error TS2345: Argument of type '{}' is not assignable to parameter of type 'string'.
+inlineDestructuringTypes1.ts(79,4): error TS2345: Argument of type '{}' is not assignable to parameter of type 'string'.
+inlineDestructuringTypes1.ts(80,4): error TS2741: Property 'a' is missing in type '{}' but required in type '{ a: any; number?: number | undefined; }'.
+inlineDestructuringTypes1.ts(81,4): error TS2741: Property 'string' is missing in type '{ a: string; timeout: number; }' but required in type '{ [x: string]: any; a: any; string: any; }'.
+inlineDestructuringTypes1.ts(83,4): error TS2741: Property 'string' is missing in type '{ a: string; }' but required in type '{ [x: string]: any; a: any; string: any; }'.
+inlineDestructuringTypes1.ts(84,6): error TS2741: Property 'string' is missing in type '{ b: string; }' but required in type '{ b: any; string: any; }'.
+inlineDestructuringTypes1.ts(85,5): error TS2345: Argument of type '{ a: string; b: number; }' is not assignable to parameter of type 'boolean | undefined'.
+inlineDestructuringTypes1.ts(86,5): error TS2739: Type '{ "x y": string; 0: number; k: boolean; }' is missing the following properties from type '{ 0: any; boolean: any; k: any; number: any; string: any; "x y": any; }': boolean, number, string
+inlineDestructuringTypes1.ts(88,9): error TS2345: Argument of type '{ host: string; user: string; }' is not assignable to parameter of type 'string'.
+inlineDestructuringTypes1.ts(91,4): error TS2741: Property 'string' is missing in type '{ a: number; }' but required in type '{ a: any; string: any; }'.
+inlineDestructuringTypes1.ts(92,6): error TS2353: Object literal may only specify known properties, and 'b' does not exist in type '{ a: any; string: any; }'.
+inlineDestructuringTypes1.ts(93,4): error TS2741: Property 'string' is missing in type '{ a: string; timeout: string; }' but required in type '{ [x: string]: any; a: any; string: any; }'.
+inlineDestructuringTypes1.ts(94,6): error TS2741: Property 'string' is missing in type '{ b: number; }' but required in type '{ b: any; string: any; }'.
+inlineDestructuringTypes1.ts(95,9): error TS2345: Argument of type '{ host: string; }' is not assignable to parameter of type 'string'.
+inlineDestructuringTypes1.ts(98,17): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(98,17): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(98,19): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(98,32): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypes1.ts(99,23): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(99,23): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(99,25): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(99,36): error TS7031: Binding element 'b' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(99,37): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(99,39): error TS7031: Binding element 'number' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(99,51): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypes1.ts(100,19): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(100,21): error TS2339: Property 'string' does not exist on type '{ a: string; }'.
+inlineDestructuringTypes1.ts(101,26): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(101,26): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(101,28): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(101,41): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypes1.ts(101,51): error TS7031: Binding element 'b' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(101,52): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(101,54): error TS7031: Binding element 'number' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(104,25): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypes1.ts(104,25): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(104,25): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(104,27): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(105,18): error TS7010: 'd2', which lacks return-type annotation, implicitly has an 'any' return type.
+inlineDestructuringTypes1.ts(105,21): error TS2488: Type 'number' must have a '[Symbol.iterator]()' method that returns an iterator.
+inlineDestructuringTypes1.ts(105,21): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypes1.ts(105,23): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(105,34): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(105,43): error TS1005: ')' expected.
+inlineDestructuringTypes1.ts(105,44): error TS1128: Declaration or statement expected.
+inlineDestructuringTypes1.ts(105,45): error TS1128: Declaration or statement expected.
+inlineDestructuringTypes1.ts(105,51): error TS1109: Expression expected.
+inlineDestructuringTypes1.ts(108,21): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(108,21): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(108,23): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(109,12): error TS7031: Binding element 'b' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(109,13): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(109,15): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(110,9): error TS7032: Property 's' implicitly has type 'any', because its set accessor lacks a parameter type annotation.
+inlineDestructuringTypes1.ts(110,15): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(110,15): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(110,17): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(114,11): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypes1.ts(114,11): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(114,11): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(114,13): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(115,10): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypes1.ts(115,10): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(115,10): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(115,12): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(116,14): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypes1.ts(116,14): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(116,14): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(116,16): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(119,15): error TS1110: Type expected.
+inlineDestructuringTypes1.ts(119,17): error TS7008: Member 'string' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(119,27): error TS1005: ';' expected.
+inlineDestructuringTypes1.ts(119,34): error TS1109: Expression expected.
+inlineDestructuringTypes1.ts(122,10): error TS7010: 'h1', which lacks return-type annotation, implicitly has an 'any' return type.
+inlineDestructuringTypes1.ts(122,18): error TS2842: '(Missing)' is an unused renaming of 'cb'. Did you intend to use it as a type annotation?
+inlineDestructuringTypes1.ts(122,18): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(122,18): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(122,20): error TS1180: Property destructuring pattern expected.
+inlineDestructuringTypes1.ts(122,25): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(122,25): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(122,27): error TS7031: Binding element 'number' implicitly has an 'any' type.
+inlineDestructuringTypes1.ts(122,45): error TS1109: Expression expected.
+inlineDestructuringTypes1.ts(122,46): error TS1128: Declaration or statement expected.
+inlineDestructuringTypes1.ts(123,5): error TS2304: Cannot find name 'cb'.
+inlineDestructuringTypes1.ts(124,5): error TS2304: Cannot find name 'cb'.
+inlineDestructuringTypes1.ts(130,12): error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+inlineDestructuringTypes1.ts(130,12): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(130,14): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypes1.ts(130,35): error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+inlineDestructuringTypes1.ts(130,35): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(130,37): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypes1.ts(130,43): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(130,44): error TS1109: Expression expected.
+inlineDestructuringTypes1.ts(130,45): error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+inlineDestructuringTypes1.ts(130,46): error TS1005: ':' expected.
+inlineDestructuringTypes1.ts(131,9): error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+inlineDestructuringTypes1.ts(131,9): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(131,27): error TS1005: ',' expected.
+inlineDestructuringTypes1.ts(131,28): error TS1180: Property destructuring pattern expected.
+inlineDestructuringTypes1.ts(131,30): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypes1.ts(132,9): error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+inlineDestructuringTypes1.ts(132,9): error TS1003: Identifier expected.
+inlineDestructuringTypes1.ts(134,10): error TS2304: Cannot find name 'id'.
+inlineDestructuringTypes1.ts(134,14): error TS2304: Cannot find name 'tags'.
+inlineDestructuringTypes1.ts(134,20): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypes1.ts(134,26): error TS2304: Cannot find name 'p'.
+inlineDestructuringTypes1.ts(134,32): error TS2304: Cannot find name 'v'.
+
+
+==== inlineDestructuringTypes1.ts (190 errors) ====
+    interface ConnectOptions {
+        timeout?: number;
+    }
+    
+    // type, no rename
+    function f1({ a:: string }) {
+                    
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                    ~
+!!! error TS1003: Identifier expected.
+                      ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        return a;
+               ~
+!!! error TS2304: Cannot find name 'a'.
+    }
+    
+    // rename and type
+    function f2({ a: b: string }) {
+                     ~
+!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
+                      ~
+!!! error TS1005: ',' expected.
+                        ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        return b;
+    }
+    
+    // optional
+    function f3({ a:?: string }) {
+                ~~~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+                  ~
+!!! error TS2339: Property 'a' does not exist on type 'String'.
+                    ~
+!!! error TS1003: Identifier expected.
+                              ~
+!!! error TS1005: ',' expected.
+        return a;
+               ~
+!!! error TS2304: Cannot find name 'a'.
+    }
+    
+    // optional, renamed
+    function f4({ a: b?: string }) {
+                ~~~~~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+                  ~
+!!! error TS2339: Property 'a' does not exist on type 'String'.
+                      ~
+!!! error TS1005: ',' expected.
+                                ~
+!!! error TS1005: ',' expected.
+        return b;
+    }
+    
+    // typed with default
+    function f5({ a:: number = 0 }) {
+                    
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                    ~
+!!! error TS1003: Identifier expected.
+        return a;
+               ~
+!!! error TS2304: Cannot find name 'a'.
+    }
+    
+    // typed rest
+    function f6({ a:: string, ...rest: ConnectOptions }) {
+                    
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                    ~
+!!! error TS1003: Identifier expected.
+                      ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        return rest.timeout;
+               ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    }
+    
+    // only a typed rest
+    function f7({ ...rest: ConnectOptions }) {
+        return rest.timeout;
+               ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    }
+    
+    // untyped rest
+    function f8({ a:: string, ...rest }) {
+                    
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                    ~
+!!! error TS1003: Identifier expected.
+                      ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        return rest;
+    }
+    
+    // nested object pattern
+    function f9({ a: { b:: string } }) {
+                         
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                         ~
+!!! error TS1003: Identifier expected.
+                           ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        return b;
+               ~
+!!! error TS2304: Cannot find name 'b'.
+    }
+    
+    // whitespace and comments between the colons
+    function f10({ a : : string, b : /* no rename */ : number, c : ? : boolean }) {
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+                   ~
+!!! error TS2339: Property 'a' does not exist on type 'Boolean'.
+                      
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                       ~
+!!! error TS1003: Identifier expected.
+                         ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type 'Boolean'.
+                                 ~
+!!! error TS2339: Property 'b' does not exist on type 'Boolean'.
+                                    
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                                     ~
+!!! error TS1003: Identifier expected.
+                                                       ~~~~~~
+!!! error TS2339: Property 'number' does not exist on type 'Boolean'.
+                                                               ~
+!!! error TS2339: Property 'c' does not exist on type 'Boolean'.
+                                                                  
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                                                   ~
+!!! error TS1003: Identifier expected.
+                                                                               ~
+!!! error TS1005: ',' expected.
+        return [a, b, c] as const;
+                ~
+!!! error TS2304: Cannot find name 'a'.
+                   ~
+!!! error TS2304: Cannot find name 'b'.
+                      ~
+!!! error TS2552: Cannot find name 'c'. Did you mean 'C'?
+!!! related TS2728 inlineDestructuringTypes1.ts:107:7: 'C' is declared here.
+    }
+    
+    // string, numeric and computed keys
+    const key = "k";
+    function f11({ "x y": xy: string, 0: zero: number, [key]: k: boolean }) {
+                          ~~
+!!! error TS7031: Binding element 'xy' implicitly has an 'any' type.
+                            ~
+!!! error TS1005: ',' expected.
+                              ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                         ~~~~
+!!! error TS7031: Binding element 'zero' implicitly has an 'any' type.
+                                             ~
+!!! error TS1005: ',' expected.
+                                               ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+                                                              ~
+!!! error TS7031: Binding element 'k' implicitly has an 'any' type.
+                                                               ~
+!!! error TS1005: ',' expected.
+                                                                 ~~~~~~~
+!!! error TS7031: Binding element 'boolean' implicitly has an 'any' type.
+        return [xy, zero, k] as const;
+    }
+    
+    // nested pattern with default
+    function f12({ a: { b:: string } = { b: "" } }) {
+                          ~
+!!! error TS1003: Identifier expected.
+                            ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type '{ b: string; }'.
+        return b;
+               ~
+!!! error TS2304: Cannot find name 'b'.
+    }
+    
+    function connect({
+                     ~
+        host:: string,
+    ~~~~~~~~~~~~~~~~~~
+        ~~~~
+!!! error TS2339: Property 'host' does not exist on type 'String'.
+             
+!!! error TS2300: Duplicate identifier '(Missing)'.
+             ~
+!!! error TS1003: Identifier expected.
+               ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+               ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type 'String'.
+        port:: number = 5432,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~
+        ~~~~
+!!! error TS2339: Property 'port' does not exist on type 'String'.
+             
+!!! error TS2300: Duplicate identifier '(Missing)'.
+             ~
+!!! error TS1003: Identifier expected.
+               ~~~~~~
+!!! error TS2339: Property 'number' does not exist on type 'String'.
+        user: username: string,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        ~~~~
+!!! error TS2339: Property 'user' does not exist on type 'String'.
+                      ~
+!!! error TS1005: ',' expected.
+                        ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                        ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type 'String'.
+        password:?: string,
+    ~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+        ~~~~~~~~
+!!! error TS2339: Property 'password' does not exist on type 'String'.
+                 
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                 ~
+!!! error TS1003: Identifier expected.
+        ...options: ConnectOptions
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2370: A rest parameter must be of an array type.
+    }) {
+    ~
+!!! error TS1005: ',' expected.
+        return { host, port, username, password, options };
+                 ~~~~
+!!! error TS18004: No value exists in scope for the shorthand property 'host'. Either declare one or provide an initializer.
+                       ~~~~
+!!! error TS18004: No value exists in scope for the shorthand property 'port'. Either declare one or provide an initializer.
+                                       ~~~~~~~~
+!!! error TS18004: No value exists in scope for the shorthand property 'password'. Either declare one or provide an initializer.
+    }
+    
+    f1({ a: "" });
+       ~~~~~~~~~
+!!! error TS2741: Property 'string' is missing in type '{ a: string; }' but required in type '{ a: any; string: any; }'.
+    f2({ a: "" });
+       ~~~~~~~~~
+!!! error TS2741: Property 'string' is missing in type '{ a: string; }' but required in type '{ a: any; string: any; }'.
+    f3({});
+       ~~
+!!! error TS2345: Argument of type '{}' is not assignable to parameter of type 'string'.
+    f4({});
+       ~~
+!!! error TS2345: Argument of type '{}' is not assignable to parameter of type 'string'.
+    f5({});
+       ~~
+!!! error TS2741: Property 'a' is missing in type '{}' but required in type '{ a: any; number?: number | undefined; }'.
+    f6({ a: "", timeout: 1 });
+       ~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2741: Property 'string' is missing in type '{ a: string; timeout: number; }' but required in type '{ [x: string]: any; a: any; string: any; }'.
+    f7({ timeout: 1 });
+    f8({ a: "" });
+       ~~~~~~~~~
+!!! error TS2741: Property 'string' is missing in type '{ a: string; }' but required in type '{ [x: string]: any; a: any; string: any; }'.
+    f9({ a: { b: "" } });
+         ~
+!!! error TS2741: Property 'string' is missing in type '{ b: string; }' but required in type '{ b: any; string: any; }'.
+    f10({ a: "", b: 1 });
+        ~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type '{ a: string; b: number; }' is not assignable to parameter of type 'boolean | undefined'.
+    f11({ "x y": "", 0: 0, k: true });
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2739: Type '{ "x y": string; 0: number; k: boolean; }' is missing the following properties from type '{ 0: any; boolean: any; k: any; number: any; string: any; "x y": any; }': boolean, number, string
+    f12({});
+    connect({ host: "localhost", user: "me" });
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type '{ host: string; user: string; }' is not assignable to parameter of type 'string'.
+    
+    // Errors
+    f1({ a: 1 });
+       ~~~~~~~~
+!!! error TS2741: Property 'string' is missing in type '{ a: number; }' but required in type '{ a: any; string: any; }'.
+    f2({ b: "" });
+         ~
+!!! error TS2353: Object literal may only specify known properties, and 'b' does not exist in type '{ a: any; string: any; }'.
+    f6({ a: "", timeout: "" });
+       ~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2741: Property 'string' is missing in type '{ a: string; timeout: string; }' but required in type '{ [x: string]: any; a: any; string: any; }'.
+    f9({ a: { b: 1 } });
+         ~
+!!! error TS2741: Property 'string' is missing in type '{ b: number; }' but required in type '{ b: any; string: any; }'.
+    connect({ host: "localhost" });
+            ~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type '{ host: string; }' is not assignable to parameter of type 'string'.
+    
+    // Arrow functions, methods, constructors, setters, signatures
+    const g1 = ({ a:: string }) => a;
+                    
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                    ~
+!!! error TS1003: Identifier expected.
+                      ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                   ~
+!!! error TS2304: Cannot find name 'a'.
+    const g2 = async ({ a:: string }, [b: number]) => a + b;
+                          
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                          ~
+!!! error TS1003: Identifier expected.
+                            ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                       ~
+!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
+                                        ~
+!!! error TS1005: ',' expected.
+                                          ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+                                                      ~
+!!! error TS2304: Cannot find name 'a'.
+    const g3 = ({ a: b: string } = { a: "" }) => b;
+                      ~
+!!! error TS1005: ',' expected.
+                        ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type '{ a: string; }'.
+    const g4 = cond() ? ({ a:: string }) => a : ({ a: b: number }) => b;
+                             
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                             ~
+!!! error TS1003: Identifier expected.
+                               ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                            ~
+!!! error TS2304: Cannot find name 'a'.
+                                                      ~
+!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
+                                                       ~
+!!! error TS1005: ',' expected.
+                                                         ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+    
+    declare function cond(): boolean;
+    declare function d1({ a:: string }): void;
+                            
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypes1.ts:104:35: We can only write a type for 'a' by adding a type for the entire parameter here.
+                            
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                            ~
+!!! error TS1003: Identifier expected.
+                              ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    declare function d2([a: string, b?: number]): void;
+                     ~~
+!!! error TS7010: 'd2', which lacks return-type annotation, implicitly has an 'any' return type.
+                        ~~~~~~~~~~~~~
+!!! error TS2488: Type 'number' must have a '[Symbol.iterator]()' method that returns an iterator.
+                        ~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+                          ~
+!!! error TS1005: ',' expected.
+                                     ~
+!!! error TS1005: ',' expected.
+                                              ~
+!!! error TS1005: ')' expected.
+                                               ~
+!!! error TS1128: Declaration or statement expected.
+                                                ~
+!!! error TS1128: Declaration or statement expected.
+                                                      ~
+!!! error TS1109: Expression expected.
+    
+    class C {
+        constructor({ a:: string }) {}
+                        
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                        ~
+!!! error TS1003: Identifier expected.
+                          ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        m({ a: b: string }) { return b; }
+               ~
+!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
+                ~
+!!! error TS1005: ',' expected.
+                  ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        set s({ a:: string }) {}
+            ~
+!!! error TS7032: Property 's' implicitly has type 'any', because its set accessor lacks a parameter type annotation.
+                  
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                  ~
+!!! error TS1003: Identifier expected.
+                    ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    }
+    
+    interface I {
+        m({ a:: string }): void;
+              
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypes1.ts:114:21: We can only write a type for 'a' by adding a type for the entire parameter here.
+              
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+              ~
+!!! error TS1003: Identifier expected.
+                ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        ({ a:: string }): void;
+             
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypes1.ts:115:20: We can only write a type for 'a' by adding a type for the entire parameter here.
+             
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+             ~
+!!! error TS1003: Identifier expected.
+               ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        new ({ a:: string }): I;
+                 
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypes1.ts:116:24: We can only write a type for 'a' by adding a type for the entire parameter here.
+                 
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                 ~
+!!! error TS1003: Identifier expected.
+                   ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    }
+    
+    type F = ({ a:: string }) => void;
+                  ~
+!!! error TS1110: Type expected.
+                    ~~~~~~
+!!! error TS7008: Member 'string' implicitly has an 'any' type.
+                              ~~
+!!! error TS1005: ';' expected.
+                                     ~
+!!! error TS1109: Expression expected.
+    
+    // Types that contain function types with annotated patterns of their own
+    function h1({ cb:: ({ x:: number }) => void }) {
+             ~~
+!!! error TS7010: 'h1', which lacks return-type annotation, implicitly has an 'any' return type.
+                     
+!!! error TS2842: '(Missing)' is an unused renaming of 'cb'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypes1.ts:122:19: We can only write a type for 'cb' by adding a type for the entire parameter here.
+                     
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                     ~
+!!! error TS1003: Identifier expected.
+                       ~
+!!! error TS1180: Property destructuring pattern expected.
+                            
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                            ~
+!!! error TS1003: Identifier expected.
+                              ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+                                                ~
+!!! error TS1109: Expression expected.
+                                                 ~
+!!! error TS1128: Declaration or statement expected.
+        cb({ x: 1 });
+        ~~
+!!! error TS2304: Cannot find name 'cb'.
+        cb({ x: "" });
+        ~~
+!!! error TS2304: Cannot find name 'cb'.
+    }
+    
+    // Variable declarations
+    declare function load(): any;
+    interface Extra { extra: boolean }
+    const { id:: string, meta: { tags:: string[] }, ...rest: Extra } = load();
+               
+!!! error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+               ~
+!!! error TS1003: Identifier expected.
+                 ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+                                      
+!!! error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+                                      ~
+!!! error TS1003: Identifier expected.
+                                        ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+                                              ~
+!!! error TS1005: ',' expected.
+                                               ~
+!!! error TS1109: Expression expected.
+                                                
+!!! error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+                                                 ~
+!!! error TS1005: ':' expected.
+    let { p:: number = 1, q: r?: string } = load();
+            
+!!! error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+            ~
+!!! error TS1003: Identifier expected.
+                              ~
+!!! error TS1005: ',' expected.
+                               ~
+!!! error TS1180: Property destructuring pattern expected.
+                                 ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+    var { v:: boolean } = load();
+            
+!!! error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+            ~
+!!! error TS1003: Identifier expected.
+    
+    export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, I, F, h1 };
+             ~~
+!!! error TS2304: Cannot find name 'id'.
+                 ~~~~
+!!! error TS2304: Cannot find name 'tags'.
+                       ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+                             ~
+!!! error TS2304: Cannot find name 'p'.
+                                   ~
+!!! error TS2304: Cannot find name 'v'.
+    
