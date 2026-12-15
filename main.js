@@ -66,6 +66,111 @@ export function App() {
         </>
     );
 }
+`,"Today vs. inline":`// The same function written with today's syntax and with inline types.
+
+interface Options {
+    retries?: number;
+    signal?: AbortSignal;
+}
+
+// Today: every name appears twice, once in the pattern and once in the type.
+export function fetchToday({
+    url,
+    method = "GET",
+    headers: { accept = "application/json", ...otherHeaders },
+    ...options
+}: {
+    url: string;
+    method?: "GET" | "POST";
+    headers: { accept?: string; [name: string]: string | undefined };
+} & Options) {
+    return { url, method, accept, otherHeaders, options };
+}
+
+// Inline: each name appears once, next to its type.
+export function fetchInline({
+    url :: string,
+    method :: "GET" | "POST" = "GET",
+    headers : {
+        accept :: string = "application/json",
+        ...otherHeaders: { [name: string]: string | undefined }
+    },
+    ...options: Options
+}) {
+    return { url, method, accept, otherHeaders, options };
+}
+
+// The .d.ts tab shows both. They match, except that a typed rest
+// element becomes an intersection, so \`headers\` is \`{ accept?: string } & { ... }\`.
+`,"Renames and keys":`// \`{ key : name : Type }\` renames and types in one place.
+
+export function rename({ id : userId : number, "first name" : first : string }) {
+    return [userId, first];
+}
+
+// Optional and defaulted renames.
+export function optional({ timeout : ms ?: number, retries : count : number = 3 }) {
+    return [ms, count];
+}
+
+// Numeric and computed keys work as they do in a rename today.
+const key = "kind";
+export function keys({ 0 : head : string, [key] : kind : "a" | "b" }) {
+    return [head, kind];
+}
+
+// Spacing and comments between the colons are allowed;
+// \`{ a :: T }\` is just \`{ a : b : T }\` with \`b\` left out.
+export function spaced({ a : : string, b : /* same name */ : number }) {
+    return [a, b];
+}
+`,Nested:`// Patterns nest, and a nested pattern can have a type of its own.
+
+// Objects inside objects. The intermediate property gets no name,
+// only its contents are bound.
+export function render({
+    user : {
+        name :: string,
+        address : { city :: string, zip :?: string },
+    },
+    theme :: "light" | "dark" = "light",
+}) {
+    return \`\${name} in \${city} (\${zip ?? "?"}), \${theme}\`;
+}
+
+render({ user: { name: "Ada", address: { city: "London" } } });
+
+// Arrays inside objects, and objects inside arrays.
+export function plot({
+    origin : [x: number, y: number],
+    points : [
+        { label :: string, value :: number },
+        ...rest: { label: string; value: number }[]
+    ],
+}) {
+    return [x, y, label, value, rest.length];
+}
+
+// A nested pattern with a default for the whole object.
+export function config({
+    db : { host :: string = "localhost", port :: number = 5432 } = {},
+}) {
+    return \`\${host}:\${port}\`;
+}
+
+config({});
+
+// A nested pattern can also be typed as a whole, \`{ key : { ... } : Type }\`,
+// and its bindings are then checked against that type.
+interface Address { city: string; zip?: string }
+export function ship({ to : { city :: string, zip } : Address }) {
+    return [city, zip];
+}
+
+// Deep nesting gets dense quickly.
+export function deep({ a : { b : { c : [d: number, { e :: string }] } } }) {
+    return [d, e];
+}
 `,Arrays:`// Array elements have no rename slot, so the type follows the binding,
 // as in a named tuple member.
 
@@ -143,4 +248,4 @@ function f([...rest?: string[]]) {}
 // Uncomment one to see it (syntax errors hide the errors above).
 // let a: string; ({ a :: string } = { a: "" });
 // function g([x :: number]) {}
-`};var A="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs",s=r=>document.querySelector(r),l=s("#status"),w=s("#strict"),x=s("#target"),c=s("#example"),g=s("#share"),B=s("#error-count"),k=s("#errors"),E=new Worker(new URL("./worker.js",import.meta.url),{type:"module"}),O=0,v=new Map,M=!1;function L(r){let t=O++;return E.postMessage({...r,id:t}),new Promise((n,a)=>v.set(t,{resolve:n,reject:a}))}E.addEventListener("message",r=>{let t=r.data;if(t.kind==="progress"){let n=a=>(a/1e6).toFixed(1);l.textContent=t.compiling?"Starting the compiler\u2026":`Downloading the compiler\u2026 ${n(t.loaded)}${t.total?` of ${n(t.total)}`:""} MB`}else if(t.kind==="ready")M=!0,l.textContent="Ready";else if(t.kind==="fatal")l.textContent=`The compiler failed to load: ${t.message}`,l.classList.add("bad");else if(t.kind==="result"){let n=v.get(t.id);v.delete(t.id),t.error?n?.reject(new Error(t.error)):n?.resolve(t.result)}});async function N(r){let t=new Blob([r]).stream().pipeThrough(new CompressionStream("deflate-raw")),n=new Uint8Array(await new Response(t).arrayBuffer()),a="";for(let d of n)a+=String.fromCharCode(d);return btoa(a).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}async function H(r){let t=atob(r.replace(/-/g,"+").replace(/_/g,"/")),n=Uint8Array.from(t,d=>d.charCodeAt(0)),a=new Blob([n]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return await new Response(a).text()}async function R(){let r=location.hash.match(/^#code\/(.+)$/);if(r)try{return c.value="",await H(r[1])}catch{}return c.value="Basics",m.Basics}for(let r of Object.keys(m))c.add(new Option(r,r));function T(){return matchMedia("(prefers-color-scheme: dark)").matches?"vs-dark":"vs"}b.config({paths:{vs:A}});b(["vs/editor/editor.main"],async()=>{let r=await monaco.languages.getLanguages().find(o=>o.id==="typescript").loader();monaco.languages.register({id:"ts-inline"}),monaco.languages.setMonarchTokensProvider("ts-inline",r.language),monaco.languages.setLanguageConfiguration("ts-inline",r.conf);let t={language:"ts-inline",theme:T(),automaticLayout:!0,minimap:{enabled:!1},fontSize:14,scrollBeyondLastLine:!1,tabSize:4,fixedOverflowWidgets:!0},n=monaco.editor.create(s("#input"),{...t,value:await R()}),a=monaco.editor.create(s("#js"),{...t,value:"",readOnly:!0,language:"javascript"}),d=monaco.editor.create(s("#dts"),{...t,value:"",readOnly:!0});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>monaco.editor.setTheme(T()));let S=o=>o.category==="error"?monaco.MarkerSeverity.Error:o.category==="warning"?monaco.MarkerSeverity.Warning:monaco.MarkerSeverity.Info;function P(o){if(monaco.editor.setModelMarkers(n.getModel(),"tsc",o.map(e=>({severity:S(e),message:e.message,code:`TS${e.code}`,startLineNumber:e.startLine+1,startColumn:e.startColumn+1,endLineNumber:e.endLine+1,endColumn:Math.max(e.endColumn+1,e.startLine===e.endLine?e.startColumn+2:1)}))),B.textContent=String(o.length),k.replaceChildren(...o.map(e=>{let i=document.createElement("li");i.className=e.category;let u=document.createElement("button");u.className="where",u.textContent=`${e.startLine+1}:${e.startColumn+1}`,u.addEventListener("click",()=>{n.setPosition({lineNumber:e.startLine+1,column:e.startColumn+1}),n.revealLineInCenter(e.startLine+1),n.focus()});let h=document.createElement("span");h.className="code",h.textContent=`TS${e.code}`;let y=document.createElement("span");return y.className="message",y.textContent=e.message,i.append(u,h,y),i})),o.length===0){let e=document.createElement("li");e.className="none",e.textContent="No errors",k.append(e)}}let f=0;async function p(){let o=++f;try{let e=await L({kind:"compile",code:n.getValue(),options:{strict:w.checked,target:x.value}});if(o!==f)return;P(e.diagnostics),a.setValue(e.js),d.setValue(e.dts),l.textContent=`Checked in ${e.milliseconds} ms`,l.classList.remove("bad")}catch(e){if(o!==f)return;l.textContent=`Compiler error: ${e.message}`,l.classList.add("bad")}}let C;function $(){clearTimeout(C),C=setTimeout(p,250)}n.onDidChangeModelContent(()=>{c.value&&n.getValue()!==m[c.value]&&(c.value=""),$()}),w.addEventListener("change",p),x.addEventListener("change",p),c.addEventListener("change",()=>{c.value&&(n.setValue(m[c.value]),history.replaceState(null,"",location.pathname))}),g.addEventListener("click",async()=>{let o=`${location.origin}${location.pathname}#code/${await N(n.getValue())}`;history.replaceState(null,"",o);try{await navigator.clipboard.writeText(o),g.textContent="Link copied"}catch{g.textContent="Link in address bar"}setTimeout(()=>g.textContent="Share",2e3)}),monaco.languages.registerHoverProvider("ts-inline",{async provideHover(o,e){if(!M||o!==n.getModel())return;let i=o.getWordAtPosition(e);if(i)try{let u=await L({kind:"hover",position:o.getOffsetAt(e)});return u?{range:new monaco.Range(e.lineNumber,i.startColumn,e.lineNumber,i.endColumn),contents:[{value:"```ts\n"+u+"\n```"}]}:void 0}catch{return}}});for(let o of document.querySelectorAll("[role=tab]"))o.addEventListener("click",()=>{for(let e of document.querySelectorAll("[role=tab]")){let i=e===o;e.setAttribute("aria-selected",String(i)),s(`#${e.getAttribute("aria-controls")}`).hidden=!i}a.layout(),d.layout()});p()});
+`};var $="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs",s=r=>document.querySelector(r),l=s("#status"),x=s("#strict"),C=s("#target"),c=s("#example"),g=s("#share"),O=s("#error-count"),k=s("#errors"),E=new Worker(new URL("./worker.js",import.meta.url),{type:"module"}),j=0,v=new Map,S=!1;function T(r){let t=j++;return E.postMessage({...r,id:t}),new Promise((n,a)=>v.set(t,{resolve:n,reject:a}))}E.addEventListener("message",r=>{let t=r.data;if(t.kind==="progress"){let n=a=>(a/1e6).toFixed(1);l.textContent=t.compiling?"Starting the compiler\u2026":`Downloading the compiler\u2026 ${n(t.loaded)}${t.total?` of ${n(t.total)}`:""} MB`}else if(t.kind==="ready")S=!0,l.textContent="Ready";else if(t.kind==="fatal")l.textContent=`The compiler failed to load: ${t.message}`,l.classList.add("bad");else if(t.kind==="result"){let n=v.get(t.id);v.delete(t.id),t.error?n?.reject(new Error(t.error)):n?.resolve(t.result)}});async function H(r){let t=new Blob([r]).stream().pipeThrough(new CompressionStream("deflate-raw")),n=new Uint8Array(await new Response(t).arrayBuffer()),a="";for(let d of n)a+=String.fromCharCode(d);return btoa(a).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}async function N(r){let t=atob(r.replace(/-/g,"+").replace(/_/g,"/")),n=Uint8Array.from(t,d=>d.charCodeAt(0)),a=new Blob([n]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return await new Response(a).text()}async function B(){let r=location.hash.match(/^#code\/(.+)$/);if(r)try{return c.value="",await N(r[1])}catch{}return c.value="Basics",m.Basics}for(let r of Object.keys(m))c.add(new Option(r,r));function L(){return matchMedia("(prefers-color-scheme: dark)").matches?"vs-dark":"vs"}b.config({paths:{vs:$}});b(["vs/editor/editor.main"],async()=>{let r=await monaco.languages.getLanguages().find(o=>o.id==="typescript").loader();monaco.languages.register({id:"ts-inline"}),monaco.languages.setMonarchTokensProvider("ts-inline",r.language),monaco.languages.setLanguageConfiguration("ts-inline",r.conf);let t={language:"ts-inline",theme:L(),automaticLayout:!0,minimap:{enabled:!1},fontSize:14,scrollBeyondLastLine:!1,tabSize:4,fixedOverflowWidgets:!0},n=monaco.editor.create(s("#input"),{...t,value:await B()}),a=monaco.editor.create(s("#js"),{...t,value:"",readOnly:!0,language:"javascript"}),d=monaco.editor.create(s("#dts"),{...t,value:"",readOnly:!0});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>monaco.editor.setTheme(L()));let M=o=>o.category==="error"?monaco.MarkerSeverity.Error:o.category==="warning"?monaco.MarkerSeverity.Warning:monaco.MarkerSeverity.Info;function A(o){if(monaco.editor.setModelMarkers(n.getModel(),"tsc",o.map(e=>({severity:M(e),message:e.message,code:`TS${e.code}`,startLineNumber:e.startLine+1,startColumn:e.startColumn+1,endLineNumber:e.endLine+1,endColumn:Math.max(e.endColumn+1,e.startLine===e.endLine?e.startColumn+2:1)}))),O.textContent=String(o.length),k.replaceChildren(...o.map(e=>{let i=document.createElement("li");i.className=e.category;let u=document.createElement("button");u.className="where",u.textContent=`${e.startLine+1}:${e.startColumn+1}`,u.addEventListener("click",()=>{n.setPosition({lineNumber:e.startLine+1,column:e.startColumn+1}),n.revealLineInCenter(e.startLine+1),n.focus()});let f=document.createElement("span");f.className="code",f.textContent=`TS${e.code}`;let y=document.createElement("span");return y.className="message",y.textContent=e.message,i.append(u,f,y),i})),o.length===0){let e=document.createElement("li");e.className="none",e.textContent="No errors",k.append(e)}}let h=0;async function p(){let o=++h;try{let e=await T({kind:"compile",code:n.getValue(),options:{strict:x.checked,target:C.value}});if(o!==h)return;A(e.diagnostics),a.setValue(e.js),d.setValue(e.dts),l.textContent=`Checked in ${e.milliseconds} ms`,l.classList.remove("bad")}catch(e){if(o!==h)return;l.textContent=`Compiler error: ${e.message}`,l.classList.add("bad")}}let w;function P(){clearTimeout(w),w=setTimeout(p,250)}n.onDidChangeModelContent(()=>{c.value&&n.getValue()!==m[c.value]&&(c.value=""),P()}),x.addEventListener("change",p),C.addEventListener("change",p),c.addEventListener("change",()=>{c.value&&(n.setValue(m[c.value]),history.replaceState(null,"",location.pathname))}),g.addEventListener("click",async()=>{let o=`${location.origin}${location.pathname}#code/${await H(n.getValue())}`;history.replaceState(null,"",o);try{await navigator.clipboard.writeText(o),g.textContent="Link copied"}catch{g.textContent="Link in address bar"}setTimeout(()=>g.textContent="Share",2e3)}),monaco.languages.registerHoverProvider("ts-inline",{async provideHover(o,e){if(!S||o!==n.getModel())return;let i=o.getWordAtPosition(e);if(i)try{let u=await T({kind:"hover",position:o.getOffsetAt(e)});return u?{range:new monaco.Range(e.lineNumber,i.startColumn,e.lineNumber,i.endColumn),contents:[{value:"```ts\n"+u+"\n```"}]}:void 0}catch{return}}});for(let o of document.querySelectorAll("[role=tab]"))o.addEventListener("click",()=>{for(let e of document.querySelectorAll("[role=tab]")){let i=e===o;e.setAttribute("aria-selected",String(i)),s(`#${e.getAttribute("aria-controls")}`).hidden=!i}a.layout(),d.layout()});p()});
