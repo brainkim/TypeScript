@@ -247,7 +247,7 @@ declare function f4({ a: b }: {
     a?: string;
 }): string | undefined;
 declare function f5({ a }: {
-    a?: number;
+    a?: number | undefined;
 }): number;
 declare function f6({ a, ...rest }: {
     a: string;
@@ -275,11 +275,11 @@ declare function f11({ "x y": xy, 0: zero, [key]: k }: {
 declare function f12({ a: { b } }: {
     a?: {
         b: string;
-    };
+    } | undefined;
 }): string;
 declare function connect({ host, port, user: username, password, ...options }: {
     host: string;
-    port?: number;
+    port?: number | undefined;
     user: string;
     password?: string;
 } & ConnectOptions): {

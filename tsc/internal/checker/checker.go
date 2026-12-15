@@ -18759,7 +18759,13 @@ func (c *Checker) getTypeFromArrayInlineTypes(pattern *ast.Node) *Type {
 // binding pattern, or nil if it has neither.
 func (c *Checker) getElementTypeFromInlineTypes(element *ast.Node) *Type {
 	if typeNode := element.AsBindingElement().InlineType; typeNode != nil {
-		return c.getTypeFromTypeNode(typeNode)
+		t := c.getTypeFromTypeNode(typeNode)
+		if element.Initializer() != nil {
+			// The inline type is the type of the binding. Passing `undefined` for the value is how a default is
+			// triggered, so, as for an element without an inline type, the value may also be `undefined`.
+			t = c.addOptionality(t)
+		}
+		return t
 	}
 	if hasDotDotDotToken(element) {
 		// A rest element with no type of its own takes whatever is left over, unless it is itself destructured by a

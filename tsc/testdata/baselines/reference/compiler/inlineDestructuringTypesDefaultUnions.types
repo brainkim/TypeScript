@@ -1,0 +1,63 @@
+//// [tests/cases/compiler/inlineDestructuringTypesDefaultUnions.ts] ////
+
+=== inlineDestructuringTypesDefaultUnions.ts ===
+// A union type with a default gains `undefined` as another member
+export function f1({ mode:: "fast" | "safe" = "safe" }) { return mode; }
+>f1 : ({ mode }: { mode?: "fast" | "safe" | undefined; }) => "fast" | "safe"
+>mode : "fast" | "safe"
+>"safe" : "safe"
+>mode : "fast" | "safe"
+
+export function f2({ cb:: (() => void) | null = null }) { return cb; }
+>f2 : ({ cb }: { cb?: (() => void) | null | undefined; }) => (() => void) | null
+>cb : (() => void) | null
+>cb : (() => void) | null
+
+export function f3([a: string | number = 0, b: number]) { return [a, b]; }
+>f3 : ([a, b]: [string | number | undefined, number]) => (string | number)[]
+>a : string | number
+>0 : 0
+>b : number
+>[a, b] : (string | number)[]
+>a : string | number
+>b : number
+
+export function f4([a?: string | number, b: number]) { return [a, b]; }
+>f4 : ([a, b]: [string | number | undefined, number]) => (string | number | undefined)[]
+>a : string | number | undefined
+>b : number
+>[a, b] : (string | number | undefined)[]
+>a : string | number | undefined
+>b : number
+
+export function f5({ a: { b }: { b: string } | { b: number } = { b: "" } }) { return b; }
+>f5 : ({ a: { b } }: { a?: { b: string; } | { b: number; } | undefined; }) => string | number
+>a : any
+>b : string | number
+>b : string
+>b : number
+>{ b: "" } : { b: string; }
+>b : string
+>"" : ""
+>b : string | number
+
+// Other types are written as before
+export function f6({ cb:: () => void = () => {} }) { return cb; }
+>f6 : ({ cb }: { cb?: (() => void) | undefined; }) => () => void
+>cb : () => void
+>() => {} : () => void
+>cb : () => void
+
+export function f7({ k:: keyof { a: 1 } = "a" }) { return k; }
+>f7 : ({ k }: { k?: "a" | undefined; }) => "a"
+>k : "a"
+>a : 1
+>"a" : "a"
+>k : "a"
+
+export function f8({ p:: ("a" | "b") = "a" }) { return p; }
+>f8 : ({ p }: { p?: "a" | "b" | undefined; }) => "a" | "b"
+>p : "a" | "b"
+>"a" : "a"
+>p : "a" | "b"
+

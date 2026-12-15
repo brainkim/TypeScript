@@ -1,0 +1,165 @@
+//// [tests/cases/compiler/inlineDestructuringTypesDefaults.ts] ////
+
+=== inlineDestructuringTypesDefaults.ts ===
+// A binding with a default accepts `undefined`, which triggers the default, whether or not it has an inline type.
+export function plain({ a = 1 }) { return a; }
+>plain : ({ a }: { a?: number | undefined; }) => number
+>a : number
+>1 : 1
+>a : number
+
+export function inline({ a:: number = 1, b:: string }) { return a; }
+>inline : ({ a, b }: { a?: number | undefined; b: string; }) => number
+>a : number
+>1 : 1
+>b : string
+>a : number
+
+export function partial({ a = 1, b:: string }) { return a; }
+>partial : ({ a, b }: { a?: number | undefined; b: string; }) => number
+>a : number
+>1 : 1
+>b : string
+>a : number
+
+export function renamed({ a: x: number = 1 }) { return x; }
+>renamed : ({ a: x }: { a?: number | undefined; }) => number
+>a : any
+>x : number
+>1 : 1
+>x : number
+
+export function nested({ a: { b:: string = "" } = {} }) { return b; }
+>nested : ({ a: { b } }: { a?: { b?: string | undefined; } | undefined; }) => string
+>a : any
+>b : string
+>"" : ""
+>{} : {}
+>b : string
+
+plain({ a: undefined });
+>plain({ a: undefined }) : number
+>plain : ({ a }: { a?: number | undefined; }) => number
+>{ a: undefined } : { a: undefined; }
+>a : undefined
+>undefined : undefined
+
+inline({ a: undefined, b: "" });
+>inline({ a: undefined, b: "" }) : number
+>inline : ({ a, b }: { a?: number | undefined; b: string; }) => number
+>{ a: undefined, b: "" } : { a: undefined; b: string; }
+>a : undefined
+>undefined : undefined
+>b : string
+>"" : ""
+
+partial({ a: undefined, b: "" });
+>partial({ a: undefined, b: "" }) : number
+>partial : ({ a, b }: { a?: number | undefined; b: string; }) => number
+>{ a: undefined, b: "" } : { a: undefined; b: string; }
+>a : undefined
+>undefined : undefined
+>b : string
+>"" : ""
+
+renamed({ a: undefined });
+>renamed({ a: undefined }) : number
+>renamed : ({ a: x }: { a?: number | undefined; }) => number
+>{ a: undefined } : { a: undefined; }
+>a : undefined
+>undefined : undefined
+
+nested({ a: { b: undefined } });
+>nested({ a: { b: undefined } }) : string
+>nested : ({ a: { b } }: { a?: { b?: string | undefined; } | undefined; }) => string
+>{ a: { b: undefined } } : { a: { b: undefined; }; }
+>a : { b: undefined; }
+>{ b: undefined } : { b: undefined; }
+>b : undefined
+>undefined : undefined
+
+nested({ a: undefined });
+>nested({ a: undefined }) : string
+>nested : ({ a: { b } }: { a?: { b?: string | undefined; } | undefined; }) => string
+>{ a: undefined } : { a: undefined; }
+>a : undefined
+>undefined : undefined
+
+// The binding itself never includes `undefined`.
+export const n: number = inline({ b: "" });
+>n : number
+>inline({ b: "" }) : number
+>inline : ({ a, b }: { a?: number | undefined; b: string; }) => number
+>{ b: "" } : { b: string; }
+>b : string
+>"" : ""
+
+// An optional element without a default is like an optional property: with exactOptionalPropertyTypes,
+// `undefined` cannot be passed explicitly.
+export function optional({ a:?: number }) { return a; }
+>optional : ({ a }: { a?: number | undefined; }) => number | undefined
+>a : number | undefined
+>a : number | undefined
+
+optional({});
+>optional({}) : number | undefined
+>optional : ({ a }: { a?: number | undefined; }) => number | undefined
+>{} : {}
+
+optional({ a: undefined });
+>optional({ a: undefined }) : number | undefined
+>optional : ({ a }: { a?: number | undefined; }) => number | undefined
+>{ a: undefined } : { a: undefined; }
+>a : undefined
+>undefined : undefined
+
+// An explicit annotation on the whole pattern decides the type of the parameter.
+export function annotated({ a:: number = 1 }: { a?: number }) { return a; }
+>annotated : ({ a }: { a?: number; }) => number
+>a : number
+>1 : 1
+>a : number | undefined
+>a : number
+
+annotated({ a: undefined });
+>annotated({ a: undefined }) : number
+>annotated : ({ a }: { a?: number; }) => number
+>{ a: undefined } : { a: undefined; }
+>a : undefined
+>undefined : undefined
+
+// Array elements
+export function tuple([x: number = 1, y: string]) { return [x, y] as const; }
+>tuple : ([x, y]: [number | undefined, string]) => readonly [number, string]
+>x : number
+>1 : 1
+>y : string
+>[x, y] as const : readonly [number, string]
+>[x, y] : readonly [number, string]
+>x : number
+>y : string
+
+export function trailing([x: string, y: number = 1]) { return [x, y] as const; }
+>trailing : ([x, y]: [string, (number | undefined)?]) => readonly [string, number]
+>x : string
+>y : number
+>1 : 1
+>[x, y] as const : readonly [string, number]
+>[x, y] : readonly [string, number]
+>x : string
+>y : number
+
+tuple([undefined, ""]);
+>tuple([undefined, ""]) : readonly [number, string]
+>tuple : ([x, y]: [number | undefined, string]) => readonly [number, string]
+>[undefined, ""] : [undefined, string]
+>undefined : undefined
+>"" : ""
+
+trailing(["", undefined]);
+>trailing(["", undefined]) : readonly [string, number]
+>trailing : ([x, y]: [string, (number | undefined)?]) => readonly [string, number]
+>["", undefined] : [string, undefined]
+>"" : ""
+>undefined : undefined
+

@@ -1,0 +1,124 @@
+//// [tests/cases/compiler/inlineDestructuringTypesDefaults.ts] ////
+
+=== inlineDestructuringTypesDefaults.ts ===
+// A binding with a default accepts `undefined`, which triggers the default, whether or not it has an inline type.
+export function plain({ a = 1 }) { return a; }
+>plain : Symbol(plain, Decl(inlineDestructuringTypesDefaults.ts, 0, 0))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 1, 23))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 1, 23))
+
+export function inline({ a:: number = 1, b:: string }) { return a; }
+>inline : Symbol(inline, Decl(inlineDestructuringTypesDefaults.ts, 1, 46))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 2, 24))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 2, 40))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 2, 24))
+
+export function partial({ a = 1, b:: string }) { return a; }
+>partial : Symbol(partial, Decl(inlineDestructuringTypesDefaults.ts, 2, 68))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 3, 25))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 3, 32))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 3, 25))
+
+export function renamed({ a: x: number = 1 }) { return x; }
+>renamed : Symbol(renamed, Decl(inlineDestructuringTypesDefaults.ts, 3, 60))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 4, 25))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 4, 25))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 4, 25))
+
+export function nested({ a: { b:: string = "" } = {} }) { return b; }
+>nested : Symbol(nested, Decl(inlineDestructuringTypesDefaults.ts, 4, 59))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 5, 24))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 5, 29))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 5, 29))
+
+plain({ a: undefined });
+>plain : Symbol(plain, Decl(inlineDestructuringTypesDefaults.ts, 0, 0))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 7, 7))
+>undefined : Symbol(undefined)
+
+inline({ a: undefined, b: "" });
+>inline : Symbol(inline, Decl(inlineDestructuringTypesDefaults.ts, 1, 46))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 8, 8))
+>undefined : Symbol(undefined)
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 8, 22))
+
+partial({ a: undefined, b: "" });
+>partial : Symbol(partial, Decl(inlineDestructuringTypesDefaults.ts, 2, 68))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 9, 9))
+>undefined : Symbol(undefined)
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 9, 23))
+
+renamed({ a: undefined });
+>renamed : Symbol(renamed, Decl(inlineDestructuringTypesDefaults.ts, 3, 60))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 10, 9))
+>undefined : Symbol(undefined)
+
+nested({ a: { b: undefined } });
+>nested : Symbol(nested, Decl(inlineDestructuringTypesDefaults.ts, 4, 59))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 11, 8))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 11, 13))
+>undefined : Symbol(undefined)
+
+nested({ a: undefined });
+>nested : Symbol(nested, Decl(inlineDestructuringTypesDefaults.ts, 4, 59))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 12, 8))
+>undefined : Symbol(undefined)
+
+// The binding itself never includes `undefined`.
+export const n: number = inline({ b: "" });
+>n : Symbol(n, Decl(inlineDestructuringTypesDefaults.ts, 15, 12))
+>inline : Symbol(inline, Decl(inlineDestructuringTypesDefaults.ts, 1, 46))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 15, 33))
+
+// An optional element without a default is like an optional property: with exactOptionalPropertyTypes,
+// `undefined` cannot be passed explicitly.
+export function optional({ a:?: number }) { return a; }
+>optional : Symbol(optional, Decl(inlineDestructuringTypesDefaults.ts, 15, 43))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 19, 26))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 19, 26))
+
+optional({});
+>optional : Symbol(optional, Decl(inlineDestructuringTypesDefaults.ts, 15, 43))
+
+optional({ a: undefined });
+>optional : Symbol(optional, Decl(inlineDestructuringTypesDefaults.ts, 15, 43))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 21, 10))
+>undefined : Symbol(undefined)
+
+// An explicit annotation on the whole pattern decides the type of the parameter.
+export function annotated({ a:: number = 1 }: { a?: number }) { return a; }
+>annotated : Symbol(annotated, Decl(inlineDestructuringTypesDefaults.ts, 21, 27))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 24, 27))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 24, 47))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 24, 27))
+
+annotated({ a: undefined });
+>annotated : Symbol(annotated, Decl(inlineDestructuringTypesDefaults.ts, 21, 27))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 25, 11))
+>undefined : Symbol(undefined)
+
+// Array elements
+export function tuple([x: number = 1, y: string]) { return [x, y] as const; }
+>tuple : Symbol(tuple, Decl(inlineDestructuringTypesDefaults.ts, 25, 28))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 28, 23))
+>y : Symbol(y, Decl(inlineDestructuringTypesDefaults.ts, 28, 37))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 28, 23))
+>y : Symbol(y, Decl(inlineDestructuringTypesDefaults.ts, 28, 37))
+>const : Symbol(const)
+
+export function trailing([x: string, y: number = 1]) { return [x, y] as const; }
+>trailing : Symbol(trailing, Decl(inlineDestructuringTypesDefaults.ts, 28, 77))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 29, 26))
+>y : Symbol(y, Decl(inlineDestructuringTypesDefaults.ts, 29, 36))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 29, 26))
+>y : Symbol(y, Decl(inlineDestructuringTypesDefaults.ts, 29, 36))
+>const : Symbol(const)
+
+tuple([undefined, ""]);
+>tuple : Symbol(tuple, Decl(inlineDestructuringTypesDefaults.ts, 25, 28))
+>undefined : Symbol(undefined)
+
+trailing(["", undefined]);
+>trailing : Symbol(trailing, Decl(inlineDestructuringTypesDefaults.ts, 28, 77))
+>undefined : Symbol(undefined)
+

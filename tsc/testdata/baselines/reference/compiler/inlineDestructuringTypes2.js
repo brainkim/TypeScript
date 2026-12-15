@@ -200,11 +200,11 @@ declare function f5({ k: [x, y] }: {
 }): number;
 declare function f6([a, b]: [string | undefined, number]): readonly [string, number];
 declare function f7([a, b]: [string | undefined, number]): readonly [string | undefined, number];
-declare function f8([a, b]: [string, number?]): readonly [string, number];
+declare function f8([a, b]: [string, (number | undefined)?]): readonly [string, number];
 declare function f9([, b]: [unknown, number]): number;
 declare function f10([[a], ...[b, c]]: [[string], ...[number, boolean]]): readonly [string, number, boolean];
 declare function f11([a, ...xs]: [string, ...any[]]): any[];
-declare function f12([f, g, h]: [(() => void) | undefined, ((() => void) | null) | undefined, number]): readonly [(() => void) | undefined, (() => void) | null, number];
+declare function f12([f, g, h]: [(() => void) | undefined, (() => void) | null | undefined, number]): readonly [(() => void) | undefined, (() => void) | null, number];
 declare function first([{ id, label }, ...others]: [{
     id: number;
     label?: string;

@@ -1815,7 +1815,9 @@ func (tx *DeclarationTransformer) createTypeFromInlineTypes(pattern *ast.Node) *
 				}
 				if isOptionalBindingElement(e) {
 					if i < lastRequired {
-						t = f.NewUnionTypeNode(f.NewNodeList([]*ast.Node{tx.parenthesizeTupleElementType(t, false /*isOptionalTypeOperand*/), f.NewKeywordTypeNode(ast.KindUndefinedKeyword)}))
+						if !tx.addsUndefinedForDefault(e) {
+							t = tx.addUndefinedType(t)
+						}
 					} else {
 						t = f.NewOptionalTypeNode(tx.parenthesizeTupleElementType(t, true /*isOptionalTypeOperand*/))
 					}
@@ -1864,12 +1866,45 @@ func (tx *DeclarationTransformer) createTypeFromInlineTypes(pattern *ast.Node) *
 
 func (tx *DeclarationTransformer) createElementTypeFromInlineTypes(element *ast.Node) *ast.Node {
 	if typeNode := element.AsBindingElement().InlineType; typeNode != nil {
-		return tx.Visitor().Visit(typeNode)
+		t := tx.Visitor().Visit(typeNode)
+		if tx.addsUndefinedForDefault(element) {
+			// As in the checker, a value with a default may be `undefined`.
+			t = tx.addUndefinedType(t)
+		}
+		return t
 	}
 	if name := element.Name(); name != nil && ast.IsBindingPattern(name) && ast.HasInlineTypes(name) {
-		return tx.createTypeFromInlineTypes(name)
+		t := tx.createTypeFromInlineTypes(name)
+		if tx.addsUndefinedForDefault(element) {
+			t = tx.addUndefinedType(t)
+		}
+		return t
 	}
 	return nil
+}
+
+// Whether the type written for an element with a default includes `undefined`, as the checker's type for it does. This
+// is the case for an element with an inline type or a nested pattern, whose types are written by this transformer.
+func (tx *DeclarationTransformer) addsUndefinedForDefault(element *ast.Node) bool {
+	if element.Initializer() == nil || !tx.compilerOptions.GetStrictOptionValue(tx.compilerOptions.StrictNullChecks) {
+		return false
+	}
+	if element.AsBindingElement().InlineType != nil {
+		return true
+	}
+	name := element.Name()
+	return name != nil && ast.IsBindingPattern(name) && ast.HasInlineTypes(name)
+}
+
+// Writes `T | undefined`. A union gets `undefined` as another member, as in `"a" | "b" | undefined`, since a union
+// inside a union would be written with parentheses.
+func (tx *DeclarationTransformer) addUndefinedType(t *ast.Node) *ast.Node {
+	f := tx.Factory()
+	undefinedType := f.NewKeywordTypeNode(ast.KindUndefinedKeyword)
+	if ast.IsUnionTypeNode(t) {
+		return f.NewUnionTypeNode(f.NewNodeList(append(slices.Clone(t.AsUnionTypeNode().Types.Nodes), undefinedType)))
+	}
+	return f.NewUnionTypeNode(f.NewNodeList([]*ast.Node{tx.parenthesizeTupleElementType(t, false /*isOptionalTypeOperand*/), undefinedType}))
 }
 
 // Wraps a type in parentheses if it could not otherwise be written as the operand of `T?` or `T | undefined`.
