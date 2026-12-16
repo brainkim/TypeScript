@@ -189,8 +189,8 @@ export function first([{ id:: number, label:?: string }, ...others: string[]]) {
 // Arrow functions, methods and signatures work the same way.
 const sum = ([a: number, b: number]) => a + b;
 
-interface Point {
-    move({ dx:: number, dy:: number }): void;
+interface Canvas {
+    line([x1: number, y1: number], [x2: number, y2: number]): void;
 }
 `,Mixed:`// Inline types can be combined with a type on the whole pattern.
 // Each binding must be consistent with what it destructures.
