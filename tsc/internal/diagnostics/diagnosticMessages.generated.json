@@ -1978,6 +1978,8 @@
     "Content_mapper_0_must_specify_extensions_in_tsconfig_or_its_package_manifest_18141": "Content mapper '{0}' must specify 'extensions' in tsconfig or its package manifest.",
     "Inline_type_annotations_can_only_be_used_in_a_variable_or_parameter_declaration_18150": "Inline type annotations can only be used in a variable or parameter declaration.",
     "Catch_clause_variable_cannot_use_an_inline_type_annotation_18151": "Catch clause variable cannot use an inline type annotation.",
+    "Did_you_mean_0_1_can_only_follow_a_property_name_in_an_object_binding_pattern_18152": "Did you mean '{0}'? '{1}' can only follow a property name in an object binding pattern.",
+    "cannot_follow_a_property_name_in_an_object_binding_pattern_Did_you_mean_0_Colon_Colon_18153": "'?' cannot follow a property name in an object binding pattern. Did you mean '{0}:?:'?",
     "A_rest_element_cannot_be_optional_18155": "A rest element cannot be optional.",
     "nodenext_if_module_is_nodenext_node16_if_module_is_node16_or_node18_otherwise_bundler_69010": "`nodenext` if `module` is `nodenext`; `node16` if `module` is `node16` or `node18`; otherwise, `bundler`.",
     "File_is_a_CommonJS_module_it_may_be_converted_to_an_ES_module_80001": "File is a CommonJS module; it may be converted to an ES module.",

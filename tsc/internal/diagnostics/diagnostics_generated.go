@@ -3960,6 +3960,10 @@ var Inline_type_annotations_can_only_be_used_in_a_variable_or_parameter_declarat
 
 var Catch_clause_variable_cannot_use_an_inline_type_annotation = &Message{code: 18151, category: CategoryError, key: "Catch_clause_variable_cannot_use_an_inline_type_annotation_18151", text: "Catch clause variable cannot use an inline type annotation."}
 
+var Did_you_mean_0_1_can_only_follow_a_property_name_in_an_object_binding_pattern = &Message{code: 18152, category: CategoryError, key: "Did_you_mean_0_1_can_only_follow_a_property_name_in_an_object_binding_pattern_18152", text: "Did you mean '{0}'? '{1}' can only follow a property name in an object binding pattern."}
+
+var X_cannot_follow_a_property_name_in_an_object_binding_pattern_Did_you_mean_0_Colon_Colon = &Message{code: 18153, category: CategoryError, key: "cannot_follow_a_property_name_in_an_object_binding_pattern_Did_you_mean_0_Colon_Colon_18153", text: "'?' cannot follow a property name in an object binding pattern. Did you mean '{0}:?:'?"}
+
 var A_rest_element_cannot_be_optional = &Message{code: 18155, category: CategoryError, key: "A_rest_element_cannot_be_optional_18155", text: "A rest element cannot be optional."}
 
 var X_nodenext_if_module_is_nodenext_node16_if_module_is_node16_or_node18_otherwise_bundler = &Message{code: 69010, category: CategoryMessage, key: "nodenext_if_module_is_nodenext_node16_if_module_is_node16_or_node18_otherwise_bundler_69010", text: "`nodenext` if `module` is `nodenext`; `node16` if `module` is `node16` or `node18`; otherwise, `bundler`."}
@@ -6482,6 +6486,8 @@ var allMessages = [...]**Message{
 	&Content_mapper_0_must_specify_extensions_in_tsconfig_or_its_package_manifest,
 	&Inline_type_annotations_can_only_be_used_in_a_variable_or_parameter_declaration,
 	&Catch_clause_variable_cannot_use_an_inline_type_annotation,
+	&Did_you_mean_0_1_can_only_follow_a_property_name_in_an_object_binding_pattern,
+	&X_cannot_follow_a_property_name_in_an_object_binding_pattern_Did_you_mean_0_Colon_Colon,
 	&A_rest_element_cannot_be_optional,
 	&X_nodenext_if_module_is_nodenext_node16_if_module_is_node16_or_node18_otherwise_bundler,
 	&File_is_a_CommonJS_module_it_may_be_converted_to_an_ES_module,

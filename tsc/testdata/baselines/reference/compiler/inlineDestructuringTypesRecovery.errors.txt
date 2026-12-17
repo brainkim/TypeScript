@@ -1,0 +1,39 @@
+inlineDestructuringTypesRecovery.ts(5,16): error TS18153: '?' cannot follow a property name in an object binding pattern. Did you mean 'a:?:'?
+inlineDestructuringTypesRecovery.ts(8,22): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesRecovery.ts(9,19): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesRecovery.ts(10,17): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesRecovery.ts(14,3): error TS1005: ',' expected.
+inlineDestructuringTypesRecovery.ts(14,5): error TS2493: Tuple type '[string]' of length '1' has no element at index '1'.
+inlineDestructuringTypesRecovery.ts(14,5): error TS2693: 'string' only refers to a type, but is being used as a value here.
+
+
+==== inlineDestructuringTypesRecovery.ts (7 errors) ====
+    declare const arr: [string];
+    type T = string;
+    
+    // The `?` of an optional binding with an elided name follows the first colon
+    function t1({ a?: string }) {}
+                   ~
+!!! error TS18153: '?' cannot follow a property name in an object binding pattern. Did you mean 'a:?:'?
+    
+    // An extra colon
+    function t2({ ...rest:: T }) {}
+                         ~~
+!!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
+    function t3({ a: b:: T }) {}
+                      ~~
+!!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
+    function t4({ a::: T }) {}
+                    ~~
+!!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
+    
+    // An array assignment pattern
+    let a: string;
+    [a: string] = arr;
+      ~
+!!! error TS1005: ',' expected.
+        ~~~~~~
+!!! error TS2493: Tuple type '[string]' of length '1' has no element at index '1'.
+        ~~~~~~
+!!! error TS2693: 'string' only refers to a type, but is being used as a value here.
+    

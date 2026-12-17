@@ -1,0 +1,39 @@
+//// [tests/cases/compiler/inlineDestructuringTypesRecovery.ts] ////
+
+=== inlineDestructuringTypesRecovery.ts ===
+declare const arr: [string];
+>arr : Symbol(arr, Decl(inlineDestructuringTypesRecovery.ts, 0, 13))
+
+type T = string;
+>T : Symbol(T, Decl(inlineDestructuringTypesRecovery.ts, 0, 28))
+
+// The `?` of an optional binding with an elided name follows the first colon
+function t1({ a?: string }) {}
+>t1 : Symbol(t1, Decl(inlineDestructuringTypesRecovery.ts, 1, 16))
+>a : Symbol(a, Decl(inlineDestructuringTypesRecovery.ts, 4, 13))
+
+// An extra colon
+function t2({ ...rest:: T }) {}
+>t2 : Symbol(t2, Decl(inlineDestructuringTypesRecovery.ts, 4, 30))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesRecovery.ts, 7, 13))
+>T : Symbol(T, Decl(inlineDestructuringTypesRecovery.ts, 0, 28))
+
+function t3({ a: b:: T }) {}
+>t3 : Symbol(t3, Decl(inlineDestructuringTypesRecovery.ts, 7, 31))
+>a : Symbol(a, Decl(inlineDestructuringTypesRecovery.ts, 8, 13))
+>b : Symbol(b, Decl(inlineDestructuringTypesRecovery.ts, 8, 13))
+>T : Symbol(T, Decl(inlineDestructuringTypesRecovery.ts, 0, 28))
+
+function t4({ a::: T }) {}
+>t4 : Symbol(t4, Decl(inlineDestructuringTypesRecovery.ts, 8, 28))
+>a : Symbol(a, Decl(inlineDestructuringTypesRecovery.ts, 9, 13))
+>T : Symbol(T, Decl(inlineDestructuringTypesRecovery.ts, 0, 28))
+
+// An array assignment pattern
+let a: string;
+>a : Symbol(a, Decl(inlineDestructuringTypesRecovery.ts, 12, 3))
+
+[a: string] = arr;
+>a : Symbol(a, Decl(inlineDestructuringTypesRecovery.ts, 12, 3))
+>arr : Symbol(arr, Decl(inlineDestructuringTypesRecovery.ts, 0, 13))
+

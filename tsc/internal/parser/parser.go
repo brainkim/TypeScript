@@ -1679,7 +1679,7 @@ func (p *Parser) parseVariableDeclarationWorker(allowExclamation bool) *ast.Node
 	if allowExclamation && name.Kind == ast.KindIdentifier && p.token == ast.KindExclamationToken && !p.hasPrecedingLineBreak() {
 		exclamationToken = p.parseTokenNode()
 	}
-	typeNode := p.parseTypeAnnotation()
+	_, typeNode := p.parseTypeAnnotationOfBinding(false /*isParameter*/, false /*canBeOptional*/)
 	var initializer *ast.Expression
 	if p.token != ast.KindInKeyword && p.token != ast.KindOfKeyword {
 		initializer = p.parseInitializer()
@@ -1740,7 +1740,7 @@ func (p *Parser) parseArrayBindingElement() *ast.Node {
 		// These are all nil for a missing element
 		dotDotDotToken = p.parseOptionalToken(ast.KindDotDotDotToken)
 		name = p.parseIdentifierOrPattern()
-		questionToken, typeNode = p.parseInlineType(false /*allowElidedName*/)
+		questionToken, typeNode = p.parseInlineType(dotDotDotToken != nil)
 		initializer = p.parseInitializer()
 	}
 	return p.checkJSSyntax(p.finishNode(p.factory.NewBindingElement(dotDotDotToken, nil /*propertyName*/, name, questionToken, typeNode, initializer), pos))
@@ -1770,11 +1770,16 @@ func (p *Parser) parseObjectBindingElement() *ast.Node {
 		// { ...rest } and { ...rest: T }
 		name = propertyName
 		propertyName = nil
-		questionToken, typeNode = p.parseInlineType(true /*allowElidedName*/)
+		questionToken, typeNode = p.parseInlineType(true /*isRest*/)
 	case tokenIsIdentifier && p.token != ast.KindColonToken:
 		// { a }
 		name = propertyName
 		propertyName = nil
+		if p.isStartOfInlineType() {
+			// { a?: T }, which is written { a:?: T }
+			p.parseErrorAtCurrentToken(diagnostics.X_cannot_follow_a_property_name_in_an_object_binding_pattern_Did_you_mean_0_Colon_Colon, name.Text())
+			questionToken, typeNode = p.parseInlineType(false /*isRest*/)
+		}
 	default:
 		p.parseExpected(ast.KindColonToken)
 		if tokenIsIdentifier && p.isStartOfInlineType() {
@@ -1785,7 +1790,7 @@ func (p *Parser) parseObjectBindingElement() *ast.Node {
 			// { k: b }, { k: b: T } and { k: b?: T }
 			name = p.parseIdentifierOrPattern()
 		}
-		questionToken, typeNode = p.parseInlineType(true /*allowElidedName*/)
+		questionToken, typeNode = p.parseInlineType(false /*isRest*/)
 	}
 	initializer := p.parseInitializer()
 	return p.checkJSSyntax(p.finishNode(p.factory.NewBindingElement(dotDotDotToken, propertyName, name, questionToken, typeNode, initializer), pos))
@@ -1805,19 +1810,62 @@ func (p *Parser) nextTokenIsColon() bool {
 //	    : Type
 //	    ? : Type
 //
-// An element of an array binding pattern has no name to elide, so there `[a:: T]` is an error.
-func (p *Parser) parseInlineType(allowElidedName bool) (questionToken *ast.Node, typeNode *ast.TypeNode) {
+// The colon that follows the elided name of `{ a:: T }` has been parsed by now, so another colon here, as in
+// `[a:: T]` or `{ a: b:: T }`, is an error.
+func (p *Parser) parseInlineType(isRest bool) (questionToken *ast.Node, typeNode *ast.TypeNode) {
 	if !p.isStartOfInlineType() {
 		return nil, nil
 	}
+	pos := p.scanner.TokenStart()
 	questionToken = p.parseOptionalToken(ast.KindQuestionToken)
 	p.parseExpected(ast.KindColonToken)
-	if !allowElidedName && p.token == ast.KindColonToken {
-		p.parseErrorAtCurrentToken(diagnostics.Type_expected)
-		p.nextToken()
+	if repeatedQuestionToken := p.skipRepeatedColonOfTypeAnnotation(pos, questionToken != nil, !isRest); questionToken == nil {
+		questionToken = repeatedQuestionToken
 	}
 	typeNode = p.parseType()
 	return questionToken, typeNode
+}
+
+// Parses the type annotation of a variable or parameter, after the '?' of a parameter. A rest parameter has a '?' but
+// cannot be optional, which the checker reports.
+func (p *Parser) parseTypeAnnotationOfBinding(isParameter bool, canBeOptional bool) (questionToken *ast.Node, typeNode *ast.TypeNode) {
+	pos := p.scanner.TokenStart()
+	if isParameter {
+		questionToken = p.parseOptionalToken(ast.KindQuestionToken)
+	}
+	if p.token != ast.KindColonToken {
+		return questionToken, nil
+	}
+	p.nextToken()
+	if repeatedQuestionToken := p.skipRepeatedColonOfTypeAnnotation(pos, questionToken != nil, canBeOptional); questionToken == nil {
+		questionToken = repeatedQuestionToken
+	}
+	return questionToken, p.parseType()
+}
+
+// Reports and skips a ':' or '?:' that repeats the colon of a type annotation, as in `[a:: T]`, `[a:?: T]` or
+// `let x:: T`. Those are written only after a property name in an object binding pattern, as in `{ a:: T }`. The type
+// annotation starts at pos, with its '?' if it has one. The '?' of a skipped '?:' is returned if the binding can be
+// optional, so that `[a:?: T]` recovers as `[a?: T]`.
+func (p *Parser) skipRepeatedColonOfTypeAnnotation(pos int, isOptional bool, canBeOptional bool) *ast.Node {
+	var questionToken *ast.Node
+	written := "::"
+	if p.token == ast.KindQuestionToken && p.lookAhead((*Parser).nextTokenIsColon) {
+		written = ":?:"
+		questionToken = p.parseTokenNode()
+	} else if p.token != ast.KindColonToken {
+		return nil
+	}
+	suggestion := ":"
+	if canBeOptional && (isOptional || questionToken != nil) {
+		suggestion = "?:"
+	}
+	p.parseErrorAt(pos, p.scanner.TokenEnd(), diagnostics.Did_you_mean_0_1_can_only_follow_a_property_name_in_an_object_binding_pattern, suggestion, written)
+	p.nextToken()
+	if !canBeOptional {
+		return nil
+	}
+	return questionToken
 }
 
 // Reports an error if the parser is positioned, in a property of an object literal, at what looks like the inline
@@ -3569,14 +3617,9 @@ func (p *Parser) parseParameterEx(inOuterAwaitContext bool, allowAmbiguity bool)
 	if !allowAmbiguity && !p.isParameterNameStart() {
 		return nil
 	}
-	result := p.factory.NewParameterDeclaration(
-		modifiers,
-		dotDotDotToken,
-		p.parseNameOfParameter(modifiers),
-		p.parseOptionalToken(ast.KindQuestionToken),
-		p.parseTypeAnnotation(),
-		p.parseInitializer(),
-	)
+	name := p.parseNameOfParameter(modifiers)
+	questionToken, typeNode := p.parseTypeAnnotationOfBinding(true /*isParameter*/, dotDotDotToken == nil)
+	result := p.factory.NewParameterDeclaration(modifiers, dotDotDotToken, name, questionToken, typeNode, p.parseInitializer())
 	p.withJSDoc(p.finishNode(result, pos), jsdoc)
 	return result
 }
