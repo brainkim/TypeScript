@@ -1690,6 +1690,20 @@ func (p *Parser) parseVariableDeclarationWorker(allowExclamation bool) *ast.Node
 	return result
 }
 
+// Indicates whether an element of an object binding pattern, at any depth, has an inline type. Such a pattern, as in
+// `{ a:: T }`, `{ a: b: T }` or `{ ...rest: R }`, is never also a type.
+func hasObjectInlineType(pattern *ast.Node) bool {
+	for _, element := range pattern.AsBindingPattern().Elements.Nodes {
+		if element.AsBindingElement().InlineType != nil && ast.IsObjectBindingPattern(pattern) {
+			return true
+		}
+		if name := element.Name(); name != nil && ast.IsBindingPattern(name) && hasObjectInlineType(name) {
+			return true
+		}
+	}
+	return false
+}
+
 func (p *Parser) parseIdentifierOrPattern() *ast.Node {
 	return p.parseIdentifierOrPatternWithDiagnostic(nil)
 }
@@ -4058,10 +4072,12 @@ func (p *Parser) skipParameterStart() bool {
 		return true
 	}
 	if p.token == ast.KindOpenBracketToken || p.token == ast.KindOpenBraceToken {
-		// Return true if we can parse an array or object binding pattern with no errors
+		// Return true if we can parse an array or object binding pattern with no errors. A pattern whose inline types
+		// are all in array patterns, as in `([x: number]) =>`, is also a type with named tuple members, and is taken
+		// to be one, as it was before inline types: `(): ([x: number]) => [1]` is an arrow function returning a tuple.
 		previousErrorCount := len(p.diagnostics)
-		p.parseIdentifierOrPattern()
-		return previousErrorCount == len(p.diagnostics)
+		pattern := p.parseIdentifierOrPattern()
+		return previousErrorCount == len(p.diagnostics) && (!ast.HasInlineTypes(pattern) || hasObjectInlineType(pattern))
 	}
 	return false
 }

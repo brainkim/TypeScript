@@ -1,0 +1,46 @@
+//// [tests/cases/compiler/inlineDestructuringTypesParenthesizedArrowReturnType.ts] ////
+
+=== inlineDestructuringTypesParenthesizedArrowReturnType.ts ===
+// In `(): (` the parser must decide whether the `(` starts a function type, as in `(): (x: T) => U => ...`, or a
+// parenthesized type, as in `(): (A | B) => ...`. It looks ahead for a parameter: a binding pattern that parses with
+// no errors, followed by `) =>`. A pattern whose inline types are all in array patterns, as in `[x: number]`, is also
+// a tuple type with named members, so it is taken to be one, as it was before inline types.
+
+// A parenthesized tuple or type literal with named members is the return type of an arrow function
+const f1 = (): ([x: number, y: number]) => [1, 2];
+>f1 : Symbol(f1, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 6, 5))
+
+const f2 = (p: any): ({ a: [x: number, y?: string] }) => p;
+>f2 : Symbol(f2, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 7, 5))
+>p : Symbol(p, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 7, 12))
+>a : Symbol(a, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 7, 23))
+>p : Symbol(p, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 7, 12))
+
+const f3 = (): ([...rest: string[]]) => [];
+>f3 : Symbol(f3, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 8, 5))
+
+const f4 = (): ([x: number]) => [1];
+>f4 : Symbol(f4, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 9, 5))
+
+const f5 = (p: any): ({ a: { b: [x: number] } }) => p;
+>f5 : Symbol(f5, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 10, 5))
+>p : Symbol(p, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 10, 12))
+>a : Symbol(a, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 10, 23))
+>b : Symbol(b, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 10, 28))
+>p : Symbol(p, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 10, 12))
+
+// The same without names was already taken to be a function type before inline types
+const g1 = (): ([string, number]) => ["", 1];
+>g1 : Symbol(g1, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 13, 5))
+>string : Symbol(string, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 13, 17))
+>number : Symbol(number, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 13, 24))
+
+const g2 = (): ({ a }) => ({ a: "" });
+>g2 : Symbol(g2, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 14, 5))
+>a : Symbol(a, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 14, 17))
+>a : Symbol(a, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 14, 28))
+
+// So a function type cannot have such a pattern as a parameter
+type F1 = ([x: number]) => void;
+>F1 : Symbol(F1, Decl(inlineDestructuringTypesParenthesizedArrowReturnType.ts, 14, 38))
+

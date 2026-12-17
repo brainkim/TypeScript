@@ -1,0 +1,109 @@
+//// [tests/cases/compiler/inlineDestructuringTypesExistingSyntax.ts] ////
+
+=== inlineDestructuringTypesExistingSyntax.ts ===
+// Code that reaches the parts of the parser that inline types change, and that parses as it did before them
+
+declare const cond: boolean;
+>cond : Symbol(cond, Decl(inlineDestructuringTypesExistingSyntax.ts, 2, 13))
+
+declare const a: number, b: number, c: number, d: number;
+>a : Symbol(a, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 13))
+>b : Symbol(b, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 24))
+>c : Symbol(c, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 35))
+>d : Symbol(d, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 46))
+
+// Arrow function speculation tries a binding pattern after `([` and `({`
+const e1 = cond ? ({ a: b }) : c;
+>e1 : Symbol(e1, Decl(inlineDestructuringTypesExistingSyntax.ts, 6, 5))
+>cond : Symbol(cond, Decl(inlineDestructuringTypesExistingSyntax.ts, 2, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypesExistingSyntax.ts, 6, 20))
+>b : Symbol(b, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 24))
+>c : Symbol(c, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 35))
+
+const e2 = cond ? ([a]) : c;
+>e2 : Symbol(e2, Decl(inlineDestructuringTypesExistingSyntax.ts, 7, 5))
+>cond : Symbol(cond, Decl(inlineDestructuringTypesExistingSyntax.ts, 2, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 13))
+>c : Symbol(c, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 35))
+
+const e3 = cond ? ({ a }) : (x: number) => x;
+>e3 : Symbol(e3, Decl(inlineDestructuringTypesExistingSyntax.ts, 8, 5))
+>cond : Symbol(cond, Decl(inlineDestructuringTypesExistingSyntax.ts, 2, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypesExistingSyntax.ts, 8, 20))
+>x : Symbol(x, Decl(inlineDestructuringTypesExistingSyntax.ts, 8, 29))
+>x : Symbol(x, Decl(inlineDestructuringTypesExistingSyntax.ts, 8, 29))
+
+const e4 = cond ? ({ a: { b: c } }) : d;
+>e4 : Symbol(e4, Decl(inlineDestructuringTypesExistingSyntax.ts, 9, 5))
+>cond : Symbol(cond, Decl(inlineDestructuringTypesExistingSyntax.ts, 2, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypesExistingSyntax.ts, 9, 20))
+>b : Symbol(b, Decl(inlineDestructuringTypesExistingSyntax.ts, 9, 25))
+>c : Symbol(c, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 35))
+>d : Symbol(d, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 46))
+
+const e5 = ([a, b]);
+>e5 : Symbol(e5, Decl(inlineDestructuringTypesExistingSyntax.ts, 10, 5))
+>a : Symbol(a, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 13))
+>b : Symbol(b, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 24))
+
+const e6 = ({ a: b, c });
+>e6 : Symbol(e6, Decl(inlineDestructuringTypesExistingSyntax.ts, 11, 5))
+>a : Symbol(a, Decl(inlineDestructuringTypesExistingSyntax.ts, 11, 13))
+>b : Symbol(b, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 24))
+>c : Symbol(c, Decl(inlineDestructuringTypesExistingSyntax.ts, 11, 19))
+
+// Object literals skip an inline type only where a property value cannot end
+const o1 = { a: cond ? b : c };
+>o1 : Symbol(o1, Decl(inlineDestructuringTypesExistingSyntax.ts, 14, 5))
+>a : Symbol(a, Decl(inlineDestructuringTypesExistingSyntax.ts, 14, 12))
+>cond : Symbol(cond, Decl(inlineDestructuringTypesExistingSyntax.ts, 2, 13))
+>b : Symbol(b, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 24))
+>c : Symbol(c, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 35))
+
+const o2 = { a: cond ? b : c, d };
+>o2 : Symbol(o2, Decl(inlineDestructuringTypesExistingSyntax.ts, 15, 5))
+>a : Symbol(a, Decl(inlineDestructuringTypesExistingSyntax.ts, 15, 12))
+>cond : Symbol(cond, Decl(inlineDestructuringTypesExistingSyntax.ts, 2, 13))
+>b : Symbol(b, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 24))
+>c : Symbol(c, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 35))
+>d : Symbol(d, Decl(inlineDestructuringTypesExistingSyntax.ts, 15, 29))
+
+const o3 = { a: b ? c : d ? a : b };
+>o3 : Symbol(o3, Decl(inlineDestructuringTypesExistingSyntax.ts, 16, 5))
+>a : Symbol(a, Decl(inlineDestructuringTypesExistingSyntax.ts, 16, 12))
+>b : Symbol(b, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 24))
+>c : Symbol(c, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 35))
+>d : Symbol(d, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 46))
+>a : Symbol(a, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 13))
+>b : Symbol(b, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 24))
+
+const o4 = cond ? { a: b } : { a: c };
+>o4 : Symbol(o4, Decl(inlineDestructuringTypesExistingSyntax.ts, 17, 5))
+>cond : Symbol(cond, Decl(inlineDestructuringTypesExistingSyntax.ts, 2, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypesExistingSyntax.ts, 17, 19))
+>b : Symbol(b, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 24))
+>a : Symbol(a, Decl(inlineDestructuringTypesExistingSyntax.ts, 17, 30))
+>c : Symbol(c, Decl(inlineDestructuringTypesExistingSyntax.ts, 3, 35))
+
+// Labelled statements in blocks are not binding patterns
+l1: { l2: { break l1; } }
+
+// A parenthesized tuple type that is not followed by `=>` is still a type
+let t1: ([x: number]) | null = null;
+>t1 : Symbol(t1, Decl(inlineDestructuringTypesExistingSyntax.ts, 23, 3))
+
+let t2: ([x: number])[] = [];
+>t2 : Symbol(t2, Decl(inlineDestructuringTypesExistingSyntax.ts, 24, 3))
+
+let t3: ({ a: [x: number] }) = { a: [1] };
+>t3 : Symbol(t3, Decl(inlineDestructuringTypesExistingSyntax.ts, 25, 3))
+>a : Symbol(a, Decl(inlineDestructuringTypesExistingSyntax.ts, 25, 10))
+>a : Symbol(a, Decl(inlineDestructuringTypesExistingSyntax.ts, 25, 32))
+
+type T4 = ([x: number, y?: string]);
+>T4 : Symbol(T4, Decl(inlineDestructuringTypesExistingSyntax.ts, 25, 42))
+
+type T5 = (p: [x: number]) => void;
+>T5 : Symbol(T5, Decl(inlineDestructuringTypesExistingSyntax.ts, 26, 36))
+>p : Symbol(p, Decl(inlineDestructuringTypesExistingSyntax.ts, 27, 11))
+
