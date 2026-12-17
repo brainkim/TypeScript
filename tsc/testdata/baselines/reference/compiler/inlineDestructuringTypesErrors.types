@@ -57,14 +57,14 @@ function f6([a:: string]) {}
 
 // Unannotated elements of an annotated parameter pattern are implicitly 'any'
 function f8({ a:: string, b, c: { d }, e: [f], ...rest }) {}
->f8 : ({ a, b, c: { d }, e: [f], ...rest }: { a: string; b: any; c: { d: any; }; e: [any]; }) => void
+>f8 : ({ a, b, c: { d }, e: [f], ...rest }: { [x: string]: any; a: string; b: any; c: { d: any; }; e: [any]; }) => void
 >a : string
 >b : any
 >c : any
 >d : any
 >e : any
 >f : any
->rest : {}
+>rest : { [x: string]: any; }
 
 function f9([a: string, b, ...c]) {}
 >f9 : ([a, b, ...c]: [string, any, ...any[]]) => void

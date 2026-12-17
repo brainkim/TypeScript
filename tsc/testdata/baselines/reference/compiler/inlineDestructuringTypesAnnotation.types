@@ -48,14 +48,14 @@ function c3({ cb:: (x: number) => void = (x) => {}, other = 1 }) {}
 
 // An untyped object rest takes the properties that are left over
 function r1({ a:: string, ...rest }) { return rest; }
->r1 : ({ a, ...rest }: { a: string; }) => {}
+>r1 : ({ a, ...rest }: { [x: string]: any; a: string; }) => { [x: string]: any; }
 >a : string
->rest : {}
->rest : {}
+>rest : { [x: string]: any; }
+>rest : { [x: string]: any; }
 
 r1({ a: "", extra: 1 });
->r1({ a: "", extra: 1 }) : {}
->r1 : ({ a, ...rest }: { a: string; }) => {}
+>r1({ a: "", extra: 1 }) : { [x: string]: any; }
+>r1 : ({ a, ...rest }: { [x: string]: any; a: string; }) => { [x: string]: any; }
 >{ a: "", extra: 1 } : { a: string; extra: number; }
 >a : string
 >"" : ""
@@ -84,10 +84,10 @@ const r3: (o: { a: string; b: number }) => void = ({ a:: string, ...rest }) => {
 
 // The elements of a partly typed pattern may refer to one another
 const [p, q = p + 1, r: string] = [2, 3, "hi"];
->p : any
->q : any
->p + 1 : any
->p : any
+>p : number
+>q : number
+>p + 1 : number
+>p : number
 >1 : 1
 >r : string
 >[2, 3, "hi"] : [number, number, string]

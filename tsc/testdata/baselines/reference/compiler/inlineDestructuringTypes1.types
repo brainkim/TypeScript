@@ -79,12 +79,12 @@ function f7({ ...rest: ConnectOptions }) {
 
 // untyped rest
 function f8({ a:: string, ...rest }) {
->f8 : ({ a, ...rest }: { a: string; }) => {}
+>f8 : ({ a, ...rest }: { [x: string]: any; a: string; }) => { [x: string]: any; }
 >a : string
->rest : {}
+>rest : { [x: string]: any; }
 
     return rest;
->rest : {}
+>rest : { [x: string]: any; }
 }
 
 // nested object pattern
@@ -221,8 +221,8 @@ f7({ timeout: 1 });
 >1 : 1
 
 f8({ a: "" });
->f8({ a: "" }) : {}
->f8 : ({ a, ...rest }: { a: string; }) => {}
+>f8({ a: "" }) : { [x: string]: any; }
+>f8 : ({ a, ...rest }: { [x: string]: any; a: string; }) => { [x: string]: any; }
 >{ a: "" } : { a: string; }
 >a : string
 >"" : ""
@@ -457,7 +457,7 @@ export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, 
 >f5 : ({ a }: { a?: number | undefined; }) => number
 >f6 : ({ a, ...rest }: { a: string; } & ConnectOptions) => number | undefined
 >f7 : ({ ...rest }: ConnectOptions) => number | undefined
->f8 : ({ a, ...rest }: { a: string; }) => {}
+>f8 : ({ a, ...rest }: { [x: string]: any; a: string; }) => { [x: string]: any; }
 >f9 : ({ a: { b } }: { a: { b: string; }; }) => string
 >f10 : ({ a, b, c }: { a: string; b: number; c?: boolean | undefined; }) => readonly [string, number, boolean | undefined]
 >f11 : ({ "x y": xy, 0: zero, [key]: k }: { "x y": string; 0: number; k: boolean; }) => readonly [string, number, boolean]

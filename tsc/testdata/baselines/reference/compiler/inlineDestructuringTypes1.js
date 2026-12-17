@@ -254,8 +254,11 @@ declare function f6({ a, ...rest }: {
 } & ConnectOptions): number | undefined;
 declare function f7({ ...rest }: ConnectOptions): number | undefined;
 declare function f8({ a, ...rest }: {
+    [x: string]: any;
     a: string;
-}): {};
+}): {
+    [x: string]: any;
+};
 declare function f9({ a: { b } }: {
     a: {
         b: string;

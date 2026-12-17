@@ -4381,17 +4381,12 @@ func (c *Checker) checkImplicitAnyOfBindingElement(node *ast.Node) {
 	if node.Name() == nil || !ast.IsIdentifier(node.Name()) || c.declarationBelongsToPrivateAmbientMember(node) {
 		return
 	}
-	// An untyped object rest takes the leftover type of its pattern.
-	isObjectRest := node.AsBindingElement().DotDotDotToken != nil && ast.IsObjectBindingPattern(node.Parent)
 	element := node
 	for {
 		if element.AsBindingElement().InlineType != nil || element.Initializer() != nil {
 			return
 		}
 		pattern := element.Parent
-		if element == node && isObjectRest && ast.HasInlineTypes(pattern) {
-			return
-		}
 		host := pattern.Parent
 		if ast.IsBindingElement(host) {
 			element = host
@@ -18530,11 +18525,16 @@ func (c *Checker) getParentElementAccess(node *ast.Node) *ast.Node {
 // parameter with no type annotation or initializer, the type implied by the binding pattern becomes the type of
 // the parameter.
 func (c *Checker) getTypeFromBindingPattern(pattern *ast.Node, includePatternInType bool, reportErrors bool) *Type {
-	if ast.HasInlineTypes(pattern) {
-		return c.getTypeFromInlineTypes(pattern)
-	}
 	if includePatternInType {
 		c.contextualBindingPatterns = append(c.contextualBindingPatterns, pattern)
+	}
+	if ast.HasInlineTypes(pattern) {
+		result := c.getTypeFromInlineTypes(pattern)
+		if includePatternInType {
+			result = c.getContextualTypeFromInlineTypes(pattern, result)
+			c.contextualBindingPatterns = c.contextualBindingPatterns[:len(c.contextualBindingPatterns)-1]
+		}
+		return result
 	}
 	var result *Type
 	if ast.IsObjectBindingPattern(pattern) {
@@ -18678,14 +18678,39 @@ func (c *Checker) getTypeFromInlineTypes(pattern *ast.Node) *Type {
 	return links.resolvedType
 }
 
+// Return the type that a binding pattern with inline types gives, as a contextual type, to the value it destructures.
+// As for a pattern with no inline types, this is a copy of the type that records the pattern it was made from, which
+// is what lets an object or array literal leave out what the pattern has defaults for.
+func (c *Checker) getContextualTypeFromInlineTypes(pattern *ast.Node, t *Type) *Type {
+	var result *Type
+	if ast.IsObjectBindingPattern(pattern) {
+		result = c.getTypeFromObjectInlineTypes(pattern)
+		if result.objectFlags&ObjectFlagsAnonymous == 0 {
+			return t
+		}
+	} else {
+		if t.objectFlags&ObjectFlagsReference == 0 {
+			return t
+		}
+		result = c.cloneTypeReference(t)
+	}
+	c.patternForType[result] = pattern
+	result.objectFlags |= ObjectFlagsContainsObjectOrArrayLiteral
+	return result
+}
+
 func (c *Checker) getTypeFromObjectInlineTypes(pattern *ast.Node) *Type {
 	members := ast.NewSymbolTable()
 	var restType *Type
+	var indexInfos []*IndexInfo
 	for _, e := range pattern.Elements() {
 		if hasDotDotDotToken(e) {
-			// A rest element with no type of its own takes whatever is left over, so it declares nothing.
 			if typeNode := e.AsBindingElement().InlineType; typeNode != nil {
 				restType = c.getTypeFromTypeNode(typeNode)
+			} else {
+				// A rest element with no type of its own takes whatever is left over. As in the type implied by a
+				// pattern with no inline types, that is any other property at all.
+				indexInfos = []*IndexInfo{c.newIndexInfo(c.stringType, c.anyType, false /*isReadonly*/, nil, nil)}
 			}
 			continue
 		}
@@ -18716,7 +18741,7 @@ func (c *Checker) getTypeFromObjectInlineTypes(pattern *ast.Node) *Type {
 	symbol := c.newSymbol(ast.SymbolFlagsTypeLiteral, ast.InternalSymbolNameType)
 	symbol.SetDeclarations([]*ast.Node{pattern})
 	symbol.SetMembers(members, &c.symbolExtraArena)
-	result := c.newAnonymousType(symbol, members, nil, nil, nil)
+	result := c.newAnonymousType(symbol, members, nil, nil, indexInfos)
 	if restType != nil {
 		return c.getIntersectionType([]*Type{result, restType})
 	}
