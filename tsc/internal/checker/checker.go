@@ -6087,11 +6087,12 @@ func (c *Checker) checkVariableLikeDeclaration(node *ast.Node) {
 			c.grammarErrorOnNode(propName, diagnostics.Private_identifiers_cannot_be_used_in_destructuring_patterns)
 		}
 
-		if propName != nil && ast.IsIdentifier(node.Name()) && ast.IsPartOfParameterDeclaration(node) && ast.NodeIsMissing(ast.GetContainingFunction(node).Body()) {
+		if propName != nil && ast.IsIdentifier(node.Name()) && node.AsBindingElement().InlineType == nil && ast.IsPartOfParameterDeclaration(node) && ast.NodeIsMissing(ast.GetContainingFunction(node).Body()) {
 			// type F = ({a: string}) => void;
 			//               ^^^^^^
 			// variable renaming in function type notation is confusing,
-			// so we forbid it even if noUnusedLocals is not enabled
+			// so we forbid it even if noUnusedLocals is not enabled. A renaming with an inline type, as in
+			// `({ a: b: string }) => void`, is not mistakable for a type annotation.
 			c.renamedBindingElementsInTypes = append(c.renamedBindingElementsInTypes, node)
 			// Still resolve the type like the end of this function does for every other declaration,
 			// so implicit any errors are reported by checking instead of by whatever asks for the type later
@@ -14129,7 +14130,7 @@ func (c *Checker) getNarrowedTypeOfSymbol(symbol *ast.Symbol, location *ast.Node
 		// the binding pattern AST instance for '{ kind, payload }' as a pseudo-reference and narrow this reference
 		// as if it occurred in the specified location. We then recompute the narrowed binding element type by
 		// destructuring from the narrowed parent type.
-		case ast.IsBindingElement(declaration) && declaration.Initializer() == nil && !hasDotDotDotToken(declaration) && len(declaration.Parent.Elements()) >= 2:
+		case ast.IsBindingElement(declaration) && declaration.Initializer() == nil && !hasDotDotDotToken(declaration) && !hasInlineType(declaration) && len(declaration.Parent.Elements()) >= 2:
 			rootDeclaration := ast.GetRootDeclaration(declaration)
 			rootInitializer := rootDeclaration.Initializer()
 			// Avoid declaration circularity without blocking binding defaults or nested callbacks.
@@ -18797,6 +18798,12 @@ func (c *Checker) getDeclaredTypeOfBindingElement(element *ast.Node) *Type {
 
 func isOptionalBindingElement(element *ast.Node) bool {
 	return element.AsBindingElement().InlineQuestionToken != nil || element.Initializer() != nil
+}
+
+// Indicates whether a declaration is a binding element with an inline type annotation, which, like the type annotation
+// of a variable, is an explicit declaration of the type of the binding.
+func hasInlineType(declaration *ast.Node) bool {
+	return ast.IsBindingElement(declaration) && declaration.AsBindingElement().InlineType != nil
 }
 
 // Indicates whether a declaration has a type annotation or is a parameter that is typed by the inline type
@@ -30808,6 +30815,12 @@ func (c *Checker) getContextualTypeForInitializerExpression(node *ast.Node, cont
 func (c *Checker) getContextualTypeForVariableLikeDeclaration(declaration *ast.Node, contextFlags ContextFlags) *Type {
 	if declaredType := c.tryGetTypeFromTypeNode(declaration); declaredType != nil {
 		return declaredType
+	}
+	if ast.IsBindingElement(declaration) {
+		// An inline type is the type annotation of its binding, so it is the contextual type of the binding's default.
+		if declaredType := c.getDeclaredTypeOfBindingElement(declaration); declaredType != nil {
+			return declaredType
+		}
 	}
 	switch declaration.Kind {
 	case ast.KindParameter:

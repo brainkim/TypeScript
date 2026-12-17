@@ -1,0 +1,66 @@
+//// [tests/cases/compiler/inlineDestructuringTypesNarrowing.ts] ////
+
+=== inlineDestructuringTypesNarrowing.ts ===
+// A binding with an inline type keeps it when the value it is read from has a union type
+type Action = { kind: "a"; payload: string } | { kind: "b"; payload: number };
+>Action : Action
+>kind : "a"
+>payload : string
+>kind : "b"
+>payload : number
+
+function f({ kind, payload:: any }: Action) { payload.anything; }
+>f : ({ kind, payload }: Action) => void
+>kind : "a" | "b"
+>payload : any
+>payload.anything : any
+>payload : any
+>anything : any
+
+function g({ kind, payload:: unknown }: Action) {
+>g : ({ kind, payload }: Action) => void
+>kind : "a" | "b"
+>payload : unknown
+
+    if (kind === "a") {
+>kind === "a" : boolean
+>kind : "a" | "b"
+>"a" : "a"
+
+        payload.toUpperCase();
+>payload.toUpperCase() : any
+>payload.toUpperCase : any
+>payload : unknown
+>toUpperCase : any
+    }
+}
+function h({ kind, payload:: string | number }: Action) {
+>h : ({ kind, payload }: Action) => string | number | undefined
+>kind : "a" | "b"
+>payload : string | number
+
+    const p: typeof payload = payload;
+>p : string | number
+>payload : string | number
+>payload : string | number
+
+    if (kind === "a") {
+>kind === "a" : boolean
+>kind : "a" | "b"
+>"a" : "a"
+
+        return p;
+>p : string | number
+    }
+}
+
+// A private member of an ambient class has no implicit 'any'
+declare class C {
+>C : C
+
+    private m({ a:: string, b }): void;
+>m : ({ a, b }: { a: string; b: any; }) => void
+>a : string
+>b : any
+}
+

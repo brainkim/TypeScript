@@ -1,0 +1,201 @@
+//// [tests/cases/compiler/inlineDestructuringTypesAnnotation.ts] ////
+
+=== inlineDestructuringTypesAnnotation.ts ===
+declare const anyObj: any;
+>anyObj : Symbol(anyObj, Decl(inlineDestructuringTypesAnnotation.ts, 0, 13))
+
+type Id = string;
+>Id : Symbol(Id, Decl(inlineDestructuringTypesAnnotation.ts, 0, 26))
+
+// A default is contextually typed by the inline type of its binding
+const { tup:: [number, string] = [1, "a"] } = anyObj;
+>tup : Symbol(tup, Decl(inlineDestructuringTypesAnnotation.ts, 4, 7))
+>anyObj : Symbol(anyObj, Decl(inlineDestructuringTypesAnnotation.ts, 0, 13))
+
+const { cb:: (x: number) => void = (x) => {} } = anyObj;
+>cb : Symbol(cb, Decl(inlineDestructuringTypesAnnotation.ts, 5, 7))
+>x : Symbol(x, Decl(inlineDestructuringTypesAnnotation.ts, 5, 14))
+>x : Symbol(x, Decl(inlineDestructuringTypesAnnotation.ts, 5, 36))
+>anyObj : Symbol(anyObj, Decl(inlineDestructuringTypesAnnotation.ts, 0, 13))
+
+function c1({ cb:: (x: number) => void = (x) => {} }) {}
+>c1 : Symbol(c1, Decl(inlineDestructuringTypesAnnotation.ts, 5, 56))
+>cb : Symbol(cb, Decl(inlineDestructuringTypesAnnotation.ts, 6, 13))
+>x : Symbol(x, Decl(inlineDestructuringTypesAnnotation.ts, 6, 20))
+>x : Symbol(x, Decl(inlineDestructuringTypesAnnotation.ts, 6, 42))
+
+function c2({ cb:: (x: number) => void = (x) => {} }: { cb?: () => void }) {}
+>c2 : Symbol(c2, Decl(inlineDestructuringTypesAnnotation.ts, 6, 56))
+>cb : Symbol(cb, Decl(inlineDestructuringTypesAnnotation.ts, 7, 13))
+>x : Symbol(x, Decl(inlineDestructuringTypesAnnotation.ts, 7, 20))
+>x : Symbol(x, Decl(inlineDestructuringTypesAnnotation.ts, 7, 42))
+>cb : Symbol(cb, Decl(inlineDestructuringTypesAnnotation.ts, 7, 55))
+
+function c3({ cb:: (x: number) => void = (x) => {}, other = 1 }) {}
+>c3 : Symbol(c3, Decl(inlineDestructuringTypesAnnotation.ts, 7, 77))
+>cb : Symbol(cb, Decl(inlineDestructuringTypesAnnotation.ts, 8, 13))
+>x : Symbol(x, Decl(inlineDestructuringTypesAnnotation.ts, 8, 20))
+>x : Symbol(x, Decl(inlineDestructuringTypesAnnotation.ts, 8, 42))
+>other : Symbol(other, Decl(inlineDestructuringTypesAnnotation.ts, 8, 51))
+
+// An untyped object rest takes the properties that are left over
+function r1({ a:: string, ...rest }) { return rest; }
+>r1 : Symbol(r1, Decl(inlineDestructuringTypesAnnotation.ts, 8, 67))
+>a : Symbol(a, Decl(inlineDestructuringTypesAnnotation.ts, 11, 13))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesAnnotation.ts, 11, 25))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesAnnotation.ts, 11, 25))
+
+r1({ a: "", extra: 1 });
+>r1 : Symbol(r1, Decl(inlineDestructuringTypesAnnotation.ts, 8, 67))
+>a : Symbol(a, Decl(inlineDestructuringTypesAnnotation.ts, 12, 4))
+>extra : Symbol(extra, Decl(inlineDestructuringTypesAnnotation.ts, 12, 11))
+
+function r2({ a:: string, ...rest }: { a: string; b: number }) { return rest; }
+>r2 : Symbol(r2, Decl(inlineDestructuringTypesAnnotation.ts, 12, 24))
+>a : Symbol(a, Decl(inlineDestructuringTypesAnnotation.ts, 13, 13))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesAnnotation.ts, 13, 25))
+>a : Symbol(a, Decl(inlineDestructuringTypesAnnotation.ts, 13, 38))
+>b : Symbol(b, Decl(inlineDestructuringTypesAnnotation.ts, 13, 49))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesAnnotation.ts, 13, 25))
+
+const r3: (o: { a: string; b: number }) => void = ({ a:: string, ...rest }) => { rest.b; };
+>r3 : Symbol(r3, Decl(inlineDestructuringTypesAnnotation.ts, 14, 5))
+>o : Symbol(o, Decl(inlineDestructuringTypesAnnotation.ts, 14, 11))
+>a : Symbol(a, Decl(inlineDestructuringTypesAnnotation.ts, 14, 15))
+>b : Symbol(b, Decl(inlineDestructuringTypesAnnotation.ts, 14, 26))
+>a : Symbol(a, Decl(inlineDestructuringTypesAnnotation.ts, 14, 52))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesAnnotation.ts, 14, 64))
+>rest.b : Symbol(b, Decl(inlineDestructuringTypesAnnotation.ts, 14, 26))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesAnnotation.ts, 14, 64))
+>b : Symbol(b, Decl(inlineDestructuringTypesAnnotation.ts, 14, 26))
+
+// The elements of a partly typed pattern may refer to one another
+const [p, q = p + 1, r: string] = [2, 3, "hi"];
+>p : Symbol(p, Decl(inlineDestructuringTypesAnnotation.ts, 17, 7))
+>q : Symbol(q, Decl(inlineDestructuringTypesAnnotation.ts, 17, 9))
+>p : Symbol(p, Decl(inlineDestructuringTypesAnnotation.ts, 17, 7))
+>r : Symbol(r, Decl(inlineDestructuringTypesAnnotation.ts, 17, 20))
+
+declare const maybeObj: { a?: number } | undefined;
+>maybeObj : Symbol(maybeObj, Decl(inlineDestructuringTypesAnnotation.ts, 18, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypesAnnotation.ts, 18, 25))
+
+const { a:: number = 1 } = maybeObj || {};
+>a : Symbol(a, Decl(inlineDestructuringTypesAnnotation.ts, 19, 7))
+>maybeObj : Symbol(maybeObj, Decl(inlineDestructuringTypesAnnotation.ts, 18, 13))
+
+const { a2:: number, b2:: string = "" } = { a2: 1 };
+>a2 : Symbol(a2, Decl(inlineDestructuringTypesAnnotation.ts, 20, 7))
+>b2 : Symbol(b2, Decl(inlineDestructuringTypesAnnotation.ts, 20, 20))
+>a2 : Symbol(a2, Decl(inlineDestructuringTypesAnnotation.ts, 20, 43))
+
+const [x1: number, y1: string = ""] = [1];
+>x1 : Symbol(x1, Decl(inlineDestructuringTypesAnnotation.ts, 21, 7))
+>y1 : Symbol(y1, Decl(inlineDestructuringTypesAnnotation.ts, 21, 18))
+
+// A renamed binding with an inline type is not an unused renaming
+type F = ({ user: username: string }) => void;
+>F : Symbol(F, Decl(inlineDestructuringTypesAnnotation.ts, 21, 42))
+>user : Symbol(user, Decl(inlineDestructuringTypesAnnotation.ts, 24, 11))
+>username : Symbol(username, Decl(inlineDestructuringTypesAnnotation.ts, 24, 11))
+
+interface I { m({ a: b: string }): void }
+>I : Symbol(I, Decl(inlineDestructuringTypesAnnotation.ts, 24, 46))
+>m : Symbol(I.m, Decl(inlineDestructuringTypesAnnotation.ts, 25, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypesAnnotation.ts, 25, 17))
+>b : Symbol(b, Decl(inlineDestructuringTypesAnnotation.ts, 25, 17))
+
+declare function amb({ a: b: string }): void;
+>amb : Symbol(amb, Decl(inlineDestructuringTypesAnnotation.ts, 25, 41))
+>a : Symbol(a, Decl(inlineDestructuringTypesAnnotation.ts, 26, 22))
+>b : Symbol(b, Decl(inlineDestructuringTypesAnnotation.ts, 26, 22))
+
+// An inline type is an explicit type annotation for control flow analysis
+const { assertString:: (v: unknown) => asserts v is string } = anyObj;
+>assertString : Symbol(assertString, Decl(inlineDestructuringTypesAnnotation.ts, 29, 7))
+>v : Symbol(v, Decl(inlineDestructuringTypesAnnotation.ts, 29, 24))
+>v : Symbol(v, Decl(inlineDestructuringTypesAnnotation.ts, 29, 24))
+>anyObj : Symbol(anyObj, Decl(inlineDestructuringTypesAnnotation.ts, 0, 13))
+
+declare const u: unknown;
+>u : Symbol(u, Decl(inlineDestructuringTypesAnnotation.ts, 30, 13))
+
+assertString(u);
+>assertString : Symbol(assertString, Decl(inlineDestructuringTypesAnnotation.ts, 29, 7))
+>u : Symbol(u, Decl(inlineDestructuringTypesAnnotation.ts, 30, 13))
+
+u.length;
+>u.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>u : Symbol(u, Decl(inlineDestructuringTypesAnnotation.ts, 30, 13))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+
+// Declaration emit keeps the inline types that were written
+export const { id:: Id } = anyObj;
+>id : Symbol(id, Decl(inlineDestructuringTypesAnnotation.ts, 35, 14))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesAnnotation.ts, 0, 26))
+>anyObj : Symbol(anyObj, Decl(inlineDestructuringTypesAnnotation.ts, 0, 13))
+
+export const g1 = ({ a:: Id }): void => {};
+>g1 : Symbol(g1, Decl(inlineDestructuringTypesAnnotation.ts, 36, 12))
+>a : Symbol(a, Decl(inlineDestructuringTypesAnnotation.ts, 36, 20))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesAnnotation.ts, 0, 26))
+
+export function g2({ a:: Id }): void {}
+>g2 : Symbol(g2, Decl(inlineDestructuringTypesAnnotation.ts, 36, 43))
+>a : Symbol(a, Decl(inlineDestructuringTypesAnnotation.ts, 37, 20))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesAnnotation.ts, 0, 26))
+
+export class C {
+>C : Symbol(C, Decl(inlineDestructuringTypesAnnotation.ts, 37, 39))
+
+    get x(): { a: Id } { return anyObj; }
+>x : Symbol(C.x, Decl(inlineDestructuringTypesAnnotation.ts, 38, 16), Decl(inlineDestructuringTypesAnnotation.ts, 39, 41))
+>a : Symbol(a, Decl(inlineDestructuringTypesAnnotation.ts, 39, 14))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesAnnotation.ts, 0, 26))
+>anyObj : Symbol(anyObj, Decl(inlineDestructuringTypesAnnotation.ts, 0, 13))
+
+    set x({ a:: Id }) {}
+>x : Symbol(C.x, Decl(inlineDestructuringTypesAnnotation.ts, 38, 16), Decl(inlineDestructuringTypesAnnotation.ts, 39, 41))
+>a : Symbol(a, Decl(inlineDestructuringTypesAnnotation.ts, 40, 11))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesAnnotation.ts, 0, 26))
+}
+
+export const o1 = { m(p: ({ x:: Id }) => void) {} };
+>o1 : Symbol(o1, Decl(inlineDestructuringTypesAnnotation.ts, 43, 12))
+>m : Symbol(m, Decl(inlineDestructuringTypesAnnotation.ts, 43, 19))
+>p : Symbol(p, Decl(inlineDestructuringTypesAnnotation.ts, 43, 22))
+>x : Symbol(x, Decl(inlineDestructuringTypesAnnotation.ts, 43, 27))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesAnnotation.ts, 0, 26))
+
+export function g3({ cb:: ({ x:: Id }) => void }) {}
+>g3 : Symbol(g3, Decl(inlineDestructuringTypesAnnotation.ts, 43, 52))
+>cb : Symbol(cb, Decl(inlineDestructuringTypesAnnotation.ts, 44, 20))
+>x : Symbol(x, Decl(inlineDestructuringTypesAnnotation.ts, 44, 28))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesAnnotation.ts, 0, 26))
+
+// Computed property names
+let key = "k";
+>key : Symbol(key, Decl(inlineDestructuringTypesAnnotation.ts, 47, 3))
+
+declare function getKey(): string;
+>getKey : Symbol(getKey, Decl(inlineDestructuringTypesAnnotation.ts, 47, 14))
+
+const sym: unique symbol = Symbol();
+>sym : Symbol(sym, Decl(inlineDestructuringTypesAnnotation.ts, 49, 5))
+>Symbol : Symbol(Symbol, Decl(lib.es5.d.ts, --, --), Decl(lib.es2015.symbol.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --), Decl(lib.es2019.symbol.d.ts, --, --))
+
+export function k1({ [key]: x: number }) {}
+>k1 : Symbol(k1, Decl(inlineDestructuringTypesAnnotation.ts, 49, 36))
+>key : Symbol(key, Decl(inlineDestructuringTypesAnnotation.ts, 47, 3))
+>x : Symbol(x, Decl(inlineDestructuringTypesAnnotation.ts, 50, 20))
+
+export function k2({ [getKey()]: x: number }) {}
+>k2 : Symbol(k2, Decl(inlineDestructuringTypesAnnotation.ts, 50, 43))
+>getKey : Symbol(getKey, Decl(inlineDestructuringTypesAnnotation.ts, 47, 14))
+>x : Symbol(x, Decl(inlineDestructuringTypesAnnotation.ts, 51, 20))
+
+export function k3({ [sym]: x: number }) {}
+>k3 : Symbol(k3, Decl(inlineDestructuringTypesAnnotation.ts, 51, 48))
+>sym : Symbol(sym, Decl(inlineDestructuringTypesAnnotation.ts, 49, 5))
+>x : Symbol(x, Decl(inlineDestructuringTypesAnnotation.ts, 52, 20))
+
