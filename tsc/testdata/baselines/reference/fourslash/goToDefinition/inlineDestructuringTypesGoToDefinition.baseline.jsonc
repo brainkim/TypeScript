@@ -6,7 +6,7 @@
 //     host:: /*GOTO DEF*/Id,
 //     user: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 // --- (line: 8) skipped ---
 
 
@@ -19,7 +19,7 @@
 //     host:: Id,
 //     user: username: /*GOTO DEF*/Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: Options
 // --- (line: 9) skipped ---
 
@@ -33,7 +33,7 @@
 //     host:: Id,
 //     user: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: /*GOTO DEF*/Id }) => void,
+//     cb:: (o: { x: /*GOTO DEF*/Id }) => void,
 //     ...rest: Options
 // }, [first: Id, ...others: Id[]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -50,7 +50,7 @@
 //     host:: Id,
 //     user: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: /*GOTO DEF*/Options
 // }, [first: Id, ...others: Id[]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -67,7 +67,7 @@
 //     host:: Id,
 //     user: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: Options
 // }, [first: /*GOTO DEF*/Id, ...others: Id[]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -84,7 +84,7 @@
 //     host:: Id,
 //     user: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: Options
 // }, [first: Id, ...others: /*GOTO DEF*/Id[]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -101,7 +101,7 @@
 //     [|host|]:: Id,
 //     user: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: Options
 // }|>, [first: Id, ...others: Id[]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -118,7 +118,7 @@
 //     host:: Id,
 //     [|user|]: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: Options
 // }|>, [first: Id, ...others: Id[]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -133,7 +133,7 @@
 //     host:: Id,
 //     user: username: Id,
 //     password:?: string,
-//     cb:: (<|{ [|x|]:: Id }|>) => void,
+//     cb:: (o: { <|[|x|]: Id|> }) => void,
 //     ...rest: Options
 // }, [first: Id, ...others: Id[]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -150,7 +150,7 @@
 //     host:: Id,
 //     user: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: Options
 // }, [first: Id, ...others: Id[]]) {
 //     return [host, username, password, cb, rest./*GOTO DEF*/timeout, first, others];

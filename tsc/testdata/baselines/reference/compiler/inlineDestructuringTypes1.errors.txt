@@ -5,7 +5,7 @@ inlineDestructuringTypes1.ts(93,13): error TS2322: Type 'string' is not assignab
 inlineDestructuringTypes1.ts(94,11): error TS2322: Type 'number' is not assignable to type 'string'.
 inlineDestructuringTypes1.ts(95,9): error TS2345: Argument of type '{ host: string; }' is not assignable to parameter of type '{ host: string; port?: number | undefined; user: string; password?: string | undefined; } & ConnectOptions'.
   Property 'user' is missing in type '{ host: string; }' but required in type '{ host: string; port?: number | undefined; user: string; password?: string | undefined; }'.
-inlineDestructuringTypes1.ts(124,10): error TS2322: Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypes1.ts(114,10): error TS2322: Type 'string' is not assignable to type 'number'.
 
 
 ==== inlineDestructuringTypes1.ts (7 errors) ====
@@ -122,15 +122,13 @@ inlineDestructuringTypes1.ts(124,10): error TS2322: Type 'string' is not assigna
 !!! error TS2345:   Property 'user' is missing in type '{ host: string; }' but required in type '{ host: string; port?: number | undefined; user: string; password?: string | undefined; }'.
 !!! related TS2728 inlineDestructuringTypes1.ts:69:11: 'user' is declared here.
     
-    // Arrow functions, methods, constructors, setters, signatures
+    // Arrow functions, methods, constructors, setters
     const g1 = ({ a:: string }) => a;
     const g2 = async ({ a:: string }, [b: number]) => a + b;
     const g3 = ({ a: b: string } = { a: "" }) => b;
     const g4 = cond() ? ({ a:: string }) => a : ({ a: b: number }) => b;
     
     declare function cond(): boolean;
-    declare function d1({ a:: string }): void;
-    declare function d2([a: string, b?: number]): void;
     
     class C {
         constructor({ a:: string }) {}
@@ -138,21 +136,13 @@ inlineDestructuringTypes1.ts(124,10): error TS2322: Type 'string' is not assigna
         set s({ a:: string }) {}
     }
     
-    interface I {
-        m({ a:: string }): void;
-        ({ a:: string }): void;
-        new ({ a:: string }): I;
-    }
-    
-    type F = ({ a:: string }) => void;
-    
-    // Types that contain function types with annotated patterns of their own
-    function h1({ cb:: ({ x:: number }) => void }) {
+    // Types that contain function types
+    function h1({ cb:: (o: { x: number }) => void }) {
         cb({ x: 1 });
         cb({ x: "" });
              ~
 !!! error TS2322: Type 'string' is not assignable to type 'number'.
-!!! related TS6500 inlineDestructuringTypes1.ts:122:23: The expected type comes from property 'x' which is declared here on type '{ x: number; }'
+!!! related TS6500 inlineDestructuringTypes1.ts:112:26: The expected type comes from property 'x' which is declared here on type '{ x: number; }'
     }
     
     // Variable declarations
@@ -162,5 +152,5 @@ inlineDestructuringTypes1.ts(124,10): error TS2322: Type 'string' is not assigna
     let { p:: number = 1, q: r?: string } = load();
     var { v:: boolean } = load();
     
-    export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, I, F, h1 };
+    export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, h1 };
     

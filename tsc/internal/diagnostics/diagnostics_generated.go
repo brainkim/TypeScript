@@ -3964,6 +3964,8 @@ var Did_you_mean_0_1_can_only_follow_a_property_name_in_an_object_binding_patter
 
 var X_cannot_follow_a_property_name_in_an_object_binding_pattern_Did_you_mean_0_Colon_Colon = &Message{code: 18153, category: CategoryError, key: "cannot_follow_a_property_name_in_an_object_binding_pattern_Did_you_mean_0_Colon_Colon_18153", text: "'?' cannot follow a property name in an object binding pattern. Did you mean '{0}:?:'?"}
 
+var Inline_type_annotations_can_only_be_used_in_an_implementation_or_its_overloads = &Message{code: 18154, category: CategoryError, key: "Inline_type_annotations_can_only_be_used_in_an_implementation_or_its_overloads_18154", text: "Inline type annotations can only be used in an implementation or its overloads."}
+
 var A_rest_element_cannot_be_optional = &Message{code: 18155, category: CategoryError, key: "A_rest_element_cannot_be_optional_18155", text: "A rest element cannot be optional."}
 
 var X_nodenext_if_module_is_nodenext_node16_if_module_is_node16_or_node18_otherwise_bundler = &Message{code: 69010, category: CategoryMessage, key: "nodenext_if_module_is_nodenext_node16_if_module_is_node16_or_node18_otherwise_bundler_69010", text: "`nodenext` if `module` is `nodenext`; `node16` if `module` is `node16` or `node18`; otherwise, `bundler`."}
@@ -6488,6 +6490,7 @@ var allMessages = [...]**Message{
 	&Catch_clause_variable_cannot_use_an_inline_type_annotation,
 	&Did_you_mean_0_1_can_only_follow_a_property_name_in_an_object_binding_pattern,
 	&X_cannot_follow_a_property_name_in_an_object_binding_pattern_Did_you_mean_0_Colon_Colon,
+	&Inline_type_annotations_can_only_be_used_in_an_implementation_or_its_overloads,
 	&A_rest_element_cannot_be_optional,
 	&X_nodenext_if_module_is_nodenext_node16_if_module_is_node16_or_node18_otherwise_bundler,
 	&File_is_a_CommonJS_module_it_may_be_converted_to_an_ES_module,

@@ -1,7 +1,8 @@
 inlineDestructuringTypesNarrowing.ts(6,9): error TS18046: 'payload' is of type 'unknown'.
+inlineDestructuringTypesNarrowing.ts(18,15): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
 
 
-==== inlineDestructuringTypesNarrowing.ts (1 errors) ====
+==== inlineDestructuringTypesNarrowing.ts (2 errors) ====
     // A binding with an inline type keeps it when the value it is read from has a union type
     type Action = { kind: "a"; payload: string } | { kind: "b"; payload: number };
     function f({ kind, payload:: any }: Action) { payload.anything; }
@@ -22,5 +23,7 @@ inlineDestructuringTypesNarrowing.ts(6,9): error TS18046: 'payload' is of type '
     // A private member of an ambient class has no implicit 'any'
     declare class C {
         private m({ a:: string, b }): void;
+                  ~~~~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     }
     

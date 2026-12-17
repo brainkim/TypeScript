@@ -6,7 +6,7 @@
 //     host:: [|IdRENAME|],
 //     user: username: [|IdRENAME|],
 //     password:?: string,
-//     cb:: ({ x:: [|IdRENAME|] }) => void,
+//     cb:: (o: { x: [|IdRENAME|] }) => void,
 //     ...rest: Options
 // }, [first: [|IdRENAME|], ...others: [|IdRENAME|][]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -23,7 +23,7 @@
 //     host:: [|IdRENAME|],
 //     user: username: [|IdRENAME|],
 //     password:?: string,
-//     cb:: ({ x:: /*RENAME*/[|IdRENAME|] }) => void,
+//     cb:: (o: { x: /*RENAME*/[|IdRENAME|] }) => void,
 //     ...rest: Options
 // }, [first: [|IdRENAME|], ...others: [|IdRENAME|][]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -40,7 +40,7 @@
 //     /*START PREFIX*/host: /*RENAME*/[|host:RENAME|]: Id,
 //     user: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: Options
 // }, [first: Id, ...others: Id[]]) {
 //     return [[|hostRENAME|], username, password, cb, rest.timeout, first, others];
@@ -57,7 +57,7 @@
 //     host:: Id,
 //     /*RENAME*/[|userRENAME|]: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: Options
 // }, [first: Id, ...others: Id[]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -74,7 +74,7 @@
 //     host:: Id,
 //     user: /*RENAME*/[|usernameRENAME|]: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: Options
 // }, [first: Id, ...others: Id[]]) {
 //     return [host, [|usernameRENAME|], password, cb, rest.timeout, first, others];
@@ -89,12 +89,12 @@
 //     host:: Id,
 //     user: username: Id,
 //     password:?: string,
-//     cb:: ({ /*START PREFIX*/x: /*RENAME*/[|x:RENAME|]: Id }) => void,
+//     cb:: (o: { /*RENAME*/[|xRENAME|]: Id }) => void,
 //     ...rest: Options
 // }, [first: Id, ...others: Id[]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
 // }
-// connect({ host: "", user: "", cb: ({ x }) => {} }, [""]);
+// connect({ host: "", user: "", cb: ({ [|xRENAME|]: x/*END SUFFIX*/ }) => {} }, [""]);
 
 
 
@@ -106,7 +106,7 @@
 //     [|host:RENAME|]: host/*END SUFFIX*/: Id,
 //     user: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: Options
 // }, [first: Id, ...others: Id[]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -123,7 +123,7 @@
 //     host:: Id,
 //     [|userRENAME|]: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: Options
 // }, [first: Id, ...others: Id[]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];

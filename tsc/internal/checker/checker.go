@@ -4376,6 +4376,13 @@ func (c *Checker) checkInlineTypeOfBindingElement(node *ast.Node) {
 	c.checkTypeAssignableTo(sourceType, declaredType, node, nil)
 }
 
+// Indicates whether a function declaration, method or constructor with no body is an overload signature of an
+// implementation. Outside an ambient context, such a signature is followed by its implementation, or is an error.
+func isOverloadOfImplementation(fn *ast.Node) bool {
+	return (ast.IsFunctionDeclaration(fn) || ast.IsMethodDeclaration(fn) || ast.IsConstructorDeclaration(fn)) &&
+		fn.Flags&ast.NodeFlagsAmbient == 0 && !ast.HasAbstractModifier(fn)
+}
+
 func isObjectRestElement(node *ast.Node) bool {
 	return hasDotDotDotToken(node) && ast.IsObjectBindingPattern(node.Parent)
 }
@@ -6147,6 +6154,13 @@ func (c *Checker) checkVariableLikeDeclaration(node *ast.Node) {
 	// For a binding pattern, check contained binding elements
 	if ast.IsBindingPattern(name) {
 		c.checkSourceElements(name.Elements())
+	}
+	// An inline type declares something about a binding, so it is only allowed where a parameter binds something: in a
+	// function or constructor implementation. The overloads of an implementation may be written in the same shape.
+	if ast.IsParameterDeclaration(node) && ast.IsBindingPattern(name) && ast.HasInlineTypes(name) {
+		if fn := ast.GetContainingFunction(node); ast.NodeIsMissing(fn.Body()) && !isOverloadOfImplementation(fn) {
+			c.grammarErrorOnNode(name, diagnostics.Inline_type_annotations_can_only_be_used_in_an_implementation_or_its_overloads)
+		}
 	}
 	// For a parameter declaration with an initializer, error and exit if the containing function doesn't have a body
 	if initializer != nil && ast.IsPartOfParameterDeclaration(node) && ast.NodeIsMissing(ast.GetContainingFunction(node).Body()) {

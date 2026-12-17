@@ -1,0 +1,87 @@
+inlineDestructuringTypesImplementations.ts(2,12): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesImplementations.ts(3,16): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesImplementations.ts(4,9): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesImplementations.ts(6,7): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesImplementations.ts(7,6): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesImplementations.ts(8,10): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesImplementations.ts(10,20): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesImplementations.ts(12,17): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesImplementations.ts(13,7): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesImplementations.ts(16,16): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesImplementations.ts(20,25): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesImplementations.ts(21,21): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesImplementations.ts(22,21): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+
+
+==== inlineDestructuringTypesImplementations.ts (13 errors) ====
+    // Inline type annotations are only allowed in a function or constructor implementation
+    type F1 = ({ a:: string }) => void;
+               ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+    type F2 = new ({ a: b: string }) => object;
+                   ~~~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+    let g: ({ ...rest: { a: string } }) => void;
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+    interface I {
+        m({ a:: string }): void;
+          ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+        ({ a:: string }): void;
+         ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+        new ({ a:: string }): I;
+             ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+    }
+    declare function d({ a:: string }): void;
+                       ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+    declare class D {
+        constructor({ a:: string });
+                    ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+        m([x: number]): void;
+          ~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+    }
+    abstract class A {
+        abstract m({ a:: string }): void;
+                   ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+    }
+    export const h: { (o: { a: string }): void } = ({ a:: string }) => {};
+    
+    export const k2 = (cb: ({ a:: string }) => void) => {};
+                            ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+    declare function d2({ a:: string }): void;
+                        ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+    declare function d2({ a:: number }): void;
+                        ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+    
+    // ...but are allowed in implementations and their overloads
+    export function o({ a:: string }): string;
+    export function o({ a:: number }): number;
+    export function o({ a:: string | number }) { return a; }
+    o({ a: "" });
+    o({ a: 1 });
+    export class O {
+        constructor({ a:: string });
+        constructor({ a:: number });
+        constructor({ a:: string | number }) {}
+        m([x: string]): string;
+        m([x: number]): number;
+        m([x: string | number]) { return x; }
+    }
+    export const k = ({ a:: string }, cb: (o: { a: string }) => void) => cb({ a });
+    export class E {
+        constructor({ a:: string }) {}
+        m([x: number]) { return x; }
+        get p() { return { a: 1 }; }
+        set p({ a:: number }) {}
+    }
+    

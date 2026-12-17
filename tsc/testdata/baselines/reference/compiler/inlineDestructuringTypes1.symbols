@@ -249,7 +249,7 @@ connect({ host: "localhost" });
 >connect : Symbol(connect, Decl(inlineDestructuringTypes1.ts, 63, 1))
 >host : Symbol(host, Decl(inlineDestructuringTypes1.ts, 94, 9))
 
-// Arrow functions, methods, constructors, setters, signatures
+// Arrow functions, methods, constructors, setters
 const g1 = ({ a:: string }) => a;
 >g1 : Symbol(g1, Decl(inlineDestructuringTypes1.ts, 97, 5))
 >a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 97, 13))
@@ -281,116 +281,87 @@ const g4 = cond() ? ({ a:: string }) => a : ({ a: b: number }) => b;
 declare function cond(): boolean;
 >cond : Symbol(cond, Decl(inlineDestructuringTypes1.ts, 100, 68))
 
-declare function d1({ a:: string }): void;
->d1 : Symbol(d1, Decl(inlineDestructuringTypes1.ts, 102, 33))
->a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 103, 21))
-
-declare function d2([a: string, b?: number]): void;
->d2 : Symbol(d2, Decl(inlineDestructuringTypes1.ts, 103, 42))
->a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 104, 21))
->b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 104, 31))
-
 class C {
->C : Symbol(C, Decl(inlineDestructuringTypes1.ts, 104, 51))
+>C : Symbol(C, Decl(inlineDestructuringTypes1.ts, 102, 33))
 
     constructor({ a:: string }) {}
->a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 107, 17))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 105, 17))
 
     m({ a: b: string }) { return b; }
->m : Symbol(C.m, Decl(inlineDestructuringTypes1.ts, 107, 34))
->a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 108, 7))
->b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 108, 7))
->b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 108, 7))
+>m : Symbol(C.m, Decl(inlineDestructuringTypes1.ts, 105, 34))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 106, 7))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 106, 7))
+>b : Symbol(b, Decl(inlineDestructuringTypes1.ts, 106, 7))
 
     set s({ a:: string }) {}
->s : Symbol(C.s, Decl(inlineDestructuringTypes1.ts, 108, 37))
->a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 109, 11))
+>s : Symbol(C.s, Decl(inlineDestructuringTypes1.ts, 106, 37))
+>a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 107, 11))
 }
 
-interface I {
->I : Symbol(I, Decl(inlineDestructuringTypes1.ts, 110, 1))
-
-    m({ a:: string }): void;
->m : Symbol(I.m, Decl(inlineDestructuringTypes1.ts, 112, 13))
->a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 113, 7))
-
-    ({ a:: string }): void;
->a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 114, 6))
-
-    new ({ a:: string }): I;
->a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 115, 10))
->I : Symbol(I, Decl(inlineDestructuringTypes1.ts, 110, 1))
-}
-
-type F = ({ a:: string }) => void;
->F : Symbol(F, Decl(inlineDestructuringTypes1.ts, 116, 1))
->a : Symbol(a, Decl(inlineDestructuringTypes1.ts, 118, 11))
-
-// Types that contain function types with annotated patterns of their own
-function h1({ cb:: ({ x:: number }) => void }) {
->h1 : Symbol(h1, Decl(inlineDestructuringTypes1.ts, 118, 34))
->cb : Symbol(cb, Decl(inlineDestructuringTypes1.ts, 121, 13))
->x : Symbol(x, Decl(inlineDestructuringTypes1.ts, 121, 21))
+// Types that contain function types
+function h1({ cb:: (o: { x: number }) => void }) {
+>h1 : Symbol(h1, Decl(inlineDestructuringTypes1.ts, 108, 1))
+>cb : Symbol(cb, Decl(inlineDestructuringTypes1.ts, 111, 13))
+>o : Symbol(o, Decl(inlineDestructuringTypes1.ts, 111, 20))
+>x : Symbol(x, Decl(inlineDestructuringTypes1.ts, 111, 24))
 
     cb({ x: 1 });
->cb : Symbol(cb, Decl(inlineDestructuringTypes1.ts, 121, 13))
->x : Symbol(x, Decl(inlineDestructuringTypes1.ts, 122, 8))
+>cb : Symbol(cb, Decl(inlineDestructuringTypes1.ts, 111, 13))
+>x : Symbol(x, Decl(inlineDestructuringTypes1.ts, 112, 8))
 
     cb({ x: "" });
->cb : Symbol(cb, Decl(inlineDestructuringTypes1.ts, 121, 13))
->x : Symbol(x, Decl(inlineDestructuringTypes1.ts, 123, 8))
+>cb : Symbol(cb, Decl(inlineDestructuringTypes1.ts, 111, 13))
+>x : Symbol(x, Decl(inlineDestructuringTypes1.ts, 113, 8))
 }
 
 // Variable declarations
 declare function load(): any;
->load : Symbol(load, Decl(inlineDestructuringTypes1.ts, 124, 1))
+>load : Symbol(load, Decl(inlineDestructuringTypes1.ts, 114, 1))
 
 interface Extra { extra: boolean }
->Extra : Symbol(Extra, Decl(inlineDestructuringTypes1.ts, 127, 29))
->extra : Symbol(Extra.extra, Decl(inlineDestructuringTypes1.ts, 128, 17))
+>Extra : Symbol(Extra, Decl(inlineDestructuringTypes1.ts, 117, 29))
+>extra : Symbol(Extra.extra, Decl(inlineDestructuringTypes1.ts, 118, 17))
 
 const { id:: string, meta: { tags:: string[] }, ...rest: Extra } = load();
->id : Symbol(id, Decl(inlineDestructuringTypes1.ts, 129, 7))
->tags : Symbol(tags, Decl(inlineDestructuringTypes1.ts, 129, 28))
->rest : Symbol(rest, Decl(inlineDestructuringTypes1.ts, 129, 47))
->Extra : Symbol(Extra, Decl(inlineDestructuringTypes1.ts, 127, 29))
->load : Symbol(load, Decl(inlineDestructuringTypes1.ts, 124, 1))
+>id : Symbol(id, Decl(inlineDestructuringTypes1.ts, 119, 7))
+>tags : Symbol(tags, Decl(inlineDestructuringTypes1.ts, 119, 28))
+>rest : Symbol(rest, Decl(inlineDestructuringTypes1.ts, 119, 47))
+>Extra : Symbol(Extra, Decl(inlineDestructuringTypes1.ts, 117, 29))
+>load : Symbol(load, Decl(inlineDestructuringTypes1.ts, 114, 1))
 
 let { p:: number = 1, q: r?: string } = load();
->p : Symbol(p, Decl(inlineDestructuringTypes1.ts, 130, 5))
->r : Symbol(r, Decl(inlineDestructuringTypes1.ts, 130, 21))
->load : Symbol(load, Decl(inlineDestructuringTypes1.ts, 124, 1))
+>p : Symbol(p, Decl(inlineDestructuringTypes1.ts, 120, 5))
+>r : Symbol(r, Decl(inlineDestructuringTypes1.ts, 120, 21))
+>load : Symbol(load, Decl(inlineDestructuringTypes1.ts, 114, 1))
 
 var { v:: boolean } = load();
->v : Symbol(v, Decl(inlineDestructuringTypes1.ts, 131, 5))
->load : Symbol(load, Decl(inlineDestructuringTypes1.ts, 124, 1))
+>v : Symbol(v, Decl(inlineDestructuringTypes1.ts, 121, 5))
+>load : Symbol(load, Decl(inlineDestructuringTypes1.ts, 114, 1))
 
-export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, I, F, h1 };
->id : Symbol(id, Decl(inlineDestructuringTypes1.ts, 133, 8))
->tags : Symbol(tags, Decl(inlineDestructuringTypes1.ts, 133, 12))
->rest : Symbol(rest, Decl(inlineDestructuringTypes1.ts, 133, 18))
->p : Symbol(p, Decl(inlineDestructuringTypes1.ts, 133, 24))
->r : Symbol(r, Decl(inlineDestructuringTypes1.ts, 133, 27))
->v : Symbol(v, Decl(inlineDestructuringTypes1.ts, 133, 30))
->f1 : Symbol(f1, Decl(inlineDestructuringTypes1.ts, 133, 33))
->f2 : Symbol(f2, Decl(inlineDestructuringTypes1.ts, 133, 37))
->f3 : Symbol(f3, Decl(inlineDestructuringTypes1.ts, 133, 41))
->f4 : Symbol(f4, Decl(inlineDestructuringTypes1.ts, 133, 45))
->f5 : Symbol(f5, Decl(inlineDestructuringTypes1.ts, 133, 49))
->f6 : Symbol(f6, Decl(inlineDestructuringTypes1.ts, 133, 53))
->f7 : Symbol(f7, Decl(inlineDestructuringTypes1.ts, 133, 57))
->f8 : Symbol(f8, Decl(inlineDestructuringTypes1.ts, 133, 61))
->f9 : Symbol(f9, Decl(inlineDestructuringTypes1.ts, 133, 65))
->f10 : Symbol(f10, Decl(inlineDestructuringTypes1.ts, 133, 69))
->f11 : Symbol(f11, Decl(inlineDestructuringTypes1.ts, 133, 74))
->f12 : Symbol(f12, Decl(inlineDestructuringTypes1.ts, 133, 79))
->connect : Symbol(connect, Decl(inlineDestructuringTypes1.ts, 133, 84))
->g1 : Symbol(g1, Decl(inlineDestructuringTypes1.ts, 133, 93))
->g2 : Symbol(g2, Decl(inlineDestructuringTypes1.ts, 133, 97))
->g3 : Symbol(g3, Decl(inlineDestructuringTypes1.ts, 133, 101))
->g4 : Symbol(g4, Decl(inlineDestructuringTypes1.ts, 133, 105))
->C : Symbol(C, Decl(inlineDestructuringTypes1.ts, 133, 109))
->I : Symbol(I, Decl(inlineDestructuringTypes1.ts, 133, 112))
->F : Symbol(F, Decl(inlineDestructuringTypes1.ts, 133, 115))
->h1 : Symbol(h1, Decl(inlineDestructuringTypes1.ts, 133, 118))
+export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, h1 };
+>id : Symbol(id, Decl(inlineDestructuringTypes1.ts, 123, 8))
+>tags : Symbol(tags, Decl(inlineDestructuringTypes1.ts, 123, 12))
+>rest : Symbol(rest, Decl(inlineDestructuringTypes1.ts, 123, 18))
+>p : Symbol(p, Decl(inlineDestructuringTypes1.ts, 123, 24))
+>r : Symbol(r, Decl(inlineDestructuringTypes1.ts, 123, 27))
+>v : Symbol(v, Decl(inlineDestructuringTypes1.ts, 123, 30))
+>f1 : Symbol(f1, Decl(inlineDestructuringTypes1.ts, 123, 33))
+>f2 : Symbol(f2, Decl(inlineDestructuringTypes1.ts, 123, 37))
+>f3 : Symbol(f3, Decl(inlineDestructuringTypes1.ts, 123, 41))
+>f4 : Symbol(f4, Decl(inlineDestructuringTypes1.ts, 123, 45))
+>f5 : Symbol(f5, Decl(inlineDestructuringTypes1.ts, 123, 49))
+>f6 : Symbol(f6, Decl(inlineDestructuringTypes1.ts, 123, 53))
+>f7 : Symbol(f7, Decl(inlineDestructuringTypes1.ts, 123, 57))
+>f8 : Symbol(f8, Decl(inlineDestructuringTypes1.ts, 123, 61))
+>f9 : Symbol(f9, Decl(inlineDestructuringTypes1.ts, 123, 65))
+>f10 : Symbol(f10, Decl(inlineDestructuringTypes1.ts, 123, 69))
+>f11 : Symbol(f11, Decl(inlineDestructuringTypes1.ts, 123, 74))
+>f12 : Symbol(f12, Decl(inlineDestructuringTypes1.ts, 123, 79))
+>connect : Symbol(connect, Decl(inlineDestructuringTypes1.ts, 123, 84))
+>g1 : Symbol(g1, Decl(inlineDestructuringTypes1.ts, 123, 93))
+>g2 : Symbol(g2, Decl(inlineDestructuringTypes1.ts, 123, 97))
+>g3 : Symbol(g3, Decl(inlineDestructuringTypes1.ts, 123, 101))
+>g4 : Symbol(g4, Decl(inlineDestructuringTypes1.ts, 123, 105))
+>C : Symbol(C, Decl(inlineDestructuringTypes1.ts, 123, 109))
+>h1 : Symbol(h1, Decl(inlineDestructuringTypes1.ts, 123, 112))
 

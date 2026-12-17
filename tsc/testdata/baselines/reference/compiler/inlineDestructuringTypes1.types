@@ -310,7 +310,7 @@ connect({ host: "localhost" });
 >host : string
 >"localhost" : "localhost"
 
-// Arrow functions, methods, constructors, setters, signatures
+// Arrow functions, methods, constructors, setters
 const g1 = ({ a:: string }) => a;
 >g1 : ({ a }: { a: string; }) => string
 >({ a:: string }) => a : ({ a }: { a: string; }) => string
@@ -352,15 +352,6 @@ const g4 = cond() ? ({ a:: string }) => a : ({ a: b: number }) => b;
 declare function cond(): boolean;
 >cond : () => boolean
 
-declare function d1({ a:: string }): void;
->d1 : ({ a }: { a: string; }) => void
->a : string
-
-declare function d2([a: string, b?: number]): void;
->d2 : ([a, b]: [string, (number | undefined)?]) => void
->a : string
->b : number | undefined
-
 class C {
 >C : C
 
@@ -378,38 +369,23 @@ class C {
 >a : string
 }
 
-interface I {
-    m({ a:: string }): void;
->m : ({ a }: { a: string; }) => void
->a : string
-
-    ({ a:: string }): void;
->a : string
-
-    new ({ a:: string }): I;
->a : string
-}
-
-type F = ({ a:: string }) => void;
->F : F
->a : string
-
-// Types that contain function types with annotated patterns of their own
-function h1({ cb:: ({ x:: number }) => void }) {
->h1 : ({ cb }: { cb: ({ x }: { x: number; }) => void; }) => void
->cb : ({ x }: { x: number; }) => void
+// Types that contain function types
+function h1({ cb:: (o: { x: number }) => void }) {
+>h1 : ({ cb }: { cb: (o: { x: number; }) => void; }) => void
+>cb : (o: { x: number; }) => void
+>o : { x: number; }
 >x : number
 
     cb({ x: 1 });
 >cb({ x: 1 }) : void
->cb : ({ x }: { x: number; }) => void
+>cb : (o: { x: number; }) => void
 >{ x: 1 } : { x: number; }
 >x : number
 >1 : 1
 
     cb({ x: "" });
 >cb({ x: "" }) : void
->cb : ({ x }: { x: number; }) => void
+>cb : (o: { x: number; }) => void
 >{ x: "" } : { x: string; }
 >x : string
 >"" : ""
@@ -443,7 +419,7 @@ var { v:: boolean } = load();
 >load() : any
 >load : () => any
 
-export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, I, F, h1 };
+export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, h1 };
 >id : string
 >tags : string[]
 >rest : Extra
@@ -468,7 +444,5 @@ export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, 
 >g3 : ({ a: b }?: { a: string; }) => string
 >g4 : (({ a }: { a: string; }) => string) | (({ a: b }: { a: number; }) => number)
 >C : typeof C
->I : any
->F : any
->h1 : ({ cb }: { cb: ({ x }: { x: number; }) => void; }) => void
+>h1 : ({ cb }: { cb: (o: { x: number; }) => void; }) => void
 

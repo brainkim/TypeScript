@@ -16,7 +16,7 @@ function connect({
     /*host*/host:: /*hostType*/Id,
     /*user*/user: /*username*/username: /*userType*/Id,
     /*password*/password:?: string,
-    /*cb*/cb:: (/*cbParam*/{ /*x*/x:: /*xType*/Id }) => void,
+    /*cb*/cb:: (/*cbParam*/o: { /*x*/x: /*xType*/Id }) => void,
     .../*rest*/rest: /*restType*/Options
 }, [/*first*/first: /*firstType*/Id, .../*others*/others: /*othersType*/Id[]]) {
     return [/*hostUse*/host, /*usernameUse*/username, password, cb, rest./*timeoutUse*/timeout, first, others];

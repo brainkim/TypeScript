@@ -1,7 +1,12 @@
 inlineDestructuringTypesAnnotation.ts(12,30): error TS7031: Binding element 'rest' implicitly has an 'any' type.
+inlineDestructuringTypesAnnotation.ts(25,11): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAnnotation.ts(26,17): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAnnotation.ts(27,22): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAnnotation.ts(44,27): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAnnotation.ts(45,28): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
 
 
-==== inlineDestructuringTypesAnnotation.ts (1 errors) ====
+==== inlineDestructuringTypesAnnotation.ts (6 errors) ====
     declare const anyObj: any;
     type Id = string;
     
@@ -29,8 +34,14 @@ inlineDestructuringTypesAnnotation.ts(12,30): error TS7031: Binding element 'res
     
     // A renamed binding with an inline type is not an unused renaming
     type F = ({ user: username: string }) => void;
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     interface I { m({ a: b: string }): void }
+                    ~~~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     declare function amb({ a: b: string }): void;
+                         ~~~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     
     // An inline type is an explicit type annotation for control flow analysis
     const { assertString:: (v: unknown) => asserts v is string } = anyObj;
@@ -48,7 +59,11 @@ inlineDestructuringTypesAnnotation.ts(12,30): error TS7031: Binding element 'res
     }
     
     export const o1 = { m(p: ({ x:: Id }) => void) {} };
+                              ~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     export function g3({ cb:: ({ x:: Id }) => void }) {}
+                               ~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     
     // Computed property names
     let key = "k";

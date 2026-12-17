@@ -97,15 +97,13 @@ f6({ a: "", timeout: "" });
 f9({ a: { b: 1 } });
 connect({ host: "localhost" });
 
-// Arrow functions, methods, constructors, setters, signatures
+// Arrow functions, methods, constructors, setters
 const g1 = ({ a:: string }) => a;
 const g2 = async ({ a:: string }, [b: number]) => a + b;
 const g3 = ({ a: b: string } = { a: "" }) => b;
 const g4 = cond() ? ({ a:: string }) => a : ({ a: b: number }) => b;
 
 declare function cond(): boolean;
-declare function d1({ a:: string }): void;
-declare function d2([a: string, b?: number]): void;
 
 class C {
     constructor({ a:: string }) {}
@@ -113,16 +111,8 @@ class C {
     set s({ a:: string }) {}
 }
 
-interface I {
-    m({ a:: string }): void;
-    ({ a:: string }): void;
-    new ({ a:: string }): I;
-}
-
-type F = ({ a:: string }) => void;
-
-// Types that contain function types with annotated patterns of their own
-function h1({ cb:: ({ x:: number }) => void }) {
+// Types that contain function types
+function h1({ cb:: (o: { x: number }) => void }) {
     cb({ x: 1 });
     cb({ x: "" });
 }
@@ -134,7 +124,7 @@ const { id:: string, meta: { tags:: string[] }, ...rest: Extra } = load();
 let { p:: number = 1, q: r?: string } = load();
 var { v:: boolean } = load();
 
-export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, I, F, h1 };
+export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, h1 };
 
 
 //// [inlineDestructuringTypes1.js]
@@ -209,7 +199,7 @@ f2({ b: "" });
 f6({ a: "", timeout: "" });
 f9({ a: { b: 1 } });
 connect({ host: "localhost" });
-// Arrow functions, methods, constructors, setters, signatures
+// Arrow functions, methods, constructors, setters
 const g1 = ({ a }) => a;
 const g2 = async ({ a }, [b]) => a + b;
 const g3 = ({ a: b } = { a: "" }) => b;
@@ -219,7 +209,7 @@ class C {
     m({ a: b }) { return b; }
     set s({ a }) { }
 }
-// Types that contain function types with annotated patterns of their own
+// Types that contain function types
 function h1({ cb }) {
     cb({ x: 1 });
     cb({ x: "" });
@@ -317,22 +307,8 @@ declare class C {
         a: string;
     });
 }
-interface I {
-    m({ a }: {
-        a: string;
-    }): void;
-    ({ a }: {
-        a: string;
-    }): void;
-    new ({ a }: {
-        a: string;
-    }): I;
-}
-type F = ({ a }: {
-    a: string;
-}) => void;
 declare function h1({ cb }: {
-    cb: ({ x }: {
+    cb: (o: {
         x: number;
     }) => void;
 }): void;
@@ -342,4 +318,4 @@ interface Extra {
 declare const id: string, tags: string[], rest: Extra;
 declare let p: number, r: string | undefined;
 declare var v: boolean;
-export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, I, F, h1 };
+export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, h1 };

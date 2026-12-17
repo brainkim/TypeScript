@@ -9040,6 +9040,10 @@
         "category": "Error",
         "code": 18153
     },
+    "Inline type annotations can only be used in an implementation or its overloads.": {
+        "category": "Error",
+        "code": 18154
+    },
     "A rest element cannot be optional.": {
         "category": "Error",
         "code": 18155

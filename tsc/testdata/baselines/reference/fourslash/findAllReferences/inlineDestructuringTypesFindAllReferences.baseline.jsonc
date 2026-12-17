@@ -6,7 +6,7 @@
 //     host:: [|Id|],
 //     user: username: [|Id|],
 //     password:?: string,
-//     cb:: ({ x:: [|Id|] }) => void,
+//     cb:: (o: { x: [|Id|] }) => void,
 //     ...rest: Options
 // }, [first: [|Id|], ...others: [|Id|][]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -23,7 +23,7 @@
 //     host:: Id,
 //     user: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: [|Options|]
 // }, [first: Id, ...others: Id[]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -40,7 +40,7 @@
 //     host:: [|Id|],
 //     user: username: [|Id|],
 //     password:?: string,
-//     cb:: ({ x:: /*FIND ALL REFS*/[|Id|] }) => void,
+//     cb:: (o: { x: /*FIND ALL REFS*/[|Id|] }) => void,
 //     ...rest: Options
 // }, [first: [|Id|], ...others: [|Id|][]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -57,7 +57,7 @@
 //     /*FIND ALL REFS*/[|host|]:: Id,
 //     user: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: Options
 // }, [first: Id, ...others: Id[]]) {
 //     return [[|host|], username, password, cb, rest.timeout, first, others];
@@ -74,7 +74,7 @@
 //     host:: Id,
 //     /*FIND ALL REFS*/[|user|]: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: Options
 // }, [first: Id, ...others: Id[]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -91,7 +91,7 @@
 //     host:: Id,
 //     user: /*FIND ALL REFS*/[|username|]: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: Options
 // }, [first: Id, ...others: Id[]]) {
 //     return [host, [|username|], password, cb, rest.timeout, first, others];
@@ -106,7 +106,7 @@
 //     host:: Id,
 //     user: username: Id,
 //     password:?: string,
-//     cb:: ({ /*FIND ALL REFS*/[|x|]:: Id }) => void,
+//     cb:: (o: { /*FIND ALL REFS*/[|x|]: Id }) => void,
 //     ...rest: Options
 // }, [first: Id, ...others: Id[]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -123,7 +123,7 @@
 //     [|host|]:: Id,
 //     user: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: Options
 // }, [first: Id, ...others: Id[]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
@@ -140,7 +140,7 @@
 //     host:: Id,
 //     [|user|]: username: Id,
 //     password:?: string,
-//     cb:: ({ x:: Id }) => void,
+//     cb:: (o: { x: Id }) => void,
 //     ...rest: Options
 // }, [first: Id, ...others: Id[]]) {
 //     return [host, username, password, cb, rest.timeout, first, others];
