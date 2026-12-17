@@ -1,0 +1,70 @@
+//// [tests/cases/compiler/inlineDestructuringTypesJSDoc.ts] ////
+
+=== inlineDestructuringTypesJSDoc.ts ===
+// The documentation of a binding documents the property it declares
+export function f1({
+>f1 : ({ name, displayName, age, address: { city, }, }: { name: string; displayName?: string | undefined; age: number; address: { city: string; }; }) => void
+
+    /** The user's name. */
+    name:: string,
+>name : string
+
+    /**
+     * A display name.
+     * @deprecated Use `name`.
+     */
+    displayName:?: string,
+>displayName : string | undefined
+
+    // A line comment is not documentation.
+    age:: number,
+>age : number
+
+    /** Where they live. */
+    address: {
+>address : any
+
+        /** The city. */
+        city:: string,
+>city : string
+
+    },
+}) {}
+
+// including in a pattern whose type is left to the checker,
+export function f2({
+>f2 : ({ a, b, }: { a: string; b?: number | undefined; }) => void
+
+    /** Documented. */
+    a:: string,
+>a : string
+
+    b = 0,
+>b : number
+>0 : 0
+
+}) {}
+
+// and in a function expression.
+export const f3 = ({
+>f3 : ({ a, }: { a: string; }) => string
+>({    /** Documented. */    a:: string,}) => a : ({ a, }: { a: string; }) => string
+
+    /** Documented. */
+    a:: string,
+>a : string
+
+}) => a;
+>a : string
+
+// As with other declarations, a comment on the line of the preceding token is not written on its own
+export function f4({ /** On the same line. */ a:: string }) {}
+>f4 : ({ a }: { a: string; }) => void
+>a : string
+
+// A binding with no inline type is documented as before
+export function f5({ /** Not a property. */ a }: { a: string }) {}
+>f5 : ({ a }: { a: string; }) => void
+>a : string
+>a : string
+

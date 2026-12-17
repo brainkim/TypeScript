@@ -31,6 +31,23 @@ func TestInlineDestructuringTypesHover(t *testing.T) {
 	f.VerifyBaselineHover(t)
 }
 
+func TestInlineDestructuringTypesHoverDocumentation(t *testing.T) {
+	t.Parallel()
+	defer testutil.RecoverAndFail(t, "Panic on fourslash test")
+	const content = `function greet({
+    /** The user's name. */
+    /*name*/name:: string,
+    /** @deprecated Use name. */
+    /*legacy*/legacy:?: string,
+}) {
+    return [/*nameUse*/name, legacy];
+}
+greet({ /*nameArg*/name: "", /*legacyArg*/legacy: "" });`
+	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
+	defer done()
+	f.VerifyBaselineHover(t)
+}
+
 func TestInlineDestructuringTypesGoToDefinition(t *testing.T) {
 	t.Parallel()
 	defer testutil.RecoverAndFail(t, "Panic on fourslash test")

@@ -2751,7 +2751,12 @@ func (b *NodeBuilderImpl) addPropertyToElementList(propertySymbol *ast.Symbol, t
 	}
 	propertySignature := b.f.NewPropertySignatureDeclaration(modifiers, propertyName, optionalToken, propertyTypeNode, nil)
 
-	b.setCommentRange(propertySignature, propertySymbol.ValueDeclaration())
+	declaration := propertySymbol.ValueDeclaration()
+	if declaration == nil {
+		// A property declared by a binding with an inline type is documented by that binding.
+		declaration = ast.GetBindingElementDeclarationOfProperty(propertySymbol)
+	}
+	b.setCommentRange(propertySignature, declaration)
 	typeElements = append(typeElements, propertySignature)
 
 	return typeElements

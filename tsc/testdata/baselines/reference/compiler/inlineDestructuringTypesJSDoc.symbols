@@ -1,0 +1,68 @@
+//// [tests/cases/compiler/inlineDestructuringTypesJSDoc.ts] ////
+
+=== inlineDestructuringTypesJSDoc.ts ===
+// The documentation of a binding documents the property it declares
+export function f1({
+>f1 : Symbol(f1, Decl(inlineDestructuringTypesJSDoc.ts, 0, 0))
+
+    /** The user's name. */
+    name:: string,
+>name : Symbol(name, Decl(inlineDestructuringTypesJSDoc.ts, 1, 20))
+
+    /**
+     * A display name.
+     * @deprecated Use `name`.
+     */
+    displayName:?: string,
+>displayName : Symbol(displayName, Decl(inlineDestructuringTypesJSDoc.ts, 3, 18))
+
+    // A line comment is not documentation.
+    age:: number,
+>age : Symbol(age, Decl(inlineDestructuringTypesJSDoc.ts, 8, 26))
+
+    /** Where they live. */
+    address: {
+>address : Symbol(address, Decl(inlineDestructuringTypesJSDoc.ts, 10, 17))
+
+        /** The city. */
+        city:: string,
+>city : Symbol(city, Decl(inlineDestructuringTypesJSDoc.ts, 12, 14))
+
+    },
+}) {}
+
+// including in a pattern whose type is left to the checker,
+export function f2({
+>f2 : Symbol(f2, Decl(inlineDestructuringTypesJSDoc.ts, 16, 5))
+
+    /** Documented. */
+    a:: string,
+>a : Symbol(a, Decl(inlineDestructuringTypesJSDoc.ts, 19, 20))
+
+    b = 0,
+>b : Symbol(b, Decl(inlineDestructuringTypesJSDoc.ts, 21, 15))
+
+}) {}
+
+// and in a function expression.
+export const f3 = ({
+>f3 : Symbol(f3, Decl(inlineDestructuringTypesJSDoc.ts, 26, 12))
+
+    /** Documented. */
+    a:: string,
+>a : Symbol(a, Decl(inlineDestructuringTypesJSDoc.ts, 26, 20))
+
+}) => a;
+>a : Symbol(a, Decl(inlineDestructuringTypesJSDoc.ts, 26, 20))
+
+// As with other declarations, a comment on the line of the preceding token is not written on its own
+export function f4({ /** On the same line. */ a:: string }) {}
+>f4 : Symbol(f4, Decl(inlineDestructuringTypesJSDoc.ts, 29, 8))
+>a : Symbol(a, Decl(inlineDestructuringTypesJSDoc.ts, 32, 20))
+
+// A binding with no inline type is documented as before
+export function f5({ /** Not a property. */ a }: { a: string }) {}
+>f5 : Symbol(f5, Decl(inlineDestructuringTypesJSDoc.ts, 32, 62))
+>a : Symbol(a, Decl(inlineDestructuringTypesJSDoc.ts, 35, 20))
+>a : Symbol(a, Decl(inlineDestructuringTypesJSDoc.ts, 35, 50))
+

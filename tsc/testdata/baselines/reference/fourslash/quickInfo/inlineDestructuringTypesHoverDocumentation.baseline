@@ -1,0 +1,187 @@
+// === QuickInfo ===
+=== /inlineDestructuringTypesHoverDocumentation.ts ===
+// function greet({
+//     /** The user's name. */
+//     name:: string,
+//     ^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) name: string
+// | ```
+// | The user's name.
+// | ----------------------------------------------------------------------
+//     /** @deprecated Use name. */
+//     legacy:?: string,
+//     ^^^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) legacy: string | undefined
+// | ```
+// | 
+// | 
+// | *@deprecated* — Use name.
+// | ----------------------------------------------------------------------
+// }) {
+//     return [name, legacy];
+//             ^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) name: string
+// | ```
+// | The user's name.
+// | ----------------------------------------------------------------------
+// }
+// greet({ name: "", legacy: "" });
+//         ^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (property) name: string
+// | ```
+// | The user's name.
+// | ----------------------------------------------------------------------
+//                   ^^^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (property) legacy?: string | undefined
+// | ```
+// | 
+// | 
+// | *@deprecated* — Use name.
+// | ----------------------------------------------------------------------
+[
+  {
+    "marker": {
+      "Position": 49,
+      "LSPosition": {
+        "line": 2,
+        "character": 4
+      },
+      "Name": "name",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) name: string\n```\nThe user's name."
+      },
+      "range": {
+        "start": {
+          "line": 2,
+          "character": 4
+        },
+        "end": {
+          "line": 2,
+          "character": 8
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 101,
+      "LSPosition": {
+        "line": 4,
+        "character": 4
+      },
+      "Name": "legacy",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) legacy: string | undefined\n```\n\n\n*@deprecated* — Use name."
+      },
+      "range": {
+        "start": {
+          "line": 4,
+          "character": 4
+        },
+        "end": {
+          "line": 4,
+          "character": 10
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 136,
+      "LSPosition": {
+        "line": 6,
+        "character": 12
+      },
+      "Name": "nameUse",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) name: string\n```\nThe user's name."
+      },
+      "range": {
+        "start": {
+          "line": 6,
+          "character": 12
+        },
+        "end": {
+          "line": 6,
+          "character": 16
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 161,
+      "LSPosition": {
+        "line": 8,
+        "character": 8
+      },
+      "Name": "nameArg",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(property) name: string\n```\nThe user's name."
+      },
+      "range": {
+        "start": {
+          "line": 8,
+          "character": 8
+        },
+        "end": {
+          "line": 8,
+          "character": 12
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 171,
+      "LSPosition": {
+        "line": 8,
+        "character": 18
+      },
+      "Name": "legacyArg",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(property) legacy?: string | undefined\n```\n\n\n*@deprecated* — Use name."
+      },
+      "range": {
+        "start": {
+          "line": 8,
+          "character": 18
+        },
+        "end": {
+          "line": 8,
+          "character": 24
+        }
+      }
+    }
+  }
+]

@@ -1880,7 +1880,10 @@ func (tx *DeclarationTransformer) createTypeFromInlineTypes(pattern *ast.Node) *
 		if t == nil {
 			t = f.NewKeywordTypeNode(ast.KindAnyKeyword)
 		}
-		members = append(members, f.NewPropertySignatureDeclaration(nil /*modifiers*/, f.DeepCloneNode(name), questionToken, t, nil /*initializer*/))
+		member := f.NewPropertySignatureDeclaration(nil /*modifiers*/, f.DeepCloneNode(name), questionToken, t, nil /*initializer*/)
+		// The documentation of a binding documents the property it declares.
+		tx.EmitContext().AssignCommentRange(member, e)
+		members = append(members, member)
 	}
 	if restType != nil && len(members) == 0 {
 		return restType
@@ -1917,6 +1920,16 @@ func (tx *DeclarationTransformer) addsUndefinedForDefault(element *ast.Node) boo
 	if element.Initializer() == nil || !tx.compilerOptions.GetStrictOptionValue(tx.compilerOptions.StrictNullChecks) {
 		return false
 	}
+	if element.AsBindingElement().InlineType != nil {
+		return true
+	}
+	name := element.Name()
+	return name != nil && ast.IsBindingPattern(name) && ast.HasInlineTypes(name)
+}
+
+// Whether a binding element declares a property of the type written for its pattern, with an inline type of its own or
+// a nested pattern with inline types.
+func declaresPropertyWithInlineTypes(element *ast.Node) bool {
 	if element.AsBindingElement().InlineType != nil {
 		return true
 	}
@@ -2727,7 +2740,12 @@ func (tx *DeclarationTransformer) visitBindingName(node *ast.Node) *ast.Node {
 		if node.PropertyName() != nil && ast.IsComputedPropertyName(node.PropertyName()) && ast.IsEntityNameExpression(node.PropertyName().Expression()) {
 			tx.checkEntityNameVisibility(node.PropertyName().Expression(), tx.enclosingDeclaration)
 		}
-		return tx.Factory().UpdateBindingElement(node.AsBindingElement(), node.AsBindingElement().DotDotDotToken, node.PropertyName(), tx.bindingNameVisitor.VisitNode(node.Name()), nil /*inlineQuestionToken*/, nil /*inlineType*/, nil /*initializer*/)
+		updated := tx.Factory().UpdateBindingElement(node.AsBindingElement(), node.AsBindingElement().DotDotDotToken, node.PropertyName(), tx.bindingNameVisitor.VisitNode(node.Name()), nil /*inlineQuestionToken*/, nil /*inlineType*/, nil /*initializer*/)
+		if declaresPropertyWithInlineTypes(node) {
+			// Its documentation is written on the property that the type of its pattern declares for it.
+			tx.removeAllComments(updated)
+		}
+		return updated
 	default:
 		return node
 	}

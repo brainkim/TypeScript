@@ -1759,6 +1759,7 @@ func (p *Parser) parseObjectBindingPattern() *ast.Node {
 
 func (p *Parser) parseObjectBindingElement() *ast.Node {
 	pos := p.nodePos()
+	jsdoc := p.jsdocScannerInfo()
 	dotDotDotToken := p.parseOptionalToken(ast.KindDotDotDotToken)
 	tokenIsIdentifier := p.isBindingIdentifier()
 	propertyName := p.parsePropertyName()
@@ -1793,7 +1794,13 @@ func (p *Parser) parseObjectBindingElement() *ast.Node {
 		questionToken, typeNode = p.parseInlineType(false /*isRest*/)
 	}
 	initializer := p.parseInitializer()
-	return p.checkJSSyntax(p.finishNode(p.factory.NewBindingElement(dotDotDotToken, propertyName, name, questionToken, typeNode, initializer), pos))
+	result := p.checkJSSyntax(p.finishNode(p.factory.NewBindingElement(dotDotDotToken, propertyName, name, questionToken, typeNode, initializer), pos))
+	if typeNode != nil && !p.isJavaScript() {
+		// A binding with an inline type declares a property of the type its pattern declares, which can be documented
+		// as a property signature is.
+		p.withJSDoc(result, jsdoc)
+	}
+	return result
 }
 
 func (p *Parser) isStartOfInlineType() bool {
