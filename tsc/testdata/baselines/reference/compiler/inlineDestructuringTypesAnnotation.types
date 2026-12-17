@@ -209,12 +209,12 @@ const sym: unique symbol = Symbol();
 >Symbol : SymbolConstructor
 
 export function k1({ [key]: x: number }) {}
->k1 : ({ [key]: x }: {}) => void
+>k1 : ({ [key]: x }: { [x: string]: number; }) => void
 >key : string
 >x : number
 
 export function k2({ [getKey()]: x: number }) {}
->k2 : ({ [getKey()]: x }: {}) => void
+>k2 : ({ [getKey()]: x }: { [x: string]: number; }) => void
 >getKey() : string
 >getKey : () => string
 >x : number

@@ -80,9 +80,12 @@ export declare function button4<T>({ variant, ...rest }: {
     variant: string;
 } & Omit<T, "variant">): Omit<T, "variant">;
 declare let key: string;
-export declare function k1({ [key]: x }: {}): number;
+export declare function k1({ [key]: x }: {
+    [x: string]: number;
+}): number;
 declare const n: number;
 export declare function k2({ [n]: x, a }: {
+    [x: number]: string;
     a: boolean;
 }): string;
 export declare function n1({ a: { b } }: {

@@ -122,8 +122,12 @@ export declare function g3({ cb }: {
 }): void;
 declare let key: string;
 declare const sym: unique symbol;
-export declare function k1({ [key]: x }: {}): void;
-export declare function k2({ [getKey()]: x }: {}): void;
+export declare function k1({ [key]: x }: {
+    [x: string]: number;
+}): void;
+export declare function k2({ [getKey()]: x }: {
+    [x: string]: number;
+}): void;
 export declare function k3({ [sym]: x }: {
     [sym]: number;
 }): void;

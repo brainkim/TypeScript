@@ -1,6 +1,6 @@
 inlineDestructuringTypesPatternTypes.ts(3,47): error TS2741: Property 'variant' is missing in type '{ size: number; }' but required in type 'Props'.
+inlineDestructuringTypesPatternTypes.ts(17,6): error TS2322: Type 'string' is not assignable to type 'number'.
 inlineDestructuringTypesPatternTypes.ts(21,22): error TS2537: Type '{ a: string; other: number; }' has no matching index signature for type 'string'.
-inlineDestructuringTypesPatternTypes.ts(21,41): error TS2353: Object literal may only specify known properties, and 'other' does not exist in type '{ a: string; }'.
 inlineDestructuringTypesPatternTypes.ts(22,17): error TS2537: Type '{ a: string; other: number; }' has no matching index signature for type 'string'.
 inlineDestructuringTypesPatternTypes.ts(26,11): error TS2322: Type 'number' is not assignable to type 'string'.
 inlineDestructuringTypesPatternTypes.ts(28,6): error TS2322: Type 'number' is not assignable to type 'string'.
@@ -28,14 +28,15 @@ inlineDestructuringTypesPatternTypes.ts(29,27): error TS2322: Type 'string' is n
     export function k1({ [key]: x: number }) { return x; }
     k1({});
     k1({ k: "" });
+         ~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
+!!! related TS6500 inlineDestructuringTypesPatternTypes.ts:15:20: The expected type comes from property 'k' which is declared here on type '{ [x: string]: number; }'
     declare const n: number;
     export function k2({ [n]: x: string, a:: boolean }) { return x; }
     declare const k: string;
     const { a:: string, [k]: v } = { a: "", other: 1 };
                          ~
 !!! error TS2537: Type '{ a: string; other: number; }' has no matching index signature for type 'string'.
-                                            ~~~~~
-!!! error TS2353: Object literal may only specify known properties, and 'other' does not exist in type '{ a: string; }'.
     const { a: a2, [k]: v2 } = { a: "", other: 1 };
                     ~
 !!! error TS2537: Type '{ a: string; other: number; }' has no matching index signature for type 'string'.

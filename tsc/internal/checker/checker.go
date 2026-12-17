@@ -18703,6 +18703,17 @@ func (c *Checker) getTypeFromInlineTypes(pattern *ast.Node) *Type {
 	return links.resolvedType
 }
 
+// Return the key type of the index signature that a computed property name of the given type declares.
+func (c *Checker) getIndexKeyTypeOfComputedPropertyName(nameType *Type) *Type {
+	switch {
+	case c.isTypeAssignableToKind(nameType, TypeFlagsNumberLike):
+		return c.numberType
+	case c.isTypeAssignableToKind(nameType, TypeFlagsESSymbolLike):
+		return c.esSymbolType
+	}
+	return c.stringType
+}
+
 // Return the type that a binding pattern with inline types gives, as a contextual type, to the value it destructures.
 // As for a pattern with no inline types, this is a copy of the type that records the pattern it was made from, which
 // is what lets an object or array literal leave out what the pattern has defaults for.
@@ -18728,6 +18739,7 @@ func (c *Checker) getTypeFromObjectInlineTypes(pattern *ast.Node) *Type {
 	members := ast.NewSymbolTable()
 	var restType *Type
 	var indexInfos []*IndexInfo
+	var computedKeyTypes, computedValueTypes []*Type
 	for _, e := range pattern.Elements() {
 		if hasDotDotDotToken(e) {
 			if typeNode := e.AsBindingElement().InlineType; typeNode != nil {
@@ -18745,6 +18757,10 @@ func (c *Checker) getTypeFromObjectInlineTypes(pattern *ast.Node) *Type {
 		}
 		nameType := c.getLiteralTypeFromPropertyName(name)
 		if !isTypeUsableAsPropertyName(nameType) {
+			// A computed property name that is not of a literal type, as in `{ [key]: x: number }`, declares an index
+			// signature, as it does in an object literal.
+			computedKeyTypes = append(computedKeyTypes, c.getIndexKeyTypeOfComputedPropertyName(nameType))
+			computedValueTypes = append(computedValueTypes, c.addOptionalityEx(core.OrElse(c.getElementTypeFromInlineTypes(e), c.anyType), true /*isProperty*/, isOptionalBindingElement(e)))
 			continue
 		}
 		propertyName := getPropertyNameFromType(nameType)
@@ -18772,7 +18788,21 @@ func (c *Checker) getTypeFromObjectInlineTypes(pattern *ast.Node) *Type {
 	symbol := c.newSymbol(ast.SymbolFlagsTypeLiteral, ast.InternalSymbolNameType)
 	symbol.SetDeclarations([]*ast.Node{pattern})
 	symbol.SetMembers(members, &c.symbolExtraArena)
+	for _, keyType := range []*Type{c.stringType, c.numberType, c.esSymbolType} {
+		var valueTypes []*Type
+		for i, k := range computedKeyTypes {
+			if k == keyType {
+				valueTypes = append(valueTypes, computedValueTypes[i])
+			}
+		}
+		if len(valueTypes) != 0 && (keyType != c.stringType || len(indexInfos) == 0) {
+			indexInfos = append(indexInfos, c.newIndexInfo(keyType, c.getUnionType(valueTypes), false /*isReadonly*/, nil, nil))
+		}
+	}
 	result := c.newAnonymousType(symbol, members, nil, nil, indexInfos)
+	if len(computedKeyTypes) != 0 {
+		result.objectFlags |= ObjectFlagsObjectLiteralPatternWithComputedProperties
+	}
 	if restType != nil {
 		return c.getIntersectionType([]*Type{result, restType})
 	}

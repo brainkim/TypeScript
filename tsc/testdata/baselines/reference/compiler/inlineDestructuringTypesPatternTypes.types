@@ -54,19 +54,19 @@ let key = "k";
 >"k" : "k"
 
 export function k1({ [key]: x: number }) { return x; }
->k1 : ({ [key]: x }: {}) => number
+>k1 : ({ [key]: x }: { [x: string]: number; }) => number
 >key : string
 >x : number
 >x : number
 
 k1({});
 >k1({}) : number
->k1 : ({ [key]: x }: {}) => number
+>k1 : ({ [key]: x }: { [x: string]: number; }) => number
 >{} : {}
 
 k1({ k: "" });
 >k1({ k: "" }) : number
->k1 : ({ [key]: x }: {}) => number
+>k1 : ({ [key]: x }: { [x: string]: number; }) => number
 >{ k: "" } : { k: string; }
 >k : string
 >"" : ""
@@ -75,7 +75,7 @@ declare const n: number;
 >n : number
 
 export function k2({ [n]: x: string, a:: boolean }) { return x; }
->k2 : ({ [n]: x, a }: { a: boolean; }) => string
+>k2 : ({ [n]: x, a }: { [x: number]: string; a: boolean; }) => string
 >n : number
 >x : string
 >a : boolean
