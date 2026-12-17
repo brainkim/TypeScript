@@ -1,4 +1,5 @@
 inlineDestructuringTypesRecovery.ts(5,16): error TS18153: '?' cannot follow a property name in an object binding pattern. Did you mean 'a:?:'?
+inlineDestructuringTypesRecovery.ts(8,18): error TS2700: Rest types may only be created from object types.
 inlineDestructuringTypesRecovery.ts(8,22): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
 inlineDestructuringTypesRecovery.ts(9,19): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
 inlineDestructuringTypesRecovery.ts(10,17): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
@@ -7,7 +8,7 @@ inlineDestructuringTypesRecovery.ts(14,5): error TS2493: Tuple type '[string]' o
 inlineDestructuringTypesRecovery.ts(14,5): error TS2693: 'string' only refers to a type, but is being used as a value here.
 
 
-==== inlineDestructuringTypesRecovery.ts (7 errors) ====
+==== inlineDestructuringTypesRecovery.ts (8 errors) ====
     declare const arr: [string];
     type T = string;
     
@@ -18,6 +19,8 @@ inlineDestructuringTypesRecovery.ts(14,5): error TS2693: 'string' only refers to
     
     // An extra colon
     function t2({ ...rest:: T }) {}
+                     ~~~~
+!!! error TS2700: Rest types may only be created from object types.
                          ~~
 !!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
     function t3({ a: b:: T }) {}

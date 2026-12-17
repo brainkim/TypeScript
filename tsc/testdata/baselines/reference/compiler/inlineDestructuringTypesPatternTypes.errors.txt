@@ -1,0 +1,56 @@
+inlineDestructuringTypesPatternTypes.ts(3,47): error TS2741: Property 'variant' is missing in type '{ size: number; }' but required in type 'Props'.
+inlineDestructuringTypesPatternTypes.ts(21,22): error TS2537: Type '{ a: string; other: number; }' has no matching index signature for type 'string'.
+inlineDestructuringTypesPatternTypes.ts(21,41): error TS2353: Object literal may only specify known properties, and 'other' does not exist in type '{ a: string; }'.
+inlineDestructuringTypesPatternTypes.ts(22,17): error TS2537: Type '{ a: string; other: number; }' has no matching index signature for type 'string'.
+inlineDestructuringTypesPatternTypes.ts(26,11): error TS2322: Type 'number' is not assignable to type 'string'.
+inlineDestructuringTypesPatternTypes.ts(28,6): error TS2322: Type 'number' is not assignable to type 'string'.
+inlineDestructuringTypesPatternTypes.ts(29,27): error TS2322: Type 'string' is not assignable to type 'number'.
+
+
+==== inlineDestructuringTypesPatternTypes.ts (7 errors) ====
+    // A typed object rest does not have the properties bound beside it
+    interface Props { variant: string; size: number }
+    export function button({ variant:: string, ...rest: Props }) {
+                                                  ~~~~
+!!! error TS2741: Property 'variant' is missing in type '{ size: number; }' but required in type 'Props'.
+!!! related TS2728 inlineDestructuringTypesPatternTypes.ts:2:19: 'variant' is declared here.
+        return rest.variant;
+    }
+    button({ variant: "a", size: 1 });
+    export function button2({ variant:: string, ...rest: { size: number } }) {
+        return rest.size;
+    }
+    export function button3<T>({ variant:: string, ...rest: T }) { return rest; }
+    export function button4<T>({ variant:: string, ...rest: Omit<T, "variant"> }) { return rest; }
+    
+    // A computed property name that is not a literal does not declare a property
+    let key = "k";
+    export function k1({ [key]: x: number }) { return x; }
+    k1({});
+    k1({ k: "" });
+    declare const n: number;
+    export function k2({ [n]: x: string, a:: boolean }) { return x; }
+    declare const k: string;
+    const { a:: string, [k]: v } = { a: "", other: 1 };
+                         ~
+!!! error TS2537: Type '{ a: string; other: number; }' has no matching index signature for type 'string'.
+                                            ~~~~~
+!!! error TS2353: Object literal may only specify known properties, and 'other' does not exist in type '{ a: string; }'.
+    const { a: a2, [k]: v2 } = { a: "", other: 1 };
+                    ~
+!!! error TS2537: Type '{ a: string; other: number; }' has no matching index signature for type 'string'.
+    
+    // A nested pattern with inline types and a default has the type of its pattern
+    export function n1({ a: { b:: string | number } = { b: "" } }) {}
+    n1({ a: { b: 1 } });
+              ~
+!!! error TS2322: Type 'number' is not assignable to type 'string'.
+    export function n2([[x: string | number] = [""]]) {}
+    n2([[1]]);
+         ~
+!!! error TS2322: Type 'number' is not assignable to type 'string'.
+    export function n3({ a: { b:: number } = { b: "" } }) {}
+                              ~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
+    export function n4({ a: { b:: number, c } = { b: 1, c: "" } }: { a?: { b: number; c: string } }) {}
+    

@@ -1,0 +1,160 @@
+//// [tests/cases/compiler/inlineDestructuringTypesPatternTypes.ts] ////
+
+=== inlineDestructuringTypesPatternTypes.ts ===
+// A typed object rest does not have the properties bound beside it
+interface Props { variant: string; size: number }
+>variant : string
+>size : number
+
+export function button({ variant:: string, ...rest: Props }) {
+>button : ({ variant, ...rest }: { variant: string; } & Props) => string
+>variant : string
+>rest : Props
+
+    return rest.variant;
+>rest.variant : string
+>rest : Props
+>variant : string
+}
+button({ variant: "a", size: 1 });
+>button({ variant: "a", size: 1 }) : string
+>button : ({ variant, ...rest }: { variant: string; } & Props) => string
+>{ variant: "a", size: 1 } : { variant: string; size: number; }
+>variant : string
+>"a" : "a"
+>size : number
+>1 : 1
+
+export function button2({ variant:: string, ...rest: { size: number } }) {
+>button2 : ({ variant, ...rest }: { variant: string; } & { size: number; }) => number
+>variant : string
+>rest : { size: number; }
+>size : number
+
+    return rest.size;
+>rest.size : number
+>rest : { size: number; }
+>size : number
+}
+export function button3<T>({ variant:: string, ...rest: T }) { return rest; }
+>button3 : <T>({ variant, ...rest }: { variant: string; } & T) => T
+>variant : string
+>rest : T
+>rest : T
+
+export function button4<T>({ variant:: string, ...rest: Omit<T, "variant"> }) { return rest; }
+>button4 : <T>({ variant, ...rest }: { variant: string; } & Omit<T, "variant">) => Omit<T, "variant">
+>variant : string
+>rest : Omit<T, "variant">
+>rest : Omit<T, "variant">
+
+// A computed property name that is not a literal does not declare a property
+let key = "k";
+>key : string
+>"k" : "k"
+
+export function k1({ [key]: x: number }) { return x; }
+>k1 : ({ [key]: x }: {}) => number
+>key : string
+>x : number
+>x : number
+
+k1({});
+>k1({}) : number
+>k1 : ({ [key]: x }: {}) => number
+>{} : {}
+
+k1({ k: "" });
+>k1({ k: "" }) : number
+>k1 : ({ [key]: x }: {}) => number
+>{ k: "" } : { k: string; }
+>k : string
+>"" : ""
+
+declare const n: number;
+>n : number
+
+export function k2({ [n]: x: string, a:: boolean }) { return x; }
+>k2 : ({ [n]: x, a }: { a: boolean; }) => string
+>n : number
+>x : string
+>a : boolean
+>x : string
+
+declare const k: string;
+>k : string
+
+const { a:: string, [k]: v } = { a: "", other: 1 };
+>a : string
+>k : string
+>v : any
+>{ a: "", other: 1 } : { a: string; other: number; }
+>a : string
+>"" : ""
+>other : number
+>1 : 1
+
+const { a: a2, [k]: v2 } = { a: "", other: 1 };
+>a : any
+>a2 : string
+>k : string
+>v2 : any
+>{ a: "", other: 1 } : { a: string; other: number; }
+>a : string
+>"" : ""
+>other : number
+>1 : 1
+
+// A nested pattern with inline types and a default has the type of its pattern
+export function n1({ a: { b:: string | number } = { b: "" } }) {}
+>n1 : ({ a: { b } }: { a?: { b: string; } | undefined; }) => void
+>a : any
+>b : string | number
+>{ b: "" } : { b: string; }
+>b : string
+>"" : ""
+
+n1({ a: { b: 1 } });
+>n1({ a: { b: 1 } }) : void
+>n1 : ({ a: { b } }: { a?: { b: string; } | undefined; }) => void
+>{ a: { b: 1 } } : { a: { b: number; }; }
+>a : { b: number; }
+>{ b: 1 } : { b: number; }
+>b : number
+>1 : 1
+
+export function n2([[x: string | number] = [""]]) {}
+>n2 : ([[x]]: [([string] | undefined)?]) => void
+>x : string | number
+>[""] : [string]
+>"" : ""
+
+n2([[1]]);
+>n2([[1]]) : void
+>n2 : ([[x]]: [([string] | undefined)?]) => void
+>[[1]] : [[number]]
+>[1] : [number]
+>1 : 1
+
+export function n3({ a: { b:: number } = { b: "" } }) {}
+>n3 : ({ a: { b } }: { a?: { b: string; } | undefined; }) => void
+>a : any
+>b : number
+>{ b: "" } : { b: string; }
+>b : string
+>"" : ""
+
+export function n4({ a: { b:: number, c } = { b: 1, c: "" } }: { a?: { b: number; c: string } }) {}
+>n4 : ({ a: { b, c } }: { a?: { b: number; c: string; }; }) => void
+>a : any
+>b : number
+>c : string
+>{ b: 1, c: "" } : { b: number; c: string; }
+>b : number
+>1 : 1
+>c : string
+>"" : ""
+>a : { b: number; c: string; } | undefined
+>b : number
+>c : string
+

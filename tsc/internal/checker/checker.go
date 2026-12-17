@@ -4365,12 +4365,19 @@ func (c *Checker) checkInlineTypeOfBindingElement(node *ast.Node) {
 	}
 	parentCheckMode := core.IfElse(hasDotDotDotToken(node), CheckModeRestBindingElement, CheckModeNormal)
 	parentType := c.getTypeForBindingElementParent(node.Parent.Parent, parentCheckMode)
-	if parentType == nil || parentType == c.typeNodeLinks.Get(node.Parent).resolvedType && !c.isBindingOfPropertyDeclaredByAnotherElement(node, parentType) {
-		// The pattern itself declares the type of the value being destructured.
+	if parentType == nil || parentType == c.typeNodeLinks.Get(node.Parent).resolvedType && !c.isBindingOfPropertyDeclaredByAnotherElement(node, parentType) && !(isObjectRestElement(node) && !c.couldContainTypeVariables(declaredType)) {
+		// The pattern itself declares the type of the value being destructured. An object rest is still checked,
+		// because it is left with what the other elements do not take, as in `{ a:: string, ...rest: R }`, where
+		// `rest` has no property `a` even if `R` does. A generic rest type, such as `T` or `Omit<T, "a">`, is given
+		// the benefit of the doubt, because what is left over of it can only be written as itself.
 		return
 	}
 	sourceType := c.getBindingElementTypeFromParentType(node, parentType, false /*noTupleBoundsCheck*/)
 	c.checkTypeAssignableTo(sourceType, declaredType, node, nil)
+}
+
+func isObjectRestElement(node *ast.Node) bool {
+	return hasDotDotDotToken(node) && ast.IsObjectBindingPattern(node.Parent)
 }
 
 // Indicates whether an element of an object binding pattern binds a property that another element of the pattern
