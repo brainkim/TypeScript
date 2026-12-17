@@ -209,7 +209,7 @@ declare function first([{ id, label }, ...others]: [{
     id: number;
     label?: string;
 }, ...string[]]): readonly [number, string | undefined, string[]];
-declare const r1: (a: string, b: number) => string;
+declare const r1: (...[a, b]: [string, number]) => string;
 declare const r2: (...{ length }: {
     length: number;
 }) => number;

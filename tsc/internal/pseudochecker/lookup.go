@@ -40,6 +40,11 @@ func (ch *PseudoChecker) GetTypeOfDeclaration(node *ast.Node) *PseudoType {
 	case ast.KindPropertySignature, ast.KindPropertyDeclaration, ast.KindJSDocPropertyTag:
 		return ch.typeFromProperty(node)
 	case ast.KindBindingElement:
+		// An inline type annotates its binding the way a type annotation does a variable. An optional binding with no
+		// default may also be `undefined`, which is left to the checker.
+		if e := node.AsBindingElement(); e.InlineType != nil && (e.InlineQuestionToken == nil || e.Initializer != nil) {
+			return NewPseudoTypeDirect(e.InlineType)
+		}
 		return NewPseudoTypeNoResult(node)
 	case ast.KindExportAssignment:
 		return ch.typeFromExpression(node.AsExportAssignment().Expression)
@@ -636,6 +641,9 @@ func (ch *PseudoChecker) typeFromParameter(node *ast.ParameterDeclaration) *Pseu
 		if node.Type != nil {
 			return NewPseudoTypeDirect(node.Type)
 		}
+		if ast.HasPatternAnnotation(node.AsNode()) {
+			return NewPseudoTypeInlineTypes(node.Name())
+		}
 		return NewPseudoTypeNoResult(node.AsNode())
 	}
 	p := parent.Parameters()
@@ -650,9 +658,13 @@ func (ch *PseudoChecker) typeFromParameterWorker(node *ast.ParameterDeclaration,
 		return ch.GetTypeOfAccessor(parent)
 	}
 	hasRequiredAfter := selfIdx < lastRequired-1
-	declaredType := node.Type
-	if declaredType != nil {
-		result := NewPseudoTypeDirect(declaredType)
+	var result *PseudoType
+	if node.Type != nil {
+		result = NewPseudoTypeDirect(node.Type)
+	} else if ast.HasPatternAnnotation(node.AsNode()) {
+		result = NewPseudoTypeInlineTypes(node.Name())
+	}
+	if result != nil {
 		// When the parameter has an initializer and strict null checks are enabled,
 		// check if `| undefined` needs to be added because there are required parameters after this one.
 		// This mirrors the checker's getTypeOfParameter which adds optionality for initialized parameters.

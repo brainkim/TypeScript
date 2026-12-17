@@ -1,0 +1,35 @@
+//// [tests/cases/compiler/inlineDestructuringTypesIsolatedDeclarations.ts] ////
+
+=== inlineDestructuringTypesIsolatedDeclarations.ts ===
+declare const anyObj: any;
+>anyObj : any
+
+type Id = string;
+>Id : string
+
+export const { id:: Id } = anyObj;
+>id : string
+>anyObj : any
+
+export const g1 = ({ a:: Id }): void => {};
+>g1 : ({ a }: { a: Id; }) => void
+>({ a:: Id }): void => {} : ({ a }: { a: Id; }) => void
+>a : string
+
+export function g2({ a:: Id }): void {}
+>g2 : ({ a }: { a: Id; }) => void
+>a : string
+
+export class C {
+>C : C
+
+    get x(): { a: Id } { return anyObj; }
+>x : { a: Id; }
+>a : string
+>anyObj : any
+
+    set x({ a:: Id }) {}
+>x : { a: Id; }
+>a : string
+}
+

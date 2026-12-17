@@ -18,12 +18,12 @@ function t2({ ...rest:: T }) {}
 >rest : string
 
 function t3({ a: b:: T }) {}
->t3 : ({ a: b }: { a: string; }) => void
+>t3 : ({ a: b }: { a: T; }) => void
 >a : any
 >b : string
 
 function t4({ a::: T }) {}
->t4 : ({ a }: { a: string; }) => void
+>t4 : ({ a }: { a: T; }) => void
 >a : string
 
 // An array assignment pattern

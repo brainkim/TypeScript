@@ -55,7 +55,7 @@ export declare const x1: string, y1: number;
 export declare function r3([...[x]]: [...[string]]): string;
 export declare function r4([...[x]]: [...string[]]): number;
 export declare function p1(...[a, b]: [string, number?]): (string | number | undefined)[];
-export declare const p2: (a: string, ...bs: number[]) => (string | number[])[];
+export declare const p2: (...[a, ...bs]: [string, ...number[]]) => (string | number[])[];
 export declare function p3(...{ length }: {
     length: number;
 }): number;

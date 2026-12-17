@@ -1,0 +1,69 @@
+//// [tests/cases/compiler/inlineDestructuringTypesArrowSignatures.ts] ////
+
+=== inlineDestructuringTypesArrowSignatures.ts ===
+// A function expression whose parameters are annotated by their patterns is declared with its parameters as written,
+// as one with type annotations is
+export const a1 = (...[a: string, b: number]) => a + b;
+>a1 : Symbol(a1, Decl(inlineDestructuringTypesArrowSignatures.ts, 2, 12))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 2, 23))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrowSignatures.ts, 2, 33))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 2, 23))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrowSignatures.ts, 2, 33))
+
+export const a2 = ({ a:: string }, ...[b: number]) => a + b;
+>a2 : Symbol(a2, Decl(inlineDestructuringTypesArrowSignatures.ts, 3, 12))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 3, 20))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrowSignatures.ts, 3, 39))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 3, 20))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrowSignatures.ts, 3, 39))
+
+export const a3 = ([a: string, ...[b: number]]) => a + b;
+>a3 : Symbol(a3, Decl(inlineDestructuringTypesArrowSignatures.ts, 4, 12))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 4, 20))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrowSignatures.ts, 4, 35))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 4, 20))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrowSignatures.ts, 4, 35))
+
+export const a4 = ({ a:: string } = { a: "" }, [b: number]) => a + b;
+>a4 : Symbol(a4, Decl(inlineDestructuringTypesArrowSignatures.ts, 5, 12))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 5, 20))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 5, 37))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrowSignatures.ts, 5, 48))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 5, 20))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrowSignatures.ts, 5, 48))
+
+export const a5 = function ({ a:: string, b: c?: number }) { return c; };
+>a5 : Symbol(a5, Decl(inlineDestructuringTypesArrowSignatures.ts, 6, 12))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 6, 29))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrowSignatures.ts, 6, 41))
+>c : Symbol(c, Decl(inlineDestructuringTypesArrowSignatures.ts, 6, 41))
+>c : Symbol(c, Decl(inlineDestructuringTypesArrowSignatures.ts, 6, 41))
+
+export const o = { m: ({ a:: string }) => a };
+>o : Symbol(o, Decl(inlineDestructuringTypesArrowSignatures.ts, 7, 12))
+>m : Symbol(m, Decl(inlineDestructuringTypesArrowSignatures.ts, 7, 18))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 7, 24))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 7, 24))
+
+export const w1 = (...[a, b]: [string, number]) => a + b;
+>w1 : Symbol(w1, Decl(inlineDestructuringTypesArrowSignatures.ts, 8, 12))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 8, 23))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrowSignatures.ts, 8, 25))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 8, 23))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrowSignatures.ts, 8, 25))
+
+// A pattern with a binding that has no type of its own is left to the checker
+export const p1 = ({ a:: string, b = 0 }) => a + b;
+>p1 : Symbol(p1, Decl(inlineDestructuringTypesArrowSignatures.ts, 11, 12))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 11, 20))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrowSignatures.ts, 11, 32))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 11, 20))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrowSignatures.ts, 11, 32))
+
+export const p2 = (...[a: string, b]) => a + b;
+>p2 : Symbol(p2, Decl(inlineDestructuringTypesArrowSignatures.ts, 12, 12))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 12, 23))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrowSignatures.ts, 12, 33))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 12, 23))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrowSignatures.ts, 12, 33))
+

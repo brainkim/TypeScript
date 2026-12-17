@@ -20,7 +20,7 @@ import type { Other } from "./types";
 >Other : Other
 
 export function f({ o:: Opts, p:: import("./types").Other, q: r: Other }, [id: Id]) {
->f : ({ o, p, q: r }: { o: Opts; p: Other; q: Other; }, [id]: [string]) => readonly [number, string, string, string]
+>f : ({ o, p, q: r }: { o: Opts; p: import("./types").Other; q: Other; }, [id]: [string]) => readonly [number, string, string, string]
 >o : Opts
 >p : Other
 >q : any
@@ -85,7 +85,7 @@ export const n: string | number = picked[0];
 
 // Types that declare their own names
 export function h({
->h : ({ fn, lit, cond, q, }: { fn: <U>(value: U) => U; lit: { readonly [key: string]: number; }; cond: Opts; q: readonly [string | number, ("a" | "b")[], ("a" | "b")[]]; }) => readonly [1, number, number, readonly [string | number, ("a" | "b")[], ("a" | "b")[]]]
+>h : ({ fn, lit, cond, q, }: { fn: <U>(value: U) => U; lit: { readonly [key: string]: number; }; cond: Opts extends infer V ? V : never; q: typeof picked; }) => readonly [1, number, number, readonly [string | number, ("a" | "b")[], ("a" | "b")[]]]
 
     fn:: <U>(value: U) => U,
 >fn : <U>(value: U) => U
@@ -187,7 +187,7 @@ export class C {
 >a : string
 
     static s({ a: { b:: Id } }, ...[c: number, d?: Id]) { return [b, c, d] as const; }
->s : ({ a: { b } }: { a: { b: string; }; }, c: number, d?: string | undefined) => readonly [string, number, string | undefined]
+>s : ({ a: { b } }: { a: { b: Id; }; }, c: number, d?: string | undefined) => readonly [string, number, string | undefined]
 >a : any
 >b : string
 >c : number
@@ -209,7 +209,7 @@ export function unused({ a:: string, b: c: number }, [d: boolean]) {}
 
 // The type of an element may refer to the declaration it is part of
 export function selfRef1({ a:: typeof b, b:: number }) {
->selfRef1 : ({ a, b }: { a: number; b: number; }) => number
+>selfRef1 : ({ a, b }: { a: typeof b; b: number; }) => number
 >a : number
 >b : number
 >b : number

@@ -1,0 +1,89 @@
+//// [tests/cases/compiler/inlineDestructuringTypesArrowSignatures.ts] ////
+
+=== inlineDestructuringTypesArrowSignatures.ts ===
+// A function expression whose parameters are annotated by their patterns is declared with its parameters as written,
+// as one with type annotations is
+export const a1 = (...[a: string, b: number]) => a + b;
+>a1 : (a: string, b: number) => string
+>(...[a: string, b: number]) => a + b : (a: string, b: number) => string
+>a : string
+>b : number
+>a + b : string
+>a : string
+>b : number
+
+export const a2 = ({ a:: string }, ...[b: number]) => a + b;
+>a2 : ({ a }: { a: string; }, b: number) => string
+>({ a:: string }, ...[b: number]) => a + b : ({ a }: { a: string; }, b: number) => string
+>a : string
+>b : number
+>a + b : string
+>a : string
+>b : number
+
+export const a3 = ([a: string, ...[b: number]]) => a + b;
+>a3 : ([a, ...[b]]: [string, number]) => string
+>([a: string, ...[b: number]]) => a + b : ([a, ...[b]]: [string, number]) => string
+>a : string
+>b : number
+>a + b : string
+>a : string
+>b : number
+
+export const a4 = ({ a:: string } = { a: "" }, [b: number]) => a + b;
+>a4 : ({ a }: { a: string; } | undefined, [b]: [number]) => string
+>({ a:: string } = { a: "" }, [b: number]) => a + b : ({ a }: { a: string; } | undefined, [b]: [number]) => string
+>a : string
+>{ a: "" } : { a: string; }
+>a : string
+>"" : ""
+>b : number
+>a + b : string
+>a : string
+>b : number
+
+export const a5 = function ({ a:: string, b: c?: number }) { return c; };
+>a5 : ({ a, b: c }: { a: string; b?: number | undefined; }) => number | undefined
+>function ({ a:: string, b: c?: number }) { return c; } : ({ a, b: c }: { a: string; b?: number | undefined; }) => number | undefined
+>a : string
+>b : any
+>c : number | undefined
+>c : number | undefined
+
+export const o = { m: ({ a:: string }) => a };
+>o : { m: ({ a }: { a: string; }) => string; }
+>{ m: ({ a:: string }) => a } : { m: ({ a }: { a: string; }) => string; }
+>m : ({ a }: { a: string; }) => string
+>({ a:: string }) => a : ({ a }: { a: string; }) => string
+>a : string
+>a : string
+
+export const w1 = (...[a, b]: [string, number]) => a + b;
+>w1 : (a: string, b: number) => string
+>(...[a, b]: [string, number]) => a + b : (a: string, b: number) => string
+>a : string
+>b : number
+>a + b : string
+>a : string
+>b : number
+
+// A pattern with a binding that has no type of its own is left to the checker
+export const p1 = ({ a:: string, b = 0 }) => a + b;
+>p1 : ({ a, b }: { a: string; b?: number | undefined; }) => string
+>({ a:: string, b = 0 }) => a + b : ({ a, b }: { a: string; b?: number | undefined; }) => string
+>a : string
+>b : number
+>0 : 0
+>a + b : string
+>a : string
+>b : number
+
+export const p2 = (...[a: string, b]) => a + b;
+>p2 : (a: string, b: any) => string
+>(...[a: string, b]) => a + b : (a: string, b: any) => string
+>a : string
+>b : any
+>a + b : string
+>a : string
+>b : any
+

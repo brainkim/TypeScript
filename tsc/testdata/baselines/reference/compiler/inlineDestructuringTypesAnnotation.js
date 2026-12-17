@@ -97,9 +97,9 @@ export function k3({ [sym]: x }) { }
 
 //// [inlineDestructuringTypesAnnotation.d.ts]
 type Id = string;
-export declare const id: string;
+export declare const id: Id;
 export declare const g1: ({ a }: {
-    a: string;
+    a: Id;
 }) => void;
 export declare function g2({ a }: {
     a: Id;
@@ -113,7 +113,9 @@ export declare class C {
     });
 }
 export declare const o1: {
-    m(p: ({ x: Id }: any) => void): void;
+    m(p: ({ x }: {
+        x: Id;
+    }) => void): void;
 };
 export declare function g3({ cb }: {
     cb: ({ x }: {

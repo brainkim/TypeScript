@@ -1,0 +1,39 @@
+//// [tests/cases/compiler/inlineDestructuringTypesIsolatedDeclarations.ts] ////
+
+=== inlineDestructuringTypesIsolatedDeclarations.ts ===
+declare const anyObj: any;
+>anyObj : Symbol(anyObj, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 13))
+
+type Id = string;
+>Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 26))
+
+export const { id:: Id } = anyObj;
+>id : Symbol(id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 3, 14))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 26))
+>anyObj : Symbol(anyObj, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 13))
+
+export const g1 = ({ a:: Id }): void => {};
+>g1 : Symbol(g1, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 4, 12))
+>a : Symbol(a, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 4, 20))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 26))
+
+export function g2({ a:: Id }): void {}
+>g2 : Symbol(g2, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 4, 43))
+>a : Symbol(a, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 5, 20))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 26))
+
+export class C {
+>C : Symbol(C, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 5, 39))
+
+    get x(): { a: Id } { return anyObj; }
+>x : Symbol(C.x, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 6, 16), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 7, 41))
+>a : Symbol(a, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 7, 14))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 26))
+>anyObj : Symbol(anyObj, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 13))
+
+    set x({ a:: Id }) {}
+>x : Symbol(C.x, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 6, 16), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 7, 41))
+>a : Symbol(a, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 8, 11))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 26))
+}
+

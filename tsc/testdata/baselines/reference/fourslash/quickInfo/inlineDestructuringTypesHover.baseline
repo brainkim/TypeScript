@@ -74,7 +74,7 @@
 // | ----------------------------------------------------------------------
 // | ```typescript
 // | (parameter) cb: ({ x }: {
-// |     x: string;
+// |     x: Id;
 // | }) => void
 // | ```
 // | 
@@ -444,7 +444,7 @@
     "item": {
       "contents": {
         "kind": "markdown",
-        "value": "```typescript\n(parameter) cb: ({ x }: {\n    x: string;\n}) => void\n```\n"
+        "value": "```typescript\n(parameter) cb: ({ x }: {\n    x: Id;\n}) => void\n```\n"
       },
       "range": {
         "start": {

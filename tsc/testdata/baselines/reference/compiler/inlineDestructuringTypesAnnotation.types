@@ -162,12 +162,12 @@ export const { id:: Id } = anyObj;
 >anyObj : any
 
 export const g1 = ({ a:: Id }): void => {};
->g1 : ({ a }: { a: string; }) => void
->({ a:: Id }): void => {} : ({ a }: { a: string; }) => void
+>g1 : ({ a }: { a: Id; }) => void
+>({ a:: Id }): void => {} : ({ a }: { a: Id; }) => void
 >a : string
 
 export function g2({ a:: Id }): void {}
->g2 : ({ a }: { a: string; }) => void
+>g2 : ({ a }: { a: Id; }) => void
 >a : string
 
 export class C {
@@ -184,15 +184,15 @@ export class C {
 }
 
 export const o1 = { m(p: ({ x:: Id }) => void) {} };
->o1 : { m(p: ({ x: Id }: any) => void): void; }
->{ m(p: ({ x:: Id }) => void) {} } : { m(p: ({ x: Id }: any) => void): void; }
->m : (p: ({ x: Id }: any) => void) => void
->p : ({ x }: { x: string; }) => void
+>o1 : { m(p: ({ x }: { x: Id; }) => void): void; }
+>{ m(p: ({ x:: Id }) => void) {} } : { m(p: ({ x }: { x: Id; }) => void): void; }
+>m : (p: ({ x }: { x: Id; }) => void) => void
+>p : ({ x }: { x: Id; }) => void
 >x : string
 
 export function g3({ cb:: ({ x:: Id }) => void }) {}
->g3 : ({ cb }: { cb: ({ x }: { x: string; }) => void; }) => void
->cb : ({ x }: { x: string; }) => void
+>g3 : ({ cb }: { cb: ({ x }: { x: Id; }) => void; }) => void
+>cb : ({ x }: { x: Id; }) => void
 >x : string
 
 // Computed property names

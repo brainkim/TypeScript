@@ -901,7 +901,7 @@ func canTransformCjsRequireToImport(decl *ast.Node) bool {
 
 func isCjsRequireImportableBinding(elem *ast.Node) bool {
 	propertyName := elem.PropertyName()
-	return ast.IsIdentifier(elem.Name()) && elem.AsBindingElement().DotDotDotToken == nil && (propertyName == nil || !ast.IsDynamicName(propertyName))
+	return ast.IsIdentifier(elem.Name()) && elem.AsBindingElement().DotDotDotToken == nil && elem.AsBindingElement().InlineType == nil && (propertyName == nil || !ast.IsDynamicName(propertyName))
 }
 
 func (tx *DeclarationTransformer) transformCjsRequireVariableDeclaration(input *ast.VariableDeclaration) *ast.Node {
