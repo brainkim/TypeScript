@@ -18862,6 +18862,15 @@ func (c *Checker) getElementTypeFromInlineTypes(element *ast.Node) *Type {
 		}
 		return nil
 	}
+	if name := element.Name(); name != nil && ast.IsBindingPattern(name) && ast.HasCompleteInlineTypes(name) {
+		// A nested pattern with an inline type on every binding declares its type, as in `{ a: { b:: string } = d }`,
+		// whatever its default. The default is checked against it.
+		t := c.getTypeFromInlineTypes(name)
+		if element.Initializer() != nil {
+			t = c.addOptionality(t)
+		}
+		return t
+	}
 	// An element with no type of its own contributes what it would to the type implied by a pattern with no inline
 	// types at all: the type of its default, the type implied by its nested pattern, or 'any'.
 	return c.getTypeFromBindingElement(element, false /*includePatternInType*/, false /*reportErrors*/)

@@ -107,7 +107,7 @@ const { a: a2, [k]: v2 } = { a: "", other: 1 };
 
 // A nested pattern with inline types and a default has the type of its pattern
 export function n1({ a: { b:: string | number } = { b: "" } }) {}
->n1 : ({ a: { b } }: { a?: { b: string; } | undefined; }) => void
+>n1 : ({ a: { b } }: { a?: { b: string | number; } | undefined; }) => void
 >a : any
 >b : string | number
 >{ b: "" } : { b: string; }
@@ -116,7 +116,7 @@ export function n1({ a: { b:: string | number } = { b: "" } }) {}
 
 n1({ a: { b: 1 } });
 >n1({ a: { b: 1 } }) : void
->n1 : ({ a: { b } }: { a?: { b: string; } | undefined; }) => void
+>n1 : ({ a: { b } }: { a?: { b: string | number; } | undefined; }) => void
 >{ a: { b: 1 } } : { a: { b: number; }; }
 >a : { b: number; }
 >{ b: 1 } : { b: number; }
@@ -124,20 +124,20 @@ n1({ a: { b: 1 } });
 >1 : 1
 
 export function n2([[x: string | number] = [""]]) {}
->n2 : ([[x]]: [([string] | undefined)?]) => void
+>n2 : ([[x]]: [([string | number] | undefined)?]) => void
 >x : string | number
 >[""] : [string]
 >"" : ""
 
 n2([[1]]);
 >n2([[1]]) : void
->n2 : ([[x]]: [([string] | undefined)?]) => void
+>n2 : ([[x]]: [([string | number] | undefined)?]) => void
 >[[1]] : [[number]]
 >[1] : [number]
 >1 : 1
 
 export function n3({ a: { b:: number } = { b: "" } }) {}
->n3 : ({ a: { b } }: { a?: { b: string; } | undefined; }) => void
+>n3 : ({ a: { b } }: { a?: { b: number; } | undefined; }) => void
 >a : any
 >b : number
 >{ b: "" } : { b: string; }
