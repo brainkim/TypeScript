@@ -273,7 +273,7 @@ declare const key = "k";
 declare function f11({ "x y": xy, 0: zero, [key]: k }: {
     "x y": string;
     0: number;
-    [key]: boolean;
+    k: boolean;
 }): readonly [string, number, boolean];
 declare function f12({ a: { b } }: {
     a?: {

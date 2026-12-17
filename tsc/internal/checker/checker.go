@@ -4365,12 +4365,30 @@ func (c *Checker) checkInlineTypeOfBindingElement(node *ast.Node) {
 	}
 	parentCheckMode := core.IfElse(hasDotDotDotToken(node), CheckModeRestBindingElement, CheckModeNormal)
 	parentType := c.getTypeForBindingElementParent(node.Parent.Parent, parentCheckMode)
-	if parentType == nil || parentType == c.typeNodeLinks.Get(node.Parent).resolvedType {
+	if parentType == nil || parentType == c.typeNodeLinks.Get(node.Parent).resolvedType && !c.isBindingOfPropertyDeclaredByAnotherElement(node, parentType) {
 		// The pattern itself declares the type of the value being destructured.
 		return
 	}
 	sourceType := c.getBindingElementTypeFromParentType(node, parentType, false /*noTupleBoundsCheck*/)
 	c.checkTypeAssignableTo(sourceType, declaredType, node, nil)
+}
+
+// Indicates whether an element of an object binding pattern binds a property that another element of the pattern
+// declares, as the second element of `{ a: x: string, a: y: number }` does.
+func (c *Checker) isBindingOfPropertyDeclaredByAnotherElement(node *ast.Node, patternType *Type) bool {
+	if !ast.IsObjectBindingPattern(node.Parent) || hasDotDotDotToken(node) {
+		return false
+	}
+	nameType := c.getLiteralTypeFromPropertyName(node.PropertyNameOrName())
+	if !isTypeUsableAsPropertyName(nameType) {
+		return false
+	}
+	property := c.getPropertyOfType(patternType, getPropertyNameFromType(nameType))
+	if property == nil {
+		return false
+	}
+	element := ast.GetBindingElementDeclarationOfProperty(property)
+	return element != nil && element != node
 }
 
 // In a parameter's binding pattern with inline type annotations (e.g. `{ a:: string, b }`), an element with neither
@@ -18722,8 +18740,14 @@ func (c *Checker) getTypeFromObjectInlineTypes(pattern *ast.Node) *Type {
 		if !isTypeUsableAsPropertyName(nameType) {
 			continue
 		}
+		propertyName := getPropertyNameFromType(nameType)
+		if members.Get(propertyName) != nil {
+			// A property may be bound more than once, as in `{ a: x: string, a: y: string }`. The first binding
+			// declares the property, and the others are checked against it. See checkInlineTypeOfBindingElement.
+			continue
+		}
 		flags := ast.SymbolFlagsProperty | core.IfElse(isOptionalBindingElement(e), ast.SymbolFlagsOptional, 0)
-		symbol := c.newSymbolEx(flags, getPropertyNameFromType(nameType), core.IfElse(ast.IsComputedPropertyName(name), ast.CheckFlagsLate, 0))
+		symbol := c.newSymbolEx(flags, propertyName, core.IfElse(ast.IsComputedPropertyName(name), ast.CheckFlagsLate, 0))
 		if ast.IsComputedPropertyName(name) {
 			c.valueSymbolLinks.Get(symbol).setNameType(c, nameType)
 		}

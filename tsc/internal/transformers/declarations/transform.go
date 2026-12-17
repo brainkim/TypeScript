@@ -1726,7 +1726,7 @@ func (tx *DeclarationTransformer) ensureType(node *ast.Node, ignorePrivate bool)
 
 	// A parameter that is typed by the inline type annotations of its binding pattern (e.g. `{ a:: string }`) is
 	// declared with the pattern and the type it stands for kept apart: `{ a }: { a: string }`.
-	if ast.HasPatternAnnotation(node) && !tx.resolver.RequiresAddingImplicitUndefined(node, nil, tx.enclosingDeclaration) {
+	if ast.HasPatternAnnotation(node) && canCreateTypeFromInlineTypes(node.Name()) && !tx.resolver.RequiresAddingImplicitUndefined(node, nil, tx.enclosingDeclaration) {
 		return tx.createTypeFromInlineTypes(node.Name())
 	}
 
@@ -1781,6 +1781,34 @@ func (tx *DeclarationTransformer) ensureType(node *ast.Node, ignorePrivate bool)
 		return tx.Factory().NewKeywordTypeNode(ast.KindAnyKeyword)
 	}
 	return typeNode
+}
+
+// Indicates whether the type that a binding pattern with inline types declares can be written from its syntax alone.
+// A pattern with a computed property name, or one that binds the same property more than once, is left to the checker.
+func canCreateTypeFromInlineTypes(pattern *ast.Node) bool {
+	var seen map[string]struct{}
+	for _, e := range pattern.AsBindingPattern().Elements.Nodes {
+		element := e.AsBindingElement()
+		if ast.IsObjectBindingPattern(pattern) && element.DotDotDotToken == nil {
+			name := e.PropertyNameOrName()
+			if name == nil || ast.IsComputedPropertyName(name) {
+				return false
+			}
+			if !ast.IsBindingPattern(name) {
+				if _, ok := seen[name.Text()]; ok {
+					return false
+				}
+				if seen == nil {
+					seen = make(map[string]struct{})
+				}
+				seen[name.Text()] = struct{}{}
+			}
+		}
+		if name := e.Name(); name != nil && element.InlineType == nil && ast.IsBindingPattern(name) && !canCreateTypeFromInlineTypes(name) {
+			return false
+		}
+	}
+	return true
 }
 
 // Creates the type that a binding pattern with inline type annotations stands for. An object pattern stands for a

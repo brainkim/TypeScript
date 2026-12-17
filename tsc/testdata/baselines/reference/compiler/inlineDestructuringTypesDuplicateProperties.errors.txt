@@ -1,0 +1,16 @@
+inlineDestructuringTypesDuplicateProperties.ts(2,32): error TS2322: Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesDuplicateProperties.ts(3,6): error TS2322: Type 'number' is not assignable to type 'string'.
+
+
+==== inlineDestructuringTypesDuplicateProperties.ts (2 errors) ====
+    // The same property may be bound more than once
+    function d1({ a: x: string, a: y: number }) {}
+                                   ~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
+    d1({ a: 123 });
+         ~
+!!! error TS2322: Type 'number' is not assignable to type 'string'.
+!!! related TS6500 inlineDestructuringTypesDuplicateProperties.ts:2:18: The expected type comes from property 'a' which is declared here on type '{ a: string; }'
+    function d2({ a: x: string, a: y: string }) {}
+    d2({ a: "" });
+    

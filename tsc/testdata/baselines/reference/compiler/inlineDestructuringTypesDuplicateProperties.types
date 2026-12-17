@@ -1,0 +1,32 @@
+//// [tests/cases/compiler/inlineDestructuringTypesDuplicateProperties.ts] ////
+
+=== inlineDestructuringTypesDuplicateProperties.ts ===
+// The same property may be bound more than once
+function d1({ a: x: string, a: y: number }) {}
+>d1 : ({ a: x, a: y }: { a: string; }) => void
+>a : any
+>x : string
+>a : any
+>y : number
+
+d1({ a: 123 });
+>d1({ a: 123 }) : void
+>d1 : ({ a: x, a: y }: { a: string; }) => void
+>{ a: 123 } : { a: number; }
+>a : number
+>123 : 123
+
+function d2({ a: x: string, a: y: string }) {}
+>d2 : ({ a: x, a: y }: { a: string; }) => void
+>a : any
+>x : string
+>a : any
+>y : string
+
+d2({ a: "" });
+>d2({ a: "" }) : void
+>d2 : ({ a: x, a: y }: { a: string; }) => void
+>{ a: "" } : { a: string; }
+>a : string
+>"" : ""
+
