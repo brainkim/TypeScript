@@ -244,6 +244,32 @@ new Color({ hex: "#ff8800" });
 new Color({ r: 255, g: 136, b: 0 });
 // Mixing the two shapes matches neither overload.
 new Color({ hex: "#ff8800", r: 255 });
+`,Arrays:`// An array pattern types the elements it names and ignores the rest,
+// as an object pattern ignores other properties.
+
+const stock: Record<string, number> = { apples: 3, pears: 0 };
+
+// Only the key is used, so only the key is typed.
+export const names = Object.entries(stock).map(([name: string]) => name);
+export const inStock = Object.entries(stock).filter(([, count: number]) => count > 0);
+
+export function first([head: string]) {
+    return head;
+}
+first(["a"]);
+first(["a", "b", "c"]);
+
+// An array might be empty, so it can't be passed where an element is required.
+declare const words: string[];
+first(words);
+first([]);
+
+// \`?\` or a default allows a missing element.
+export function firstOr([head?: string, second: string = "none"]) {
+    return head ?? second;
+}
+firstOr(words);
+firstOr([]);
 `,"Renames and keys":`// \`{ key: name: Type }\` renames and types in one place.
 
 export function rename({ id: userId: number, "first name": first: string }) {
@@ -314,7 +340,9 @@ export function deep({ a: { b: { c: [d: number, { e:: string }] } } }) {
     return [d, e];
 }
 `,Mixed:`// Inline types can be combined with a type on the whole pattern.
-// Each binding must be consistent with what it destructures.
+// An inline type is the type of its variable, and the value it gets from
+// the outer type is checked against it. Callers see only the outer type.
+// (The "Without inline types" tab leaves these inline types out.)
 
 interface Props {
     title: string;
@@ -322,9 +350,11 @@ interface Props {
     onClose?: () => void;
 }
 
-// \`title\` is widened by its inline type; \`count\` comes from Props.
+// \`title\` can be set to undefined in the body; \`count\` comes from Props.
 export function Card({ title:: string | undefined, count, onClose }: Props) {
-    return [title, count, onClose] as const;
+    const heading = title.toUpperCase(); // a string at first, as Props says
+    if (count === 0) title = undefined;
+    return [heading, title, count, onClose] as const;
 }
 
 // An inline type that contradicts the annotation is an error.
@@ -332,7 +362,7 @@ export function Broken({ count:: string }: Props) {}
 
 // Variables take the rest of their types from the initializer.
 export const { title:: string | undefined, count } = { title: "Hello", count: 3 };
-`,Inference:`// In a callback, unannotated bindings come from the context.
+`,Inference:`// In a callback, bindings without a type get one from the context.
 
 declare function on(
     event: "move",
@@ -495,4 +525,4 @@ function f([...rest?: string[]]) {}
 // Assignments and object literals have no inline types.
 // let a: string; ({ a:: string } = { a: "" });
 // console.log({ a: b: string });
-`};var j="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs",s=r=>document.querySelector(r),l=s("#status"),C=s("#strict"),k=s("#target"),c=s("#example"),g=s("#share"),R=s("#error-count"),T=s("#errors"),L=new Worker(new URL("./worker.js",import.meta.url),{type:"module"}),$=0,x=new Map,S=!1;function A(r){let n=$++;return L.postMessage({...r,id:n}),new Promise((t,a)=>x.set(n,{resolve:t,reject:a}))}L.addEventListener("message",r=>{let n=r.data;if(n.kind==="progress"){let t=a=>(a/1e6).toFixed(1);l.textContent=n.compiling?"Starting the compiler\u2026":`Downloading the compiler\u2026 ${t(n.loaded)}${n.total?` of ${t(n.total)}`:""} MB`}else if(n.kind==="ready")S=!0,l.textContent="Ready";else if(n.kind==="fatal")l.textContent=`The compiler failed to load: ${n.message}`,l.classList.add("bad");else if(n.kind==="result"){let t=x.get(n.id);x.delete(n.id),n.error?t?.reject(new Error(n.error)):t?.resolve(n.result)}});async function q(r){let n=new Blob([r]).stream().pipeThrough(new CompressionStream("deflate-raw")),t=new Uint8Array(await new Response(n).arrayBuffer()),a="";for(let d of t)a+=String.fromCharCode(d);return btoa(a).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}async function N(r){let n=atob(r.replace(/-/g,"+").replace(/_/g,"/")),t=Uint8Array.from(n,d=>d.charCodeAt(0)),a=new Blob([t]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return await new Response(a).text()}async function U(){let r=location.hash.match(/^#code\/(.+)$/);if(r)try{return c.value="",await N(r[1])}catch{}let n=Object.keys(m)[0];return c.value=n,m[n]}for(let r of Object.keys(m))c.add(new Option(r,r));function P(){return matchMedia("(prefers-color-scheme: dark)").matches?"vs-dark":"vs"}y.config({paths:{vs:j}});y(["vs/editor/editor.main"],async()=>{let r=await monaco.languages.getLanguages().find(o=>o.id==="typescript").loader();monaco.languages.register({id:"ts-inline"}),monaco.languages.setMonarchTokensProvider("ts-inline",r.language),monaco.languages.setLanguageConfiguration("ts-inline",r.conf);let n={language:"ts-inline",theme:P(),automaticLayout:!0,minimap:{enabled:!1},fontSize:14,scrollBeyondLastLine:!1,tabSize:4,fixedOverflowWidgets:!0},t=monaco.editor.create(s("#input"),{...n,value:await U()}),a=monaco.editor.create(s("#rewritten"),{...n,value:"",readOnly:!0}),d=monaco.editor.create(s("#js"),{...n,value:"",readOnly:!0,language:"javascript"}),w=monaco.editor.create(s("#dts"),{...n,value:"",readOnly:!0});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>monaco.editor.setTheme(P()));let E=o=>o.category==="error"?monaco.MarkerSeverity.Error:o.category==="warning"?monaco.MarkerSeverity.Warning:monaco.MarkerSeverity.Info;function M(o){if(monaco.editor.setModelMarkers(t.getModel(),"tsc",o.map(e=>({severity:E(e),message:e.message,code:`TS${e.code}`,startLineNumber:e.startLine+1,startColumn:e.startColumn+1,endLineNumber:e.endLine+1,endColumn:Math.max(e.endColumn+1,e.startLine===e.endLine?e.startColumn+2:1)}))),R.textContent=String(o.length),T.replaceChildren(...o.map(e=>{let i=document.createElement("li");i.className=e.category;let u=document.createElement("button");u.className="where",u.textContent=`${e.startLine+1}:${e.startColumn+1}`,u.addEventListener("click",()=>{t.setPosition({lineNumber:e.startLine+1,column:e.startColumn+1}),t.revealLineInCenter(e.startLine+1),t.focus()});let f=document.createElement("span");f.className="code",f.textContent=`TS${e.code}`;let b=document.createElement("span");return b.className="message",b.textContent=e.message,i.append(u,f,b),i})),o.length===0){let e=document.createElement("li");e.className="none",e.textContent="No errors",T.append(e)}}let h=0;async function p(){let o=++h;try{let e=await A({kind:"compile",code:t.getValue(),options:{strict:C.checked,target:k.value}});if(o!==h)return;M(e.diagnostics),d.setValue(e.js),w.setValue(e.dts),a.getValue()!==e.rewritten&&a.setValue(e.rewritten),l.textContent=`Checked in ${e.milliseconds} ms`,l.classList.remove("bad")}catch(e){if(o!==h)return;l.textContent=`Compiler error: ${e.message}`,l.classList.add("bad")}}let v;function O(){clearTimeout(v),v=setTimeout(p,250)}t.onDidChangeModelContent(()=>{c.value&&t.getValue()!==m[c.value]&&(c.value=""),O()}),C.addEventListener("change",p),k.addEventListener("change",p),c.addEventListener("change",()=>{c.value&&(t.setValue(m[c.value]),history.replaceState(null,"",location.pathname))}),g.addEventListener("click",async()=>{let o=`${location.origin}${location.pathname}#code/${await q(t.getValue())}`;history.replaceState(null,"",o);try{await navigator.clipboard.writeText(o),g.textContent="Link copied"}catch{g.textContent="Link in address bar"}setTimeout(()=>g.textContent="Share",2e3)}),monaco.languages.registerHoverProvider("ts-inline",{async provideHover(o,e){if(!S||o!==t.getModel())return;let i=o.getWordAtPosition(e);if(i)try{let u=await A({kind:"hover",position:o.getOffsetAt(e)});return u?{range:new monaco.Range(e.lineNumber,i.startColumn,e.lineNumber,i.endColumn),contents:[{value:"```ts\n"+u+"\n```"}]}:void 0}catch{return}}});for(let o of document.querySelectorAll("[role=tab]"))o.addEventListener("click",()=>{for(let e of document.querySelectorAll("[role=tab]")){let i=e===o;e.setAttribute("aria-selected",String(i)),s(`#${e.getAttribute("aria-controls")}`).hidden=!i}a.layout(),d.layout(),w.layout()});p()});
+`};var j="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs",s=r=>document.querySelector(r),l=s("#status"),k=s("#strict"),C=s("#target"),c=s("#example"),g=s("#share"),R=s("#error-count"),T=s("#errors"),L=new Worker(new URL("./worker.js",import.meta.url),{type:"module"}),$=0,x=new Map,S=!1;function A(r){let n=$++;return L.postMessage({...r,id:n}),new Promise((t,a)=>x.set(n,{resolve:t,reject:a}))}L.addEventListener("message",r=>{let n=r.data;if(n.kind==="progress"){let t=a=>(a/1e6).toFixed(1);l.textContent=n.compiling?"Starting the compiler\u2026":`Downloading the compiler\u2026 ${t(n.loaded)}${n.total?` of ${t(n.total)}`:""} MB`}else if(n.kind==="ready")S=!0,l.textContent="Ready";else if(n.kind==="fatal")l.textContent=`The compiler failed to load: ${n.message}`,l.classList.add("bad");else if(n.kind==="result"){let t=x.get(n.id);x.delete(n.id),n.error?t?.reject(new Error(n.error)):t?.resolve(n.result)}});async function q(r){let n=new Blob([r]).stream().pipeThrough(new CompressionStream("deflate-raw")),t=new Uint8Array(await new Response(n).arrayBuffer()),a="";for(let d of t)a+=String.fromCharCode(d);return btoa(a).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}async function N(r){let n=atob(r.replace(/-/g,"+").replace(/_/g,"/")),t=Uint8Array.from(n,d=>d.charCodeAt(0)),a=new Blob([t]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return await new Response(a).text()}async function U(){let r=location.hash.match(/^#code\/(.+)$/);if(r)try{return c.value="",await N(r[1])}catch{}let n=Object.keys(m)[0];return c.value=n,m[n]}for(let r of Object.keys(m))c.add(new Option(r,r));function P(){return matchMedia("(prefers-color-scheme: dark)").matches?"vs-dark":"vs"}y.config({paths:{vs:j}});y(["vs/editor/editor.main"],async()=>{let r=await monaco.languages.getLanguages().find(o=>o.id==="typescript").loader();monaco.languages.register({id:"ts-inline"}),monaco.languages.setMonarchTokensProvider("ts-inline",r.language),monaco.languages.setLanguageConfiguration("ts-inline",r.conf);let n={language:"ts-inline",theme:P(),automaticLayout:!0,minimap:{enabled:!1},fontSize:14,scrollBeyondLastLine:!1,tabSize:4,fixedOverflowWidgets:!0},t=monaco.editor.create(s("#input"),{...n,value:await U()}),a=monaco.editor.create(s("#rewritten"),{...n,value:"",readOnly:!0}),d=monaco.editor.create(s("#js"),{...n,value:"",readOnly:!0,language:"javascript"}),w=monaco.editor.create(s("#dts"),{...n,value:"",readOnly:!0});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>monaco.editor.setTheme(P()));let O=o=>o.category==="error"?monaco.MarkerSeverity.Error:o.category==="warning"?monaco.MarkerSeverity.Warning:monaco.MarkerSeverity.Info;function E(o){if(monaco.editor.setModelMarkers(t.getModel(),"tsc",o.map(e=>({severity:O(e),message:e.message,code:`TS${e.code}`,startLineNumber:e.startLine+1,startColumn:e.startColumn+1,endLineNumber:e.endLine+1,endColumn:Math.max(e.endColumn+1,e.startLine===e.endLine?e.startColumn+2:1)}))),R.textContent=String(o.length),T.replaceChildren(...o.map(e=>{let i=document.createElement("li");i.className=e.category;let u=document.createElement("button");u.className="where",u.textContent=`${e.startLine+1}:${e.startColumn+1}`,u.addEventListener("click",()=>{t.setPosition({lineNumber:e.startLine+1,column:e.startColumn+1}),t.revealLineInCenter(e.startLine+1),t.focus()});let f=document.createElement("span");f.className="code",f.textContent=`TS${e.code}`;let b=document.createElement("span");return b.className="message",b.textContent=e.message,i.append(u,f,b),i})),o.length===0){let e=document.createElement("li");e.className="none",e.textContent="No errors",T.append(e)}}let h=0;async function p(){let o=++h;try{let e=await A({kind:"compile",code:t.getValue(),options:{strict:k.checked,target:C.value}});if(o!==h)return;E(e.diagnostics),d.setValue(e.js),w.setValue(e.dts),a.getValue()!==e.rewritten&&a.setValue(e.rewritten),l.textContent=`Checked in ${e.milliseconds} ms`,l.classList.remove("bad")}catch(e){if(o!==h)return;l.textContent=`Compiler error: ${e.message}`,l.classList.add("bad")}}let v;function M(){clearTimeout(v),v=setTimeout(p,250)}t.onDidChangeModelContent(()=>{c.value&&t.getValue()!==m[c.value]&&(c.value=""),M()}),k.addEventListener("change",p),C.addEventListener("change",p),c.addEventListener("change",()=>{c.value&&(t.setValue(m[c.value]),history.replaceState(null,"",location.pathname))}),g.addEventListener("click",async()=>{let o=`${location.origin}${location.pathname}#code/${await q(t.getValue())}`;history.replaceState(null,"",o);try{await navigator.clipboard.writeText(o),g.textContent="Link copied"}catch{g.textContent="Link in address bar"}setTimeout(()=>g.textContent="Share",2e3)}),monaco.languages.registerHoverProvider("ts-inline",{async provideHover(o,e){if(!S||o!==t.getModel())return;let i=o.getWordAtPosition(e);if(i)try{let u=await A({kind:"hover",position:o.getOffsetAt(e)});return u?{range:new monaco.Range(e.lineNumber,i.startColumn,e.lineNumber,i.endColumn),contents:[{value:"```ts\n"+u+"\n```"}]}:void 0}catch{return}}});for(let o of document.querySelectorAll("[role=tab]"))o.addEventListener("click",()=>{for(let e of document.querySelectorAll("[role=tab]")){let i=e===o;e.setAttribute("aria-selected",String(i)),s(`#${e.getAttribute("aria-controls")}`).hidden=!i}a.layout(),d.layout(),w.layout()});p()});
