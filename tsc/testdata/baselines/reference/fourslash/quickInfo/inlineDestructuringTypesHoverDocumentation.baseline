@@ -1,0 +1,225 @@
+// === QuickInfo ===
+=== /inlineDestructuringTypesHoverDocumentation.ts ===
+// function greet({
+//     /** The user's name. */
+//     name:: string,
+//     ^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) name: string
+// | ```
+// | The user's name.
+// | ----------------------------------------------------------------------
+//     /** @deprecated Use name. */
+//     legacy:?: string,
+//     ^^^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) legacy: string | undefined
+// | ```
+// | 
+// | 
+// | *@deprecated* — Use name.
+// | ----------------------------------------------------------------------
+//     /** Where the user lives. */
+//     address: { city:: string },
+// }) {
+//     return [name, legacy, city];
+//             ^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) name: string
+// | ```
+// | The user's name.
+// | ----------------------------------------------------------------------
+// }
+// greet({ name: "", legacy: "", address: { city: "" } });
+//         ^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (property) name: string
+// | ```
+// | The user's name.
+// | ----------------------------------------------------------------------
+//                   ^^^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (property) legacy?: string | undefined
+// | ```
+// | 
+// | 
+// | *@deprecated* — Use name.
+// | ----------------------------------------------------------------------
+//                               ^^^^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (property) address: {
+// |     city: string;
+// | }
+// | ```
+// | Where the user lives.
+// | ----------------------------------------------------------------------
+[
+  {
+    "marker": {
+      "Position": 49,
+      "LSPosition": {
+        "line": 2,
+        "character": 4
+      },
+      "Name": "name",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) name: string\n```\nThe user's name."
+      },
+      "range": {
+        "start": {
+          "line": 2,
+          "character": 4
+        },
+        "end": {
+          "line": 2,
+          "character": 8
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 101,
+      "LSPosition": {
+        "line": 4,
+        "character": 4
+      },
+      "Name": "legacy",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) legacy: string | undefined\n```\n\n\n*@deprecated* — Use name."
+      },
+      "range": {
+        "start": {
+          "line": 4,
+          "character": 4
+        },
+        "end": {
+          "line": 4,
+          "character": 10
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 201,
+      "LSPosition": {
+        "line": 8,
+        "character": 12
+      },
+      "Name": "nameUse",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) name: string\n```\nThe user's name."
+      },
+      "range": {
+        "start": {
+          "line": 8,
+          "character": 12
+        },
+        "end": {
+          "line": 8,
+          "character": 16
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 232,
+      "LSPosition": {
+        "line": 10,
+        "character": 8
+      },
+      "Name": "nameArg",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(property) name: string\n```\nThe user's name."
+      },
+      "range": {
+        "start": {
+          "line": 10,
+          "character": 8
+        },
+        "end": {
+          "line": 10,
+          "character": 12
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 242,
+      "LSPosition": {
+        "line": 10,
+        "character": 18
+      },
+      "Name": "legacyArg",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(property) legacy?: string | undefined\n```\n\n\n*@deprecated* — Use name."
+      },
+      "range": {
+        "start": {
+          "line": 10,
+          "character": 18
+        },
+        "end": {
+          "line": 10,
+          "character": 24
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 254,
+      "LSPosition": {
+        "line": 10,
+        "character": 30
+      },
+      "Name": "addressArg",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(property) address: {\n    city: string;\n}\n```\nWhere the user lives."
+      },
+      "range": {
+        "start": {
+          "line": 10,
+          "character": 30
+        },
+        "end": {
+          "line": 10,
+          "character": 37
+        }
+      }
+    }
+  }
+]

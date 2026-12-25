@@ -3393,6 +3393,16 @@ func isPossiblyTypeArgumentPosition(token *ast.Node, sourceFile *ast.SourceFile,
 		isPossiblyTypeArgumentPosition(info.called, sourceFile, typeChecker))
 }
 
+// Indicates whether the given colon token is the one that introduces the inline type of a binding element, as in
+// `{ a:: T }`, `{ a: b: T }` or `[a: T]`, rather than the one that follows a property name.
+func isColonBeforeInlineBindingElementType(colonToken *ast.Node) bool {
+	if !ast.IsBindingElement(colonToken.Parent) {
+		return false
+	}
+	inlineType := colonToken.Parent.AsBindingElement().InlineType
+	return inlineType != nil && inlineType.Pos() == colonToken.End()
+}
+
 func isContextTokenTypeLocation(contextToken *ast.Node) bool {
 	if contextToken != nil {
 		parentKind := contextToken.Parent.Kind
@@ -3402,7 +3412,8 @@ func isContextTokenTypeLocation(contextToken *ast.Node) bool {
 				parentKind == ast.KindPropertySignature ||
 				parentKind == ast.KindParameter ||
 				parentKind == ast.KindVariableDeclaration ||
-				ast.IsFunctionLikeKind(parentKind)
+				ast.IsFunctionLikeKind(parentKind) ||
+				isColonBeforeInlineBindingElementType(contextToken)
 		case ast.KindEqualsToken:
 			return parentKind == ast.KindTypeAliasDeclaration || parentKind == ast.KindTypeParameter
 		case ast.KindAsKeyword:
@@ -5293,7 +5304,8 @@ func isSolelyIdentifierDefinitionLocation(
 	case ast.KindDotToken:
 		return containingNodeKind == ast.KindArrayBindingPattern // var [.|
 	case ast.KindColonToken:
-		return containingNodeKind == ast.KindBindingElement // var {x :html|
+		return containingNodeKind == ast.KindBindingElement && // var {x :html|
+			!isColonBeforeInlineBindingElementType(contextToken) // var {x:: T|
 	case ast.KindOpenBracketToken:
 		return containingNodeKind == ast.KindArrayBindingPattern // var [x|
 	case ast.KindOpenParenToken:

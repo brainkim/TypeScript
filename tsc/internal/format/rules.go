@@ -102,6 +102,11 @@ func getAllRules() []ruleSpec {
 		rule("IgnoreBeforeComment", anyToken, comments, anyContext, ruleActionStopProcessingSpaceActions),
 		rule("IgnoreAfterLineComment", ast.KindSingleLineCommentTrivia, anyToken, anyContext, ruleActionStopProcessingSpaceActions),
 
+		// Object binding elements with inline types are written `k: b: T`, `k: b?: T`, `a:: T` and `a:?: T`
+		rule("NoSpaceBetweenColonsInInlineTypedBindingProperty", ast.KindColonToken, ast.KindColonToken, []contextPredicate{isNonJsxSameLineTokenContext, isInlineTypedBindingPropertyContext}, ruleActionDeleteSpace),
+		rule("NoSpaceBetweenColonAndQuestionMarkInInlineTypedBindingProperty", ast.KindColonToken, ast.KindQuestionToken, []contextPredicate{isNonJsxSameLineTokenContext, isInlineTypedBindingPropertyContext}, ruleActionDeleteSpace),
+		rule("NoSpaceBetweenQuestionMarkAndColonInInlineTypedBindingProperty", ast.KindQuestionToken, ast.KindColonToken, []contextPredicate{isNonJsxSameLineTokenContext, isInlineTypedBindingPropertyContext}, ruleActionDeleteSpace),
+
 		rule("NotSpaceBeforeColon", anyToken, ast.KindColonToken, []contextPredicate{isNonJsxSameLineTokenContext, isNotBinaryOpContext, isNotTypeAnnotationContext}, ruleActionDeleteSpace),
 		rule("SpaceAfterColon", ast.KindColonToken, anyToken, []contextPredicate{isNonJsxSameLineTokenContext, isNotBinaryOpContext, isNextTokenParentNotJsxNamespacedName}, ruleActionInsertSpace),
 		rule("NoSpaceBeforeQuestionMark", anyToken, ast.KindQuestionToken, []contextPredicate{isNonJsxSameLineTokenContext, isNotBinaryOpContext, isNotTypeAnnotationContext}, ruleActionDeleteSpace),
