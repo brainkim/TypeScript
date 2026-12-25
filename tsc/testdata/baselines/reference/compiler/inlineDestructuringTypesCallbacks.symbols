@@ -1,0 +1,295 @@
+//// [tests/cases/compiler/inlineDestructuringTypesCallbacks.ts] ////
+
+=== inlineDestructuringTypesCallbacks.ts ===
+interface P { a: string; b: string }
+>P : Symbol(P, Decl(inlineDestructuringTypesCallbacks.ts, 0, 0))
+>a : Symbol(P.a, Decl(inlineDestructuringTypesCallbacks.ts, 0, 13))
+>b : Symbol(P.b, Decl(inlineDestructuringTypesCallbacks.ts, 0, 24))
+
+declare function call(cb: (x: P) => void): void;
+>call : Symbol(call, Decl(inlineDestructuringTypesCallbacks.ts, 0, 36))
+>cb : Symbol(cb, Decl(inlineDestructuringTypesCallbacks.ts, 1, 22))
+>x : Symbol(x, Decl(inlineDestructuringTypesCallbacks.ts, 1, 27))
+>P : Symbol(P, Decl(inlineDestructuringTypesCallbacks.ts, 0, 0))
+
+// A binding has its inline type, whether or not the other bindings have types
+call(({ a:: string | number, b:: string }) => {
+>call : Symbol(call, Decl(inlineDestructuringTypesCallbacks.ts, 0, 36))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 4, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypesCallbacks.ts, 4, 11))
+
+    a.length; // error
+});
+call(({ a:: string | number, b }) => {
+>call : Symbol(call, Decl(inlineDestructuringTypesCallbacks.ts, 0, 36))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 7, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypesCallbacks.ts, 7, 11))
+
+    a.length; // error
+    b.length;
+});
+
+// The pattern is the type of the parameter if every binding has a type. Otherwise the context is.
+call(function f({ a:: string | number, b:: string }) {
+>call : Symbol(call, Decl(inlineDestructuringTypesCallbacks.ts, 0, 36))
+>f : Symbol(f, Decl(inlineDestructuringTypesCallbacks.ts, 13, 5))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 13, 17))
+>string : Symbol(string, Decl(inlineDestructuringTypesCallbacks.ts, 13, 21))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 13, 28))
+>number : Symbol(number, Decl(inlineDestructuringTypesCallbacks.ts, 13, 30))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 13, 38))
+> : Symbol(unknown)
+>string : Symbol(string, Decl(inlineDestructuringTypesCallbacks.ts, 13, 42))
+
+    f({ a: 1, b: "" });
+>f : Symbol(f, Decl(inlineDestructuringTypesCallbacks.ts, 13, 5))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 14, 7))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 14, 13))
+
+});
+call(function f({ a:: string | number, b }) {
+>call : Symbol(call, Decl(inlineDestructuringTypesCallbacks.ts, 0, 36))
+>f : Symbol(f, Decl(inlineDestructuringTypesCallbacks.ts, 16, 5))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 16, 17))
+>string : Symbol(string, Decl(inlineDestructuringTypesCallbacks.ts, 16, 21))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 16, 28))
+>number : Symbol(number, Decl(inlineDestructuringTypesCallbacks.ts, 16, 30))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 16, 38))
+
+    f({ a: 1, b: "" }); // error
+>f : Symbol(f, Decl(inlineDestructuringTypesCallbacks.ts, 16, 5))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 17, 7))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 17, 13))
+
+});
+
+// The context has to fit the inline type
+call(({ a:: number, b }) => {}); // error
+>call : Symbol(call, Decl(inlineDestructuringTypesCallbacks.ts, 0, 36))
+>a : Symbol(P.a, Decl(inlineDestructuringTypesCallbacks.ts, 0, 13))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 21, 7))
+>number : Symbol(number, Decl(inlineDestructuringTypesCallbacks.ts, 21, 11))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 21, 19))
+
+call(({ a:: string, c:: number }) => {}); // error
+>call : Symbol(call, Decl(inlineDestructuringTypesCallbacks.ts, 0, 36))
+>a : Symbol(P.a, Decl(inlineDestructuringTypesCallbacks.ts, 0, 13))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 22, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypesCallbacks.ts, 22, 11))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 22, 19))
+>number : Symbol(number, Decl(inlineDestructuringTypesCallbacks.ts, 22, 23))
+
+call(({ a:: string, c:?: number }) => {});
+>call : Symbol(call, Decl(inlineDestructuringTypesCallbacks.ts, 0, 36))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 23, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypesCallbacks.ts, 23, 11))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 23, 19))
+
+// The context types a binding with no inline type, including whether it is optional
+declare function callOptional(cb: (x: { a: string; b?: number }) => void): void;
+>callOptional : Symbol(callOptional, Decl(inlineDestructuringTypesCallbacks.ts, 23, 42))
+>cb : Symbol(cb, Decl(inlineDestructuringTypesCallbacks.ts, 26, 30))
+>x : Symbol(x, Decl(inlineDestructuringTypesCallbacks.ts, 26, 35))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 26, 39))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 26, 50))
+
+callOptional(({ a:: string, b }) => {
+>callOptional : Symbol(callOptional, Decl(inlineDestructuringTypesCallbacks.ts, 23, 42))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 26, 39))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 27, 15))
+>string : Symbol(string, Decl(inlineDestructuringTypesCallbacks.ts, 27, 19))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 27, 27))
+
+    b.toFixed(); // error
+>b.toFixed : Symbol(Number.toFixed, Decl(lib.es5.d.ts, --, --))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 27, 27))
+>toFixed : Symbol(Number.toFixed, Decl(lib.es5.d.ts, --, --))
+
+});
+callOptional(({ a:: string, b = 1 }) => {
+>callOptional : Symbol(callOptional, Decl(inlineDestructuringTypesCallbacks.ts, 23, 42))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 26, 39))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 30, 15))
+>string : Symbol(string, Decl(inlineDestructuringTypesCallbacks.ts, 30, 19))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 30, 27))
+
+    b.toFixed();
+>b.toFixed : Symbol(Number.toFixed, Decl(lib.es5.d.ts, --, --))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 30, 27))
+>toFixed : Symbol(Number.toFixed, Decl(lib.es5.d.ts, --, --))
+
+});
+call(({ a:: string, ...rest }) => {
+>call : Symbol(call, Decl(inlineDestructuringTypesCallbacks.ts, 0, 36))
+>a : Symbol(P.a, Decl(inlineDestructuringTypesCallbacks.ts, 0, 13))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 33, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypesCallbacks.ts, 33, 11))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesCallbacks.ts, 33, 19))
+
+    rest.b.length;
+>rest.b.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>rest.b : Symbol(P.b, Decl(inlineDestructuringTypesCallbacks.ts, 0, 24))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesCallbacks.ts, 33, 19))
+>b : Symbol(P.b, Decl(inlineDestructuringTypesCallbacks.ts, 0, 24))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+
+    rest.a; // error
+>rest : Symbol(rest, Decl(inlineDestructuringTypesCallbacks.ts, 33, 19))
+
+});
+call(({ a:: string, z }) => {}); // error
+>call : Symbol(call, Decl(inlineDestructuringTypesCallbacks.ts, 0, 36))
+>a : Symbol(P.a, Decl(inlineDestructuringTypesCallbacks.ts, 0, 13))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 37, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypesCallbacks.ts, 37, 11))
+>z : Symbol(z, Decl(inlineDestructuringTypesCallbacks.ts, 37, 19))
+
+// Nested patterns
+declare function callNested(cb: (x: { p: P; q: number }) => void): void;
+>callNested : Symbol(callNested, Decl(inlineDestructuringTypesCallbacks.ts, 37, 32))
+>cb : Symbol(cb, Decl(inlineDestructuringTypesCallbacks.ts, 40, 28))
+>x : Symbol(x, Decl(inlineDestructuringTypesCallbacks.ts, 40, 33))
+>p : Symbol(p, Decl(inlineDestructuringTypesCallbacks.ts, 40, 37))
+>P : Symbol(P, Decl(inlineDestructuringTypesCallbacks.ts, 0, 0))
+>q : Symbol(q, Decl(inlineDestructuringTypesCallbacks.ts, 40, 43))
+
+callNested(({ p: { a:: string | number, b }, q }) => {
+>callNested : Symbol(callNested, Decl(inlineDestructuringTypesCallbacks.ts, 37, 32))
+>p : Symbol(p, Decl(inlineDestructuringTypesCallbacks.ts, 41, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 41, 18))
+>string : Symbol(string, Decl(inlineDestructuringTypesCallbacks.ts, 41, 22))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 41, 39))
+
+    a.length; // error
+    b.length;
+    q.toFixed();
+});
+
+// Bindings with no inline type are still narrowed together
+type Action = { kind: "a"; v: string; id: number } | { kind: "b"; v: number; id: number };
+>Action : Symbol(Action, Decl(inlineDestructuringTypesCallbacks.ts, 45, 3))
+>kind : Symbol(kind, Decl(inlineDestructuringTypesCallbacks.ts, 48, 15))
+>v : Symbol(v, Decl(inlineDestructuringTypesCallbacks.ts, 48, 26))
+>id : Symbol(id, Decl(inlineDestructuringTypesCallbacks.ts, 48, 37))
+>kind : Symbol(kind, Decl(inlineDestructuringTypesCallbacks.ts, 48, 54))
+>v : Symbol(v, Decl(inlineDestructuringTypesCallbacks.ts, 48, 65))
+>id : Symbol(id, Decl(inlineDestructuringTypesCallbacks.ts, 48, 76))
+
+declare function callUnion(cb: (x: Action) => void): void;
+>callUnion : Symbol(callUnion, Decl(inlineDestructuringTypesCallbacks.ts, 48, 90))
+>cb : Symbol(cb, Decl(inlineDestructuringTypesCallbacks.ts, 49, 27))
+>x : Symbol(x, Decl(inlineDestructuringTypesCallbacks.ts, 49, 32))
+>Action : Symbol(Action, Decl(inlineDestructuringTypesCallbacks.ts, 45, 3))
+
+callUnion(({ kind, v, id:: number }) => {
+>callUnion : Symbol(callUnion, Decl(inlineDestructuringTypesCallbacks.ts, 48, 90))
+>kind : Symbol(kind, Decl(inlineDestructuringTypesCallbacks.ts, 50, 12))
+>v : Symbol(v, Decl(inlineDestructuringTypesCallbacks.ts, 50, 18))
+>id : Symbol(id, Decl(inlineDestructuringTypesCallbacks.ts, 48, 37), Decl(inlineDestructuringTypesCallbacks.ts, 48, 76))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 50, 21))
+>number : Symbol(number, Decl(inlineDestructuringTypesCallbacks.ts, 50, 26))
+
+    if (kind === "a") {
+>kind : Symbol(kind, Decl(inlineDestructuringTypesCallbacks.ts, 50, 12))
+
+        v.length;
+>v.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>v : Symbol(v, Decl(inlineDestructuringTypesCallbacks.ts, 50, 18))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+    }
+});
+callUnion(({ kind, v:: string | number }) => {
+>callUnion : Symbol(callUnion, Decl(inlineDestructuringTypesCallbacks.ts, 48, 90))
+>kind : Symbol(kind, Decl(inlineDestructuringTypesCallbacks.ts, 55, 12))
+>v : Symbol(v, Decl(inlineDestructuringTypesCallbacks.ts, 55, 18))
+>string : Symbol(string, Decl(inlineDestructuringTypesCallbacks.ts, 55, 22))
+
+    if (kind === "a") {
+        v.length; // error
+    }
+});
+
+// Inference
+declare function map<T, U>(xs: T[], cb: (x: T) => U): U[];
+>map : Symbol(map, Decl(inlineDestructuringTypesCallbacks.ts, 59, 3))
+>T : Symbol(T, Decl(inlineDestructuringTypesCallbacks.ts, 62, 21))
+>U : Symbol(U, Decl(inlineDestructuringTypesCallbacks.ts, 62, 23))
+>xs : Symbol(xs, Decl(inlineDestructuringTypesCallbacks.ts, 62, 27))
+>T : Symbol(T, Decl(inlineDestructuringTypesCallbacks.ts, 62, 21))
+>cb : Symbol(cb, Decl(inlineDestructuringTypesCallbacks.ts, 62, 35))
+>x : Symbol(x, Decl(inlineDestructuringTypesCallbacks.ts, 62, 41))
+>T : Symbol(T, Decl(inlineDestructuringTypesCallbacks.ts, 62, 21))
+>U : Symbol(U, Decl(inlineDestructuringTypesCallbacks.ts, 62, 23))
+>U : Symbol(U, Decl(inlineDestructuringTypesCallbacks.ts, 62, 23))
+
+declare function infer<T>(cb: (x: T) => void): T;
+>infer : Symbol(infer, Decl(inlineDestructuringTypesCallbacks.ts, 62, 58))
+>T : Symbol(T, Decl(inlineDestructuringTypesCallbacks.ts, 63, 23))
+>cb : Symbol(cb, Decl(inlineDestructuringTypesCallbacks.ts, 63, 26))
+>x : Symbol(x, Decl(inlineDestructuringTypesCallbacks.ts, 63, 31))
+>T : Symbol(T, Decl(inlineDestructuringTypesCallbacks.ts, 63, 23))
+>T : Symbol(T, Decl(inlineDestructuringTypesCallbacks.ts, 63, 23))
+
+export const m1: number[] = map([{ a: "", b: 1 }], ({ a:: string, b }) => b);
+>m1 : Symbol(m1, Decl(inlineDestructuringTypesCallbacks.ts, 64, 12))
+>map : Symbol(map, Decl(inlineDestructuringTypesCallbacks.ts, 59, 3))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 64, 34))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 64, 41))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 64, 34))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 64, 53))
+>string : Symbol(string, Decl(inlineDestructuringTypesCallbacks.ts, 64, 57))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 64, 65))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 64, 65))
+
+export const m2: (string | number)[] = map([{ a: "", b: 1 }], ({ a:: string | number, b }) => a);
+>m2 : Symbol(m2, Decl(inlineDestructuringTypesCallbacks.ts, 65, 12))
+>map : Symbol(map, Decl(inlineDestructuringTypesCallbacks.ts, 59, 3))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 65, 45))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 65, 52))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 65, 64))
+>string : Symbol(string, Decl(inlineDestructuringTypesCallbacks.ts, 65, 68))
+
+export const i1: { a: string } = infer(({ a:: string }) => {});
+>i1 : Symbol(i1, Decl(inlineDestructuringTypesCallbacks.ts, 66, 12))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 66, 18))
+>infer : Symbol(infer, Decl(inlineDestructuringTypesCallbacks.ts, 62, 58))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 66, 18))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 66, 41))
+>string : Symbol(string, Decl(inlineDestructuringTypesCallbacks.ts, 66, 45))
+
+// Overloads
+declare function on(cb: (x: { a: string; b: string }) => void): "string";
+>on : Symbol(on, Decl(inlineDestructuringTypesCallbacks.ts, 66, 63), Decl(inlineDestructuringTypesCallbacks.ts, 69, 73))
+>cb : Symbol(cb, Decl(inlineDestructuringTypesCallbacks.ts, 69, 20))
+>x : Symbol(x, Decl(inlineDestructuringTypesCallbacks.ts, 69, 25))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 69, 29))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 69, 40))
+
+declare function on(cb: (x: { a: number; b: number }) => void): "number";
+>on : Symbol(on, Decl(inlineDestructuringTypesCallbacks.ts, 66, 63), Decl(inlineDestructuringTypesCallbacks.ts, 69, 73))
+>cb : Symbol(cb, Decl(inlineDestructuringTypesCallbacks.ts, 70, 20))
+>x : Symbol(x, Decl(inlineDestructuringTypesCallbacks.ts, 70, 25))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 70, 29))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 70, 40))
+
+export const o1: "number" = on(({ a:: number, b:: number }) => {});
+>o1 : Symbol(o1, Decl(inlineDestructuringTypesCallbacks.ts, 71, 12))
+>on : Symbol(on, Decl(inlineDestructuringTypesCallbacks.ts, 66, 63), Decl(inlineDestructuringTypesCallbacks.ts, 69, 73))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 69, 29))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 71, 33))
+>number : Symbol(number, Decl(inlineDestructuringTypesCallbacks.ts, 71, 37))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 69, 40))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 71, 45))
+>number : Symbol(number, Decl(inlineDestructuringTypesCallbacks.ts, 71, 49))
+
+export const o2: "number" = on(({ a:: number, b }) => { b.toFixed(); }); // error
+>o2 : Symbol(o2, Decl(inlineDestructuringTypesCallbacks.ts, 72, 12))
+>on : Symbol(on, Decl(inlineDestructuringTypesCallbacks.ts, 66, 63), Decl(inlineDestructuringTypesCallbacks.ts, 69, 73))
+>a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 69, 29))
+> : Symbol((Missing), Decl(inlineDestructuringTypesCallbacks.ts, 72, 33))
+>number : Symbol(number, Decl(inlineDestructuringTypesCallbacks.ts, 72, 37))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 72, 45))
+>b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 72, 45))
+

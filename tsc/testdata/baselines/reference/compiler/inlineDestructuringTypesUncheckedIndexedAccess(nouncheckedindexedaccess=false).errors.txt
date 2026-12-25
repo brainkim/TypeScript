@@ -1,0 +1,181 @@
+inlineDestructuringTypesUncheckedIndexedAccess.ts(6,10): error TS1005: ',' expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(6,12): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(7,12): error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(7,12): error TS1003: Identifier expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(7,14): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(8,15): error TS1005: ',' expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(9,17): error TS1003: Identifier expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(12,10): error TS1005: ',' expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(12,11): error TS1181: Array element destructuring pattern expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(12,13): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(13,12): error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(13,12): error TS1003: Identifier expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(13,13): error TS1180: Property destructuring pattern expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(13,15): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(14,10): error TS1005: ',' expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(14,12): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(15,13): error TS1005: ',' expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(15,15): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(15,21): error TS1005: ',' expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(16,8): error TS7031: Binding element 'b5' implicitly has an 'any' type.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(16,10): error TS1005: ',' expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(16,12): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(16,12): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(16,19): error TS1005: ',' expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(16,19): error TS2695: Left side of comma operator is unused and has no side effects.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(16,21): error TS18050: The value 'undefined' cannot be used here.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(16,32): error TS2304: Cannot find name 'u5'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(16,34): error TS1005: ';' expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(16,36): error TS1128: Declaration or statement expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(17,10): error TS7010: 'f3', which lacks return-type annotation, implicitly has an 'any' return type.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(17,13): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(17,15): error TS1005: ',' expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(17,24): error TS1005: ')' expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(17,25): error TS1128: Declaration or statement expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(17,34): error TS1011: An element access expression should take an argument.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(17,35): error TS1005: ';' expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(20,10): error TS1005: ',' expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(20,12): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(20,20): error TS2493: Tuple type '[string, string]' of length '2' has no element at index '2'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(20,22): error TS1005: ',' expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(20,24): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(20,24): error TS2493: Tuple type '[string, string]' of length '2' has no element at index '3'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(21,14): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(21,15): error TS1005: ',' expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(21,17): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(21,17): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(21,25): error TS7031: Binding element 'b' implicitly has an 'any' type.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(21,26): error TS1005: ',' expected.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(21,28): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(21,28): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(22,4): error TS2345: Argument of type '[string, string]' is not assignable to parameter of type '[any, any, any, any]'.
+  Source has 2 element(s) but target requires 4.
+
+
+==== inlineDestructuringTypesUncheckedIndexedAccess.ts (51 errors) ====
+    declare const xs: string[];
+    declare const record: Record<string, string>;
+    declare const pair: [string, string];
+    
+    // Errors with noUncheckedIndexedAccess, like 'const a: string = xs[0]'
+    const [a1: string, u1] = xs;
+             ~
+!!! error TS1005: ',' expected.
+               ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+    const { a2:: string, u2 } = record;
+               
+!!! error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+               ~
+!!! error TS1003: Identifier expected.
+                 ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+    function f1([a: string]: string[]) {}
+                  ~
+!!! error TS1005: ',' expected.
+    function f2({ a:: string }: Record<string, string>) {}
+                    ~
+!!! error TS1003: Identifier expected.
+    
+    // An optional binding, a default, a rest element or 'undefined' accepts what may be missing
+    const [b1?: string, u3] = xs;
+             ~
+!!! error TS1005: ',' expected.
+              ~
+!!! error TS1181: Array element destructuring pattern expected.
+                ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+    const { b2:?: string } = record;
+               
+!!! error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+               ~
+!!! error TS1003: Identifier expected.
+                ~
+!!! error TS1180: Property destructuring pattern expected.
+                  ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+    const [b3: string = "", u4] = xs;
+             ~
+!!! error TS1005: ',' expected.
+               ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+    const [...b4: string[]] = xs;
+                ~
+!!! error TS1005: ',' expected.
+                  ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+                        ~
+!!! error TS1005: ',' expected.
+    const [b5: string | undefined, u5] = xs;
+           ~~
+!!! error TS7031: Binding element 'b5' implicitly has an 'any' type.
+             ~
+!!! error TS1005: ',' expected.
+               ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+               ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                      ~
+!!! error TS1005: ',' expected.
+                      ~~~~~~~~~~~
+!!! error TS2695: Left side of comma operator is unused and has no side effects.
+                        ~~~~~~~~~
+!!! error TS18050: The value 'undefined' cannot be used here.
+                                   ~~
+!!! error TS2304: Cannot find name 'u5'.
+                                     ~
+!!! error TS1005: ';' expected.
+                                       ~
+!!! error TS1128: Declaration or statement expected.
+    function f3([a?: string]: string[]) {}
+             ~~
+!!! error TS7010: 'f3', which lacks return-type annotation, implicitly has an 'any' return type.
+                ~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+                  ~
+!!! error TS1005: ',' expected.
+                           ~
+!!! error TS1005: ')' expected.
+                            ~
+!!! error TS1128: Declaration or statement expected.
+                                     
+!!! error TS1011: An element access expression should take an argument.
+                                      ~
+!!! error TS1005: ';' expected.
+    
+    // The elements of a tuple are not missing
+    const [c1: string, c2: string] = pair;
+             ~
+!!! error TS1005: ',' expected.
+               ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+                       ~~
+!!! error TS2493: Tuple type '[string, string]' of length '2' has no element at index '2'.
+                         ~
+!!! error TS1005: ',' expected.
+                           ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+                           ~~~~~~
+!!! error TS2493: Tuple type '[string, string]' of length '2' has no element at index '3'.
+    function f4([a: string, b: string]) {}
+                 ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                  ~
+!!! error TS1005: ',' expected.
+                    ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                    ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                            ~
+!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
+                             ~
+!!! error TS1005: ',' expected.
+                               ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                               ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    f4(pair);
+       ~~~~
+!!! error TS2345: Argument of type '[string, string]' is not assignable to parameter of type '[any, any, any, any]'.
+!!! error TS2345:   Source has 2 element(s) but target requires 4.
+    

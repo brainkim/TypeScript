@@ -1,0 +1,289 @@
+//// [tests/cases/compiler/inlineDestructuringTypesOuterTypes.ts] ////
+
+=== inlineDestructuringTypesOuterTypes.ts ===
+interface P { a: string; b: string }
+>a : string
+>b : string
+
+declare const p: P;
+>p : P
+
+// Callers see the annotation. The variable has its inline type, narrowed to what it is given.
+export function f1({ a:: string | number, b }: P) {
+>f1 : ({ a: , string }: { a: any; string: any; }, : any, number: any, b: any, P: any) => void
+>a : any
+> : any
+>string : any
+> : any
+>number : any
+>b : any
+>P : any
+
+    a.length;
+>a.length : any
+>a : any
+>length : any
+
+    a = 1;
+>a = 1 : 1
+>a : any
+>1 : 1
+
+    a.toFixed();
+>a.toFixed() : any
+>a.toFixed : any
+>a : any
+>toFixed : any
+}
+f1(p);
+>f1(p) : void
+>f1 : ({ a: , string }: { a: any; string: any; }, : any, number: any, b: any, P: any) => void
+>p : P
+
+f1({ a: 1, b: "" }); // error
+>f1({ a: 1, b: "" }) : void
+>f1 : ({ a: , string }: { a: any; string: any; }, : any, number: any, b: any, P: any) => void
+>{ a: 1, b: "" } : { a: number; b: string; }
+>a : number
+>1 : 1
+>b : string
+>"" : ""
+
+// As in a variable declaration
+let { a:: string | number } = p;
+>a : any
+> : any
+>string : any
+>| number : number
+> : any
+>number : any
+>p : P
+
+a.length;
+>a.length : any
+>a : any
+>length : any
+
+a = 1;
+>a = 1 : 1
+>a : any
+>1 : 1
+
+a.toFixed();
+>a.toFixed() : any
+>a.toFixed : any
+>a : any
+>toFixed : any
+
+// The annotation has to fit the inline type
+export function f2({ a:: number }: P) {} // error
+>f2 : ({ a: , number }: P) => void
+>a : any
+> : string
+>number : any
+
+export function f3({ a:: string }: { a?: string }) {} // error
+>f3 : ({ a: , string }: { a?: string; }) => void
+>a : any
+> : string | undefined
+>string : any
+>a : string | undefined
+
+export function f4({ a:?: string }: { a?: string }) {}
+>f4 : ({ a:  }?: string, { a }?: string) => void
+>a : any
+> : any
+>a : any
+
+export function f5({ a:: string = "" }: { a?: string }) {}
+>f5 : ({ a: , string }: { a?: string; }) => void
+>a : any
+> : string | undefined
+>string : any
+>"" : ""
+>a : string | undefined
+
+// A default is assigned too
+export function f6({ a:: string | number = 1 }: { a?: string }) {
+>f6 : ({ a: , string }: { a: any; string: any; }, : any, number?: number, { a }?: string) => void
+>a : any
+> : any
+>string : any
+> : any
+>number : number
+>1 : 1
+>a : any
+
+    a.length; // error
+>a.length : any
+>a : any
+>length : any
+}
+
+// Array and nested patterns
+export function f7([x: string | number]: string[]) { x.length; }
+>f7 : ([x, string]: [any, any], : any, number: any) => any
+>x : any
+>string : any
+> : any
+>number : any
+>string[] : any
+>string : any
+> : any
+>x.length : any
+>x : any
+>length : any
+
+export function f8({ p: { a:: string | number } }: { p: P }) { a.length; }
+>f8 : ({ p: { a: , string } }: { p: { a: any; string: any; }; }, : any, number: any, { p: P }: { p: any; }) => void
+>p : any
+>a : any
+> : any
+>string : any
+> : any
+>number : any
+>p : any
+>P : any
+>a.length : any
+>a : any
+>length : any
+
+// A callback with an annotation
+declare function call(cb: (x: P) => void): void;
+>call : (cb: (x: P) => void) => void
+>cb : (x: P) => void
+>x : P
+
+call(({ a:: string | number }: P) => { a.length; });
+>call(({ a:: string | number }: P) : void
+>call : (cb: (x: P) => void) => void
+>({ a:: string | number : number
+>{ a:: string | number : number
+>{ a:: string : { a: any; string: any; }
+>a : any
+> : any
+>string : any
+>number : any
+>P : any
+>a.length : any
+>a : any
+>length : any
+
+// A function created after the last assignment sees the type that was assigned
+export function f9({ a:: string | number }: P) {
+>f9 : ({ a: , string }: { a: any; string: any; }, : any, number: any, P: any) => () => any
+>a : any
+> : any
+>string : any
+> : any
+>number : any
+>P : any
+
+    a = 1;
+>a = 1 : 1
+>a : any
+>1 : 1
+
+    return () => a.length; // error
+>() => a.length : () => any
+>a.length : any
+>a : any
+>length : any
+}
+
+// The initializer of a parameter is not the type that callers see
+export function f10({ a:: string | number } = { a: 1 }) {
+>f10 : ({ a: , string }: { a: any; string: any; }, : any, number: any, { a: , 1:  }: { 1: any; a: any; }) => void
+>a : any
+> : any
+>string : any
+> : any
+>number : any
+>a : any
+> : any
+> : any
+
+    a.toFixed(); // error
+>a.toFixed() : any
+>a.toFixed : any
+>a : any
+>toFixed : any
+}
+f10({ a: "" });
+>f10({ a: "" }) : void
+>f10 : ({ a: , string }: { a: any; string: any; }, : any, number: any, { a: , 1:  }: { 1: any; a: any; }) => void
+>{ a: "" } : { a: string; }
+>a : string
+>"" : ""
+
+// Only a union type is narrowed
+export function f11({ a:: unknown }: P) {
+>f11 : ({ a: , unknown }: P) => void
+>a : any
+> : string
+>unknown : any
+
+    a.length; // error
+>a.length : any
+>a : any
+>length : any
+}
+
+// A function that may run after a later assignment sees the inline type
+export function f12({ a:: string | number }: P) {
+>f12 : ({ a: , string }: { a: any; string: any; }, : any, number: any, P: any) => () => any
+>a : any
+> : any
+>string : any
+> : any
+>number : any
+>P : any
+
+    const g = () => a.length; // error
+>g : () => any
+>() => a.length : () => any
+>a.length : any
+>a : any
+>length : any
+
+    a = 1;
+>a = 1 : 1
+>a : any
+>1 : 1
+
+    return g;
+>g : () => any
+}
+
+// A nested pattern with a type of its own
+export function f13({ p: { a:: string | number }: P }) { a.length; }
+>f13 : ({ p: { a: , string } }: { p: { a: any; string: any; }; }, : any, number: any, P: any) => void
+>p : any
+>a : any
+> : any
+>string : any
+> : any
+>number : any
+>P : any
+>a.length : any
+>a : any
+>length : any
+
+// A binding that may be missing
+export function f14({ a:?: string | number }: { a?: string }) {
+>f14 : ({ a:  }?: string | number, { a }?: string) => void
+>a : any
+> : any
+>a : any
+
+    a.length; // error
+>a.length : any
+>a : any
+>length : any
+
+    a?.length;
+>a?.length : any
+>a : any
+>length : any
+}
+

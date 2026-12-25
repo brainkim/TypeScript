@@ -1,0 +1,194 @@
+//// [tests/cases/compiler/inlineDestructuringTypesVariables.ts] ////
+
+=== inlineDestructuringTypesVariables.ts ===
+interface P { a: string; b: number }
+>P : Symbol(P, Decl(inlineDestructuringTypesVariables.ts, 0, 0))
+>a : Symbol(P.a, Decl(inlineDestructuringTypesVariables.ts, 0, 13))
+>b : Symbol(P.b, Decl(inlineDestructuringTypesVariables.ts, 0, 24))
+
+declare const p: P;
+>p : Symbol(p, Decl(inlineDestructuringTypesVariables.ts, 1, 13))
+>P : Symbol(P, Decl(inlineDestructuringTypesVariables.ts, 0, 0))
+
+declare const record: Record<string, string>;
+>record : Symbol(record, Decl(inlineDestructuringTypesVariables.ts, 2, 13))
+>Record : Symbol(Record, Decl(lib.es5.d.ts, --, --))
+
+declare const maybe: { a?: string };
+>maybe : Symbol(maybe, Decl(inlineDestructuringTypesVariables.ts, 3, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 3, 22))
+
+// A variable whose bindings are all typed is checked like one with the type written out
+const { a: i1: string } = p;
+>a : Symbol(P.a, Decl(inlineDestructuringTypesVariables.ts, 0, 13))
+>i1 : Symbol(i1, Decl(inlineDestructuringTypesVariables.ts, 6, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypesVariables.ts, 6, 14))
+>p : Symbol(p, Decl(inlineDestructuringTypesVariables.ts, 1, 13))
+
+const { a: o1 }: { a: string } = p;
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 7, 18))
+>o1 : Symbol(o1, Decl(inlineDestructuringTypesVariables.ts, 7, 7))
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 7, 18))
+>p : Symbol(p, Decl(inlineDestructuringTypesVariables.ts, 1, 13))
+
+const { a: i2: number } = p; // error
+>a : Symbol(P.a, Decl(inlineDestructuringTypesVariables.ts, 0, 13))
+>i2 : Symbol(i2, Decl(inlineDestructuringTypesVariables.ts, 8, 7))
+>number : Symbol(number, Decl(inlineDestructuringTypesVariables.ts, 8, 14))
+>p : Symbol(p, Decl(inlineDestructuringTypesVariables.ts, 1, 13))
+
+const { a: o2 }: { a: number } = p; // error
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 9, 18))
+>o2 : Symbol(o2, Decl(inlineDestructuringTypesVariables.ts, 9, 7))
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 9, 18))
+>p : Symbol(p, Decl(inlineDestructuringTypesVariables.ts, 1, 13))
+
+const { a: i3: string } = record; // error
+>i3 : Symbol(i3, Decl(inlineDestructuringTypesVariables.ts, 10, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypesVariables.ts, 10, 14))
+>record : Symbol(record, Decl(inlineDestructuringTypesVariables.ts, 2, 13))
+
+const { a: o3 }: { a: string } = record; // error
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 11, 18))
+>o3 : Symbol(o3, Decl(inlineDestructuringTypesVariables.ts, 11, 7))
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 11, 18))
+>record : Symbol(record, Decl(inlineDestructuringTypesVariables.ts, 2, 13))
+
+const { a: i4?: string } = maybe;
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 3, 22))
+>i4 : Symbol(i4, Decl(inlineDestructuringTypesVariables.ts, 12, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypesVariables.ts, 12, 15))
+>maybe : Symbol(maybe, Decl(inlineDestructuringTypesVariables.ts, 3, 13))
+
+const { a: o4 }: { a?: string } = maybe;
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 13, 18))
+>o4 : Symbol(o4, Decl(inlineDestructuringTypesVariables.ts, 13, 7))
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 13, 18))
+>maybe : Symbol(maybe, Decl(inlineDestructuringTypesVariables.ts, 3, 13))
+
+const { a: i5: string } = { a: "", b: 1 }; // error
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 14, 27))
+>i5 : Symbol(i5, Decl(inlineDestructuringTypesVariables.ts, 14, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypesVariables.ts, 14, 14))
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 14, 27))
+>b : Symbol(b, Decl(inlineDestructuringTypesVariables.ts, 14, 34))
+
+const { a: o5 }: { a: string } = { a: "", b: 1 }; // error
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 15, 18))
+>o5 : Symbol(o5, Decl(inlineDestructuringTypesVariables.ts, 15, 7))
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 15, 18))
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 15, 34))
+>b : Symbol(b, Decl(inlineDestructuringTypesVariables.ts, 15, 41))
+
+const { a: i6: (x: number) => void } = { a: x => { x.toFixed(); } };
+>a : Symbol(a)
+>i6 : Symbol(i6, Decl(inlineDestructuringTypesVariables.ts, 16, 7))
+>x : Symbol(x, Decl(inlineDestructuringTypesVariables.ts, 16, 16))
+>x : Symbol(x, Decl(inlineDestructuringTypesVariables.ts, 16, 43))
+>x : Symbol(x, Decl(inlineDestructuringTypesVariables.ts, 16, 43))
+
+const { a: o6 }: { a: (x: number) => void } = { a: x => { x.toFixed(); } };
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 17, 18))
+>o6 : Symbol(o6, Decl(inlineDestructuringTypesVariables.ts, 17, 7))
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 17, 18))
+>x : Symbol(x, Decl(inlineDestructuringTypesVariables.ts, 17, 23))
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 17, 47))
+>x : Symbol(x, Decl(inlineDestructuringTypesVariables.ts, 17, 50))
+>x.toFixed : Symbol(Number.toFixed, Decl(lib.es5.d.ts, --, --))
+>x : Symbol(x, Decl(inlineDestructuringTypesVariables.ts, 17, 50))
+>toFixed : Symbol(Number.toFixed, Decl(lib.es5.d.ts, --, --))
+
+export const { a: i7: string, ...ri: { b: number } } = p;
+>a : Symbol(P.a, Decl(inlineDestructuringTypesVariables.ts, 0, 13))
+>i7 : Symbol(i7, Decl(inlineDestructuringTypesVariables.ts, 18, 14))
+>string : Symbol(string, Decl(inlineDestructuringTypesVariables.ts, 18, 21))
+>b : Symbol(P.b, Decl(inlineDestructuringTypesVariables.ts, 0, 24))
+>number : Symbol(number, Decl(inlineDestructuringTypesVariables.ts, 18, 38))
+>p : Symbol(p, Decl(inlineDestructuringTypesVariables.ts, 1, 13))
+
+export const { a: o7, ...ro }: { a: string } & { b: number } = p;
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 19, 32))
+>o7 : Symbol(o7, Decl(inlineDestructuringTypesVariables.ts, 19, 14))
+>ro : Symbol(ro, Decl(inlineDestructuringTypesVariables.ts, 19, 21))
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 19, 32))
+>b : Symbol(b, Decl(inlineDestructuringTypesVariables.ts, 19, 48))
+>p : Symbol(p, Decl(inlineDestructuringTypesVariables.ts, 1, 13))
+
+let { a: i8: string | number } = p;
+>a : Symbol(a)
+>i8 : Symbol(i8, Decl(inlineDestructuringTypesVariables.ts, 20, 5))
+>string : Symbol(string, Decl(inlineDestructuringTypesVariables.ts, 20, 12))
+>number : Symbol(number, Decl(inlineDestructuringTypesVariables.ts, 8, 14))
+>p : Symbol(p, Decl(inlineDestructuringTypesVariables.ts, 1, 13))
+
+let { a: o8 }: { a: string | number } = p;
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 21, 16))
+>o8 : Symbol(o8, Decl(inlineDestructuringTypesVariables.ts, 21, 5))
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 21, 16))
+>p : Symbol(p, Decl(inlineDestructuringTypesVariables.ts, 1, 13))
+
+i8.length;
+>i8 : Symbol(i8, Decl(inlineDestructuringTypesVariables.ts, 20, 5))
+
+o8.length;
+>o8.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>o8 : Symbol(o8, Decl(inlineDestructuringTypesVariables.ts, 21, 5))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+
+// With an untyped binding, the variable has the type of its initializer
+const { a: m1: string, b: m2 } = p;
+>a : Symbol(P.a, Decl(inlineDestructuringTypesVariables.ts, 0, 13))
+>m1 : Symbol(m1, Decl(inlineDestructuringTypesVariables.ts, 26, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypesVariables.ts, 26, 14))
+>b : Symbol(P.b, Decl(inlineDestructuringTypesVariables.ts, 0, 24))
+>m2 : Symbol(m2, Decl(inlineDestructuringTypesVariables.ts, 26, 22))
+>p : Symbol(p, Decl(inlineDestructuringTypesVariables.ts, 1, 13))
+
+const { a: m3: string, c: m4 } = { a: "", c: 1, d: 2 }; // error
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 27, 34))
+>m3 : Symbol(m3, Decl(inlineDestructuringTypesVariables.ts, 27, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypesVariables.ts, 27, 14))
+>c : Symbol(c, Decl(inlineDestructuringTypesVariables.ts, 27, 41))
+>m4 : Symbol(m4, Decl(inlineDestructuringTypesVariables.ts, 27, 22))
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 27, 34))
+>c : Symbol(c, Decl(inlineDestructuringTypesVariables.ts, 27, 41))
+>d : Symbol(d, Decl(inlineDestructuringTypesVariables.ts, 27, 47))
+
+const { a: m5, c: m6 } = { a: "", c: 1, d: 2 }; // error
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 28, 26))
+>m5 : Symbol(m5, Decl(inlineDestructuringTypesVariables.ts, 28, 7))
+>c : Symbol(c, Decl(inlineDestructuringTypesVariables.ts, 28, 33))
+>m6 : Symbol(m6, Decl(inlineDestructuringTypesVariables.ts, 28, 14))
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 28, 26))
+>c : Symbol(c, Decl(inlineDestructuringTypesVariables.ts, 28, 33))
+>d : Symbol(d, Decl(inlineDestructuringTypesVariables.ts, 28, 39))
+
+// Nothing to write out: the variable of a 'for...of' takes its type from the array
+for (const { a: f1 } of [p]) { f1.length; }
+>a : Symbol(P.a, Decl(inlineDestructuringTypesVariables.ts, 0, 13))
+>f1 : Symbol(f1, Decl(inlineDestructuringTypesVariables.ts, 31, 12))
+>p : Symbol(p, Decl(inlineDestructuringTypesVariables.ts, 1, 13))
+>f1.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>f1 : Symbol(f1, Decl(inlineDestructuringTypesVariables.ts, 31, 12))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+
+class C {
+>C : Symbol(C, Decl(inlineDestructuringTypesVariables.ts, 31, 43))
+
+    m(x: any) {
+>m : Symbol(C.m, Decl(inlineDestructuringTypesVariables.ts, 33, 9))
+>x : Symbol(x, Decl(inlineDestructuringTypesVariables.ts, 34, 6))
+
+        const { a: t1: this } = x; // error
+>t1 : Symbol(t1, Decl(inlineDestructuringTypesVariables.ts, 35, 15))
+> : Symbol((Missing), Decl(inlineDestructuringTypesVariables.ts, 35, 22))
+>x : Symbol(x, Decl(inlineDestructuringTypesVariables.ts, 34, 6))
+
+        const { a: t2 }: { a: this } = x; // error
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 36, 26))
+>t2 : Symbol(t2, Decl(inlineDestructuringTypesVariables.ts, 36, 15))
+>a : Symbol(a, Decl(inlineDestructuringTypesVariables.ts, 36, 26))
+>x : Symbol(x, Decl(inlineDestructuringTypesVariables.ts, 34, 6))
+    }
+}
+

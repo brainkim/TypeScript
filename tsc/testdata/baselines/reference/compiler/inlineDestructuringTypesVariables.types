@@ -1,0 +1,225 @@
+//// [tests/cases/compiler/inlineDestructuringTypesVariables.ts] ////
+
+=== inlineDestructuringTypesVariables.ts ===
+interface P { a: string; b: number }
+>a : string
+>b : number
+
+declare const p: P;
+>p : P
+
+declare const record: Record<string, string>;
+>record : Record<string, string>
+
+declare const maybe: { a?: string };
+>maybe : { a?: string; }
+>a : string | undefined
+
+// A variable whose bindings are all typed is checked like one with the type written out
+const { a: i1: string } = p;
+>a : any
+>i1 : string
+>string : any
+>p : P
+
+const { a: o1 }: { a: string } = p;
+>a : any
+>o1 : string
+>a : string
+>p : P
+
+const { a: i2: number } = p; // error
+>a : any
+>i2 : string
+>number : any
+>p : P
+
+const { a: o2 }: { a: number } = p; // error
+>a : any
+>o2 : number
+>a : number
+>p : P
+
+const { a: i3: string } = record; // error
+>a : any
+>i3 : string
+>string : string
+>record : Record<string, string>
+
+const { a: o3 }: { a: string } = record; // error
+>a : any
+>o3 : string
+>a : string
+>record : Record<string, string>
+
+const { a: i4?: string } = maybe;
+>a : any
+>i4 : string | undefined
+>string : any
+>maybe : { a?: string; }
+
+const { a: o4 }: { a?: string } = maybe;
+>a : any
+>o4 : string | undefined
+>a : string | undefined
+>maybe : { a?: string; }
+
+const { a: i5: string } = { a: "", b: 1 }; // error
+>a : any
+>i5 : string
+>string : any
+>{ a: "", b: 1 } : { a: string; b: number; }
+>a : string
+>"" : ""
+>b : number
+>1 : 1
+
+const { a: o5 }: { a: string } = { a: "", b: 1 }; // error
+>a : any
+>o5 : string
+>a : string
+>{ a: "", b: 1 } : { a: string; b: number; }
+>a : string
+>"" : ""
+>b : number
+>1 : 1
+
+const { a: i6: (x: number) => void } = { a: x => { x.toFixed(); } };
+>a : any
+>i6 : any
+>(x: number) => void : (x: number) => undefined
+>x : number
+>void : undefined
+> : any
+>a : any
+>x => { x.toFixed(); } : (x: any) => void
+>x : any
+>x.toFixed() : any
+>x.toFixed : any
+>x : any
+>toFixed : any
+
+const { a: o6 }: { a: (x: number) => void } = { a: x => { x.toFixed(); } };
+>a : any
+>o6 : (x: number) => void
+>a : (x: number) => void
+>x : number
+>{ a: x => { x.toFixed(); } } : { a: (x: number) => void; }
+>a : (x: number) => void
+>x => { x.toFixed(); } : (x: number) => void
+>x : number
+>x.toFixed() : string
+>x.toFixed : (fractionDigits?: number) => string
+>x : number
+>toFixed : (fractionDigits?: number) => string
+
+export const { a: i7: string, ...ri: { b: number } } = p;
+>a : any
+>i7 : string
+>string : any
+>ri : any
+>b : any
+>number : number
+>p : P
+
+export const { a: o7, ...ro }: { a: string } & { b: number } = p;
+>a : any
+>o7 : string
+>ro : { b: number; }
+>a : string
+>b : number
+>p : P
+
+let { a: i8: string | number } = p;
+>a : any
+>i8 : any
+>string : any
+>| number : number
+> : any
+>number : any
+>p : P
+
+let { a: o8 }: { a: string | number } = p;
+>a : any
+>o8 : string | number
+>a : string | number
+>p : P
+
+i8.length;
+>i8.length : any
+>i8 : any
+>length : any
+
+o8.length;
+>o8.length : number
+>o8 : string
+>length : number
+
+// With an untyped binding, the variable has the type of its initializer
+const { a: m1: string, b: m2 } = p;
+>a : any
+>m1 : string
+>string : any
+>b : any
+>m2 : number
+>p : P
+
+const { a: m3: string, c: m4 } = { a: "", c: 1, d: 2 }; // error
+>a : any
+>m3 : string
+>string : any
+>c : any
+>m4 : number
+>{ a: "", c: 1, d: 2 } : { a: string; c: number; d: number; }
+>a : string
+>"" : ""
+>c : number
+>1 : 1
+>d : number
+>2 : 2
+
+const { a: m5, c: m6 } = { a: "", c: 1, d: 2 }; // error
+>a : any
+>m5 : string
+>c : any
+>m6 : number
+>{ a: "", c: 1, d: 2 } : { a: string; c: number; d: number; }
+>a : string
+>"" : ""
+>c : number
+>1 : 1
+>d : number
+>2 : 2
+
+// Nothing to write out: the variable of a 'for...of' takes its type from the array
+for (const { a: f1 } of [p]) { f1.length; }
+>a : any
+>f1 : string
+>[p] : P[]
+>p : P
+>f1.length : number
+>f1 : string
+>length : number
+
+class C {
+>C : C
+
+    m(x: any) {
+>m : (x: any) => void
+>x : any
+
+        const { a: t1: this } = x; // error
+>a : any
+>t1 : any
+>this : any
+> : any
+>x : any
+
+        const { a: t2 }: { a: this } = x; // error
+>a : any
+>t2 : any
+>a : any
+>x : any
+    }
+}
+

@@ -1,0 +1,356 @@
+inlineDestructuringTypesDuplicateProperties.ts(2,18): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(2,19): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(2,21): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(2,32): error TS7031: Binding element 'y' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(2,33): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(2,35): error TS7031: Binding element 'number' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(3,4): error TS2739: Type '{ a: number; }' is missing the following properties from type '{ a: any; number: any; string: any; }': number, string
+inlineDestructuringTypesDuplicateProperties.ts(4,18): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(4,19): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(4,21): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesDuplicateProperties.ts(4,21): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(4,32): error TS7031: Binding element 'y' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(4,33): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(4,35): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesDuplicateProperties.ts(4,35): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(5,4): error TS2741: Property 'string' is missing in type '{ a: string; }' but required in type '{ a: any; string: any; }'.
+inlineDestructuringTypesDuplicateProperties.ts(8,18): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(8,19): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(8,21): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(8,32): error TS7031: Binding element 'y' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(9,22): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(9,22): error TS1003: Identifier expected.
+inlineDestructuringTypesDuplicateProperties.ts(9,24): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(9,37): error TS7031: Binding element 'y' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(10,18): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(10,24): error TS7031: Binding element 'y' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(10,25): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(10,27): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(11,32): error TS7031: Binding element 'y' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(11,37): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(11,37): error TS1003: Identifier expected.
+inlineDestructuringTypesDuplicateProperties.ts(11,39): error TS7031: Binding element 'number' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(12,25): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(12,26): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(12,28): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesDuplicateProperties.ts(12,28): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(12,39): error TS7031: Binding element 'y' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(12,40): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(12,42): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesDuplicateProperties.ts(12,42): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(17,24): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(17,25): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(17,27): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(17,40): error TS7031: Binding element 'y' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(17,41): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(17,43): error TS7031: Binding element 'number' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(18,25): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(18,26): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(18,28): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesDuplicateProperties.ts(18,28): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(18,41): error TS7031: Binding element 'y' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(18,42): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(18,44): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesDuplicateProperties.ts(18,44): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(22,31): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(22,32): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(22,34): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesDuplicateProperties.ts(22,34): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(22,47): error TS7031: Binding element 'y' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(22,48): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(22,50): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesDuplicateProperties.ts(22,50): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(25,28): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(25,29): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(25,31): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesDuplicateProperties.ts(25,31): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(25,42): error TS7031: Binding element 'y' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(25,43): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(25,45): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesDuplicateProperties.ts(25,45): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(25,51): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(25,52): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(25,54): error TS7006: Parameter 'number' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(25,61): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(26,31): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(26,32): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(26,34): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesDuplicateProperties.ts(26,34): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(26,40): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(26,41): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(26,43): error TS7006: Parameter 'number' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(26,54): error TS2304: Cannot find name 'y'.
+inlineDestructuringTypesDuplicateProperties.ts(26,55): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(26,57): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesDuplicateProperties.ts(26,57): error TS7006: Parameter 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(26,64): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(26,76): error TS2304: Cannot find name 'y'.
+inlineDestructuringTypesDuplicateProperties.ts(27,26): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypesDuplicateProperties.ts(27,28): error TS2339: Property 'a' does not exist on type 'String'.
+inlineDestructuringTypesDuplicateProperties.ts(27,32): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(27,46): error TS2304: Cannot find name 'y'.
+inlineDestructuringTypesDuplicateProperties.ts(27,47): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(27,49): error TS7006: Parameter 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(27,56): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(27,68): error TS2304: Cannot find name 'y'.
+inlineDestructuringTypesDuplicateProperties.ts(28,27): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypesDuplicateProperties.ts(28,29): error TS2339: Property 'a' does not exist on type 'String'.
+inlineDestructuringTypesDuplicateProperties.ts(28,33): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(28,47): error TS2304: Cannot find name 'y'.
+inlineDestructuringTypesDuplicateProperties.ts(28,49): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(28,51): error TS7006: Parameter 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(28,58): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(28,70): error TS2304: Cannot find name 'y'.
+inlineDestructuringTypesDuplicateProperties.ts(31,34): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(31,35): error TS1005: ',' expected.
+inlineDestructuringTypesDuplicateProperties.ts(31,37): error TS7031: Binding element 'any' implicitly has an 'any' type.
+inlineDestructuringTypesDuplicateProperties.ts(31,45): error TS7031: Binding element 'y' implicitly has an 'any' type.
+
+
+==== inlineDestructuringTypesDuplicateProperties.ts (107 errors) ====
+    // The same property may be bound more than once
+    function d1({ a: x: string, a: y: number }) {}
+                     ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                      ~
+!!! error TS1005: ',' expected.
+                        ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                   ~
+!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
+                                    ~
+!!! error TS1005: ',' expected.
+                                      ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+    d1({ a: 123 });
+       ~~~~~~~~~~
+!!! error TS2739: Type '{ a: number; }' is missing the following properties from type '{ a: any; number: any; string: any; }': number, string
+    function d2({ a: x: string, a: y: string }) {}
+                     ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                      ~
+!!! error TS1005: ',' expected.
+                        ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                        ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                   ~
+!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
+                                    ~
+!!! error TS1005: ',' expected.
+                                      ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                                      ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    d2({ a: "" });
+       ~~~~~~~~~
+!!! error TS2741: Property 'string' is missing in type '{ a: string; }' but required in type '{ a: any; string: any; }'.
+    
+    // An element with no type has that of the property, whichever element declares it
+    function d3({ a: x: string, a: y }) { return y.length; }
+                     ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                      ~
+!!! error TS1005: ',' expected.
+                        ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                   ~
+!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
+    function d4({ a: { x:: string }, a: y }) { return y.x.length; }
+                         
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                         ~
+!!! error TS1003: Identifier expected.
+                           ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                        ~
+!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
+    function d5({ a: x, a: y: string }) {} // error, for 'x'
+                     ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                           ~
+!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
+                            ~
+!!! error TS1005: ',' expected.
+                              ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    function d7({ a: { b = 1 }, a: y, z:: number }) { return y.b?.toFixed(); }
+                                   ~
+!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
+                                        
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                        ~
+!!! error TS1003: Identifier expected.
+                                          ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+    export function d6({ a: x: string, a: y: string }) {}
+                            ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                             ~
+!!! error TS1005: ',' expected.
+                               ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                               ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                          ~
+!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
+                                           ~
+!!! error TS1005: ',' expected.
+                                             ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                                             ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    
+    
+    // A computed name of a property that another binding declares
+    const k = "a";
+    function computed({ a: x: string, [k]: y: number }) { return y; } // error
+                           ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                            ~
+!!! error TS1005: ',' expected.
+                              ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                           ~
+!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
+                                            ~
+!!! error TS1005: ',' expected.
+                                              ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+    function computed2({ a: x: string, [k]: y: string }) { return y; }
+                            ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                             ~
+!!! error TS1005: ',' expected.
+                               ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                               ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                            ~
+!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
+                                             ~
+!!! error TS1005: ',' expected.
+                                               ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                                               ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    
+    // The first binding declares the property when the names are only known to be the same from their types
+    const p = "a";
+    export function sameName({ a: x: string, [p]: y: string }) { return x + y; }
+                                  ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                                   ~
+!!! error TS1005: ',' expected.
+                                     ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                                     ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                                  ~
+!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
+                                                   ~
+!!! error TS1005: ',' expected.
+                                                     ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                                                     ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    
+    // Each inline type is checked against the property, so another binding of it may have a wider type but not a narrower one
+    export function wider({ a: x: string, a: y: string | number }) { return y; }
+                               ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                                ~
+!!! error TS1005: ',' expected.
+                                  ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                                  ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                             ~
+!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
+                                              ~
+!!! error TS1005: ',' expected.
+                                                ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                                                ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                                      
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                                       ~
+!!! error TS1005: ',' expected.
+                                                         ~~~~~~
+!!! error TS7006: Parameter 'number' implicitly has an 'any' type.
+                                                                ~
+!!! error TS1005: ',' expected.
+    export function narrower({ a: x: string | number, a: y: string }) { return y; } // error
+                                  ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                                   ~
+!!! error TS1005: ',' expected.
+                                     ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                                     ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                           
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                            ~
+!!! error TS1005: ',' expected.
+                                              ~~~~~~
+!!! error TS7006: Parameter 'number' implicitly has an 'any' type.
+                                                         ~
+!!! error TS2304: Cannot find name 'y'.
+                                                          ~
+!!! error TS1005: ',' expected.
+                                                            ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                                                            ~~~~~~
+!!! error TS7006: Parameter 'string' implicitly has an 'any' type.
+                                                                   ~
+!!! error TS1005: ',' expected.
+                                                                               ~
+!!! error TS2304: Cannot find name 'y'.
+    export function optional({ a: x?: string, a: y: string }) { return y; } // error
+                             ~~~~~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+                               ~
+!!! error TS2339: Property 'a' does not exist on type 'String'.
+                                   ~
+!!! error TS1005: ',' expected.
+                                                 ~
+!!! error TS2304: Cannot find name 'y'.
+                                                  ~
+!!! error TS1005: ',' expected.
+                                                    ~~~~~~
+!!! error TS7006: Parameter 'string' implicitly has an 'any' type.
+                                                           ~
+!!! error TS1005: ',' expected.
+                                                                       ~
+!!! error TS2304: Cannot find name 'y'.
+    export function optional2({ a: x?: string, a: y?: string }) { return y; }
+                              ~~~~~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+                                ~
+!!! error TS2339: Property 'a' does not exist on type 'String'.
+                                    ~
+!!! error TS1005: ',' expected.
+                                                  ~
+!!! error TS2304: Cannot find name 'y'.
+                                                    ~
+!!! error TS1005: ',' expected.
+                                                      ~~~~~~
+!!! error TS7006: Parameter 'string' implicitly has an 'any' type.
+                                                             ~
+!!! error TS1005: ',' expected.
+                                                                         ~
+!!! error TS2304: Cannot find name 'y'.
+    
+    // A binding with no type of its own is reported if the property is 'any'
+    export function anyProperty({ a: x: any, a: y }) { return y; } // error
+                                     ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                                      ~
+!!! error TS1005: ',' expected.
+                                        ~~~
+!!! error TS7031: Binding element 'any' implicitly has an 'any' type.
+                                                ~
+!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
+    

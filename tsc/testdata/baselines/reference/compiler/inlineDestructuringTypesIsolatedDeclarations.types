@@ -1,0 +1,165 @@
+//// [tests/cases/compiler/inlineDestructuringTypesIsolatedDeclarations.ts] ////
+
+=== inlineDestructuringTypesIsolatedDeclarations.ts ===
+declare const anyObj: any;
+>anyObj : any
+
+type Id = string;
+>Id : string
+
+export const { id:: Id } = anyObj;
+>id : any
+> : any
+>Id : any
+>anyObj : any
+
+export const g1 = ({ a:: Id }): void => {};
+>g1 : ({ a: , Id }: { Id: any; a: any; }) => void
+>({ a:: Id }): void => {} : ({ a: , Id }: { Id: any; a: any; }) => void
+>a : any
+> : any
+>Id : any
+
+export function g2({ a:: Id }): void {}
+>g2 : ({ a: , Id }: { Id: any; a: any; }) => void
+>a : any
+> : any
+>Id : any
+
+export class C {
+>C : C
+
+    get x(): { a: Id } { return anyObj; }
+>x : { a: Id; }
+>a : string
+>anyObj : any
+
+    set x({ a:: Id }) {}
+>x : { a: Id; }
+>a : any
+> : string
+>Id : any
+}
+
+// Optional bindings and repeated properties can be written from their syntax
+export const { b:?: Id } = anyObj;
+>b : any
+> : any
+>Id : any
+>anyObj : any
+
+export function g3({ a: x: Id, a: y: Id }): void {}
+>g3 : ({ a: x, Id, a: y, Id }: { Id: any; a: any; }) => void
+>a : any
+>x : any
+>Id : any
+>a : any
+>y : any
+>Id : any
+
+// A computed name must be a literal or an entity name, as in a type literal
+declare function getKey(): "k";
+>getKey : () => "k"
+
+export function g4({ [getKey()]: x: number }): void {} // error
+>g4 : ({ [getKey()]: x, number }: { k: any; number: any; }) => void
+>getKey() : "k"
+>getKey : () => "k"
+>x : any
+>number : any
+
+export function g5({ p: { [getKey()]: x: number } }): void {} // error
+>g5 : ({ p: { [getKey()]: x, number } }: { p: { k: any; number: any; }; }) => void
+>p : any
+>getKey() : "k"
+>getKey : () => "k"
+>x : any
+>number : any
+
+export function g6({ ["k"]: x: number }): void {}
+>g6 : ({ ["k"]: x, number }: { k: any; number: any; }) => void
+>"k" : "k"
+>x : any
+>number : any
+
+declare const k: "k";
+>k : "k"
+
+export function g7({ [k]: x: number }): void {}
+>g7 : ({ [k]: x, number }: { k: any; number: any; }) => void
+>k : "k"
+>x : any
+>number : any
+
+export function g8({ [k]: x }: { [k]: number }): void {}
+>g8 : ({ [k]: x }: { [k]: number; }) => void
+>k : "k"
+>x : number
+>[k] : number
+>k : "k"
+
+export function g9({ [getKey()]: x }: { [getKey()]: number }): void {} // error
+>g9 : ({ [getKey()]: x }: {}) => void
+>getKey() : "k"
+>getKey : () => "k"
+>x : any
+>[getKey()] : number
+>getKey() : "k"
+>getKey : () => "k"
+
+// A variable is declared like one with the type written out
+interface Props { a: string; b: number }
+>a : string
+>b : number
+
+declare const p: Props;
+>p : Props
+
+export const { a: v1: string, ...v2: Props } = p;
+>a : any
+>v1 : string
+>string : any
+>v2 : any
+>Props : { b: number; }
+>p : Props
+
+export const { a: w1, ...w2 }: { a: string } & Props = p;
+>a : any
+>w1 : string
+>w2 : { b: number; }
+>a : string
+>p : Props
+
+export const { a: v3: string = "", ...v4: Props } = p; // error, the type of 'v4' is computed
+>a : any
+>v3 : string
+>string : any
+>"" : ""
+>v4 : any
+>Props : { b: number; }
+>p : Props
+
+// The type of a binding with a default depends on its default, as it does with the type written outside of the pattern
+declare const maybe: string | undefined;
+>maybe : string | undefined
+
+export const { d1:: string | undefined = maybe } = {} as { d1?: string }; // error
+>d1 : any
+> : any
+>string : any
+>| undefined : number
+> : any
+>undefined : undefined
+>maybe : string | undefined
+>as : any
+>d1?: string : any
+>d1 : any
+> : any
+>string : any
+
+export const { d2 = maybe }: { d2?: string | undefined } = {}; // error
+>d2 : string | undefined
+>maybe : string | undefined
+>d2 : string | undefined
+>{} : {}
+

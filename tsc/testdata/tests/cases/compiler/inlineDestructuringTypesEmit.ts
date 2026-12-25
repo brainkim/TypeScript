@@ -1,0 +1,17 @@
+// @target: es2015,esnext
+// @strict: true
+// @sourceMap: true
+
+interface R { z?: number }
+
+export function f({ a:: string, b: c?: number, d:: number = 0, ...rest: R }, [x: number, y?: string, ...zs: boolean[]]) {
+    return [a, c, d, rest, x, y, zs] as const;
+}
+
+export const g = ({ a: { b:: string } }) => b;
+
+export const { p:: string, q: [r: number] } = { p: "", q: [1] as [number] };
+
+export class C {
+    constructor(public x: number, { a:: string }) {}
+}

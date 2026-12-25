@@ -1,0 +1,62 @@
+//// [tests/cases/compiler/inlineDestructuringTypesDefaultUnions.ts] ////
+
+=== inlineDestructuringTypesDefaultUnions.ts ===
+// Only an optional element before a required one gains `undefined`, as another member of a union
+export function f1({ mode:: "fast" | "safe" = "safe" }) { return mode; }
+>f1 : Symbol(f1, Decl(inlineDestructuringTypesDefaultUnions.ts, 0, 0))
+>mode : Symbol(mode)
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaultUnions.ts, 1, 20))
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaultUnions.ts, 1, 27))
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaultUnions.ts, 1, 34))
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaultUnions.ts, 1, 36))
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaultUnions.ts, 1, 45))
+
+export function f2({ cb:: (() => void) | null = null }) { return cb; }
+>f2 : Symbol(f2, Decl(inlineDestructuringTypesDefaultUnions.ts, 1, 72))
+>cb : Symbol(cb)
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaultUnions.ts, 2, 20))
+
+export function f3([a: string | number = 0, b: number]) { return [a, b]; }
+>f3 : Symbol(f3, Decl(inlineDestructuringTypesDefaultUnions.ts, 2, 70))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaultUnions.ts, 3, 20))
+>string : Symbol(string, Decl(inlineDestructuringTypesDefaultUnions.ts, 3, 22))
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaultUnions.ts, 3, 29))
+>number : Symbol(number, Decl(inlineDestructuringTypesDefaultUnions.ts, 3, 31))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaultUnions.ts, 3, 43))
+
+export function f4([a?: string | number, b: number]) { return [a, b]; }
+>f4 : Symbol(f4, Decl(inlineDestructuringTypesDefaultUnions.ts, 3, 74))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaultUnions.ts, 4, 20))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaultUnions.ts, 4, 40))
+
+export function f5({ a: { b }: { b: string } | { b: number } = { b: "" } }) { return b; }
+>f5 : Symbol(f5, Decl(inlineDestructuringTypesDefaultUnions.ts, 4, 71))
+>a : Symbol(a)
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaultUnions.ts, 5, 25))
+>b : Symbol(b)
+>string : Symbol(string, Decl(inlineDestructuringTypesDefaultUnions.ts, 5, 32))
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaultUnions.ts, 5, 44))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaultUnions.ts, 5, 64))
+>number : Symbol(number, Decl(inlineDestructuringTypesDefaultUnions.ts, 5, 48))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaultUnions.ts, 5, 64))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaultUnions.ts, 5, 25))
+
+// Other types
+export function f6({ cb:: () => void = () => {} }) { return cb; }
+>f6 : Symbol(f6, Decl(inlineDestructuringTypesDefaultUnions.ts, 5, 89))
+>cb : Symbol(cb)
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaultUnions.ts, 8, 20))
+
+export function f7({ k:: keyof { a: 1 } = "a" }) { return k; }
+>f7 : Symbol(f7, Decl(inlineDestructuringTypesDefaultUnions.ts, 8, 65))
+>k : Symbol(k)
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaultUnions.ts, 9, 20))
+>keyof : Symbol(keyof, Decl(inlineDestructuringTypesDefaultUnions.ts, 9, 24))
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaultUnions.ts, 9, 32))
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaultUnions.ts, 9, 35))
+
+export function f8({ p:: ("a" | "b") = "a" }) { return p; }
+>f8 : Symbol(f8, Decl(inlineDestructuringTypesDefaultUnions.ts, 9, 62))
+>p : Symbol(p)
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaultUnions.ts, 10, 20))
+

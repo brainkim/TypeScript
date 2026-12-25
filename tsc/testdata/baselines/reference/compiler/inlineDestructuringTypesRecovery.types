@@ -1,0 +1,44 @@
+//// [tests/cases/compiler/inlineDestructuringTypesRecovery.ts] ////
+
+=== inlineDestructuringTypesRecovery.ts ===
+declare const arr: [string];
+>arr : [string]
+
+type T = string;
+>T : string
+
+// The `?` of an optional binding with an elided name follows the first colon
+function t1({ a?: string }) {}
+>t1 : ({ a }?: string) => void
+>a : any
+
+// An extra colon
+function t2({ ...rest:: T }) {}
+>t2 : ({ ...rest: , T }: { [x: string]: any; T: any; }) => void
+>rest : any
+> : { [x: string]: any; }
+>T : any
+
+function t3({ a: b:: T }) {}
+>t3 : ({ a: b, T }: { T: any; a: any; }) => void
+>a : any
+>b : any
+>T : any
+
+function t4({ a::: T }) {}
+>t4 : ({ a: , T }: { T: any; a: any; }) => void
+>a : any
+> : any
+>T : any
+
+// An array assignment pattern
+let a: string;
+>a : string
+
+[a: string] = arr;
+>[a: string] = arr : [string]
+>[a: string] : [string, any]
+>a : string
+>string : any
+>arr : [string]
+

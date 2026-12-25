@@ -1,0 +1,507 @@
+inlineDestructuringTypesAmbient.ts(3,27): error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+inlineDestructuringTypesAmbient.ts(3,27): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(3,27): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(3,29): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesAmbient.ts(3,29): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(3,40): error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+inlineDestructuringTypesAmbient.ts(3,40): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(3,40): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(3,42): error TS2451: Cannot redeclare block-scoped variable 'number'.
+inlineDestructuringTypesAmbient.ts(3,42): error TS7031: Binding element 'number' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(5,23): error TS7031: Binding element 'c1' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(5,25): error TS1005: ',' expected.
+inlineDestructuringTypesAmbient.ts(5,27): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesAmbient.ts(5,27): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(5,35): error TS7031: Binding element 'd1' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(5,37): error TS1005: ',' expected.
+inlineDestructuringTypesAmbient.ts(5,39): error TS2451: Cannot redeclare block-scoped variable 'number'.
+inlineDestructuringTypesAmbient.ts(5,39): error TS7031: Binding element 'number' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(7,27): error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+inlineDestructuringTypesAmbient.ts(7,27): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(7,27): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(7,29): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesAmbient.ts(7,29): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(7,37): error TS7031: Binding element 'e2' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(9,16): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(9,16): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(9,18): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(12,26): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(12,26): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(12,28): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(17,16): error TS1110: Type expected.
+inlineDestructuringTypesAmbient.ts(17,18): error TS7008: Member 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(17,28): error TS1005: ';' expected.
+inlineDestructuringTypesAmbient.ts(17,35): error TS1109: Expression expected.
+inlineDestructuringTypesAmbient.ts(18,20): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesAmbient.ts(18,20): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(18,20): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(18,22): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(19,29): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesAmbient.ts(19,29): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(19,29): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(19,31): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(20,19): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesAmbient.ts(20,19): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(20,19): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(20,21): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(20,42): error TS7032: Property 'p' implicitly has type 'any', because its set accessor lacks a parameter type annotation.
+inlineDestructuringTypesAmbient.ts(20,48): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesAmbient.ts(20,48): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(20,48): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(20,50): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(21,24): error TS1110: Type expected.
+inlineDestructuringTypesAmbient.ts(21,26): error TS7008: Member 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(21,36): error TS1005: ',' expected.
+inlineDestructuringTypesAmbient.ts(21,39): error TS1139: Type parameter declaration expected.
+inlineDestructuringTypesAmbient.ts(21,44): error TS1005: ';' expected.
+inlineDestructuringTypesAmbient.ts(21,51): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(21,51): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(21,53): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(21,66): error TS2532: Object is possibly 'undefined'.
+inlineDestructuringTypesAmbient.ts(21,70): error TS1109: Expression expected.
+inlineDestructuringTypesAmbient.ts(21,72): error TS1109: Expression expected.
+inlineDestructuringTypesAmbient.ts(21,74): error TS2304: Cannot find name 'F'.
+inlineDestructuringTypesAmbient.ts(22,29): error TS1110: Type expected.
+inlineDestructuringTypesAmbient.ts(22,31): error TS7008: Member 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(22,41): error TS1005: '?' expected.
+inlineDestructuringTypesAmbient.ts(22,44): error TS1434: Unexpected keyword or identifier.
+inlineDestructuringTypesAmbient.ts(22,44): error TS2304: Cannot find name 'infer'.
+inlineDestructuringTypesAmbient.ts(22,50): error TS2304: Cannot find name 'R'.
+inlineDestructuringTypesAmbient.ts(22,54): error TS2304: Cannot find name 'R'.
+inlineDestructuringTypesAmbient.ts(22,58): error TS2693: 'never' only refers to a type, but is being used as a value here.
+inlineDestructuringTypesAmbient.ts(23,46): error TS1110: Type expected.
+inlineDestructuringTypesAmbient.ts(23,48): error TS7008: Member 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(23,58): error TS1005: ';' expected.
+inlineDestructuringTypesAmbient.ts(25,11): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesAmbient.ts(25,11): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(25,11): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(25,13): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(26,10): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesAmbient.ts(26,10): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(26,10): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(26,12): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(27,14): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesAmbient.ts(27,14): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(27,14): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(27,16): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(28,13): error TS1110: Type expected.
+inlineDestructuringTypesAmbient.ts(28,15): error TS7008: Member 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(28,25): error TS1005: ';' expected.
+inlineDestructuringTypesAmbient.ts(28,28): error TS7008: Member 'void' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(29,9): error TS7032: Property 'q' implicitly has type 'any', because its set accessor lacks a parameter type annotation.
+inlineDestructuringTypesAmbient.ts(29,15): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesAmbient.ts(29,15): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(29,15): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(29,17): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(30,8): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(30,9): error TS1005: ',' expected.
+inlineDestructuringTypesAmbient.ts(30,11): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(33,20): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesAmbient.ts(33,20): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(33,20): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(33,22): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(34,18): error TS7032: Property 'p' implicitly has type 'any', because its set accessor lacks a parameter type annotation.
+inlineDestructuringTypesAmbient.ts(34,24): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesAmbient.ts(34,24): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(34,24): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(34,26): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(35,14): error TS1110: Type expected.
+inlineDestructuringTypesAmbient.ts(35,16): error TS7008: Member 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(35,26): error TS1442: Expected '=' for property initializer.
+inlineDestructuringTypesAmbient.ts(35,29): error TS7008: Member 'void' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(38,21): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesAmbient.ts(38,21): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(38,21): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(38,23): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(39,8): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(39,9): error TS1005: ',' expected.
+inlineDestructuringTypesAmbient.ts(39,11): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(42,20): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesAmbient.ts(42,20): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(42,20): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(42,22): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(45,33): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesAmbient.ts(45,33): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(45,33): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(45,35): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(47,10): error TS7010: 'h1', which lacks return-type annotation, implicitly has an 'any' return type.
+inlineDestructuringTypesAmbient.ts(47,18): error TS2842: '(Missing)' is an unused renaming of 'cb'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesAmbient.ts(47,18): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(47,18): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(47,20): error TS1180: Property destructuring pattern expected.
+inlineDestructuringTypesAmbient.ts(47,25): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(47,25): error TS1003: Identifier expected.
+inlineDestructuringTypesAmbient.ts(47,27): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(47,45): error TS1109: Expression expected.
+inlineDestructuringTypesAmbient.ts(47,46): error TS1128: Declaration or statement expected.
+inlineDestructuringTypesAmbient.ts(48,22): error TS1110: Type expected.
+inlineDestructuringTypesAmbient.ts(48,24): error TS7008: Member 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(48,34): error TS1005: ',' expected.
+inlineDestructuringTypesAmbient.ts(48,36): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(48,37): error TS1359: Identifier expected. 'void' is a reserved word that cannot be used here.
+inlineDestructuringTypesAmbient.ts(48,49): error TS1110: Type expected.
+inlineDestructuringTypesAmbient.ts(48,51): error TS7008: Member 'string' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(48,61): error TS1144: '{' or ';' expected.
+inlineDestructuringTypesAmbient.ts(48,78): error TS1005: ':' expected.
+inlineDestructuringTypesAmbient.ts(48,78): error TS2304: Cannot find name 'cb'.
+inlineDestructuringTypesAmbient.ts(48,80): error TS1005: ',' expected.
+
+
+==== inlineDestructuringTypesAmbient.ts (147 errors) ====
+    // An ambient variable is written with its types outside of its pattern, as it is in declaration files
+    
+    export declare const { a1:: string, b1:: number }; // error
+                              
+!!! error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+                              
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                              ~
+!!! error TS1003: Identifier expected.
+                                ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+                                ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                           
+!!! error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+                                           
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                           ~
+!!! error TS1003: Identifier expected.
+                                             ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'number'.
+                                             ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+    export declare const { a2, b2 }: { a2: string; b2: number };
+    export declare const [c1: string, d1: number]; // error
+                          ~~
+!!! error TS7031: Binding element 'c1' implicitly has an 'any' type.
+                            ~
+!!! error TS1005: ',' expected.
+                              ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+                              ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                      ~~
+!!! error TS7031: Binding element 'd1' implicitly has an 'any' type.
+                                        ~
+!!! error TS1005: ',' expected.
+                                          ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'number'.
+                                          ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+    export declare const [c2, d2]: [string, number];
+    export declare const { e1:: string, e2 }; // error
+                              
+!!! error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+                              
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                              ~
+!!! error TS1003: Identifier expected.
+                                ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+                                ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                        ~~
+!!! error TS7031: Binding element 'e2' implicitly has an 'any' type.
+    declare namespace M {
+        const { m1:: string }; // error
+                   
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                   ~
+!!! error TS1003: Identifier expected.
+                     ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    }
+    declare global {
+        var { globalVariable:: string }; // error
+                             
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                             ~
+!!! error TS1003: Identifier expected.
+                               ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    }
+    
+    // A function with no body binds nothing, so its patterns may not
+    
+    type T1 = ({ a:: string }) => void; // error
+                   ~
+!!! error TS1110: Type expected.
+                     ~~~~~~
+!!! error TS7008: Member 'string' implicitly has an 'any' type.
+                               ~~
+!!! error TS1005: ';' expected.
+                                      ~
+!!! error TS1109: Expression expected.
+    type T2 = new ({ a:: string }) => object; // error
+                       
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesAmbient.ts:18:30: We can only write a type for 'a' by adding a type for the entire parameter here.
+                       
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                       ~
+!!! error TS1003: Identifier expected.
+                         ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    type T3 = abstract new ({ a:: string }) => object; // error
+                                
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesAmbient.ts:19:39: We can only write a type for 'a' by adding a type for the entire parameter here.
+                                
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                ~
+!!! error TS1003: Identifier expected.
+                                  ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    type T4 = { m({ a:: string }): void; set p({ a:: string }) }; // error
+                      
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesAmbient.ts:20:29: We can only write a type for 'a' by adding a type for the entire parameter here.
+                      
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                      ~
+!!! error TS1003: Identifier expected.
+                        ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                             ~
+!!! error TS7032: Property 'p' implicitly has type 'any', because its set accessor lacks a parameter type annotation.
+                                                   
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesAmbient.ts:20:58: We can only write a type for 'a' by adding a type for the entire parameter here.
+                                                   
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                                   ~
+!!! error TS1003: Identifier expected.
+                                                     ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    type T5<F extends ({ a:: string }) => void = ({ a:: string }) => void> = F; // error
+                           ~
+!!! error TS1110: Type expected.
+                             ~~~~~~
+!!! error TS7008: Member 'string' implicitly has an 'any' type.
+                                       ~~
+!!! error TS1005: ',' expected.
+                                          ~~~~
+!!! error TS1139: Type parameter declaration expected.
+                                               ~
+!!! error TS1005: ';' expected.
+                                                      
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                                      ~
+!!! error TS1003: Identifier expected.
+                                                        ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                                                     ~~~~
+!!! error TS2532: Object is possibly 'undefined'.
+                                                                         ~
+!!! error TS1109: Expression expected.
+                                                                           ~
+!!! error TS1109: Expression expected.
+                                                                             ~
+!!! error TS2304: Cannot find name 'F'.
+    type T6<F> = F extends ({ a:: string }) => infer R ? R : never; // error
+                                ~
+!!! error TS1110: Type expected.
+                                  ~~~~~~
+!!! error TS7008: Member 'string' implicitly has an 'any' type.
+                                            ~~
+!!! error TS1005: '?' expected.
+                                               ~~~~~
+!!! error TS1434: Unexpected keyword or identifier.
+                                               ~~~~~
+!!! error TS2304: Cannot find name 'infer'.
+                                                     ~
+!!! error TS2304: Cannot find name 'R'.
+                                                         ~
+!!! error TS2304: Cannot find name 'R'.
+                                                             ~~~~~
+!!! error TS2693: 'never' only refers to a type, but is being used as a value here.
+    type T7<K extends string> = { [X in K]: ({ a:: string }) => void }; // error
+                                                 ~
+!!! error TS1110: Type expected.
+                                                   ~~~~~~
+!!! error TS7008: Member 'string' implicitly has an 'any' type.
+                                                             ~~
+!!! error TS1005: ';' expected.
+    interface I1 {
+        m({ a:: string }): void; // error
+              
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesAmbient.ts:25:21: We can only write a type for 'a' by adding a type for the entire parameter here.
+              
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+              ~
+!!! error TS1003: Identifier expected.
+                ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        ({ a:: string }): void; // error
+             
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesAmbient.ts:26:20: We can only write a type for 'a' by adding a type for the entire parameter here.
+             
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+             ~
+!!! error TS1003: Identifier expected.
+               ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        new ({ a:: string }): I1; // error
+                 
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesAmbient.ts:27:24: We can only write a type for 'a' by adding a type for the entire parameter here.
+                 
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                 ~
+!!! error TS1003: Identifier expected.
+                   ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        p: ({ a:: string }) => void; // error
+                ~
+!!! error TS1110: Type expected.
+                  ~~~~~~
+!!! error TS7008: Member 'string' implicitly has an 'any' type.
+                            ~~
+!!! error TS1005: ';' expected.
+                               ~~~~
+!!! error TS7008: Member 'void' implicitly has an 'any' type.
+        set q({ a:: string }); // error
+            ~
+!!! error TS7032: Property 'q' implicitly has type 'any', because its set accessor lacks a parameter type annotation.
+                  
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesAmbient.ts:29:25: We can only write a type for 'a' by adding a type for the entire parameter here.
+                  
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                  ~
+!!! error TS1003: Identifier expected.
+                    ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        n([a: string]): void; // error
+           ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+            ~
+!!! error TS1005: ',' expected.
+              ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    }
+    abstract class C1 {
+        abstract m({ a:: string }): void; // error
+                       
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesAmbient.ts:33:30: We can only write a type for 'a' by adding a type for the entire parameter here.
+                       
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                       ~
+!!! error TS1003: Identifier expected.
+                         ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        abstract set p({ a:: string }); // error
+                     ~
+!!! error TS7032: Property 'p' implicitly has type 'any', because its set accessor lacks a parameter type annotation.
+                           
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesAmbient.ts:34:34: We can only write a type for 'a' by adding a type for the entire parameter here.
+                           
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                           ~
+!!! error TS1003: Identifier expected.
+                             ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        q?: ({ a:: string }) => void; // error
+                 ~
+!!! error TS1110: Type expected.
+                   ~~~~~~
+!!! error TS7008: Member 'string' implicitly has an 'any' type.
+                             ~~
+!!! error TS1442: Expected '=' for property initializer.
+                                ~~~~
+!!! error TS7008: Member 'void' implicitly has an 'any' type.
+    }
+    declare class C2 {
+        constructor({ a:: string }); // error
+                        
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesAmbient.ts:38:31: We can only write a type for 'a' by adding a type for the entire parameter here.
+                        
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                        ~
+!!! error TS1003: Identifier expected.
+                          ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        m([a: string]): void; // error
+           ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+            ~
+!!! error TS1005: ',' expected.
+              ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    }
+    declare namespace N {
+        function f({ a:: string }): void; // error
+                       
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesAmbient.ts:42:30: We can only write a type for 'a' by adding a type for the entire parameter here.
+                       
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                       ~
+!!! error TS1003: Identifier expected.
+                         ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    }
+    declare global {
+        function globalFunction({ a:: string }): void; // error
+                                    
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesAmbient.ts:45:43: We can only write a type for 'a' by adding a type for the entire parameter here.
+                                    
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                    ~
+!!! error TS1003: Identifier expected.
+                                      ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    }
+    function h1({ cb:: ({ a:: string }) => void }) {} // error
+             ~~
+!!! error TS7010: 'h1', which lacks return-type annotation, implicitly has an 'any' return type.
+                     
+!!! error TS2842: '(Missing)' is an unused renaming of 'cb'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesAmbient.ts:47:19: We can only write a type for 'cb' by adding a type for the entire parameter here.
+                     
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                     ~
+!!! error TS1003: Identifier expected.
+                       ~
+!!! error TS1180: Property destructuring pattern expected.
+                            
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                            ~
+!!! error TS1003: Identifier expected.
+                              ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                                ~
+!!! error TS1109: Expression expected.
+                                                 ~
+!!! error TS1128: Declaration or statement expected.
+    function h2(cb: ({ a:: string }) => void): ({ a:: string }) => void { return cb; } // error
+                         ~
+!!! error TS1110: Type expected.
+                           ~~~~~~
+!!! error TS7008: Member 'string' implicitly has an 'any' type.
+                                     ~~
+!!! error TS1005: ',' expected.
+                                       
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                        ~~~~
+!!! error TS1359: Identifier expected. 'void' is a reserved word that cannot be used here.
+                                                    ~
+!!! error TS1110: Type expected.
+                                                      ~~~~~~
+!!! error TS7008: Member 'string' implicitly has an 'any' type.
+                                                                ~~
+!!! error TS1144: '{' or ';' expected.
+                                                                                 ~~
+!!! error TS1005: ':' expected.
+                                                                                 ~~
+!!! error TS2304: Cannot find name 'cb'.
+                                                                                   ~
+!!! error TS1005: ',' expected.
+    

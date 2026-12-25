@@ -1,0 +1,66 @@
+//// [tests/cases/compiler/inlineDestructuringTypesNarrowing.ts] ////
+
+=== inlineDestructuringTypesNarrowing.ts ===
+// A binding with an inline type keeps it when the value it is read from has a union type
+type Action = { kind: "a"; payload: string } | { kind: "b"; payload: number };
+>Action : Symbol(Action, Decl(inlineDestructuringTypesNarrowing.ts, 0, 0))
+>kind : Symbol(kind, Decl(inlineDestructuringTypesNarrowing.ts, 1, 15))
+>payload : Symbol(payload, Decl(inlineDestructuringTypesNarrowing.ts, 1, 26))
+>kind : Symbol(kind, Decl(inlineDestructuringTypesNarrowing.ts, 1, 48))
+>payload : Symbol(payload, Decl(inlineDestructuringTypesNarrowing.ts, 1, 59))
+
+function f({ kind, payload:: any }: Action) { payload.anything; }
+>f : Symbol(f, Decl(inlineDestructuringTypesNarrowing.ts, 1, 78))
+>kind : Symbol(kind, Decl(inlineDestructuringTypesNarrowing.ts, 2, 12))
+>payload : Symbol(payload, Decl(inlineDestructuringTypesNarrowing.ts, 1, 26), Decl(inlineDestructuringTypesNarrowing.ts, 1, 59))
+> : Symbol((Missing), Decl(inlineDestructuringTypesNarrowing.ts, 2, 18))
+>any : Symbol(any, Decl(inlineDestructuringTypesNarrowing.ts, 2, 28))
+>Action : Symbol(Action, Decl(inlineDestructuringTypesNarrowing.ts, 0, 0))
+
+function g({ kind, payload:: unknown }: Action) {
+>g : Symbol(g, Decl(inlineDestructuringTypesNarrowing.ts, 2, 65))
+>kind : Symbol(kind, Decl(inlineDestructuringTypesNarrowing.ts, 3, 12))
+>payload : Symbol(payload, Decl(inlineDestructuringTypesNarrowing.ts, 1, 26), Decl(inlineDestructuringTypesNarrowing.ts, 1, 59))
+> : Symbol((Missing), Decl(inlineDestructuringTypesNarrowing.ts, 3, 18))
+>unknown : Symbol(unknown, Decl(inlineDestructuringTypesNarrowing.ts, 3, 28))
+>Action : Symbol(Action, Decl(inlineDestructuringTypesNarrowing.ts, 0, 0))
+
+    if (kind === "a") {
+>kind : Symbol(kind, Decl(inlineDestructuringTypesNarrowing.ts, 3, 12))
+
+        payload.toUpperCase();
+    }
+}
+function h({ kind, payload:: string | number }: Action) {
+>h : Symbol(h, Decl(inlineDestructuringTypesNarrowing.ts, 7, 1))
+>kind : Symbol(kind, Decl(inlineDestructuringTypesNarrowing.ts, 8, 12))
+>payload : Symbol(payload)
+> : Symbol((Missing), Decl(inlineDestructuringTypesNarrowing.ts, 8, 18))
+>string : Symbol(string, Decl(inlineDestructuringTypesNarrowing.ts, 8, 28))
+> : Symbol((Missing), Decl(inlineDestructuringTypesNarrowing.ts, 8, 35))
+>number : Symbol(number, Decl(inlineDestructuringTypesNarrowing.ts, 8, 37))
+>Action : Symbol(Action, Decl(inlineDestructuringTypesNarrowing.ts, 8, 47))
+
+    const p: typeof payload = payload;
+>p : Symbol(p, Decl(inlineDestructuringTypesNarrowing.ts, 9, 9))
+
+    if (kind === "a") {
+>kind : Symbol(kind, Decl(inlineDestructuringTypesNarrowing.ts, 8, 12))
+
+        return p;
+>p : Symbol(p, Decl(inlineDestructuringTypesNarrowing.ts, 9, 9))
+    }
+}
+
+// A private member of an ambient class has no implicit 'any'
+declare class C {
+>C : Symbol(C, Decl(inlineDestructuringTypesNarrowing.ts, 13, 1))
+
+    private m({ a:: string, b }): void;
+>m : Symbol(C.m, Decl(inlineDestructuringTypesNarrowing.ts, 16, 17))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesNarrowing.ts, 17, 15))
+>string : Symbol(string, Decl(inlineDestructuringTypesNarrowing.ts, 17, 19))
+>b : Symbol(b, Decl(inlineDestructuringTypesNarrowing.ts, 17, 27))
+}
+

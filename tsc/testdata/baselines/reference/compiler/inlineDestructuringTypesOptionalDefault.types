@@ -1,0 +1,53 @@
+//// [tests/cases/compiler/inlineDestructuringTypesOptionalDefault.ts] ////
+
+=== inlineDestructuringTypesOptionalDefault.ts ===
+// As with a parameter, a binding with a default is already optional
+export function f(a?: number = 1) {} // error
+>f : (a?: number) => void
+>a : number | undefined
+>1 : 1
+
+export function g({ a:?: number = 1 }) {} // error
+>g : ({ a:  }?: number) => void
+>a : any
+> : any
+>1 : 1
+
+export function h({ a: b?: number = 1 }) {} // error
+>h : ({ a: b }?: number) => void
+>a : any
+>b : any
+>1 : 1
+
+export function i([a?: number = 1]) {} // error
+>i : ([a]?: number) => any
+>a : any
+>1 : 1
+
+export const { c:?: number = 1 } = { c: 2 }; // error
+>c : any
+> : number
+>number : 1
+>1 : 1
+>{ c: 2 } : { c: number; }
+>c : number
+>2 : 2
+
+// 'undefined' is not repeated for the default
+export function j({ a:: number | undefined = 1, b:: undefined = undefined, c:: string | number = 1 }) {}
+>j : ({ a: , number }: { a: any; number: any; }, : any, undefined: number | undefined, b: any, undefined: number | undefined, c: any, string: any, : any, number?: number) => void
+>a : any
+> : any
+>number : any
+> : any
+>undefined : number
+>1 : 1
+>b : any
+>undefined : number
+>undefined : number
+>c : any
+>string : any
+> : any
+>number : number
+>1 : 1
+

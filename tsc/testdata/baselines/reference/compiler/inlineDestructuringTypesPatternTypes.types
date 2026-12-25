@@ -1,0 +1,195 @@
+//// [tests/cases/compiler/inlineDestructuringTypesPatternTypes.ts] ////
+
+=== inlineDestructuringTypesPatternTypes.ts ===
+// A typed object rest does not have the properties bound beside it
+interface Props { variant: string; size: number }
+>variant : string
+>size : number
+
+export function button({ variant:: string, ...rest: Props }) {
+>button : ({ variant: , string, ...rest: Props }: { [x: string]: any; string: any; variant: any; }) => any
+>variant : any
+> : any
+>string : any
+>rest : any
+>Props : { [x: string]: any; }
+
+    return rest.variant;
+>rest.variant : any
+>rest : any
+>variant : any
+}
+button({ variant: "a", size: 1 });
+>button({ variant: "a", size: 1 }) : any
+>button : ({ variant: , string, ...rest: Props }: { [x: string]: any; string: any; variant: any; }) => any
+>{ variant: "a", size: 1 } : { variant: string; size: number; }
+>variant : string
+>"a" : "a"
+>size : number
+>1 : 1
+
+export function button2({ variant:: string, ...rest: { size: number } }) {
+>button2 : ({ variant: , string, ...rest: { size: number } }: { [x: string]: any; string: any; variant: any; }) => any
+>variant : any
+> : any
+>string : any
+>rest : any
+>size : any
+>number : any
+
+    return rest.size;
+>rest.size : any
+>rest : any
+>size : any
+}
+export function button3<T>({ variant:: string, ...rest: T }) { return rest; }
+>button3 : <T>({ variant: , string, ...rest: T }: { [x: string]: any; string: any; variant: any; }) => any
+>variant : any
+> : any
+>string : any
+>rest : any
+>T : { [x: string]: any; }
+>rest : any
+
+export function button4<T>({ variant:: string, ...rest: Omit<T, "variant"> }) { return rest; }
+>button4 : <T>({ variant: , string, ...rest: Omit }: { [x: string]: any; string: any; variant: any; }, : any, T: any, : any) => any
+>variant : any
+> : any
+>string : any
+>rest : any
+>Omit : { [x: string]: any; }
+> : any
+>T : any
+> : any
+>> : boolean
+> : any
+> : any
+>rest : any
+
+// A computed property name that is not a literal does not declare a property
+let key = "k";
+>key : string
+>"k" : "k"
+
+export function k1({ [key]: x: number }) { return x; }
+>k1 : ({ [key]: x, number }: { number: any; }) => any
+>key : string
+>x : any
+>number : any
+>x : any
+
+k1({});
+>k1({}) : any
+>k1 : ({ [key]: x, number }: { number: any; }) => any
+>{} : {}
+
+k1({ k: "" });
+>k1({ k: "" }) : any
+>k1 : ({ [key]: x, number }: { number: any; }) => any
+>{ k: "" } : { k: string; }
+>k : string
+>"" : ""
+
+declare const n: number;
+>n : number
+
+export function k2({ [n]: x: string, a:: boolean }) { return x; }
+>k2 : ({ [n]: x, string, a: , boolean }: { a: any; boolean: any; string: any; }) => any
+>n : number
+>x : any
+>string : any
+>a : any
+> : any
+>boolean : any
+>x : any
+
+declare const k: string;
+>k : string
+
+const { a:: string, [k]: v } = { a: "", other: 1 };
+>a : any
+> : string
+>string : any
+>k : string
+>v : any
+>{ a: "", other: 1 } : { a: string; other: number; }
+>a : string
+>"" : ""
+>other : number
+>1 : 1
+
+const { a: a2, [k]: v2 } = { a: "", other: 1 };
+>a : any
+>a2 : string
+>k : string
+>v2 : any
+>{ a: "", other: 1 } : { a: string; other: number; }
+>a : string
+>"" : ""
+>other : number
+>1 : 1
+
+// A nested pattern with inline types and a default has the type of its pattern
+export function n1({ a: { b:: string | number } = { b: "" } }) {}
+>n1 : ({ a: { b: , string } }: { a: { b: any; string: any; }; }, : any, number: any, { b: , "":  }: { "": any; b: any; }) => void
+>a : any
+>b : any
+> : any
+>string : any
+> : any
+>number : any
+>b : any
+> : any
+> : any
+
+n1({ a: { b: 1 } });
+>n1({ a: { b: 1 } }) : void
+>n1 : ({ a: { b: , string } }: { a: { b: any; string: any; }; }, : any, number: any, { b: , "":  }: { "": any; b: any; }) => void
+>{ a: { b: 1 } } : { a: { b: number; }; }
+>a : { b: number; }
+>{ b: 1 } : { b: number; }
+>b : number
+>1 : 1
+
+export function n2([[x: string | number] = [""]]) {}
+>n2 : ([[x, string]]: [[any, any]], : any, number: any) => any
+>x : any
+>string : any
+> : any
+>number : any
+>[""] : string[]
+>"" : ""
+
+n2([[1]]);
+>n2([[1]]) : any
+>n2 : ([[x, string]]: [[any, any]], : any, number: any) => any
+>[[1]] : [[number]]
+>[1] : [number]
+>1 : 1
+
+export function n3({ a: { b:: number } = { b: "" } }) {}
+>n3 : ({ a: { b: , number } }: { a?: { b: string; } | undefined; }) => void
+>a : any
+>b : any
+> : string
+>number : any
+>{ b: "" } : { b: string; }
+>b : string
+>"" : ""
+
+export function n4({ a: { b:: number, c } = { b: 1, c: "" } }: { a?: { b: number; c: string } }) {}
+>n4 : ({ a: { b: , number, c } }: { a?: { b: number; c: string; }; }) => void
+>a : any
+>b : any
+> : number
+>number : any
+>c : string
+>{ b: 1, c: "" } : { b: number; c: string; }
+>b : number
+>1 : 1
+>c : string
+>"" : ""
+>a : { b: number; c: string; } | undefined
+>b : number
+>c : string
+

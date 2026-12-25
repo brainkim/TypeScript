@@ -1,0 +1,224 @@
+//// [tests/cases/compiler/inlineDestructuringTypesAmbient.ts] ////
+
+=== inlineDestructuringTypesAmbient.ts ===
+// An ambient variable is written with its types outside of its pattern, as it is in declaration files
+
+export declare const { a1:: string, b1:: number }; // error
+>a1 : Symbol(a1)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 2, 22))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 2, 27))
+>b1 : Symbol(b1)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 2, 35))
+>number : Symbol(number, Decl(inlineDestructuringTypesAmbient.ts, 2, 40))
+
+export declare const { a2, b2 }: { a2: string; b2: number };
+>a2 : Symbol(a2, Decl(inlineDestructuringTypesAmbient.ts, 3, 22))
+>b2 : Symbol(b2, Decl(inlineDestructuringTypesAmbient.ts, 3, 26))
+>a2 : Symbol(a2, Decl(inlineDestructuringTypesAmbient.ts, 3, 34))
+>b2 : Symbol(b2, Decl(inlineDestructuringTypesAmbient.ts, 3, 46))
+
+export declare const [c1: string, d1: number]; // error
+>c1 : Symbol(c1, Decl(inlineDestructuringTypesAmbient.ts, 4, 22))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 4, 25))
+>d1 : Symbol(d1, Decl(inlineDestructuringTypesAmbient.ts, 4, 33))
+>number : Symbol(number, Decl(inlineDestructuringTypesAmbient.ts, 4, 37))
+
+export declare const [c2, d2]: [string, number];
+>c2 : Symbol(c2, Decl(inlineDestructuringTypesAmbient.ts, 5, 22))
+>d2 : Symbol(d2, Decl(inlineDestructuringTypesAmbient.ts, 5, 25))
+
+export declare const { e1:: string, e2 }; // error
+>e1 : Symbol(e1)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 6, 22))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 6, 27))
+>e2 : Symbol(e2, Decl(inlineDestructuringTypesAmbient.ts, 6, 35))
+
+declare namespace M {
+>M : Symbol(M, Decl(inlineDestructuringTypesAmbient.ts, 6, 41))
+
+    const { m1:: string }; // error
+>m1 : Symbol(m1)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 8, 11))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 8, 16))
+}
+declare global {
+>global : Symbol(global, Decl(inlineDestructuringTypesAmbient.ts, 9, 1), Decl(inlineDestructuringTypesAmbient.ts, 42, 1))
+
+    var { globalVariable:: string }; // error
+>globalVariable : Symbol(globalVariable)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 11, 9))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 11, 26))
+}
+
+// A function with no body binds nothing, so its patterns may not
+
+type T1 = ({ a:: string }) => void; // error
+>T1 : Symbol(T1, Decl(inlineDestructuringTypesAmbient.ts, 12, 1))
+>a : Symbol(a, Decl(inlineDestructuringTypesAmbient.ts, 16, 12))
+> : Symbol(unknown)
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 16, 16))
+
+type T2 = new ({ a:: string }) => object; // error
+>T2 : Symbol(T2, Decl(inlineDestructuringTypesAmbient.ts, 16, 35))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 17, 16))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 17, 20))
+
+type T3 = abstract new ({ a:: string }) => object; // error
+>T3 : Symbol(T3, Decl(inlineDestructuringTypesAmbient.ts, 17, 41))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 18, 25))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 18, 29))
+
+type T4 = { m({ a:: string }): void; set p({ a:: string }) }; // error
+>T4 : Symbol(T4, Decl(inlineDestructuringTypesAmbient.ts, 18, 50))
+>m : Symbol(m, Decl(inlineDestructuringTypesAmbient.ts, 19, 11))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 19, 15))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 19, 19))
+>p : Symbol(p, Decl(inlineDestructuringTypesAmbient.ts, 19, 36))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 19, 44))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 19, 48))
+
+type T5<F extends ({ a:: string }) => void = ({ a:: string }) => void> = F; // error
+>T5 : Symbol(T5, Decl(inlineDestructuringTypesAmbient.ts, 19, 61))
+>F : Symbol(F, Decl(inlineDestructuringTypesAmbient.ts, 20, 8))
+>a : Symbol(a, Decl(inlineDestructuringTypesAmbient.ts, 20, 20))
+> : Symbol(unknown)
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 20, 24))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 20, 47))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 20, 51))
+
+type T6<F> = F extends ({ a:: string }) => infer R ? R : never; // error
+>T6 : Symbol(T6, Decl(inlineDestructuringTypesAmbient.ts, 20, 75))
+>F : Symbol(F, Decl(inlineDestructuringTypesAmbient.ts, 21, 8))
+>F : Symbol(F, Decl(inlineDestructuringTypesAmbient.ts, 21, 8))
+>a : Symbol(a, Decl(inlineDestructuringTypesAmbient.ts, 21, 25))
+> : Symbol(unknown)
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 21, 29))
+> : Symbol(unknown)
+> : Symbol(unknown)
+
+type T7<K extends string> = { [X in K]: ({ a:: string }) => void }; // error
+>T7 : Symbol(T7, Decl(inlineDestructuringTypesAmbient.ts, 21, 63))
+>K : Symbol(K, Decl(inlineDestructuringTypesAmbient.ts, 22, 8))
+>X : Symbol(X, Decl(inlineDestructuringTypesAmbient.ts, 22, 31))
+>K : Symbol(K, Decl(inlineDestructuringTypesAmbient.ts, 22, 8))
+>a : Symbol(a, Decl(inlineDestructuringTypesAmbient.ts, 22, 42))
+> : Symbol(unknown)
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 22, 46))
+>void : Symbol(void, Decl(inlineDestructuringTypesAmbient.ts, 22, 59))
+
+interface I1 {
+>I1 : Symbol(I1, Decl(inlineDestructuringTypesAmbient.ts, 22, 67))
+
+    m({ a:: string }): void; // error
+>m : Symbol(I1.m, Decl(inlineDestructuringTypesAmbient.ts, 23, 14))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 24, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 24, 11))
+
+    ({ a:: string }): void; // error
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 25, 6))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 25, 10))
+
+    new ({ a:: string }): I1; // error
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 26, 10))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 26, 14))
+>I1 : Symbol(I1, Decl(inlineDestructuringTypesAmbient.ts, 22, 67))
+
+    p: ({ a:: string }) => void; // error
+>p : Symbol(I1.p, Decl(inlineDestructuringTypesAmbient.ts, 26, 29))
+>a : Symbol(a, Decl(inlineDestructuringTypesAmbient.ts, 27, 9))
+> : Symbol(unknown)
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 27, 13))
+>void : Symbol(I1.void, Decl(inlineDestructuringTypesAmbient.ts, 27, 26))
+
+    set q({ a:: string }); // error
+>q : Symbol(I1.q, Decl(inlineDestructuringTypesAmbient.ts, 27, 32))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 28, 11))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 28, 15))
+
+    n([a: string]): void; // error
+>n : Symbol(I1.n, Decl(inlineDestructuringTypesAmbient.ts, 28, 26))
+>a : Symbol(a, Decl(inlineDestructuringTypesAmbient.ts, 29, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 29, 9))
+}
+abstract class C1 {
+>C1 : Symbol(C1, Decl(inlineDestructuringTypesAmbient.ts, 30, 1))
+
+    abstract m({ a:: string }): void; // error
+>m : Symbol(C1.m, Decl(inlineDestructuringTypesAmbient.ts, 31, 19))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 32, 16))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 32, 20))
+
+    abstract set p({ a:: string }); // error
+>p : Symbol(C1.p, Decl(inlineDestructuringTypesAmbient.ts, 32, 37))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 33, 20))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 33, 24))
+
+    q?: ({ a:: string }) => void; // error
+>q : Symbol(C1.q, Decl(inlineDestructuringTypesAmbient.ts, 33, 35))
+>a : Symbol(a, Decl(inlineDestructuringTypesAmbient.ts, 34, 10))
+> : Symbol(unknown)
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 34, 14))
+>void : Symbol(C1.void, Decl(inlineDestructuringTypesAmbient.ts, 34, 27))
+}
+declare class C2 {
+>C2 : Symbol(C2, Decl(inlineDestructuringTypesAmbient.ts, 35, 1))
+
+    constructor({ a:: string }); // error
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 37, 17))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 37, 21))
+
+    m([a: string]): void; // error
+>m : Symbol(C2.m, Decl(inlineDestructuringTypesAmbient.ts, 37, 32))
+>a : Symbol(a, Decl(inlineDestructuringTypesAmbient.ts, 38, 7))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 38, 9))
+}
+declare namespace N {
+>N : Symbol(N, Decl(inlineDestructuringTypesAmbient.ts, 39, 1))
+
+    function f({ a:: string }): void; // error
+>f : Symbol(f, Decl(inlineDestructuringTypesAmbient.ts, 40, 21))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 41, 16))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 41, 20))
+}
+declare global {
+>global : Symbol(global, Decl(inlineDestructuringTypesAmbient.ts, 9, 1), Decl(inlineDestructuringTypesAmbient.ts, 42, 1))
+
+    function globalFunction({ a:: string }): void; // error
+>globalFunction : Symbol(globalFunction, Decl(inlineDestructuringTypesAmbient.ts, 43, 16))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 44, 29))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 44, 33))
+}
+function h1({ cb:: ({ a:: string }) => void }) {} // error
+>h1 : Symbol(h1, Decl(inlineDestructuringTypesAmbient.ts, 45, 1))
+>cb : Symbol(cb)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 46, 13))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 46, 21))
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 46, 25))
+
+function h2(cb: ({ a:: string }) => void): ({ a:: string }) => void { return cb; } // error
+>h2 : Symbol(h2, Decl(inlineDestructuringTypesAmbient.ts, 46, 49))
+>cb : Symbol(cb, Decl(inlineDestructuringTypesAmbient.ts, 47, 12))
+>a : Symbol(a, Decl(inlineDestructuringTypesAmbient.ts, 47, 18))
+> : Symbol(unknown)
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 47, 22))
+> : Symbol((Missing), Decl(inlineDestructuringTypesAmbient.ts, 47, 35))
+>a : Symbol(a, Decl(inlineDestructuringTypesAmbient.ts, 47, 45))
+> : Symbol(unknown)
+>string : Symbol(string, Decl(inlineDestructuringTypesAmbient.ts, 47, 49))
+>return : Symbol(return, Decl(inlineDestructuringTypesAmbient.ts, 47, 69))
+

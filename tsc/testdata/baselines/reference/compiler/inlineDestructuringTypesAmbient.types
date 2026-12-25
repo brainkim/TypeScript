@@ -1,0 +1,224 @@
+//// [tests/cases/compiler/inlineDestructuringTypesAmbient.ts] ////
+
+=== inlineDestructuringTypesAmbient.ts ===
+// An ambient variable is written with its types outside of its pattern, as it is in declaration files
+
+export declare const { a1:: string, b1:: number }; // error
+>a1 : any
+> : any
+>string : any
+>b1 : any
+> : any
+>number : any
+
+export declare const { a2, b2 }: { a2: string; b2: number };
+>a2 : string
+>b2 : number
+>a2 : string
+>b2 : number
+
+export declare const [c1: string, d1: number]; // error
+>c1 : any
+>string : any
+>d1 : any
+>number : any
+
+export declare const [c2, d2]: [string, number];
+>c2 : string
+>d2 : number
+
+export declare const { e1:: string, e2 }; // error
+>e1 : any
+> : any
+>string : any
+>e2 : any
+
+declare namespace M {
+>M : typeof M
+
+    const { m1:: string }; // error
+>m1 : any
+> : any
+>string : any
+}
+declare global {
+>global : typeof global
+
+    var { globalVariable:: string }; // error
+>globalVariable : any
+> : any
+>string : any
+}
+
+// A function with no body binds nothing, so its patterns may not
+
+type T1 = ({ a:: string }) => void; // error
+>T1 : T1
+>a : any
+>string : any
+>void : undefined
+> : any
+
+type T2 = new ({ a:: string }) => object; // error
+>T2 : T2
+>a : any
+> : any
+>string : any
+
+type T3 = abstract new ({ a:: string }) => object; // error
+>T3 : T3
+>a : any
+> : any
+>string : any
+
+type T4 = { m({ a:: string }): void; set p({ a:: string }) }; // error
+>T4 : T4
+>m : ({ a: , string }: { a: any; string: any; }) => void
+>a : any
+> : any
+>string : any
+>p : any
+>a : any
+> : any
+>string : any
+
+type T5<F extends ({ a:: string }) => void = ({ a:: string }) => void> = F; // error
+>T5 : void
+>a : any
+>string : any
+>({ a:: string }) => void> : ({ a: , string }: { a: any; string: any; }) => boolean
+>a : any
+> : any
+>string : any
+>void> : boolean
+>void : undefined
+> : any
+> : any
+>F : any
+
+type T6<F> = F extends ({ a:: string }) => infer R ? R : never; // error
+>T6 : T6<F>
+>a : any
+>string : any
+>infer : any
+>R ? R : never : any
+>R : any
+>R : any
+>never : any
+
+type T7<K extends string> = { [X in K]: ({ a:: string }) => void }; // error
+>T7 : T7<K>
+>a : any
+>string : any
+>void : any
+
+interface I1 {
+    m({ a:: string }): void; // error
+>m : ({ a: , string }: { a: any; string: any; }) => void
+>a : any
+> : any
+>string : any
+
+    ({ a:: string }): void; // error
+>a : any
+> : any
+>string : any
+
+    new ({ a:: string }): I1; // error
+>a : any
+> : any
+>string : any
+
+    p: ({ a:: string }) => void; // error
+>p : { a: any; string: any; }
+>a : any
+>string : any
+>void : any
+
+    set q({ a:: string }); // error
+>q : any
+>a : any
+> : any
+>string : any
+
+    n([a: string]): void; // error
+>n : ([a, string]: [any, any]) => void
+>a : any
+>string : any
+}
+abstract class C1 {
+>C1 : C1
+
+    abstract m({ a:: string }): void; // error
+>m : ({ a: , string }: { a: any; string: any; }) => void
+>a : any
+> : any
+>string : any
+
+    abstract set p({ a:: string }); // error
+>p : any
+>a : any
+> : any
+>string : any
+
+    q?: ({ a:: string }) => void; // error
+>q : { a: any; string: any; } | undefined
+>a : any
+>string : any
+>void : any
+}
+declare class C2 {
+>C2 : C2
+
+    constructor({ a:: string }); // error
+>a : any
+> : any
+>string : any
+
+    m([a: string]): void; // error
+>m : ([a, string]: [any, any]) => void
+>a : any
+>string : any
+}
+declare namespace N {
+>N : typeof N
+
+    function f({ a:: string }): void; // error
+>f : ({ a: , string }: { a: any; string: any; }) => void
+>a : any
+> : any
+>string : any
+}
+declare global {
+>global : typeof global
+
+    function globalFunction({ a:: string }): void; // error
+>globalFunction : ({ a: , string }: { a: any; string: any; }) => void
+>a : any
+> : any
+>string : any
+}
+function h1({ cb:: ({ a:: string }) => void }) {} // error
+>h1 : ({ cb: , }: { cb: any; }) => any
+>cb : any
+> : any
+>({ a:: string }) => void : ({ a: , string }: { a: any; string: any; }) => undefined
+>a : any
+> : any
+>string : any
+>void : undefined
+> : any
+
+function h2(cb: ({ a:: string }) => void): ({ a:: string }) => void { return cb; } // error
+>h2 : (cb: ({ a: any; string: any; }), : any) => ({ a: any; string: any; })
+>cb : { a: any; string: any; }
+>a : any
+>string : any
+> : any
+>a : any
+>string : any
+>void { return cb; } : undefined
+>{ return cb; } : { return: any; }
+>return : any
+>cb : any
+

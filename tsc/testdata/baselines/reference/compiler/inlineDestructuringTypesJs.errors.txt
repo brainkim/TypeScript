@@ -1,0 +1,30 @@
+a.js(1,16): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+a.js(1,16): error TS1003: Identifier expected.
+a.js(1,18): error TS7031: Binding element 'string' implicitly has an 'any' type.
+a.js(1,29): error TS7031: Binding element 'b' implicitly has an 'any' type.
+a.js(1,30): error TS1005: ',' expected.
+a.js(1,32): error TS7031: Binding element 'number' implicitly has an 'any' type.
+a.js(2,13): error TS1005: ',' expected.
+a.js(2,15): error TS2339: Property 'string' does not exist on type '{ c: string; }'.
+
+
+==== a.js (8 errors) ====
+    function f({ a:: string }, [b: number]) {}
+                   
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                   ~
+!!! error TS1003: Identifier expected.
+                     ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                ~
+!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
+                                 ~
+!!! error TS1005: ',' expected.
+                                   ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+    const { c: d: string } = { c: "" };
+                ~
+!!! error TS1005: ',' expected.
+                  ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type '{ c: string; }'.
+    
