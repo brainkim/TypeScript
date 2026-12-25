@@ -40,6 +40,17 @@ func (ch *PseudoChecker) GetTypeOfDeclaration(node *ast.Node) *PseudoType {
 	case ast.KindPropertySignature, ast.KindPropertyDeclaration, ast.KindJSDocPropertyTag:
 		return ch.typeFromProperty(node)
 	case ast.KindBindingElement:
+		// An inline type annotates its binding the way a type annotation does a variable. An optional binding with no
+		// default may also be `undefined`.
+		// In a pattern that annotates its declaration, the type of an object rest is what the other bindings leave of it,
+		// and that of a binding with a default depends on the type of the default.
+		if e := node.AsBindingElement(); e.InlineType != nil && !((e.Initializer != nil || e.DotDotDotToken != nil && ast.IsObjectBindingPattern(node.Parent)) && ast.HasPatternAnnotation(ast.GetRootDeclaration(node))) {
+			result := NewPseudoTypeDirect(e.InlineType)
+			if ch.strictNullChecks && e.InlineQuestionToken != nil && e.Initializer == nil {
+				return NewPseudoTypeUnion([]*PseudoType{result, PseudoTypeUndefined})
+			}
+			return result
+		}
 		return NewPseudoTypeNoResult(node)
 	case ast.KindExportAssignment:
 		return ch.typeFromExpression(node.AsExportAssignment().Expression)
@@ -636,6 +647,9 @@ func (ch *PseudoChecker) typeFromParameter(node *ast.ParameterDeclaration) *Pseu
 		if node.Type != nil {
 			return NewPseudoTypeDirect(node.Type)
 		}
+		if hasSyntacticPatternAnnotation(node) {
+			return NewPseudoTypeInlineTypes(node.Name())
+		}
 		return NewPseudoTypeNoResult(node.AsNode())
 	}
 	p := parent.Parameters()
@@ -644,15 +658,35 @@ func (ch *PseudoChecker) typeFromParameter(node *ast.ParameterDeclaration) *Pseu
 	return ch.typeFromParameterWorker(node, selfIdx, lastRequired)
 }
 
+// Indicates whether a parameter is typed by the inline types of its binding pattern and that type follows from their
+// syntax. The property that a computed name declares is only known from the type of its expression.
+func hasSyntacticPatternAnnotation(node *ast.ParameterDeclaration) bool {
+	return ast.HasPatternAnnotation(node.AsNode()) && !hasComputedProperty(node.Name())
+}
+
+func hasComputedProperty(pattern *ast.Node) bool {
+	return core.Some(pattern.Elements(), func(e *ast.Node) bool {
+		if name := e.PropertyName(); name != nil && ast.IsComputedPropertyName(name) && !ast.IsStringOrNumericLiteralLike(name.Expression()) {
+			return true
+		}
+		name := e.Name()
+		return name != nil && e.AsBindingElement().InlineType == nil && ast.IsBindingPattern(name) && hasComputedProperty(name)
+	})
+}
+
 func (ch *PseudoChecker) typeFromParameterWorker(node *ast.ParameterDeclaration, selfIdx int, lastRequired int) *PseudoType {
 	parent := node.Parent
 	if parent.Kind == ast.KindSetAccessor {
 		return ch.GetTypeOfAccessor(parent)
 	}
 	hasRequiredAfter := selfIdx < lastRequired-1
-	declaredType := node.Type
-	if declaredType != nil {
-		result := NewPseudoTypeDirect(declaredType)
+	var result *PseudoType
+	if node.Type != nil {
+		result = NewPseudoTypeDirect(node.Type)
+	} else if hasSyntacticPatternAnnotation(node) {
+		result = NewPseudoTypeInlineTypes(node.Name())
+	}
+	if result != nil {
 		// When the parameter has an initializer and strict null checks are enabled,
 		// check if `| undefined` needs to be added because there are required parameters after this one.
 		// This mirrors the checker's getTypeOfParameter which adds optionality for initialized parameters.

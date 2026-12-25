@@ -75,33 +75,35 @@ export declare const h: {
         a: string;
     }): void;
 };
-export declare const k2: (cb: ({ a }: any) => void) => void;
+export declare const k2: (cb: ({ a }: {
+    a: string;
+}) => void) => void;
 export declare function o({ a }: {
-    a: any;
+    a: string;
 }): string;
 export declare function o({ a }: {
-    a: any;
+    a: number;
 }): number;
 export declare class O {
     constructor({ a }: {
-        a: any;
+        a: string;
     });
     constructor({ a }: {
-        a: any;
+        a: number;
     });
-    m([x]: [any]): string;
-    m([x]: [any]): number;
+    m([x]: [string]): string;
+    m([x]: [number]): number;
 }
 export declare const k: ({ a }: {
-    a: any;
+    a: string;
 }, cb: (o: {
     a: string;
 }) => void) => void;
 export declare class E {
     constructor({ a }: {
-        a: any;
+        a: string;
     });
-    m([x]: [any]): any;
+    m([x]: [number]): number;
     get p(): {
         a: number;
     };

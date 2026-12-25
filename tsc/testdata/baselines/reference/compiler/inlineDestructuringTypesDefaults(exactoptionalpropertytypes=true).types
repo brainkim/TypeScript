@@ -4,10 +4,10 @@
 // A binding with a default declares an optional property, as with the type written outside of the pattern. With
 // exactOptionalPropertyTypes, `undefined` cannot be passed for it explicitly.
 export function inline({ a:: number = 1, b:: string }) { return a; }
->inline : ({ a, b }: { a?: number | undefined; b: any; }) => number
+>inline : ({ a, b }: { a?: number; b: string; }) => number
 >a : number
 >1 : 1
->b : any
+>b : string
 >a : number
 
 export function written({ a = 1, b }: { a?: number; b: string }) { return a; }
@@ -20,7 +20,7 @@ export function written({ a = 1, b }: { a?: number; b: string }) { return a; }
 >a : number
 
 export function renamed({ a: x: number = 1 }) { return x; }
->renamed : ({ a: x }: { a?: number | undefined; }) => number
+>renamed : ({ a: x }: { a?: number; }) => number
 >a : any
 >x : number
 >1 : 1
@@ -35,7 +35,7 @@ export function renamedWritten({ a: x = 1 }: { a?: number }) { return x; }
 >x : number
 
 export function nested({ a: { b:: string = "" } = {} }) { return b; }
->nested : ({ a: { b } }: { a?: { b?: string | undefined; } | undefined; }) => string
+>nested : ({ a: { b } }: { a?: { b?: string; }; }) => string
 >a : any
 >b : string
 >"" : ""
@@ -53,15 +53,15 @@ export function nestedWritten({ a: { b = "" } = {} }: { a?: { b?: string } }) { 
 >b : string
 
 export function partial({ a = 1, b:: string }) { return a; }
->partial : ({ a, b }: { a?: number | undefined; b: any; }) => number
+>partial : ({ a, b }: { a?: number | undefined; b: string; }) => number
 >a : number
 >1 : 1
->b : any
+>b : string
 >a : number
 
 inline({ a: undefined, b: "" });
 >inline({ a: undefined, b: "" }) : number
->inline : ({ a, b }: { a?: number | undefined; b: any; }) => number
+>inline : ({ a, b }: { a?: number; b: string; }) => number
 >{ a: undefined, b: "" } : { a: undefined; b: string; }
 >a : undefined
 >undefined : undefined
@@ -79,7 +79,7 @@ written({ a: undefined, b: "" });
 
 renamed({ a: undefined });
 >renamed({ a: undefined }) : number
->renamed : ({ a: x }: { a?: number | undefined; }) => number
+>renamed : ({ a: x }: { a?: number; }) => number
 >{ a: undefined } : { a: undefined; }
 >a : undefined
 >undefined : undefined
@@ -93,7 +93,7 @@ renamedWritten({ a: undefined });
 
 nested({ a: { b: undefined } });
 >nested({ a: { b: undefined } }) : string
->nested : ({ a: { b } }: { a?: { b?: string | undefined; } | undefined; }) => string
+>nested : ({ a: { b } }: { a?: { b?: string; }; }) => string
 >{ a: { b: undefined } } : { a: { b: undefined; }; }
 >a : { b: undefined; }
 >{ b: undefined } : { b: undefined; }
@@ -111,7 +111,7 @@ nestedWritten({ a: { b: undefined } });
 
 nested({ a: undefined });
 >nested({ a: undefined }) : string
->nested : ({ a: { b } }: { a?: { b?: string | undefined; } | undefined; }) => string
+>nested : ({ a: { b } }: { a?: { b?: string; }; }) => string
 >{ a: undefined } : { a: undefined; }
 >a : undefined
 >undefined : undefined
@@ -125,7 +125,7 @@ nestedWritten({ a: undefined });
 
 partial({ a: undefined, b: "" });
 >partial({ a: undefined, b: "" }) : number
->partial : ({ a, b }: { a?: number | undefined; b: any; }) => number
+>partial : ({ a, b }: { a?: number | undefined; b: string; }) => number
 >{ a: undefined, b: "" } : { a: undefined; b: string; }
 >a : undefined
 >undefined : undefined
@@ -136,7 +136,7 @@ partial({ a: undefined, b: "" });
 export const n: number = inline({ b: "" });
 >n : number
 >inline({ b: "" }) : number
->inline : ({ a, b }: { a?: number | undefined; b: any; }) => number
+>inline : ({ a, b }: { a?: number; b: string; }) => number
 >{ b: "" } : { b: string; }
 >b : string
 >"" : ""
@@ -144,18 +144,18 @@ export const n: number = inline({ b: "" });
 // An optional element without a default is like an optional property: with exactOptionalPropertyTypes,
 // `undefined` cannot be passed explicitly.
 export function optional({ a:?: number }) { return a; }
->optional : ({ a }: { a: any; }) => any
->a : any
->a : any
+>optional : ({ a }: { a?: number; }) => number | undefined
+>a : number | undefined
+>a : number | undefined
 
 optional({});
->optional({}) : any
->optional : ({ a }: { a: any; }) => any
+>optional({}) : number | undefined
+>optional : ({ a }: { a?: number; }) => number | undefined
 >{} : {}
 
 optional({ a: undefined });
->optional({ a: undefined }) : any
->optional : ({ a }: { a: any; }) => any
+>optional({ a: undefined }) : number | undefined
+>optional : ({ a }: { a?: number; }) => number | undefined
 >{ a: undefined } : { a: undefined; }
 >a : undefined
 >undefined : undefined
@@ -177,14 +177,14 @@ annotated({ a: undefined });
 
 // Array elements
 export function tuple([x: number = 1, y: string]) { return [x, y] as const; }
->tuple : ([x, y]: [number | undefined, any]) => readonly [number, any]
+>tuple : ([x, y]: [number | undefined, string]) => readonly [number, string]
 >x : number
 >1 : 1
->y : any
->[x, y] as const : readonly [number, any]
->[x, y] : readonly [number, any]
+>y : string
+>[x, y] as const : readonly [number, string]
+>[x, y] : readonly [number, string]
 >x : number
->y : any
+>y : string
 
 export function tupleWritten([x = 1, y]: [number | undefined, string]) { return [x, y] as const; }
 >tupleWritten : ([x, y]: [number | undefined, string]) => readonly [number, string]
@@ -197,13 +197,13 @@ export function tupleWritten([x = 1, y]: [number | undefined, string]) { return 
 >y : string
 
 export function trailing([x: string, y: number = 1]) { return [x, y] as const; }
->trailing : ([x, y]: [any, (number | undefined)?]) => readonly [any, number]
->x : any
+>trailing : ([x, y]: [string, number?]) => readonly [string, number]
+>x : string
 >y : number
 >1 : 1
->[x, y] as const : readonly [any, number]
->[x, y] : readonly [any, number]
->x : any
+>[x, y] as const : readonly [string, number]
+>[x, y] : readonly [string, number]
+>x : string
 >y : number
 
 export function trailingWritten([x, y = 1]: [string, number?]) { return [x, y] as const; }
@@ -217,8 +217,8 @@ export function trailingWritten([x, y = 1]: [string, number?]) { return [x, y] a
 >y : number
 
 tuple([undefined, ""]);
->tuple([undefined, ""]) : readonly [number, any]
->tuple : ([x, y]: [number | undefined, any]) => readonly [number, any]
+>tuple([undefined, ""]) : readonly [number, string]
+>tuple : ([x, y]: [number | undefined, string]) => readonly [number, string]
 >[undefined, ""] : [undefined, string]
 >undefined : undefined
 >"" : ""
@@ -231,8 +231,8 @@ tupleWritten([undefined, ""]);
 >"" : ""
 
 trailing(["", undefined]);
->trailing(["", undefined]) : readonly [any, number]
->trailing : ([x, y]: [any, (number | undefined)?]) => readonly [any, number]
+>trailing(["", undefined]) : readonly [string, number]
+>trailing : ([x, y]: [string, number?]) => readonly [string, number]
 >["", undefined] : [string, undefined]
 >"" : ""
 >undefined : undefined

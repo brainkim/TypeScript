@@ -28,7 +28,9 @@ export function button2({ variant:: string, ...rest: { size: number } }) {
 >size : Symbol(size, Decl(inlineDestructuringTypesPatternTypes.ts, 6, 54))
 
     return rest.size;
+>rest.size : Symbol(size, Decl(inlineDestructuringTypesPatternTypes.ts, 6, 54))
 >rest : Symbol(rest, Decl(inlineDestructuringTypesPatternTypes.ts, 6, 43))
+>size : Symbol(size, Decl(inlineDestructuringTypesPatternTypes.ts, 6, 54))
 }
 export function button3<T>({ variant:: string, ...rest: T }) { return rest; }
 >button3 : Symbol(button3, Decl(inlineDestructuringTypesPatternTypes.ts, 8, 1))
@@ -95,7 +97,7 @@ const { a: a2, [k]: v2 } = { a: "", other: 1 };
 // A nested pattern with inline types and a default has the type of its pattern
 export function n1({ a: { b:: string | number } = { b: "" } }) {}
 >n1 : Symbol(n1, Decl(inlineDestructuringTypesPatternTypes.ts, 21, 47))
->a : Symbol(a)
+>a : Symbol(a, Decl(inlineDestructuringTypesPatternTypes.ts, 24, 20))
 >b : Symbol(b, Decl(inlineDestructuringTypesPatternTypes.ts, 24, 25))
 >b : Symbol(b, Decl(inlineDestructuringTypesPatternTypes.ts, 24, 51))
 
@@ -113,7 +115,7 @@ n2([[1]]);
 
 export function n3({ a: { b:: number } = { b: "" } }) {}
 >n3 : Symbol(n3, Decl(inlineDestructuringTypesPatternTypes.ts, 27, 10))
->a : Symbol(a)
+>a : Symbol(a, Decl(inlineDestructuringTypesPatternTypes.ts, 28, 20))
 >b : Symbol(b, Decl(inlineDestructuringTypesPatternTypes.ts, 28, 25))
 >b : Symbol(b, Decl(inlineDestructuringTypesPatternTypes.ts, 28, 42))
 

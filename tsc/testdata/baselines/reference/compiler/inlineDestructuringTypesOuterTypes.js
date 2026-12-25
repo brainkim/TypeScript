@@ -151,16 +151,14 @@ export declare function f7([x]: string[]): void;
 export declare function f8({ p: { a } }: {
     p: P;
 }): void;
-export declare function f9({ a }: P): () => number;
+export declare function f9({ a }: P): () => any;
 export declare function f10({ a }?: {
-    a: number;
+    a: string | number;
 }): void;
 export declare function f11({ a }: P): void;
-export declare function f12({ a }: P): () => number;
+export declare function f12({ a }: P): () => any;
 export declare function f13({ p: { a } }: {
-    p: {
-        a: any;
-    };
+    p: P;
 }): void;
 export declare function f14({ a }: {
     a?: string;

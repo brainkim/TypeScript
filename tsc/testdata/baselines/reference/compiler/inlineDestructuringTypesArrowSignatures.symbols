@@ -35,7 +35,7 @@ export const a4 = ({ a:: string } = { a: "" }, [b: number]) => a + b;
 export const a5 = function ({ a:: string, b: c?: number }) { return c; };
 >a5 : Symbol(a5, Decl(inlineDestructuringTypesArrowSignatures.ts, 6, 12))
 >a : Symbol(a, Decl(inlineDestructuringTypesArrowSignatures.ts, 6, 29))
->b : Symbol(b)
+>b : Symbol(b, Decl(inlineDestructuringTypesArrowSignatures.ts, 6, 41))
 >c : Symbol(c, Decl(inlineDestructuringTypesArrowSignatures.ts, 6, 41))
 >c : Symbol(c, Decl(inlineDestructuringTypesArrowSignatures.ts, 6, 41))
 

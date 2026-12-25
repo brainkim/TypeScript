@@ -45,10 +45,10 @@ export const { b:?: Id } = anyObj;
 
 export function g3({ a: x: Id, a: y: Id }): void {}
 >g3 : Symbol(g3, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 12, 34))
->a : Symbol(a)
+>a : Symbol(a, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 13, 20))
 >x : Symbol(x, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 13, 20))
 >Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 26))
->a : Symbol(a)
+>a : Symbol(a, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 13, 20))
 >y : Symbol(y, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 13, 30))
 >Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 26))
 
@@ -63,7 +63,7 @@ export function g4({ [getKey()]: x: number }): void {} // error
 
 export function g5({ p: { [getKey()]: x: number } }): void {} // error
 >g5 : Symbol(g5, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 17, 54))
->p : Symbol(p)
+>p : Symbol(p, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 18, 20))
 >getKey : Symbol(getKey, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 13, 51))
 >x : Symbol(x, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 18, 25))
 
@@ -83,7 +83,7 @@ declare const p: Props;
 >Props : Symbol(Props, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 19, 49))
 
 export const { a: v1: string, ...v2: Props } = p;
->a : Symbol(Props.a, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 22, 17))
+>a : Symbol(Props.v1, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 24, 14), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 22, 17))
 >v1 : Symbol(v1, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 24, 14))
 >v2 : Symbol(v2, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 24, 29))
 >Props : Symbol(Props, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 19, 49))
@@ -98,7 +98,7 @@ export const { a: w1, ...w2 }: { a: string } & Props = p;
 >p : Symbol(p, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 23, 13))
 
 export const { a: v3: string = "", ...v4: Props } = p; // error, the type of 'v4' is computed
->a : Symbol(Props.a, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 22, 17))
+>a : Symbol(Props.v3, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 26, 14), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 22, 17))
 >v3 : Symbol(v3, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 26, 14))
 >v4 : Symbol(v4, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 26, 34))
 >Props : Symbol(Props, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 19, 49))

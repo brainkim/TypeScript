@@ -7,10 +7,10 @@ interface Props { variant: string; size: number }
 
 // The type of an object rest is part of the type of the parameter, and the rest is what the other elements leave of it
 export function f1<T>({ variant:: string, ...rest: T }) { return rest; }
->f1 : <T>({ variant, ...rest }: { [x: string]: any; variant: any; }) => { [x: string]: any; }
->variant : any
->rest : { [x: string]: any; }
->rest : { [x: string]: any; }
+>f1 : <T>({ variant, ...rest }: { variant: string; } & T) => Omit<{ variant: string; } & T, "variant">
+>variant : string
+>rest : Omit<{ variant: string; } & T, "variant">
+>rest : Omit<{ variant: string; } & T, "variant">
 
 export function w1<T>({ variant, ...rest }: { variant: string } & T) { return rest; }
 >w1 : <T>({ variant, ...rest }: { variant: string; } & T) => Omit<{ variant: string; } & T, "variant">
@@ -20,54 +20,54 @@ export function w1<T>({ variant, ...rest }: { variant: string } & T) { return re
 >rest : Omit<{ variant: string; } & T, "variant">
 
 export function f2<T extends object>({ variant:: string, ...rest: T & { size: number } }) { return rest; }
->f2 : <T extends object>({ variant, ...rest }: { [x: string]: any; variant: any; }) => { [x: string]: any; }
->variant : any
->rest : { [x: string]: any; }
+>f2 : <T extends object>({ variant, ...rest }: { variant: string; } & T & { size: number; }) => Omit<{ variant: string; } & T & { size: number; }, "variant">
+>variant : string
+>rest : Omit<{ variant: string; } & T & { size: number; }, "variant">
 >size : number
->rest : { [x: string]: any; }
+>rest : Omit<{ variant: string; } & T & { size: number; }, "variant">
 
 export function f3<T>({ variant:: string, ...rest: Omit<T, "variant"> }) { return rest; }
->f3 : <T>({ variant, ...rest }: { [x: string]: any; variant: any; }) => { [x: string]: any; }
->variant : any
->rest : { [x: string]: any; }
->rest : { [x: string]: any; }
+>f3 : <T>({ variant, ...rest }: { variant: string; } & Omit<T, "variant">) => Omit<{ variant: string; } & Omit<T, "variant">, "variant">
+>variant : string
+>rest : Omit<{ variant: string; } & Omit<T, "variant">, "variant">
+>rest : Omit<{ variant: string; } & Omit<T, "variant">, "variant">
 
 export function f4<K extends keyof Props>({ size:: number, ...rest: Pick<Props, K> }) { return rest; }
->f4 : <K extends keyof Props>({ size, ...rest }: { [x: string]: any; size: any; }) => { [x: string]: any; }
->size : any
->rest : { [x: string]: any; }
->rest : { [x: string]: any; }
+>f4 : <K extends keyof Props>({ size, ...rest }: { size: number; } & Pick<Props, K>) => Omit<{ size: number; } & Pick<Props, K>, "size">
+>size : number
+>rest : Omit<{ size: number; } & Pick<Props, K>, "size">
+>rest : Omit<{ size: number; } & Pick<Props, K>, "size">
 
 export function f5<T>({ ...rest: T }) { return rest; }
->f5 : <T>({ ...rest }: { [x: string]: any; }) => { [x: string]: any; }
->rest : { [x: string]: any; }
->rest : { [x: string]: any; }
+>f5 : <T>({ ...rest }: T) => T
+>rest : T
+>rest : T
 
 export function f6<T>({ variant:: string, ...rest: Readonly<T> }) { return rest; }
->f6 : <T>({ variant, ...rest }: { [x: string]: any; variant: any; }) => { [x: string]: any; }
->variant : any
->rest : { [x: string]: any; }
->rest : { [x: string]: any; }
+>f6 : <T>({ variant, ...rest }: { variant: string; } & Readonly<T>) => Omit<{ variant: string; } & Readonly<T>, "variant">
+>variant : string
+>rest : Omit<{ variant: string; } & Readonly<T>, "variant">
+>rest : Omit<{ variant: string; } & Readonly<T>, "variant">
 
 export function f7<T>({ variant:: string, ...rest: { value: T } }) { return { variant, rest }; }
->f7 : <T>({ variant, ...rest }: { [x: string]: any; variant: any; }) => { variant: any; rest: { [x: string]: any; }; }
->variant : any
->rest : { [x: string]: any; }
+>f7 : <T>({ variant, ...rest }: { variant: string; } & { value: T; }) => { variant: string; rest: { value: T; }; }
+>variant : string
+>rest : { value: T; }
 >value : T
->{ variant, rest } : { variant: any; rest: { [x: string]: any; }; }
->variant : any
->rest : { [x: string]: any; }
+>{ variant, rest } : { variant: string; rest: { value: T; }; }
+>variant : string
+>rest : { value: T; }
 
 f1({ variant: "", size: 1 }).size;
->f1({ variant: "", size: 1 }).size : any
->f1({ variant: "", size: 1 }) : { [x: string]: any; }
->f1 : <T>({ variant, ...rest }: { [x: string]: any; variant: any; }) => { [x: string]: any; }
+>f1({ variant: "", size: 1 }).size : number
+>f1({ variant: "", size: 1 }) : Omit<{ variant: string; } & { variant: string; size: number; }, "variant">
+>f1 : <T>({ variant, ...rest }: { variant: string; } & T) => Omit<{ variant: string; } & T, "variant">
 >{ variant: "", size: 1 } : { variant: string; size: number; }
 >variant : string
 >"" : ""
 >size : number
 >1 : 1
->size : any
+>size : number
 
 w1({ variant: "", size: 1 }).size;
 >w1({ variant: "", size: 1 }).size : number
@@ -82,8 +82,8 @@ w1({ variant: "", size: 1 }).size;
 
 f1({ variant: "", size: 1 }).variant; // error
 >f1({ variant: "", size: 1 }).variant : any
->f1({ variant: "", size: 1 }) : { [x: string]: any; }
->f1 : <T>({ variant, ...rest }: { [x: string]: any; variant: any; }) => { [x: string]: any; }
+>f1({ variant: "", size: 1 }) : Omit<{ variant: string; } & { variant: string; size: number; }, "variant">
+>f1 : <T>({ variant, ...rest }: { variant: string; } & T) => Omit<{ variant: string; } & T, "variant">
 >{ variant: "", size: 1 } : { variant: string; size: number; }
 >variant : string
 >"" : ""
@@ -103,8 +103,8 @@ w1({ variant: "", size: 1 }).variant; // error
 >variant : any
 
 f1<{ variant: number }>({ variant: "" }); // error
->f1<{ variant: number }>({ variant: "" }) : { [x: string]: any; }
->f1 : <T>({ variant, ...rest }: { [x: string]: any; variant: any; }) => { [x: string]: any; }
+>f1<{ variant: number }>({ variant: "" }) : Omit<{ variant: string; } & { variant: number; }, "variant">
+>f1 : <T>({ variant, ...rest }: { variant: string; } & T) => Omit<{ variant: string; } & T, "variant">
 >variant : number
 >{ variant: "" } : { variant: string; }
 >variant : string
@@ -124,28 +124,28 @@ interface Clash { variant: number; size: number }
 >size : number
 
 export function g1({ variant:: string, ...rest: Props }) { return rest.size; }
->g1 : ({ variant, ...rest }: { [x: string]: any; variant: any; }) => any
->variant : any
->rest : { [x: string]: any; }
->rest.size : any
->rest : { [x: string]: any; }
->size : any
+>g1 : ({ variant, ...rest }: { variant: string; } & Props) => number
+>variant : string
+>rest : { size: number; }
+>rest.size : number
+>rest : { size: number; }
+>size : number
 
 export function g2({ variant:: string, ...rest: Props }) { return rest.variant; } // error
->g2 : ({ variant, ...rest }: { [x: string]: any; variant: any; }) => any
->variant : any
->rest : { [x: string]: any; }
+>g2 : ({ variant, ...rest }: { variant: string; } & Props) => any
+>variant : string
+>rest : { size: number; }
 >rest.variant : any
->rest : { [x: string]: any; }
+>rest : { size: number; }
 >variant : any
 
 export function g3({ variant:: string, ...rest: Clash }) { return rest.size; }
->g3 : ({ variant, ...rest }: { [x: string]: any; variant: any; }) => any
->variant : any
->rest : { [x: string]: any; }
->rest.size : any
->rest : { [x: string]: any; }
->size : any
+>g3 : ({ variant, ...rest }: { variant: string; } & Clash) => number
+>variant : never
+>rest : { size: number; }
+>rest.size : number
+>rest : { size: number; }
+>size : number
 
 export function v3({ variant, ...rest }: { variant: string } & Clash) { return rest.size; }
 >v3 : ({ variant, ...rest }: { variant: string; } & Clash) => number
@@ -157,8 +157,8 @@ export function v3({ variant, ...rest }: { variant: string } & Clash) { return r
 >size : number
 
 g1({ variant: "", size: 1 });
->g1({ variant: "", size: 1 }) : any
->g1 : ({ variant, ...rest }: { [x: string]: any; variant: any; }) => any
+>g1({ variant: "", size: 1 }) : number
+>g1 : ({ variant, ...rest }: { variant: string; } & Props) => number
 >{ variant: "", size: 1 } : { variant: string; size: number; }
 >variant : string
 >"" : ""
@@ -166,15 +166,15 @@ g1({ variant: "", size: 1 });
 >1 : 1
 
 g1({ variant: "" }); // error
->g1({ variant: "" }) : any
->g1 : ({ variant, ...rest }: { [x: string]: any; variant: any; }) => any
+>g1({ variant: "" }) : number
+>g1 : ({ variant, ...rest }: { variant: string; } & Props) => number
 >{ variant: "" } : { variant: string; }
 >variant : string
 >"" : ""
 
 g1({ variant: "", size: "" }); // error
->g1({ variant: "", size: "" }) : any
->g1 : ({ variant, ...rest }: { [x: string]: any; variant: any; }) => any
+>g1({ variant: "", size: "" }) : number
+>g1 : ({ variant, ...rest }: { variant: string; } & Props) => number
 >{ variant: "", size: "" } : { variant: string; size: string; }
 >variant : string
 >"" : ""
@@ -182,8 +182,8 @@ g1({ variant: "", size: "" }); // error
 >"" : ""
 
 g3({ variant: "", size: 1 }); // error
->g3({ variant: "", size: 1 }) : any
->g3 : ({ variant, ...rest }: { [x: string]: any; variant: any; }) => any
+>g3({ variant: "", size: 1 }) : number
+>g3 : ({ variant, ...rest }: { variant: string; } & Clash) => number
 >{ variant: "", size: 1 } : { variant: string; size: number; }
 >variant : string
 >"" : ""
@@ -200,14 +200,14 @@ v3({ variant: "", size: 1 }); // error
 >1 : 1
 
 export function g4({ p: { variant:: string, ...rest: Props } }) { return rest; }
->g4 : ({ p: { variant, ...rest } }: { p: { [x: string]: any; variant: any; }; }) => { [x: string]: any; }
+>g4 : ({ p: { variant, ...rest } }: { p: { variant: string; } & Props; }) => { size: number; }
 >p : any
->variant : any
->rest : { [x: string]: any; }
->rest : { [x: string]: any; }
+>variant : string
+>rest : { size: number; }
+>rest : { size: number; }
 
 export function g5({ variant:: string, ...rest: Props } = { variant: "", size: 1 }) { return rest; }
->g5 : ({ variant, ...rest }?: { variant: string; size: number; }) => { size: number; }
+>g5 : ({ variant, ...rest }?: { variant: string; } & Props) => { size: number; }
 >variant : string
 >rest : { size: number; }
 >{ variant: "", size: 1 } : { variant: string; size: number; }
@@ -218,14 +218,14 @@ export function g5({ variant:: string, ...rest: Props } = { variant: "", size: 1
 >rest : { size: number; }
 
 export const g6 = ({ variant:: string, ...rest: Props }) => ({ variant, rest });
->g6 : ({ variant, ...rest }: { [x: string]: any; variant: any; }) => { variant: any; rest: { [x: string]: any; }; }
->({ variant:: string, ...rest: Props }) => ({ variant, rest }) : ({ variant, ...rest }: { [x: string]: any; variant: any; }) => { variant: any; rest: { [x: string]: any; }; }
->variant : any
->rest : { [x: string]: any; }
->({ variant, rest }) : { variant: any; rest: { [x: string]: any; }; }
->{ variant, rest } : { variant: any; rest: { [x: string]: any; }; }
->variant : any
->rest : { [x: string]: any; }
+>g6 : ({ variant, ...rest }: { variant: string; } & Props) => { variant: string; rest: { size: number; }; }
+>({ variant:: string, ...rest: Props }) => ({ variant, rest }) : ({ variant, ...rest }: { variant: string; } & Props) => { variant: string; rest: { size: number; }; }
+>variant : string
+>rest : { size: number; }
+>({ variant, rest }) : { variant: string; rest: { size: number; }; }
+>{ variant, rest } : { variant: string; rest: { size: number; }; }
+>variant : string
+>rest : { size: number; }
 
 // Where the value has a type of its own, the rest is checked against it
 declare const props: { variant: string; size: string };
@@ -235,14 +235,14 @@ declare const props: { variant: string; size: string };
 
 const { variant:: string, ...rest1: { size: number } } = props; // error
 >variant : string
->rest1 : { size: string; }
+>rest1 : { size: number; }
 >size : number
 >props : { variant: string; size: string; }
 
 const { variant: variant2, ...rest2: Props } = { variant: "", size: 1 }; // error
 >variant : any
 >variant2 : string
->rest2 : { size: number; }
+>rest2 : Props
 >{ variant: "", size: 1 } : { variant: string; size: number; }
 >variant : string
 >"" : ""
@@ -252,7 +252,7 @@ const { variant: variant2, ...rest2: Props } = { variant: "", size: 1 }; // erro
 export function h1({ variant:: string, ...rest: { size: number } }: { variant: string; size: string }) {} // error
 >h1 : ({ variant, ...rest }: { variant: string; size: string; }) => void
 >variant : string
->rest : { size: string; }
+>rest : { size: number; }
 >size : number
 >variant : string
 >size : string
@@ -267,9 +267,9 @@ declare function call(cb: (x: { variant: string; size: string }) => void): void;
 call(({ variant:: string, ...rest: { size: number } }) => {}); // error
 >call(({ variant:: string, ...rest: { size: number } }) => {}) : void
 >call : (cb: (x: { variant: string; size: string; }) => void) => void
->({ variant:: string, ...rest: { size: number } }) => {} : ({ variant, ...rest }: { [x: string]: any; variant: any; }) => void
->variant : any
->rest : { [x: string]: any; }
+>({ variant:: string, ...rest: { size: number } }) => {} : ({ variant, ...rest }: { variant: string; } & { size: number; }) => void
+>variant : string
+>rest : { size: number; }
 >size : number
 
 call(({ variant, ...rest: { size: number } }) => {}); // error
@@ -277,71 +277,71 @@ call(({ variant, ...rest: { size: number } }) => {}); // error
 >call : (cb: (x: { variant: string; size: string; }) => void) => void
 >({ variant, ...rest: { size: number } }) => {} : ({ variant, ...rest }: { variant: string; size: string; }) => void
 >variant : string
->rest : { size: string; }
+>rest : { size: number; }
 >size : number
 
 call(({ variant:: string, ...rest: { size: string } }) => { rest.size.length; });
 >call(({ variant:: string, ...rest: { size: string } }) => { rest.size.length; }) : void
 >call : (cb: (x: { variant: string; size: string; }) => void) => void
->({ variant:: string, ...rest: { size: string } }) => { rest.size.length; } : ({ variant, ...rest }: { [x: string]: any; variant: any; }) => void
->variant : any
->rest : { [x: string]: any; }
+>({ variant:: string, ...rest: { size: string } }) => { rest.size.length; } : ({ variant, ...rest }: { variant: string; } & { size: string; }) => void
+>variant : string
+>rest : { size: string; }
 >size : string
->rest.size.length : any
->rest.size : any
->rest : { [x: string]: any; }
->size : any
->length : any
+>rest.size.length : number
+>rest.size : string
+>rest : { size: string; }
+>size : string
+>length : number
 
 // A parameter with an untyped binding takes its type from its default value or its context, and otherwise from its pattern
 export function i1({ variant = "a", ...rest: { size: string } } = { variant: "b", size: 1 }) { return rest; } // error
->i1 : ({ variant, ...rest }?: { variant?: string; size: number; }) => { size: number; }
+>i1 : ({ variant, ...rest }?: { variant: string; size: number; }) => { size: string; }
 >variant : string
 >"a" : "a"
->rest : { size: number; }
+>rest : { size: string; }
 >size : string
->{ variant: "b", size: 1 } : { variant?: string; size: number; }
+>{ variant: "b", size: 1 } : { variant: string; size: number; }
 >variant : string
 >"b" : "b"
 >size : number
 >1 : 1
->rest : { size: number; }
+>rest : { size: string; }
 
 export const i2 = ({ variant = "a", ...rest: { size: string } } = { variant: "b", size: 1 }) => rest; // error
->i2 : ({ variant, ...rest }?: { variant?: string; size: number; }) => { size: number; }
->({ variant = "a", ...rest: { size: string } } = { variant: "b", size: 1 }) => rest : ({ variant, ...rest }?: { variant?: string; size: number; }) => { size: number; }
+>i2 : ({ variant, ...rest }?: { variant: string; size: number; }) => { size: string; }
+>({ variant = "a", ...rest: { size: string } } = { variant: "b", size: 1 }) => rest : ({ variant, ...rest }?: { variant: string; size: number; }) => { size: string; }
 >variant : string
 >"a" : "a"
->rest : { size: number; }
+>rest : { size: string; }
 >size : string
->{ variant: "b", size: 1 } : { variant?: string; size: number; }
+>{ variant: "b", size: 1 } : { variant: string; size: number; }
 >variant : string
 >"b" : "b"
 >size : number
 >1 : 1
->rest : { size: number; }
+>rest : { size: string; }
 
 export function i3({ variant = "a", ...rest: Props }) { return rest; }
->i3 : ({ variant, ...rest }: { [x: string]: any; variant?: string | undefined; }) => { [x: string]: any; }
+>i3 : ({ variant, ...rest }: { variant?: string | undefined; } & Props) => { size: number; }
 >variant : string
 >"a" : "a"
->rest : { [x: string]: any; }
->rest : { [x: string]: any; }
+>rest : { size: number; }
+>rest : { size: number; }
 
 export const i4 = ({ variant = "a", ...rest: Props }) => rest;
->i4 : ({ variant, ...rest }: { [x: string]: any; variant?: string | undefined; }) => { [x: string]: any; }
->({ variant = "a", ...rest: Props }) => rest : ({ variant, ...rest }: { [x: string]: any; variant?: string | undefined; }) => { [x: string]: any; }
+>i4 : ({ variant, ...rest }: { variant?: string | undefined; } & Props) => { size: number; }
+>({ variant = "a", ...rest: Props }) => rest : ({ variant, ...rest }: { variant?: string | undefined; } & Props) => { size: number; }
 >variant : string
 >"a" : "a"
->rest : { [x: string]: any; }
->rest : { [x: string]: any; }
+>rest : { size: number; }
+>rest : { size: number; }
 
 export const i5 = { m({ variant = "a", ...rest: Props }) { return rest; } };
->i5 : { m({ variant, ...rest }: { [x: string]: any; variant?: string | undefined; }): { [x: string]: any; }; }
->{ m({ variant = "a", ...rest: Props }) { return rest; } } : { m({ variant, ...rest }: { [x: string]: any; variant?: string | undefined; }): { [x: string]: any; }; }
->m : ({ variant, ...rest }: { [x: string]: any; variant?: string | undefined; }) => { [x: string]: any; }
+>i5 : { m({ variant, ...rest }: { variant?: string | undefined; } & Props): { size: number; }; }
+>{ m({ variant = "a", ...rest: Props }) { return rest; } } : { m({ variant, ...rest }: { variant?: string | undefined; } & Props): { size: number; }; }
+>m : ({ variant, ...rest }: { variant?: string | undefined; } & Props) => { size: number; }
 >variant : string
 >"a" : "a"
->rest : { [x: string]: any; }
->rest : { [x: string]: any; }
+>rest : { size: number; }
+>rest : { size: number; }
 

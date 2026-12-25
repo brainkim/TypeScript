@@ -88,7 +88,7 @@ trailingWritten(["", undefined]);
 //// [inlineDestructuringTypesDefaults.d.ts]
 export declare function inline({ a, b }: {
     a?: number | undefined;
-    b: any;
+    b: string;
 }): number;
 export declare function written({ a, b }: {
     a?: number;
@@ -112,16 +112,16 @@ export declare function nestedWritten({ a: { b } }: {
 }): string;
 export declare function partial({ a, b }: {
     a?: number | undefined;
-    b: any;
+    b: string;
 }): number;
 export declare const n: number;
 export declare function optional({ a }: {
-    a: any;
-}): any;
+    a?: number | undefined;
+}): number | undefined;
 export declare function annotated({ a }: {
     a?: number;
 }): number;
-export declare function tuple([x, y]: [number | undefined, any]): readonly [number, any];
+export declare function tuple([x, y]: [number | undefined, string]): readonly [number, string];
 export declare function tupleWritten([x, y]: [number | undefined, string]): readonly [number, string];
-export declare function trailing([x, y]: [any, (number | undefined)?]): readonly [any, number];
+export declare function trailing([x, y]: [string, (number | undefined)?]): readonly [string, number];
 export declare function trailingWritten([x, y]: [string, number?]): readonly [string, number];

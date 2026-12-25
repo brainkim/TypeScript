@@ -50,6 +50,8 @@ func (b *NodeBuilderImpl) pseudoTypeToNode(t *pseudochecker.PseudoType) *ast.Nod
 	switch t.Kind {
 	case pseudochecker.PseudoTypeKindDirect:
 		return b.reuseTypeNode(t.AsPseudoTypeDirect().TypeNode)
+	case pseudochecker.PseudoTypeKindInlineTypes:
+		return b.typeToTypeNode(b.ch.getTypeFromInlineTypes(t.AsPseudoTypeInlineTypes().Pattern))
 	case pseudochecker.PseudoTypeKindInferred:
 		inferred := t.AsPseudoTypeInferred()
 		node := inferred.Expression
@@ -577,6 +579,9 @@ func (b *NodeBuilderImpl) pseudoTypeEquivalentToType(t *pseudochecker.PseudoType
 			b.ctx.tracker.ReportInferenceFallback(t.AsPseudoTypeNoResult().Declaration)
 		}
 		return false
+	case pseudochecker.PseudoTypeKindInlineTypes:
+		// The type a pattern declares is the declared type of its parameter, which was compared above.
+		return false
 	default:
 		return false
 	}
@@ -693,6 +698,8 @@ func (b *NodeBuilderImpl) pseudoTypeToType(t *pseudochecker.PseudoType) *Type {
 	switch t.Kind {
 	case pseudochecker.PseudoTypeKindDirect:
 		return b.ch.getTypeFromTypeNode(t.AsPseudoTypeDirect().TypeNode)
+	case pseudochecker.PseudoTypeKindInlineTypes:
+		return b.ch.getTypeFromInlineTypes(t.AsPseudoTypeInlineTypes().Pattern)
 	case pseudochecker.PseudoTypeKindInferred:
 		node := t.AsPseudoTypeInferred().Expression
 		if t.AsPseudoTypeInferred().IsSignatureReturn {

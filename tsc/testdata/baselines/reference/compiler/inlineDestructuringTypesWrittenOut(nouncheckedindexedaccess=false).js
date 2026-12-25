@@ -152,10 +152,11 @@ declare let key: string;
 export declare const h1: string | undefined;
 export declare const h2: string | undefined;
 export declare function l1({ a, [key]: x }: {
+    [x: string]: string | number | undefined;
     a?: string | undefined;
 }): {
     a: string | undefined;
-    x: any;
+    x: string | number | undefined;
 };
 export declare function l2({ a, [key]: x }: {
     a?: string;

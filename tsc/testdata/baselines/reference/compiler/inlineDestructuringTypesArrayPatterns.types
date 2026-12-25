@@ -9,23 +9,23 @@ declare const pair: [string, number];
 
 // An array pattern gives a tuple type, so further elements are errors, as with an untyped '[a]'
 export function one([a: string]) {}
->one : ([a]: [any]) => void
->a : any
+>one : ([a]: [string]) => void
+>a : string
 
 one([""]);
 >one([""]) : void
->one : ([a]: [any]) => void
+>one : ([a]: [string]) => void
 >[""] : [string]
 >"" : ""
 
 one(pair); // error
 >one(pair) : void
->one : ([a]: [any]) => void
+>one : ([a]: [string]) => void
 >pair : [string, number]
 
 one(["", 1]); // error
 >one(["", 1]) : void
->one : ([a]: [any]) => void
+>one : ([a]: [string]) => void
 >["", 1] : [string, number]
 >"" : ""
 >1 : 1
@@ -42,43 +42,43 @@ untyped(pair); // error
 
 one([1]); // error
 >one([1]) : void
->one : ([a]: [any]) => void
+>one : ([a]: [string]) => void
 >[1] : [number]
 >1 : 1
 
 // A missing element is an error unless the binding is optional or has a default
 one([]); // error
 >one([]) : void
->one : ([a]: [any]) => void
+>one : ([a]: [string]) => void
 >[] : []
 
 one(xs); // error
 >one(xs) : void
->one : ([a]: [any]) => void
+>one : ([a]: [string]) => void
 >xs : string[]
 
 export function optional([a?: string]) {}
->optional : ([a]: [any]) => void
->a : any
+>optional : ([a]: [(string | undefined)?]) => void
+>a : string | undefined
 
 optional([]);
 >optional([]) : void
->optional : ([a]: [any]) => void
+>optional : ([a]: [(string | undefined)?]) => void
 >[] : []
 
 optional(xs); // error
 >optional(xs) : void
->optional : ([a]: [any]) => void
+>optional : ([a]: [(string | undefined)?]) => void
 >xs : string[]
 
 optional(pair); // error
 >optional(pair) : void
->optional : ([a]: [any]) => void
+>optional : ([a]: [(string | undefined)?]) => void
 >pair : [string, number]
 
 optional([1]); // error
 >optional([1]) : void
->optional : ([a]: [any]) => void
+>optional : ([a]: [(string | undefined)?]) => void
 >[1] : [number]
 >1 : 1
 
@@ -99,13 +99,13 @@ withDefault(xs); // error
 
 // A rest element types the further elements
 export function rest([a: string, ...bs: number[]]) {}
->rest : ([a, ...bs]: [any, ...any[]]) => void
->a : any
->bs : any[]
+>rest : ([a, ...bs]: [string, ...number[]]) => void
+>a : string
+>bs : number[]
 
 rest(["", 1, 2]);
 >rest(["", 1, 2]) : void
->rest : ([a, ...bs]: [any, ...any[]]) => void
+>rest : ([a, ...bs]: [string, ...number[]]) => void
 >["", 1, 2] : [string, number, number]
 >"" : ""
 >1 : 1
@@ -113,44 +113,44 @@ rest(["", 1, 2]);
 
 rest(["", ""]); // error
 >rest(["", ""]) : void
->rest : ([a, ...bs]: [any, ...any[]]) => void
+>rest : ([a, ...bs]: [string, ...number[]]) => void
 >["", ""] : [string, string]
 >"" : ""
 >"" : ""
 
 export function open([a?: string, ...rest: unknown[]]) {}
->open : ([a, ...rest]: [any, ...any[]]) => void
->a : any
->rest : any[]
+>open : ([a, ...rest]: [(string | undefined)?, ...unknown[]]) => void
+>a : string | undefined
+>rest : unknown[]
 
 open(xs);
 >open(xs) : void
->open : ([a, ...rest]: [any, ...any[]]) => void
+>open : ([a, ...rest]: [(string | undefined)?, ...unknown[]]) => void
 >xs : string[]
 
 open(pair);
 >open(pair) : void
->open : ([a, ...rest]: [any, ...any[]]) => void
+>open : ([a, ...rest]: [(string | undefined)?, ...unknown[]]) => void
 >pair : [string, number]
 
 // Holes and nested patterns
 export function hole([, b: number]) {}
->hole : ([, b]: [any, any]) => void
->b : any
+>hole : ([, b]: [unknown, number]) => void
+>b : number
 
 hole(pair);
 >hole(pair) : void
->hole : ([, b]: [any, any]) => void
+>hole : ([, b]: [unknown, number]) => void
 >pair : [string, number]
 
 export function nested([[a: string], { b:: number }]) {}
->nested : ([[a], { b }]: [[any], { b: any; }]) => void
->a : any
->b : any
+>nested : ([[a], { b }]: [[string], { b: number; }]) => void
+>a : string
+>b : number
 
 nested([[""], { b: 1 }]);
 >nested([[""], { b: 1 }]) : void
->nested : ([[a], { b }]: [[any], { b: any; }]) => void
+>nested : ([[a], { b }]: [[string], { b: number; }]) => void
 >[[""], { b: 1 }] : [[string], { b: number; }]
 >[""] : [string]
 >"" : ""
@@ -160,7 +160,7 @@ nested([[""], { b: 1 }]);
 
 nested([["", 1], { b: 1 }]); // error
 >nested([["", 1], { b: 1 }]) : void
->nested : ([[a], { b }]: [[any], { b: any; }]) => void
+>nested : ([[a], { b }]: [[string], { b: number; }]) => void
 >[["", 1], { b: 1 }] : [[string, number], { b: number; }]
 >["", 1] : [string, number]
 >"" : ""
@@ -175,29 +175,29 @@ declare const readonlyOne: readonly [string];
 
 one(readonlyOne); // error
 >one(readonlyOne) : void
->one : ([a]: [any]) => void
+>one : ([a]: [string]) => void
 >readonlyOne : readonly [string]
 
 // The elements of a rest parameter are arguments
 export function args(...[a: string, b?: number]) {}
->args : (a: any, b: any) => void
->a : any
->b : any
+>args : (a: string, b?: number | undefined) => void
+>a : string
+>b : number | undefined
 
 args("");
 >args("") : void
->args : (a: any, b: any) => void
+>args : (a: string, b?: number | undefined) => void
 >"" : ""
 
 args("", 1);
 >args("", 1) : void
->args : (a: any, b: any) => void
+>args : (a: string, b?: number | undefined) => void
 >"" : ""
 >1 : 1
 
 args("", 1, true); // error
 >args("", 1, true) : void
->args : (a: any, b: any) => void
+>args : (a: string, b?: number | undefined) => void
 >"" : ""
 >1 : 1
 >true : true
@@ -237,21 +237,21 @@ written(xs); // error
 
 // The first overload that matches is chosen, and '[a: string]' does not match longer arrays
 export function over([a: string]): 1;
->over : { ([a]: [any]): 1; ([a, b]: [any, any]): 2; }
->a : any
+>over : { ([a]: [string]): 1; ([a, b]: [string, string]): 2; }
+>a : string
 
 export function over([a: string, b: string]): 2;
->over : { ([a]: [any]): 1; ([a, b]: [any, any]): 2; }
->a : any
->b : any
+>over : { ([a]: [string]): 1; ([a, b]: [string, string]): 2; }
+>a : string
+>b : string
 
 export function over([a: string, b?: unknown]): 1 | 2 { return b === undefined ? 1 : 2; }
->over : { ([a]: [any]): 1; ([a, b]: [any, any]): 2; }
->a : any
->b : any
+>over : { ([a]: [string]): 1; ([a, b]: [string, string]): 2; }
+>a : string
+>b : unknown
 >b === undefined ? 1 : 2 : 1 | 2
 >b === undefined : boolean
->b : any
+>b : unknown
 >undefined : undefined
 >1 : 1
 >2 : 2
@@ -259,14 +259,14 @@ export function over([a: string, b?: unknown]): 1 | 2 { return b === undefined ?
 export const overloaded: 2 = over(["", ""]);
 >overloaded : 2
 >over(["", ""]) : 2
->over : { ([a]: [any]): 1; ([a, b]: [any, any]): 2; }
+>over : { ([a]: [string]): 1; ([a, b]: [string, string]): 2; }
 >["", ""] : [string, string]
 >"" : ""
 >"" : ""
 
 // Callbacks
 Object.entries({ x: 1 }).map(([key: string]) => key); // error
->Object.entries({ x: 1 }).map(([key: string]) => key) : any[]
+>Object.entries({ x: 1 }).map(([key: string]) => key) : string[]
 >Object.entries({ x: 1 }).map : <U>(callbackfn: (value: [string, number], index: number, array: [string, number][]) => U, thisArg?: any) => U[]
 >Object.entries({ x: 1 }) : [string, number][]
 >Object.entries : { <T>(o: { [s: string]: T; } | ArrayLike<T>): [string, T][]; (o: {}): [string, any][]; }
@@ -276,9 +276,9 @@ Object.entries({ x: 1 }).map(([key: string]) => key); // error
 >x : number
 >1 : 1
 >map : <U>(callbackfn: (value: [string, number], index: number, array: [string, number][]) => U, thisArg?: any) => U[]
->([key: string]) => key : ([key]: [any]) => any
->key : any
->key : any
+>([key: string]) => key : ([key]: [string]) => string
+>key : string
+>key : string
 
 Object.entries({ x: 1 }).map(([key]: [string]) => key); // error
 >Object.entries({ x: 1 }).map(([key]: [string]) => key) : string[]
@@ -338,20 +338,20 @@ declare function call(cb: (x: string[]) => void): void;
 call(([a: string]) => {}); // error
 >call(([a: string]) => {}) : void
 >call : (cb: (x: string[]) => void) => void
->([a: string]) => {} : ([a]: [any]) => void
->a : any
+>([a: string]) => {} : ([a]: [string]) => void
+>a : string
 
 call(([a?: string]) => {}); // error
 >call(([a?: string]) => {}) : void
 >call : (cb: (x: string[]) => void) => void
->([a?: string]) => {} : ([a]: [any]) => void
->a : any
+>([a?: string]) => {} : ([a]: [(string | undefined)?]) => void
+>a : string | undefined
 
 call(([a?: string, b]) => {});
 >call(([a?: string, b]) => {}) : void
 >call : (cb: (x: string[]) => void) => void
 >([a?: string, b]) => {} : ([a, b]: string[]) => void
->a : string
+>a : string | undefined
 >b : string
 
 call(([a: string]: string[]) => {});
@@ -392,7 +392,7 @@ const [w3]: [string] = new Set([""]); // error
 >"" : ""
 
 const [v4?: string] = xs; // error
->v4 : string
+>v4 : string | undefined
 >xs : string[]
 
 const [w4]: [string?] = xs; // error
@@ -406,7 +406,7 @@ const [v5: string, u5] = xs;
 >xs : string[]
 
 const [v6: number, u6] = xs; // error
->v6 : string
+>v6 : number
 >u6 : string
 >xs : string[]
 

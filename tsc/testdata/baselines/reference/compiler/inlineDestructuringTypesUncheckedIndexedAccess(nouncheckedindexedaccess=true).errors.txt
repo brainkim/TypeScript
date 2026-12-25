@@ -1,17 +1,35 @@
-inlineDestructuringTypesUncheckedIndexedAccess.ts(21,14): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesUncheckedIndexedAccess.ts(21,25): error TS7031: Binding element 'b' implicitly has an 'any' type.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(6,8): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(7,9): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(8,14): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+inlineDestructuringTypesUncheckedIndexedAccess.ts(9,15): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
 
 
-==== inlineDestructuringTypesUncheckedIndexedAccess.ts (2 errors) ====
+==== inlineDestructuringTypesUncheckedIndexedAccess.ts (4 errors) ====
     declare const xs: string[];
     declare const record: Record<string, string>;
     declare const pair: [string, string];
     
     // Errors with noUncheckedIndexedAccess, like 'const a: string = xs[0]'
     const [a1: string, u1] = xs;
+           ~~
+!!! error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+!!! error TS2322:   Type 'undefined' is not assignable to type 'string'.
     const { a2:: string, u2 } = record;
+            ~~
+!!! error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+!!! error TS2322:   Type 'undefined' is not assignable to type 'string'.
     function f1([a: string]: string[]) {}
+                 ~
+!!! error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+!!! error TS2322:   Type 'undefined' is not assignable to type 'string'.
     function f2({ a:: string }: Record<string, string>) {}
+                  ~
+!!! error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+!!! error TS2322:   Type 'undefined' is not assignable to type 'string'.
     
     // An optional binding, a default, a rest element or 'undefined' accepts what may be missing
     const [b1?: string, u3] = xs;
@@ -24,9 +42,5 @@ inlineDestructuringTypesUncheckedIndexedAccess.ts(21,25): error TS7031: Binding 
     // The elements of a tuple are not missing
     const [c1: string, c2: string] = pair;
     function f4([a: string, b: string]) {}
-                 ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                            ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
     f4(pair);
     

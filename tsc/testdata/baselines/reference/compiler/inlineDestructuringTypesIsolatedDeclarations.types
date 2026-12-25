@@ -8,17 +8,17 @@ type Id = string;
 >Id : string
 
 export const { id:: Id } = anyObj;
->id : any
+>id : string
 >anyObj : any
 
 export const g1 = ({ a:: Id }): void => {};
->g1 : ({ a }: { a: any; }) => void
->({ a:: Id }): void => {} : ({ a }: { a: any; }) => void
->a : any
+>g1 : ({ a }: { a: Id; }) => void
+>({ a:: Id }): void => {} : ({ a }: { a: Id; }) => void
+>a : string
 
 export function g2({ a:: Id }): void {}
->g2 : ({ a }: { a: any; }) => void
->a : any
+>g2 : ({ a }: { a: Id; }) => void
+>a : string
 
 export class C {
 >C : C
@@ -35,37 +35,37 @@ export class C {
 
 // Optional bindings and repeated properties can be written from their syntax
 export const { b:?: Id } = anyObj;
->b : any
+>b : string | undefined
 >anyObj : any
 
 export function g3({ a: x: Id, a: y: Id }): void {}
->g3 : ({ a: x, a: y }: { a: any; }) => void
+>g3 : ({ a: x, a: y }: { a: Id; }) => void
 >a : any
->x : any
+>x : string
 >a : any
->y : any
+>y : string
 
 // The property that a computed name declares is not known without its type
 declare function getKey(): "k";
 >getKey : () => "k"
 
 export function g4({ [getKey()]: x: number }): void {} // error
->g4 : ({ [getKey()]: x }: { k: any; }) => void
+>g4 : ({ [getKey()]: x }: { k: number; }) => void
 >getKey() : "k"
 >getKey : () => "k"
->x : any
+>x : number
 
 export function g5({ p: { [getKey()]: x: number } }): void {} // error
->g5 : ({ p: { [getKey()]: x } }: { p: { k: any; }; }) => void
+>g5 : ({ p: { [getKey()]: x } }: { p: { k: number; }; }) => void
 >p : any
 >getKey() : "k"
 >getKey : () => "k"
->x : any
+>x : number
 
 export function g6({ ["k"]: x: number }): void {}
->g6 : ({ ["k"]: x }: { k: any; }) => void
+>g6 : ({ ["k"]: x }: { k: number; }) => void
 >"k" : "k"
->x : any
+>x : number
 
 // A variable is declared like one with the type written out
 interface Props { a: string; b: number }

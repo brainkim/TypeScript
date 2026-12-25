@@ -1,99 +1,38 @@
-inlineDestructuringTypesRest.ts(2,21): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesRest.ts(2,36): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypesRest.ts(2,47): error TS7031: Binding element 'c' implicitly has an 'any' type.
-inlineDestructuringTypesRest.ts(3,4): error TS2345: Argument of type '[string, number]' is not assignable to parameter of type '[any, ...[any, any][]]'.
-  Type at position 1 in source is not compatible with type at position 1 in target.
-    Type 'number' is not assignable to type '[any, any]'.
-inlineDestructuringTypesRest.ts(4,4): error TS2345: Argument of type '[string, number, string]' is not assignable to parameter of type '[any, ...[any, any][]]'.
-  Type at positions 1 through 2 in source is not compatible with type at position 1 in target.
-    Type 'number' is not assignable to type '[any, any]'.
-inlineDestructuringTypesRest.ts(5,4): error TS2345: Argument of type '[string, string]' is not assignable to parameter of type '[any, ...[any, any][]]'.
-  Type at position 1 in source is not compatible with type at position 1 in target.
-    Type 'string' is not assignable to type '[any, any]'.
-inlineDestructuringTypesRest.ts(6,21): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesRest.ts(6,36): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypesRest.ts(6,50): error TS7031: Binding element 'cs' implicitly has an 'any' type.
-inlineDestructuringTypesRest.ts(7,4): error TS2345: Argument of type '[string, number, boolean, boolean]' is not assignable to parameter of type '[any, ...[any, ...any[]][]]'.
-  Type at positions 1 through 3 in source is not compatible with type at position 1 in target.
-    Type 'number' is not assignable to type '[any, ...any[]]'.
-inlineDestructuringTypesRest.ts(15,24): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesRest.ts(15,35): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypesRest.ts(16,1): error TS2554: Expected 2 arguments, but got 1.
-inlineDestructuringTypesRest.ts(18,1): error TS2554: Expected 2 arguments, but got 1.
-inlineDestructuringTypesRest.ts(19,24): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesRest.ts(19,38): error TS7031: Binding element 'bs' implicitly has an 'any' type.
-inlineDestructuringTypesRest.ts(21,25): error TS7031: Binding element 'length' implicitly has an 'any' type.
-inlineDestructuringTypesRest.ts(22,24): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesRest.ts(5,9): error TS2322: Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesRest.ts(12,25): error TS2322: Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesRest.ts(18,4): error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.
 inlineDestructuringTypesRest.ts(22,35): error TS7031: Binding element 'b' implicitly has an 'any' type.
 
 
-==== inlineDestructuringTypesRest.ts (19 errors) ====
+==== inlineDestructuringTypesRest.ts (4 errors) ====
     // A rest element destructured by a pattern with inline types
     export function r1([a: string, ...[b: number, c?: string]]) { return [a, b, c]; }
-                        ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                                       ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
-                                                  ~
-!!! error TS7031: Binding element 'c' implicitly has an 'any' type.
     r1(["", 1]);
-       ~~~~~~~
-!!! error TS2345: Argument of type '[string, number]' is not assignable to parameter of type '[any, ...[any, any][]]'.
-!!! error TS2345:   Type at position 1 in source is not compatible with type at position 1 in target.
-!!! error TS2345:     Type 'number' is not assignable to type '[any, any]'.
     r1(["", 1, ""]);
-       ~~~~~~~~~~~
-!!! error TS2345: Argument of type '[string, number, string]' is not assignable to parameter of type '[any, ...[any, any][]]'.
-!!! error TS2345:   Type at positions 1 through 2 in source is not compatible with type at position 1 in target.
-!!! error TS2345:     Type 'number' is not assignable to type '[any, any]'.
     r1(["", ""]);
-       ~~~~~~~~
-!!! error TS2345: Argument of type '[string, string]' is not assignable to parameter of type '[any, ...[any, any][]]'.
-!!! error TS2345:   Type at position 1 in source is not compatible with type at position 1 in target.
-!!! error TS2345:     Type 'string' is not assignable to type '[any, any]'.
+            ~~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
     export function r2([a: string, ...[b: number, ...cs: boolean[]]]) { return [a, b, cs]; }
-                        ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                                       ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
-                                                     ~~
-!!! error TS7031: Binding element 'cs' implicitly has an 'any' type.
     r2(["", 1, true, false]);
-       ~~~~~~~~~~~~~~~~~~~~
-!!! error TS2345: Argument of type '[string, number, boolean, boolean]' is not assignable to parameter of type '[any, ...[any, ...any[]][]]'.
-!!! error TS2345:   Type at positions 1 through 3 in source is not compatible with type at position 1 in target.
-!!! error TS2345:     Type 'number' is not assignable to type '[any, ...any[]]'.
     export const [x1: string, ...[y1: number]] = ["", 1] as [string, number];
     
     // A rest element with both a nested pattern and a type of its own
     export function r3([...[x: string]: [string]]) { return x; }
     export function r4([...[x: number]: string[]]) { return x; }
+                            ~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
     
     // A rest parameter destructured by a pattern with inline types
     export function p1(...[a: string, b?: number]) { return [a, b]; }
-                           ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                                      ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
     p1("");
-    ~~
-!!! error TS2554: Expected 2 arguments, but got 1.
     p1("", 1);
     p1(1);
-    ~~
-!!! error TS2554: Expected 2 arguments, but got 1.
+       ~
+!!! error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.
     export const p2 = (...[a: string, ...bs: number[]]) => [a, bs];
-                           ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                                         ~~
-!!! error TS7031: Binding element 'bs' implicitly has an 'any' type.
     p2("", 1, 2);
     export function p3(...{ length:: number }) { return length; }
-                            ~~~~~~
-!!! error TS7031: Binding element 'length' implicitly has an 'any' type.
     export function p4(...[a: string, b]) { return [a, b]; }
-                           ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
                                       ~
 !!! error TS7031: Binding element 'b' implicitly has an 'any' type.
     

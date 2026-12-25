@@ -79,14 +79,13 @@ class C {
 
 
 //// [inlineDestructuringTypesVariables.d.ts]
-interface P {
+export declare const { a: i7, ...ri }: {
     a: string;
+} & {
     b: number;
-}
-export declare const { a: i7, ...ri }: P;
+};
 export declare const { a: o7, ...ro }: {
     a: string;
 } & {
     b: number;
 };
-export {};

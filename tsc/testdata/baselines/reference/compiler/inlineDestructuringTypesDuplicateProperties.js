@@ -41,5 +41,5 @@ function computed2({ a: x, [k]: y }) { return y; }
 
 //// [inlineDestructuringTypesDuplicateProperties.d.ts]
 export declare function d6({ a: x, a: y }: {
-    a: any;
+    a: string;
 }): void;

@@ -29,7 +29,7 @@ const { a: o1 }: { a: string } = p;
 
 const { a: i2: number } = p; // error
 >a : any
->i2 : string
+>i2 : number
 >p : P
 
 const { a: o2 }: { a: number } = p; // error
@@ -81,16 +81,16 @@ const { a: o5 }: { a: string } = { a: "", b: 1 }; // error
 
 const { a: i6: (x: number) => void } = { a: x => { x.toFixed(); } };
 >a : any
->i6 : (x: any) => void
+>i6 : (x: number) => void
 >x : number
->{ a: x => { x.toFixed(); } } : { a: (x: any) => void; }
->a : (x: any) => void
->x => { x.toFixed(); } : (x: any) => void
->x : any
->x.toFixed() : any
->x.toFixed : any
->x : any
->toFixed : any
+>{ a: x => { x.toFixed(); } } : { a: (x: number) => void; }
+>a : (x: number) => void
+>x => { x.toFixed(); } : (x: number) => void
+>x : number
+>x.toFixed() : string
+>x.toFixed : (fractionDigits?: number) => string
+>x : number
+>toFixed : (fractionDigits?: number) => string
 
 const { a: o6 }: { a: (x: number) => void } = { a: x => { x.toFixed(); } };
 >a : any
@@ -123,7 +123,7 @@ export const { a: o7, ...ro }: { a: string } & { b: number } = p;
 
 let { a: i8: string | number } = p;
 >a : any
->i8 : string
+>i8 : string | number
 >p : P
 
 let { a: o8 }: { a: string | number } = p;

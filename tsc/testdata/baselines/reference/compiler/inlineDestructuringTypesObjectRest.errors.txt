@@ -1,19 +1,36 @@
-inlineDestructuringTypesObjectRest.ts(4,25): error TS7031: Binding element 'variant' implicitly has an 'any' type.
-inlineDestructuringTypesObjectRest.ts(6,40): error TS7031: Binding element 'variant' implicitly has an 'any' type.
-inlineDestructuringTypesObjectRest.ts(7,25): error TS7031: Binding element 'variant' implicitly has an 'any' type.
-inlineDestructuringTypesObjectRest.ts(8,45): error TS7031: Binding element 'size' implicitly has an 'any' type.
-inlineDestructuringTypesObjectRest.ts(10,25): error TS7031: Binding element 'variant' implicitly has an 'any' type.
-inlineDestructuringTypesObjectRest.ts(11,25): error TS7031: Binding element 'variant' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(14,30): error TS2339: Property 'variant' does not exist on type 'Omit<{ variant: string; } & { variant: string; size: number; }, "variant">'.
 inlineDestructuringTypesObjectRest.ts(15,30): error TS2339: Property 'variant' does not exist on type 'Omit<{ variant: string; } & { variant: string; size: number; }, "variant">'.
+inlineDestructuringTypesObjectRest.ts(16,27): error TS2322: Type 'string' is not assignable to type 'never'.
 inlineDestructuringTypesObjectRest.ts(17,27): error TS2322: Type 'string' is not assignable to type 'never'.
-inlineDestructuringTypesObjectRest.ts(21,22): error TS7031: Binding element 'variant' implicitly has an 'any' type.
-inlineDestructuringTypesObjectRest.ts(22,22): error TS7031: Binding element 'variant' implicitly has an 'any' type.
-inlineDestructuringTypesObjectRest.ts(23,22): error TS7031: Binding element 'variant' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(22,72): error TS2339: Property 'variant' does not exist on type '{ size: number; }'.
+inlineDestructuringTypesObjectRest.ts(26,4): error TS2345: Argument of type '{ variant: string; }' is not assignable to parameter of type '{ variant: string; } & Props'.
+  Property 'size' is missing in type '{ variant: string; }' but required in type 'Props'.
+inlineDestructuringTypesObjectRest.ts(27,19): error TS2322: Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesObjectRest.ts(28,6): error TS2322: Type 'string' is not assignable to type 'never'.
 inlineDestructuringTypesObjectRest.ts(29,6): error TS2322: Type 'string' is not assignable to type 'never'.
-inlineDestructuringTypesObjectRest.ts(30,27): error TS7031: Binding element 'variant' implicitly has an 'any' type.
-inlineDestructuringTypesObjectRest.ts(32,22): error TS7031: Binding element 'variant' implicitly has an 'any' type.
-inlineDestructuringTypesObjectRest.ts(40,9): error TS7031: Binding element 'variant' implicitly has an 'any' type.
-inlineDestructuringTypesObjectRest.ts(42,9): error TS7031: Binding element 'variant' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(36,7): error TS2322: Type '{ variant: string; size: string; }' is not assignable to type '{ variant: string; } & { size: number; }'.
+  Type '{ variant: string; size: string; }' is not assignable to type '{ size: number; }'.
+    Types of property 'size' are incompatible.
+      Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesObjectRest.ts(37,31): error TS2741: Property 'variant' is missing in type '{ size: number; }' but required in type 'Props'.
+inlineDestructuringTypesObjectRest.ts(38,43): error TS2322: Type '{ size: string; }' is not assignable to type '{ size: number; }'.
+  Types of property 'size' are incompatible.
+    Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesObjectRest.ts(40,6): error TS2345: Argument of type '({ variant, ...rest }: { variant: string; } & { size: number; }) => void' is not assignable to parameter of type '(x: { variant: string; size: string; }) => void'.
+  Types of parameters '__0' and 'x' are incompatible.
+    Type '{ variant: string; size: string; }' is not assignable to type '{ variant: string; } & { size: number; }'.
+      Type '{ variant: string; size: string; }' is not assignable to type '{ size: number; }'.
+        Types of property 'size' are incompatible.
+          Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesObjectRest.ts(41,21): error TS2322: Type '{ size: string; }' is not assignable to type '{ size: number; }'.
+  Types of property 'size' are incompatible.
+    Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesObjectRest.ts(45,40): error TS2322: Type '{ size: number; }' is not assignable to type '{ size: string; }'.
+  Types of property 'size' are incompatible.
+    Type 'number' is not assignable to type 'string'.
+inlineDestructuringTypesObjectRest.ts(46,40): error TS2322: Type '{ size: number; }' is not assignable to type '{ size: string; }'.
+  Types of property 'size' are incompatible.
+    Type 'number' is not assignable to type 'string'.
 
 
 ==== inlineDestructuringTypesObjectRest.ts (16 errors) ====
@@ -21,32 +38,25 @@ inlineDestructuringTypesObjectRest.ts(42,9): error TS7031: Binding element 'vari
     
     // The type of an object rest is part of the type of the parameter, and the rest is what the other elements leave of it
     export function f1<T>({ variant:: string, ...rest: T }) { return rest; }
-                            ~~~~~~~
-!!! error TS7031: Binding element 'variant' implicitly has an 'any' type.
     export function w1<T>({ variant, ...rest }: { variant: string } & T) { return rest; }
     export function f2<T extends object>({ variant:: string, ...rest: T & { size: number } }) { return rest; }
-                                           ~~~~~~~
-!!! error TS7031: Binding element 'variant' implicitly has an 'any' type.
     export function f3<T>({ variant:: string, ...rest: Omit<T, "variant"> }) { return rest; }
-                            ~~~~~~~
-!!! error TS7031: Binding element 'variant' implicitly has an 'any' type.
     export function f4<K extends keyof Props>({ size:: number, ...rest: Pick<Props, K> }) { return rest; }
-                                                ~~~~
-!!! error TS7031: Binding element 'size' implicitly has an 'any' type.
     export function f5<T>({ ...rest: T }) { return rest; }
     export function f6<T>({ variant:: string, ...rest: Readonly<T> }) { return rest; }
-                            ~~~~~~~
-!!! error TS7031: Binding element 'variant' implicitly has an 'any' type.
     export function f7<T>({ variant:: string, ...rest: { value: T } }) { return { variant, rest }; }
-                            ~~~~~~~
-!!! error TS7031: Binding element 'variant' implicitly has an 'any' type.
     f1({ variant: "", size: 1 }).size;
     w1({ variant: "", size: 1 }).size;
     f1({ variant: "", size: 1 }).variant; // error
+                                 ~~~~~~~
+!!! error TS2339: Property 'variant' does not exist on type 'Omit<{ variant: string; } & { variant: string; size: number; }, "variant">'.
     w1({ variant: "", size: 1 }).variant; // error
                                  ~~~~~~~
 !!! error TS2339: Property 'variant' does not exist on type 'Omit<{ variant: string; } & { variant: string; size: number; }, "variant">'.
     f1<{ variant: number }>({ variant: "" }); // error
+                              ~~~~~~~
+!!! error TS2322: Type 'string' is not assignable to type 'never'.
+!!! related TS6500 inlineDestructuringTypesObjectRest.ts:4:25: The expected type comes from property 'variant' which is declared here on type '{ variant: string; } & { variant: number; }'
     w1<{ variant: number }>({ variant: "" }); // error
                               ~~~~~~~
 !!! error TS2322: Type 'string' is not assignable to type 'never'.
@@ -55,48 +65,77 @@ inlineDestructuringTypesObjectRest.ts(42,9): error TS7031: Binding element 'vari
     // The same with types that are not generic
     interface Clash { variant: number; size: number }
     export function g1({ variant:: string, ...rest: Props }) { return rest.size; }
-                         ~~~~~~~
-!!! error TS7031: Binding element 'variant' implicitly has an 'any' type.
     export function g2({ variant:: string, ...rest: Props }) { return rest.variant; } // error
-                         ~~~~~~~
-!!! error TS7031: Binding element 'variant' implicitly has an 'any' type.
+                                                                           ~~~~~~~
+!!! error TS2339: Property 'variant' does not exist on type '{ size: number; }'.
     export function g3({ variant:: string, ...rest: Clash }) { return rest.size; }
-                         ~~~~~~~
-!!! error TS7031: Binding element 'variant' implicitly has an 'any' type.
     export function v3({ variant, ...rest }: { variant: string } & Clash) { return rest.size; }
     g1({ variant: "", size: 1 });
     g1({ variant: "" }); // error
+       ~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type '{ variant: string; }' is not assignable to parameter of type '{ variant: string; } & Props'.
+!!! error TS2345:   Property 'size' is missing in type '{ variant: string; }' but required in type 'Props'.
+!!! related TS2728 inlineDestructuringTypesObjectRest.ts:1:36: 'size' is declared here.
     g1({ variant: "", size: "" }); // error
+                      ~~~~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
+!!! related TS6500 inlineDestructuringTypesObjectRest.ts:1:36: The expected type comes from property 'size' which is declared here on type '{ variant: string; } & Props'
     g3({ variant: "", size: 1 }); // error
+         ~~~~~~~
+!!! error TS2322: Type 'string' is not assignable to type 'never'.
+!!! related TS6500 inlineDestructuringTypesObjectRest.ts:23:22: The expected type comes from property 'variant' which is declared here on type '{ variant: string; } & Clash'
     v3({ variant: "", size: 1 }); // error
          ~~~~~~~
 !!! error TS2322: Type 'string' is not assignable to type 'never'.
 !!! related TS6500 inlineDestructuringTypesObjectRest.ts:24:44: The expected type comes from property 'variant' which is declared here on type '{ variant: string; } & Clash'
     export function g4({ p: { variant:: string, ...rest: Props } }) { return rest; }
-                              ~~~~~~~
-!!! error TS7031: Binding element 'variant' implicitly has an 'any' type.
     export function g5({ variant:: string, ...rest: Props } = { variant: "", size: 1 }) { return rest; }
     export const g6 = ({ variant:: string, ...rest: Props }) => ({ variant, rest });
-                         ~~~~~~~
-!!! error TS7031: Binding element 'variant' implicitly has an 'any' type.
     
     // Where the value has a type of its own, the rest is checked against it
     declare const props: { variant: string; size: string };
     const { variant:: string, ...rest1: { size: number } } = props; // error
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2322: Type '{ variant: string; size: string; }' is not assignable to type '{ variant: string; } & { size: number; }'.
+!!! error TS2322:   Type '{ variant: string; size: string; }' is not assignable to type '{ size: number; }'.
+!!! error TS2322:     Types of property 'size' are incompatible.
+!!! error TS2322:       Type 'string' is not assignable to type 'number'.
     const { variant: variant2, ...rest2: Props } = { variant: "", size: 1 }; // error
+                                  ~~~~~
+!!! error TS2741: Property 'variant' is missing in type '{ size: number; }' but required in type 'Props'.
+!!! related TS2728 inlineDestructuringTypesObjectRest.ts:1:19: 'variant' is declared here.
     export function h1({ variant:: string, ...rest: { size: number } }: { variant: string; size: string }) {} // error
+                                              ~~~~
+!!! error TS2322: Type '{ size: string; }' is not assignable to type '{ size: number; }'.
+!!! error TS2322:   Types of property 'size' are incompatible.
+!!! error TS2322:     Type 'string' is not assignable to type 'number'.
     declare function call(cb: (x: { variant: string; size: string }) => void): void;
     call(({ variant:: string, ...rest: { size: number } }) => {}); // error
-            ~~~~~~~
-!!! error TS7031: Binding element 'variant' implicitly has an 'any' type.
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type '({ variant, ...rest }: { variant: string; } & { size: number; }) => void' is not assignable to parameter of type '(x: { variant: string; size: string; }) => void'.
+!!! error TS2345:   Types of parameters '__0' and 'x' are incompatible.
+!!! error TS2345:     Type '{ variant: string; size: string; }' is not assignable to type '{ variant: string; } & { size: number; }'.
+!!! error TS2345:       Type '{ variant: string; size: string; }' is not assignable to type '{ size: number; }'.
+!!! error TS2345:         Types of property 'size' are incompatible.
+!!! error TS2345:           Type 'string' is not assignable to type 'number'.
     call(({ variant, ...rest: { size: number } }) => {}); // error
+                        ~~~~
+!!! error TS2322: Type '{ size: string; }' is not assignable to type '{ size: number; }'.
+!!! error TS2322:   Types of property 'size' are incompatible.
+!!! error TS2322:     Type 'string' is not assignable to type 'number'.
     call(({ variant:: string, ...rest: { size: string } }) => { rest.size.length; });
-            ~~~~~~~
-!!! error TS7031: Binding element 'variant' implicitly has an 'any' type.
     
     // A parameter with an untyped binding takes its type from its default value or its context, and otherwise from its pattern
     export function i1({ variant = "a", ...rest: { size: string } } = { variant: "b", size: 1 }) { return rest; } // error
+                                           ~~~~
+!!! error TS2322: Type '{ size: number; }' is not assignable to type '{ size: string; }'.
+!!! error TS2322:   Types of property 'size' are incompatible.
+!!! error TS2322:     Type 'number' is not assignable to type 'string'.
     export const i2 = ({ variant = "a", ...rest: { size: string } } = { variant: "b", size: 1 }) => rest; // error
+                                           ~~~~
+!!! error TS2322: Type '{ size: number; }' is not assignable to type '{ size: string; }'.
+!!! error TS2322:   Types of property 'size' are incompatible.
+!!! error TS2322:     Type 'number' is not assignable to type 'string'.
     export function i3({ variant = "a", ...rest: Props }) { return rest; }
     export const i4 = ({ variant = "a", ...rest: Props }) => rest;
     export const i5 = { m({ variant = "a", ...rest: Props }) { return rest; } };

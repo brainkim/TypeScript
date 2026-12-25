@@ -44,7 +44,7 @@ function a4([a = u]: [string?]) { return a; }
 
 function a5({ o: { a:: string = u } }) { return a; }
 >a5 : Symbol(a5, Decl(inlineDestructuringTypesWrittenOut.ts, 13, 45))
->o : Symbol(o)
+>o : Symbol(o, Decl(inlineDestructuringTypesWrittenOut.ts, 15, 13))
 >a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 15, 18))
 >u : Symbol(u, Decl(inlineDestructuringTypesWrittenOut.ts, 3, 13))
 >a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 15, 18))
@@ -265,7 +265,9 @@ function i1({ kind:: "a" | "b", v:: string | number, ...rest: Shape }) { if (kin
 >rest : Symbol(rest, Decl(inlineDestructuringTypesWrittenOut.ts, 65, 52))
 >Shape : Symbol(Shape, Decl(inlineDestructuringTypesWrittenOut.ts, 61, 46))
 >kind : Symbol(kind, Decl(inlineDestructuringTypesWrittenOut.ts, 65, 13))
+>v.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 >v : Symbol(v, Decl(inlineDestructuringTypesWrittenOut.ts, 65, 31))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 
 function i2({ kind, v, ...rest }: { kind: "a" | "b"; v: string | number } & Shape) { if (kind === "a") return v.length; return 0; }
 >i2 : Symbol(i2, Decl(inlineDestructuringTypesWrittenOut.ts, 65, 119))
@@ -286,8 +288,14 @@ function j1({ a:?: string, b:: { c: string } | undefined }) { return a.length + 
 >a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 69, 13))
 >b : Symbol(b, Decl(inlineDestructuringTypesWrittenOut.ts, 69, 26))
 >c : Symbol(c, Decl(inlineDestructuringTypesWrittenOut.ts, 69, 32))
+>a.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 >a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 69, 13))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>b.c.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>b.c : Symbol(c, Decl(inlineDestructuringTypesWrittenOut.ts, 69, 32))
 >b : Symbol(b, Decl(inlineDestructuringTypesWrittenOut.ts, 69, 26))
+>c : Symbol(c, Decl(inlineDestructuringTypesWrittenOut.ts, 69, 32))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 
 function j2({ a, b }: { a?: string; b: { c: string } | undefined }) { return a.length + b.c.length; } // error
 >j2 : Symbol(j2, Decl(inlineDestructuringTypesWrittenOut.ts, 69, 93))

@@ -4,8 +4,8 @@
 // An ambient variable is written with its types outside of its pattern, as it is in declaration files
 
 export declare const { a1:: string, b1:: number }; // error
->a1 : any
->b1 : any
+>a1 : string
+>b1 : number
 
 export declare const { a2, b2 }: { a2: string; b2: number };
 >a2 : string
@@ -14,135 +14,135 @@ export declare const { a2, b2 }: { a2: string; b2: number };
 >b2 : number
 
 export declare const [c1: string, d1: number]; // error
->c1 : any
->d1 : any
+>c1 : string
+>d1 : number
 
 export declare const [c2, d2]: [string, number];
 >c2 : string
 >d2 : number
 
 export declare const { e1:: string, e2 }; // error
->e1 : any
+>e1 : string
 >e2 : any
 
 declare namespace M {
 >M : typeof M
 
     const { m1:: string }; // error
->m1 : any
+>m1 : string
 }
 declare global {
 >global : typeof global
 
     var { globalVariable:: string }; // error
->globalVariable : any
+>globalVariable : string
 }
 
 // A function with no body binds nothing, so its patterns may not
 
 type T1 = ({ a:: string }) => void; // error
 >T1 : T1
->a : any
+>a : string
 
 type T2 = new ({ a:: string }) => object; // error
 >T2 : T2
->a : any
+>a : string
 
 type T3 = abstract new ({ a:: string }) => object; // error
 >T3 : T3
->a : any
+>a : string
 
 type T4 = { m({ a:: string }): void; set p({ a:: string }) }; // error
 >T4 : T4
->m : ({ a }: { a: any; }) => void
->a : any
->p : any
->a : any
+>m : ({ a }: { a: string; }) => void
+>a : string
+>p : { a: string; }
+>a : string
 
 type T5<F extends ({ a:: string }) => void = ({ a:: string }) => void> = F; // error
 >T5 : F
->a : any
->a : any
+>a : string
+>a : string
 
 type T6<F> = F extends ({ a:: string }) => infer R ? R : never; // error
 >T6 : T6<F>
->a : any
+>a : string
 
 type T7<K extends string> = { [X in K]: ({ a:: string }) => void }; // error
 >T7 : T7<K>
->a : any
+>a : string
 
 interface I1 {
     m({ a:: string }): void; // error
->m : ({ a }: { a: any; }) => void
->a : any
+>m : ({ a }: { a: string; }) => void
+>a : string
 
     ({ a:: string }): void; // error
->a : any
+>a : string
 
     new ({ a:: string }): I1; // error
->a : any
+>a : string
 
     p: ({ a:: string }) => void; // error
->p : ({ a }: { a: any; }) => void
->a : any
+>p : ({ a }: { a: string; }) => void
+>a : string
 
     set q({ a:: string }); // error
->q : any
->a : any
+>q : { a: string; }
+>a : string
 
     n([a: string]): void; // error
->n : ([a]: [any]) => void
->a : any
+>n : ([a]: [string]) => void
+>a : string
 }
 abstract class C1 {
 >C1 : C1
 
     abstract m({ a:: string }): void; // error
->m : ({ a }: { a: any; }) => void
->a : any
+>m : ({ a }: { a: string; }) => void
+>a : string
 
     abstract set p({ a:: string }); // error
->p : any
->a : any
+>p : { a: string; }
+>a : string
 
     q?: ({ a:: string }) => void; // error
->q : (({ a }: { a: any; }) => void) | undefined
->a : any
+>q : (({ a }: { a: string; }) => void) | undefined
+>a : string
 }
 declare class C2 {
 >C2 : C2
 
     constructor({ a:: string }); // error
->a : any
+>a : string
 
     m([a: string]): void; // error
->m : ([a]: [any]) => void
->a : any
+>m : ([a]: [string]) => void
+>a : string
 }
 declare namespace N {
 >N : typeof N
 
     function f({ a:: string }): void; // error
->f : ({ a }: { a: any; }) => void
->a : any
+>f : ({ a }: { a: string; }) => void
+>a : string
 }
 declare global {
 >global : typeof global
 
     function globalFunction({ a:: string }): void; // error
->globalFunction : ({ a }: { a: any; }) => void
->a : any
+>globalFunction : ({ a }: { a: string; }) => void
+>a : string
 }
 function h1({ cb:: ({ a:: string }) => void }) {} // error
->h1 : ({ cb }: { cb: any; }) => void
->cb : any
->a : any
+>h1 : ({ cb }: { cb: ({ a }: { a: string; }) => void; }) => void
+>cb : ({ a }: { a: string; }) => void
+>a : string
 
 function h2(cb: ({ a:: string }) => void): ({ a:: string }) => void { return cb; } // error
->h2 : (cb: ({ a }: any) => void) => ({ a }: any) => void
->cb : ({ a }: { a: any; }) => void
->a : any
->a : any
->cb : ({ a }: { a: any; }) => void
+>h2 : (cb: ({ a }: { a: string; }) => void) => ({ a }: { a: string; }) => void
+>cb : ({ a }: { a: string; }) => void
+>a : string
+>a : string
+>cb : ({ a }: { a: string; }) => void
 

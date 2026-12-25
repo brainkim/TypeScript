@@ -35,17 +35,17 @@ export function a6([...rest:?: string[]]) {}
 // Object binding elements with a binding name or a pattern after the property name
 export function o1({ a: b:: string }) {}
 >o1 : Symbol(o1, Decl(inlineDestructuringTypesRepeatedColon.ts, 9, 44))
->a : Symbol(a)
+>a : Symbol(a, Decl(inlineDestructuringTypesRepeatedColon.ts, 12, 20))
 >b : Symbol(b, Decl(inlineDestructuringTypesRepeatedColon.ts, 12, 20))
 
 export function o2({ a: b:?: string }) {}
 >o2 : Symbol(o2, Decl(inlineDestructuringTypesRepeatedColon.ts, 12, 40))
->a : Symbol(a)
+>a : Symbol(a, Decl(inlineDestructuringTypesRepeatedColon.ts, 13, 20))
 >b : Symbol(b, Decl(inlineDestructuringTypesRepeatedColon.ts, 13, 20))
 
 export function o3({ a: { b }:: { b: string } }) {}
 >o3 : Symbol(o3, Decl(inlineDestructuringTypesRepeatedColon.ts, 13, 41))
->a : Symbol(a)
+>a : Symbol(a, Decl(inlineDestructuringTypesRepeatedColon.ts, 14, 20))
 >b : Symbol(b, Decl(inlineDestructuringTypesRepeatedColon.ts, 14, 25))
 >b : Symbol(b, Decl(inlineDestructuringTypesRepeatedColon.ts, 14, 33))
 

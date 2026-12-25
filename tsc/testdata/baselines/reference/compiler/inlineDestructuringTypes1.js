@@ -221,97 +221,110 @@ export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, 
 
 
 //// [inlineDestructuringTypes1.d.ts]
+interface ConnectOptions {
+    timeout?: number;
+}
 declare function f1({ a }: {
-    a: any;
-}): any;
+    a: string;
+}): string;
 declare function f2({ a: b }: {
-    a: any;
-}): any;
+    a: string;
+}): string;
 declare function f3({ a }: {
-    a: any;
-}): any;
+    a?: string | undefined;
+}): string | undefined;
 declare function f4({ a: b }: {
-    a: any;
-}): any;
+    a?: string | undefined;
+}): string | undefined;
 declare function f5({ a }: {
     a?: number | undefined;
 }): number;
 declare function f6({ a, ...rest }: {
-    [x: string]: any;
-    a: any;
-}): any;
-declare function f7({ ...rest }: {
-    [x: string]: any;
-}): any;
+    a: string;
+} & ConnectOptions): number | undefined;
+declare function f7({ ...rest }: ConnectOptions): number | undefined;
 declare function f8({ a, ...rest }: {
     [x: string]: any;
-    a: any;
+    a: string;
 }): {
     [x: string]: any;
 };
 declare function f9({ a: { b } }: {
     a: {
-        b: any;
+        b: string;
     };
-}): any;
+}): string;
 declare function f10({ a, b, c }: {
-    a: any;
-    b: any;
-    c: any;
-}): readonly [any, any, any];
+    a: string;
+    b: number;
+    c?: boolean | undefined;
+}): readonly [string, number, boolean | undefined];
 declare const key = "k";
 declare function f11({ "x y": xy, 0: zero, [key]: k }: {
-    0: any;
-    k: any;
-    "x y": any;
-}): readonly [any, any, any];
+    "x y": string;
+    0: number;
+    k: boolean;
+}): readonly [string, number, boolean];
 declare function f12({ a: { b } }: {
     a?: {
         b: string;
     } | undefined;
 }): string;
 declare function connect({ host, port, user: username, password, ...options }: {
-    [x: string]: any;
-    host: any;
-    password: any;
+    host: string;
     port?: number | undefined;
-    user: any;
-}): {
-    host: any;
+    user: string;
+    password?: string | undefined;
+} & ConnectOptions): {
+    host: string;
     port: number;
-    username: any;
-    password: any;
+    username: string;
+    password: string | undefined;
     options: {
-        [x: string]: any;
+        timeout?: number;
     };
 };
 declare const g1: ({ a }: {
-    a: any;
-}) => any;
+    a: string;
+}) => string;
 declare const g2: ({ a }: {
-    a: any;
-}, [b]: [any]) => Promise<any>;
+    a: string;
+}, [b]: [number]) => Promise<string>;
 declare const g3: ({ a: b }?: {
     a: string;
 }) => string;
-declare const g4: ({ a }: {
-    a: any;
-}) => any;
+declare const g4: (({ a }: {
+    a: string;
+}) => string) | (({ a: b }: {
+    a: number;
+}) => number);
 declare class C {
     constructor({ a }: {
-        a: any;
+        a: string;
     });
     m({ a: b }: {
-        a: any;
-    }): any;
+        a: string;
+    }): string;
     set s({ a }: {
-        a: any;
+        a: string;
     });
 }
 declare function h1({ cb }: {
-    cb: any;
+    cb: (o: {
+        x: number;
+    }) => void;
 }): void;
-declare const { id, meta: { tags }, ...rest }: any;
-declare let p: any, r: any;
-declare var { v }: any;
+interface Extra {
+    extra: boolean;
+}
+declare const { id, meta: { tags }, ...rest }: {
+    id: string;
+    meta: {
+        tags: string[];
+    };
+} & Extra;
+declare let p: number, r: string | undefined;
+declare var { v }: {
+    v: boolean;
+};
 export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, h1 };

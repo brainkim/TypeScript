@@ -1,23 +1,14 @@
-inlineDestructuringTypesRepeatedColon.ts(5,21): error TS7031: Binding element 'a' implicitly has an 'any' type.
 inlineDestructuringTypesRepeatedColon.ts(5,22): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
-inlineDestructuringTypesRepeatedColon.ts(6,21): error TS7031: Binding element 'a' implicitly has an 'any' type.
 inlineDestructuringTypesRepeatedColon.ts(6,22): error TS18152: Did you mean '?:'? ':?:' can only follow a property name in an object binding pattern.
-inlineDestructuringTypesRepeatedColon.ts(7,21): error TS7031: Binding element 'a' implicitly has an 'any' type.
 inlineDestructuringTypesRepeatedColon.ts(7,22): error TS18152: Did you mean '?:'? '::' can only follow a property name in an object binding pattern.
-inlineDestructuringTypesRepeatedColon.ts(8,21): error TS7031: Binding element 'a' implicitly has an 'any' type.
 inlineDestructuringTypesRepeatedColon.ts(8,22): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
-inlineDestructuringTypesRepeatedColon.ts(8,33): error TS7031: Binding element 'b' implicitly has an 'any' type.
 inlineDestructuringTypesRepeatedColon.ts(9,28): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
 inlineDestructuringTypesRepeatedColon.ts(10,28): error TS18152: Did you mean ':'? ':?:' can only follow a property name in an object binding pattern.
-inlineDestructuringTypesRepeatedColon.ts(13,25): error TS7031: Binding element 'b' implicitly has an 'any' type.
 inlineDestructuringTypesRepeatedColon.ts(13,26): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
-inlineDestructuringTypesRepeatedColon.ts(14,25): error TS7031: Binding element 'b' implicitly has an 'any' type.
 inlineDestructuringTypesRepeatedColon.ts(14,26): error TS18152: Did you mean '?:'? ':?:' can only follow a property name in an object binding pattern.
-inlineDestructuringTypesRepeatedColon.ts(15,27): error TS7031: Binding element 'b' implicitly has an 'any' type.
 inlineDestructuringTypesRepeatedColon.ts(15,30): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
 inlineDestructuringTypesRepeatedColon.ts(16,29): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
 inlineDestructuringTypesRepeatedColon.ts(17,29): error TS18152: Did you mean ':'? ':?:' can only follow a property name in an object binding pattern.
-inlineDestructuringTypesRepeatedColon.ts(20,22): error TS7031: Binding element 'a' implicitly has an 'any' type.
 inlineDestructuringTypesRepeatedColon.ts(20,23): error TS18153: '?' cannot follow a property name in an object binding pattern. Did you mean 'a:?:'?
 inlineDestructuringTypesRepeatedColon.ts(23,21): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
 inlineDestructuringTypesRepeatedColon.ts(24,21): error TS18152: Did you mean '?:'? ':?:' can only follow a property name in an object binding pattern.
@@ -28,33 +19,23 @@ inlineDestructuringTypesRepeatedColon.ts(30,14): error TS18152: Did you mean ':'
 inlineDestructuringTypesRepeatedColon.ts(31,14): error TS18152: Did you mean ':'? ':?:' can only follow a property name in an object binding pattern.
 
 
-==== inlineDestructuringTypesRepeatedColon.ts (28 errors) ====
+==== inlineDestructuringTypesRepeatedColon.ts (19 errors) ====
     // `::` and `:?:` follow only a property name in an object binding pattern, as in `{ a:: T }` and `{ a:?: T }`.
     // Anywhere else, the type annotation of a binding has a single colon.
     
     // Array binding elements
     export function a1([a:: string]) {}
-                        ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
                          ~~
 !!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
     export function a2([a:?: string]) {}
-                        ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
                          ~~~
 !!! error TS18152: Did you mean '?:'? ':?:' can only follow a property name in an object binding pattern.
     export function a3([a?:: string]) {}
-                        ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
                          ~~~
 !!! error TS18152: Did you mean '?:'? '::' can only follow a property name in an object binding pattern.
     export function a4([a:: string, b: number]) { return [a, b]; }
-                        ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
                          ~~
 !!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
-                                    ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
     export function a5([...rest:: string[]]) {}
                                ~~
 !!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
@@ -64,18 +45,12 @@ inlineDestructuringTypesRepeatedColon.ts(31,14): error TS18152: Did you mean ':'
     
     // Object binding elements with a binding name or a pattern after the property name
     export function o1({ a: b:: string }) {}
-                            ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
                              ~~
 !!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
     export function o2({ a: b:?: string }) {}
-                            ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
                              ~~~
 !!! error TS18152: Did you mean '?:'? ':?:' can only follow a property name in an object binding pattern.
     export function o3({ a: { b }:: { b: string } }) {}
-                              ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
                                  ~~
 !!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
     export function o4({ ...rest:: object }) {}
@@ -87,8 +62,6 @@ inlineDestructuringTypesRepeatedColon.ts(31,14): error TS18152: Did you mean ':'
     
     // A '?' before the first colon of an object binding element
     export function q1({ a?:: string }) {}
-                         ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
                           ~
 !!! error TS18153: '?' cannot follow a property name in an object binding pattern. Did you mean 'a:?:'?
     

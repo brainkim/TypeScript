@@ -1,18 +1,7 @@
 inlineDestructuringTypesIsolatedDeclarations.ts(4,14): error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
-inlineDestructuringTypesIsolatedDeclarations.ts(5,20): error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
-inlineDestructuringTypesIsolatedDeclarations.ts(5,22): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesIsolatedDeclarations.ts(6,20): error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
-inlineDestructuringTypesIsolatedDeclarations.ts(6,22): error TS7031: Binding element 'a' implicitly has an 'any' type.
 inlineDestructuringTypesIsolatedDeclarations.ts(13,14): error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
-inlineDestructuringTypesIsolatedDeclarations.ts(14,20): error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
-inlineDestructuringTypesIsolatedDeclarations.ts(14,25): error TS7031: Binding element 'x' implicitly has an 'any' type.
-inlineDestructuringTypesIsolatedDeclarations.ts(14,35): error TS7031: Binding element 'y' implicitly has an 'any' type.
 inlineDestructuringTypesIsolatedDeclarations.ts(18,20): error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
-inlineDestructuringTypesIsolatedDeclarations.ts(18,34): error TS7031: Binding element 'x' implicitly has an 'any' type.
 inlineDestructuringTypesIsolatedDeclarations.ts(19,20): error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
-inlineDestructuringTypesIsolatedDeclarations.ts(19,39): error TS7031: Binding element 'x' implicitly has an 'any' type.
-inlineDestructuringTypesIsolatedDeclarations.ts(20,20): error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
-inlineDestructuringTypesIsolatedDeclarations.ts(20,29): error TS7031: Binding element 'x' implicitly has an 'any' type.
 inlineDestructuringTypesIsolatedDeclarations.ts(25,14): error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
 inlineDestructuringTypesIsolatedDeclarations.ts(27,19): error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
 inlineDestructuringTypesIsolatedDeclarations.ts(27,39): error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
@@ -20,7 +9,7 @@ inlineDestructuringTypesIsolatedDeclarations.ts(31,16): error TS9019: Binding el
 inlineDestructuringTypesIsolatedDeclarations.ts(32,16): error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
 
 
-==== inlineDestructuringTypesIsolatedDeclarations.ts (20 errors) ====
+==== inlineDestructuringTypesIsolatedDeclarations.ts (9 errors) ====
     declare const anyObj: any;
     type Id = string;
     
@@ -29,17 +18,7 @@ inlineDestructuringTypesIsolatedDeclarations.ts(32,16): error TS9019: Binding el
 !!! error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
 !!! related TS9027 inlineDestructuringTypesIsolatedDeclarations.ts:4:14: Add a type annotation to the variable { id:: Id }.
     export const g1 = ({ a:: Id }): void => {};
-                       ~~~~~~~~~~
-!!! error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
-!!! related TS9028 inlineDestructuringTypesIsolatedDeclarations.ts:5:20: Add a type annotation to the parameter { a:: Id }.
-                         ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
     export function g2({ a:: Id }): void {}
-                       ~~~~~~~~~~
-!!! error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
-!!! related TS9028 inlineDestructuringTypesIsolatedDeclarations.ts:6:20: Add a type annotation to the parameter { a:: Id }.
-                         ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
     export class C {
         get x(): { a: Id } { return anyObj; }
         set x({ a:: Id }) {}
@@ -51,13 +30,6 @@ inlineDestructuringTypesIsolatedDeclarations.ts(32,16): error TS9019: Binding el
 !!! error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
 !!! related TS9027 inlineDestructuringTypesIsolatedDeclarations.ts:13:14: Add a type annotation to the variable { b:?: Id }.
     export function g3({ a: x: Id, a: y: Id }): void {}
-                       ~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
-!!! related TS9028 inlineDestructuringTypesIsolatedDeclarations.ts:14:20: Add a type annotation to the parameter { a: x: Id, a: y: Id }.
-                            ~
-!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
-                                      ~
-!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
     
     // The property that a computed name declares is not known without its type
     declare function getKey(): "k";
@@ -65,20 +37,11 @@ inlineDestructuringTypesIsolatedDeclarations.ts(32,16): error TS9019: Binding el
                        ~~~~~~~~~~~~~~~~~~~~~~~~~
 !!! error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
 !!! related TS9028 inlineDestructuringTypesIsolatedDeclarations.ts:18:20: Add a type annotation to the parameter { [getKey()]: x: number }.
-                                     ~
-!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
     export function g5({ p: { [getKey()]: x: number } }): void {} // error
                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 !!! error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
 !!! related TS9028 inlineDestructuringTypesIsolatedDeclarations.ts:19:20: Add a type annotation to the parameter { p: { [getKey()]: x: number } }.
-                                          ~
-!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
     export function g6({ ["k"]: x: number }): void {}
-                       ~~~~~~~~~~~~~~~~~~~~
-!!! error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
-!!! related TS9028 inlineDestructuringTypesIsolatedDeclarations.ts:20:20: Add a type annotation to the parameter { ["k"]: x: number }.
-                                ~
-!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
     
     // A variable is declared like one with the type written out
     interface Props { a: string; b: number }

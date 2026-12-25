@@ -1004,7 +1004,7 @@ func (b *NodeBuilderImpl) getNameOfSymbolAsWritten(symbol *ast.Symbol) string {
 			(b.ctx.enclosingDeclaration != nil && ast.FindAncestor(symbol.Declarations()[0], isDefaultBindingContext) != ast.FindAncestor(b.ctx.enclosingDeclaration, isDefaultBindingContext))) {
 		return "default"
 	}
-	if len(symbol.Declarations()) > 0 {
+	if len(symbol.Declarations()) > 0 && ast.GetBindingElementDeclarationOfProperty(symbol) == nil {
 		name := core.FirstNonNil(symbol.Declarations(), ast.GetNameOfDeclaration) // Try using a declaration with a name, first
 		if name != nil {
 			// !!! TODO: JS Object.defineProperty declarations
@@ -2369,6 +2369,10 @@ func (b *NodeBuilderImpl) serializeTypeForDeclaration(declaration *ast.Declarati
 			// typeToTypeNode serialization (mirroring the suppression that
 			// pseudoTypeToNodeWithCheckerFallback provides).
 			reportedInferenceFallback = reportErrors && pt.Kind == pseudochecker.PseudoTypeKindInferred && len(pt.AsPseudoTypeInferred().ErrorNodes) > 0
+			if reportErrors && pt.Kind == pseudochecker.PseudoTypeKindNoResult && ast.HasPatternAnnotation(declaration) {
+				// The error for the parameter covers the bindings that declare its type.
+				reportedInferenceFallback = true
+			}
 			shouldAddUndefined := false
 			if requiresAddingUndefined {
 				if ptt := b.pseudoTypeToType(pt); ptt != nil {
@@ -2751,7 +2755,12 @@ func (b *NodeBuilderImpl) addPropertyToElementList(propertySymbol *ast.Symbol, t
 	}
 	propertySignature := b.f.NewPropertySignatureDeclaration(modifiers, propertyName, optionalToken, propertyTypeNode, nil)
 
-	b.setCommentRange(propertySignature, propertySymbol.ValueDeclaration())
+	declaration := propertySymbol.ValueDeclaration()
+	if declaration == nil {
+		// A property declared by a binding with an inline type is documented by that binding.
+		declaration = ast.GetBindingElementDeclarationOfProperty(propertySymbol)
+	}
+	b.setCommentRange(propertySignature, declaration)
 	typeElements = append(typeElements, propertySignature)
 
 	return typeElements

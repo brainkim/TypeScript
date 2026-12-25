@@ -252,7 +252,7 @@ const { e: eep, m: em, ...rest: noRestAllowed } = doom
 >eep : number
 >m : any
 >em : number
->rest : { name: string; }
+>rest : noRestAllowed
 >doom : { e: number; m: number; name: string; }
 
 const { e: erp, m: erm, ...noInitialiser = true } = doom

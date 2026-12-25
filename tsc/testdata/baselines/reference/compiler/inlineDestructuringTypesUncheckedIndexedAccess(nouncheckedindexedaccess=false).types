@@ -31,12 +31,12 @@ function f2({ a:: string }: Record<string, string>) {}
 
 // An optional binding, a default, a rest element or 'undefined' accepts what may be missing
 const [b1?: string, u3] = xs;
->b1 : string
+>b1 : string | undefined
 >u3 : string
 >xs : string[]
 
 const { b2:?: string } = record;
->b2 : string
+>b2 : string | undefined
 >record : Record<string, string>
 
 const [b3: string = "", u4] = xs;
@@ -50,13 +50,13 @@ const [...b4: string[]] = xs;
 >xs : string[]
 
 const [b5: string | undefined, u5] = xs;
->b5 : string
+>b5 : string | undefined
 >u5 : string
 >xs : string[]
 
 function f3([a?: string]: string[]) {}
 >f3 : ([a]: string[]) => void
->a : string
+>a : string | undefined
 
 // The elements of a tuple are not missing
 const [c1: string, c2: string] = pair;
@@ -65,12 +65,12 @@ const [c1: string, c2: string] = pair;
 >pair : [string, string]
 
 function f4([a: string, b: string]) {}
->f4 : ([a, b]: [any, any]) => void
->a : any
->b : any
+>f4 : ([a, b]: [string, string]) => void
+>a : string
+>b : string
 
 f4(pair);
 >f4(pair) : void
->f4 : ([a, b]: [any, any]) => void
+>f4 : ([a, b]: [string, string]) => void
 >pair : [string, string]
 

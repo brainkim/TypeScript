@@ -36,5 +36,5 @@ export declare const c: number;
 export declare function j({ a, b, c }: {
     a?: number | undefined;
     b?: undefined;
-    c?: number | undefined;
+    c?: string | number | undefined;
 }): void;

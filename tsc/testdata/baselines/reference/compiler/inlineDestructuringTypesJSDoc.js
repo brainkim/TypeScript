@@ -82,24 +82,33 @@ displayName, age,
 address: { 
 /** The city. */
 city, }, }: {
+    /** The user's name. */
+    name: string;
+    /**
+     * A display name.
+     * @deprecated Use `name`.
+     */
+    displayName?: string | undefined;
+    age: number;
+    /** Where they live. */
     address: {
-        city: any;
+        /** The city. */
+        city: string;
     };
-    age: any;
-    displayName: any;
-    name: any;
 }): void;
 export declare function f2({ 
 /** Documented. */
 a, b, }: {
-    a: any;
+    /** Documented. */
+    a: string;
     b?: number | undefined;
 }): void;
 export declare const f3: ({ a, }: {
-    a: any;
-}) => any;
+    /** Documented. */
+    a: string;
+}) => string;
 export declare function f4({ /** On the same line. */ a }: {
-    a: any;
+    a: string;
 }): void;
 export declare function f5({ /** Not a property. */ a }: {
     a: string;

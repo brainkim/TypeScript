@@ -1,16 +1,20 @@
+inlineDestructuringTypesVariables.ts(9,7): error TS2322: Type 'P' is not assignable to type '{ a: number; }'.
+  Types of property 'a' are incompatible.
+    Type 'string' is not assignable to type 'number'.
 inlineDestructuringTypesVariables.ts(10,7): error TS2322: Type 'P' is not assignable to type '{ a: number; }'.
   Types of property 'a' are incompatible.
     Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesVariables.ts(11,7): error TS2741: Property 'a' is missing in type 'Record<string, string>' but required in type '{ a: string; }'.
 inlineDestructuringTypesVariables.ts(12,7): error TS2741: Property 'a' is missing in type 'Record<string, string>' but required in type '{ a: string; }'.
-inlineDestructuringTypesVariables.ts(15,36): error TS2353: Object literal may only specify known properties, and 'b' does not exist in type '{ a: any; }'.
+inlineDestructuringTypesVariables.ts(15,36): error TS2353: Object literal may only specify known properties, and 'b' does not exist in type '{ a: string; }'.
 inlineDestructuringTypesVariables.ts(16,43): error TS2353: Object literal may only specify known properties, and 'b' does not exist in type '{ a: string; }'.
-inlineDestructuringTypesVariables.ts(17,45): error TS7006: Parameter 'x' implicitly has an 'any' type.
-inlineDestructuringTypesVariables.ts(28,49): error TS2353: Object literal may only specify known properties, and 'd' does not exist in type '{ a: any; c: any; }'.
+inlineDestructuringTypesVariables.ts(28,49): error TS2353: Object literal may only specify known properties, and 'd' does not exist in type '{ a: string; c: any; }'.
 inlineDestructuringTypesVariables.ts(29,41): error TS2353: Object literal may only specify known properties, and 'd' does not exist in type '{ a: any; c: any; }'.
+inlineDestructuringTypesVariables.ts(36,24): error TS2526: A 'this' type is available only in a non-static member of a class or interface.
 inlineDestructuringTypesVariables.ts(37,31): error TS2526: A 'this' type is available only in a non-static member of a class or interface.
 
 
-==== inlineDestructuringTypesVariables.ts (8 errors) ====
+==== inlineDestructuringTypesVariables.ts (10 errors) ====
     interface P { a: string; b: number }
     declare const p: P;
     declare const record: Record<string, string>;
@@ -20,12 +24,19 @@ inlineDestructuringTypesVariables.ts(37,31): error TS2526: A 'this' type is avai
     const { a: i1: string } = p;
     const { a: o1 }: { a: string } = p;
     const { a: i2: number } = p; // error
+          ~~~~~~~~~~~~~~~~~
+!!! error TS2322: Type 'P' is not assignable to type '{ a: number; }'.
+!!! error TS2322:   Types of property 'a' are incompatible.
+!!! error TS2322:     Type 'string' is not assignable to type 'number'.
     const { a: o2 }: { a: number } = p; // error
           ~~~~~~~~~
 !!! error TS2322: Type 'P' is not assignable to type '{ a: number; }'.
 !!! error TS2322:   Types of property 'a' are incompatible.
 !!! error TS2322:     Type 'string' is not assignable to type 'number'.
     const { a: i3: string } = record; // error
+          ~~~~~~~~~~~~~~~~~
+!!! error TS2741: Property 'a' is missing in type 'Record<string, string>' but required in type '{ a: string; }'.
+!!! related TS2728 inlineDestructuringTypesVariables.ts:11:12: 'a' is declared here.
     const { a: o3 }: { a: string } = record; // error
           ~~~~~~~~~
 !!! error TS2741: Property 'a' is missing in type 'Record<string, string>' but required in type '{ a: string; }'.
@@ -34,13 +45,11 @@ inlineDestructuringTypesVariables.ts(37,31): error TS2526: A 'this' type is avai
     const { a: o4 }: { a?: string } = maybe;
     const { a: i5: string } = { a: "", b: 1 }; // error
                                        ~
-!!! error TS2353: Object literal may only specify known properties, and 'b' does not exist in type '{ a: any; }'.
+!!! error TS2353: Object literal may only specify known properties, and 'b' does not exist in type '{ a: string; }'.
     const { a: o5 }: { a: string } = { a: "", b: 1 }; // error
                                               ~
 !!! error TS2353: Object literal may only specify known properties, and 'b' does not exist in type '{ a: string; }'.
     const { a: i6: (x: number) => void } = { a: x => { x.toFixed(); } };
-                                                ~
-!!! error TS7006: Parameter 'x' implicitly has an 'any' type.
     const { a: o6 }: { a: (x: number) => void } = { a: x => { x.toFixed(); } };
     export const { a: i7: string, ...ri: { b: number } } = p;
     export const { a: o7, ...ro }: { a: string } & { b: number } = p;
@@ -53,7 +62,7 @@ inlineDestructuringTypesVariables.ts(37,31): error TS2526: A 'this' type is avai
     const { a: m1: string, b: m2 } = p;
     const { a: m3: string, c: m4 } = { a: "", c: 1, d: 2 }; // error
                                                     ~
-!!! error TS2353: Object literal may only specify known properties, and 'd' does not exist in type '{ a: any; c: any; }'.
+!!! error TS2353: Object literal may only specify known properties, and 'd' does not exist in type '{ a: string; c: any; }'.
     const { a: m5, c: m6 } = { a: "", c: 1, d: 2 }; // error
                                             ~
 !!! error TS2353: Object literal may only specify known properties, and 'd' does not exist in type '{ a: any; c: any; }'.
@@ -64,6 +73,8 @@ inlineDestructuringTypesVariables.ts(37,31): error TS2526: A 'this' type is avai
     class C {
         m(x: any) {
             const { a: t1: this } = x; // error
+                           ~~~~
+!!! error TS2526: A 'this' type is available only in a non-static member of a class or interface.
             const { a: t2 }: { a: this } = x; // error
                                   ~~~~
 !!! error TS2526: A 'this' type is available only in a non-static member of a class or interface.

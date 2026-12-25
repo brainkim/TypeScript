@@ -1,50 +1,35 @@
-inlineDestructuringTypesPatternTypes.ts(3,26): error TS7031: Binding element 'variant' implicitly has an 'any' type.
-inlineDestructuringTypesPatternTypes.ts(7,27): error TS7031: Binding element 'variant' implicitly has an 'any' type.
-inlineDestructuringTypesPatternTypes.ts(10,30): error TS7031: Binding element 'variant' implicitly has an 'any' type.
-inlineDestructuringTypesPatternTypes.ts(11,30): error TS7031: Binding element 'variant' implicitly has an 'any' type.
-inlineDestructuringTypesPatternTypes.ts(15,23): error TS2537: Type '{}' has no matching index signature for type 'string'.
-inlineDestructuringTypesPatternTypes.ts(19,23): error TS2537: Type '{ a: any; }' has no matching index signature for type 'number'.
-inlineDestructuringTypesPatternTypes.ts(19,38): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesPatternTypes.ts(4,17): error TS2339: Property 'variant' does not exist on type '{ size: number; }'.
+inlineDestructuringTypesPatternTypes.ts(17,6): error TS2322: Type 'string' is not assignable to type 'number'.
 inlineDestructuringTypesPatternTypes.ts(21,22): error TS2537: Type '{ a: string; other: number; }' has no matching index signature for type 'string'.
 inlineDestructuringTypesPatternTypes.ts(22,17): error TS2537: Type '{ a: string; other: number; }' has no matching index signature for type 'string'.
-inlineDestructuringTypesPatternTypes.ts(26,11): error TS2322: Type 'number' is not assignable to type 'string'.
-inlineDestructuringTypesPatternTypes.ts(28,6): error TS2322: Type 'number' is not assignable to type 'string'.
+inlineDestructuringTypesPatternTypes.ts(29,44): error TS2322: Type 'string' is not assignable to type 'number'.
 
 
-==== inlineDestructuringTypesPatternTypes.ts (11 errors) ====
+==== inlineDestructuringTypesPatternTypes.ts (5 errors) ====
     // A typed object rest does not have the properties bound beside it
     interface Props { variant: string; size: number }
     export function button({ variant:: string, ...rest: Props }) {
-                             ~~~~~~~
-!!! error TS7031: Binding element 'variant' implicitly has an 'any' type.
         return rest.variant;
+                    ~~~~~~~
+!!! error TS2339: Property 'variant' does not exist on type '{ size: number; }'.
     }
     button({ variant: "a", size: 1 });
     export function button2({ variant:: string, ...rest: { size: number } }) {
-                              ~~~~~~~
-!!! error TS7031: Binding element 'variant' implicitly has an 'any' type.
         return rest.size;
     }
     export function button3<T>({ variant:: string, ...rest: T }) { return rest; }
-                                 ~~~~~~~
-!!! error TS7031: Binding element 'variant' implicitly has an 'any' type.
     export function button4<T>({ variant:: string, ...rest: Omit<T, "variant"> }) { return rest; }
-                                 ~~~~~~~
-!!! error TS7031: Binding element 'variant' implicitly has an 'any' type.
     
     // A computed property name that is not a literal does not declare a property
     let key = "k";
     export function k1({ [key]: x: number }) { return x; }
-                          ~~~
-!!! error TS2537: Type '{}' has no matching index signature for type 'string'.
     k1({});
     k1({ k: "" });
+         ~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
+!!! related TS6500 inlineDestructuringTypesPatternTypes.ts:15:20: The expected type comes from property 'k' which is declared here on type '{ [x: string]: number; }'
     declare const n: number;
     export function k2({ [n]: x: string, a:: boolean }) { return x; }
-                          ~
-!!! error TS2537: Type '{ a: any; }' has no matching index signature for type 'number'.
-                                         ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
     declare const k: string;
     const { a:: string, [k]: v } = { a: "", other: 1 };
                          ~
@@ -56,12 +41,11 @@ inlineDestructuringTypesPatternTypes.ts(28,6): error TS2322: Type 'number' is no
     // A nested pattern with inline types and a default has the type of its pattern
     export function n1({ a: { b:: string | number } = { b: "" } }) {}
     n1({ a: { b: 1 } });
-              ~
-!!! error TS2322: Type 'number' is not assignable to type 'string'.
     export function n2([[x: string | number] = [""]]) {}
     n2([[1]]);
-         ~
-!!! error TS2322: Type 'number' is not assignable to type 'string'.
     export function n3({ a: { b:: number } = { b: "" } }) {}
+                                               ~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
+!!! related TS6500 inlineDestructuringTypesPatternTypes.ts:29:27: The expected type comes from property 'b' which is declared here on type '{ b: number; }'
     export function n4({ a: { b:: number, c } = { b: 1, c: "" } }: { a?: { b: number; c: string } }) {}
     

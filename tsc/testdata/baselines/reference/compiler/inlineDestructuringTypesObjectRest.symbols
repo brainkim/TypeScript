@@ -80,8 +80,10 @@ export function f7<T>({ variant:: string, ...rest: { value: T } }) { return { va
 >rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 10, 86))
 
 f1({ variant: "", size: 1 }).size;
+>f1({ variant: "", size: 1 }).size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 11, 17))
 >f1 : Symbol(f1, Decl(inlineDestructuringTypesObjectRest.ts, 0, 49))
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 11, 4))
+>size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 11, 17))
 >size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 11, 17))
 
 w1({ variant: "", size: 1 }).size;
@@ -122,7 +124,9 @@ export function g1({ variant:: string, ...rest: Props }) { return rest.size; }
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 20, 20))
 >rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 20, 38))
 >Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0))
+>rest.size : Symbol(Props.size, Decl(inlineDestructuringTypesObjectRest.ts, 0, 34))
 >rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 20, 38))
+>size : Symbol(Props.size, Decl(inlineDestructuringTypesObjectRest.ts, 0, 34))
 
 export function g2({ variant:: string, ...rest: Props }) { return rest.variant; } // error
 >g2 : Symbol(g2, Decl(inlineDestructuringTypesObjectRest.ts, 20, 78))
@@ -136,7 +140,9 @@ export function g3({ variant:: string, ...rest: Clash }) { return rest.size; }
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 22, 20))
 >rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 22, 38))
 >Clash : Symbol(Clash, Decl(inlineDestructuringTypesObjectRest.ts, 16, 41))
+>rest.size : Symbol(Clash.size, Decl(inlineDestructuringTypesObjectRest.ts, 19, 34))
 >rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 22, 38))
+>size : Symbol(Clash.size, Decl(inlineDestructuringTypesObjectRest.ts, 19, 34))
 
 export function v3({ variant, ...rest }: { variant: string } & Clash) { return rest.size; }
 >v3 : Symbol(v3, Decl(inlineDestructuringTypesObjectRest.ts, 22, 78))
@@ -174,7 +180,7 @@ v3({ variant: "", size: 1 }); // error
 
 export function g4({ p: { variant:: string, ...rest: Props } }) { return rest; }
 >g4 : Symbol(g4, Decl(inlineDestructuringTypesObjectRest.ts, 28, 29))
->p : Symbol(p)
+>p : Symbol(p, Decl(inlineDestructuringTypesObjectRest.ts, 29, 20))
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 29, 25))
 >rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 29, 43))
 >Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0))
@@ -249,7 +255,11 @@ call(({ variant:: string, ...rest: { size: string } }) => { rest.size.length; })
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 41, 7))
 >rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 41, 25))
 >size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 41, 36))
+>rest.size.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>rest.size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 41, 36))
 >rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 41, 25))
+>size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 41, 36))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 
 // A parameter with an untyped binding takes its type from its default value or its context, and otherwise from its pattern
 export function i1({ variant = "a", ...rest: { size: string } } = { variant: "b", size: 1 }) { return rest; } // error

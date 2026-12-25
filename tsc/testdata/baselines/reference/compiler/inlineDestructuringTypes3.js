@@ -109,43 +109,48 @@ export interface Other {
 export type Id = string;
 //// [main.d.ts]
 import { Opts, Id } from "./types";
+import type { Other } from "./types";
 export declare function f({ o, p, q: r }: {
-    o: any;
-    p: any;
-    q: any;
-}, [id]: [any]): readonly [any, any, any, any];
+    o: Opts;
+    p: import("./types").Other;
+    q: Other;
+}, [id]: [string]): readonly [number, string, string, string];
 export declare function g<T, K extends keyof T>({ obj, keys }: {
-    keys: any;
-    obj: any;
-}, [first, ...others]: [any, ...any[]]): readonly [any, any, any[]];
+    obj: T;
+    keys: K[];
+}, [first, ...others]: [K, ...K[]]): readonly [T[K], K[], K[]];
+declare const picked: readonly [string | number, ("a" | "b")[], ("a" | "b")[]];
 export declare const n: string | number;
 export declare function h({ fn, lit, cond, q, }: {
-    cond: any;
-    fn: any;
-    lit: any;
-    q: any;
-}): readonly [any, any, any, any];
+    fn: <U>(value: U) => U;
+    lit: {
+        readonly [key: string]: number;
+    };
+    cond: Opts extends infer V ? V : never;
+    q: typeof picked;
+}): readonly [1, number, number, readonly [string | number, ("a" | "b")[], ("a" | "b")[]]];
 export declare class C {
     readonly opts: Opts;
     constructor(opts: Opts, { a }: {
-        a: any;
+        a: Id;
     });
     a: Id;
     static s({ a: { b } }: {
         a: {
-            b: any;
+            b: Id;
         };
-    }, ...[c, d]: [any, any]): readonly [any, any, any];
+    }, ...[c, d]: [number, (string | undefined)?]): readonly [string, number, string | undefined];
 }
 export declare function unused({ a, b: c }: {
-    a: any;
-    b: any;
-}, [d]: [any]): void;
+    a: string;
+    b: number;
+}, [d]: [boolean]): void;
 export declare function selfRef1({ a, b }: {
-    a: any;
-    b: any;
-}): any;
+    a: typeof b;
+    b: number;
+}): number;
 export declare function selfRef2({ next, v }: {
-    next: any;
-    v: any;
+    next?: Parameters<typeof selfRef2>[0] | undefined;
+    v: string;
 }): string;
+export {};

@@ -61,41 +61,46 @@ export function n4({ a: { b, c } = { b: 1, c: "" } }) { }
 
 
 //// [inlineDestructuringTypesPatternTypes.d.ts]
+interface Props {
+    variant: string;
+    size: number;
+}
 export declare function button({ variant, ...rest }: {
-    [x: string]: any;
-    variant: any;
-}): any;
+    variant: string;
+} & Props): any;
 export declare function button2({ variant, ...rest }: {
-    [x: string]: any;
-    variant: any;
-}): any;
+    variant: string;
+} & {
+    size: number;
+}): number;
 export declare function button3<T>({ variant, ...rest }: {
-    [x: string]: any;
-    variant: any;
-}): {
-    [x: string]: any;
-};
+    variant: string;
+} & T): Omit<{
+    variant: string;
+} & T, "variant">;
 export declare function button4<T>({ variant, ...rest }: {
-    [x: string]: any;
-    variant: any;
-}): {
-    [x: string]: any;
-};
+    variant: string;
+} & Omit<T, "variant">): Omit<{
+    variant: string;
+} & Omit<T, "variant">, "variant">;
 declare let key: string;
-export declare function k1({ [key]: x }: {}): any;
+export declare function k1({ [key]: x }: {
+    [x: string]: number;
+}): number;
 declare const n: number;
 export declare function k2({ [n]: x, a }: {
-    a: any;
-}): any;
+    [x: number]: string;
+    a: boolean;
+}): string;
 export declare function n1({ a: { b } }: {
     a?: {
-        b: string;
+        b: string | number;
     } | undefined;
 }): void;
-export declare function n2([[x]]: [([string] | undefined)?]): void;
+export declare function n2([[x]]: [([string | number] | undefined)?]): void;
 export declare function n3({ a: { b } }: {
     a?: {
-        b: string;
+        b: number;
     } | undefined;
 }): void;
 export declare function n4({ a: { b, c } }: {

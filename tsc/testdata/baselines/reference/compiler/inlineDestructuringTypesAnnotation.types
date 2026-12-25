@@ -1,0 +1,236 @@
+//// [tests/cases/compiler/inlineDestructuringTypesAnnotation.ts] ////
+
+=== inlineDestructuringTypesAnnotation.ts ===
+declare const anyObj: any;
+>anyObj : any
+
+type Id = string;
+>Id : string
+
+// A default is contextually typed by the inline type of its binding
+const { tup:: [number, string] = [1, "a"] } = anyObj;
+>tup : [number, string]
+>[1, "a"] : [number, string]
+>1 : 1
+>"a" : "a"
+>anyObj : any
+
+const { cb:: (x: number) => void = (x) => {} } = anyObj;
+>cb : (x: number) => void
+>x : number
+>(x) => {} : (x: number) => void
+>x : number
+>anyObj : any
+
+function c1({ cb:: (x: number) => void = (x) => {} }) {}
+>c1 : ({ cb }: { cb?: ((x: number) => void) | undefined; }) => void
+>cb : (x: number) => void
+>x : number
+>(x) => {} : (x: number) => void
+>x : number
+
+function c2({ cb:: (x: number) => void = (x) => {} }: { cb?: () => void }) {}
+>c2 : ({ cb }: { cb?: () => void; }) => void
+>cb : (x: number) => void
+>x : number
+>(x) => {} : (x: number) => void
+>x : number
+>cb : (() => void) | undefined
+
+function c3({ cb:: (x: number) => void = (x) => {}, other = 1 }) {}
+>c3 : ({ cb, other }: { cb?: ((x: number) => void) | undefined; other?: number | undefined; }) => void
+>cb : (x: number) => void
+>x : number
+>(x) => {} : (x: number) => void
+>x : number
+>other : number
+>1 : 1
+
+// An untyped object rest takes the properties that are left over
+function r1({ a:: string, ...rest }) { return rest; }
+>r1 : ({ a, ...rest }: { [x: string]: any; a: string; }) => { [x: string]: any; }
+>a : string
+>rest : { [x: string]: any; }
+>rest : { [x: string]: any; }
+
+r1({ a: "", extra: 1 });
+>r1({ a: "", extra: 1 }) : { [x: string]: any; }
+>r1 : ({ a, ...rest }: { [x: string]: any; a: string; }) => { [x: string]: any; }
+>{ a: "", extra: 1 } : { a: string; extra: number; }
+>a : string
+>"" : ""
+>extra : number
+>1 : 1
+
+function r2({ a:: string, ...rest }: { a: string; b: number }) { return rest; }
+>r2 : ({ a, ...rest }: { a: string; b: number; }) => { b: number; }
+>a : string
+>rest : { b: number; }
+>a : string
+>b : number
+>rest : { b: number; }
+
+const r3: (o: { a: string; b: number }) => void = ({ a:: string, ...rest }) => { rest.b; };
+>r3 : (o: { a: string; b: number; }) => void
+>o : { a: string; b: number; }
+>a : string
+>b : number
+>({ a:: string, ...rest }) => { rest.b; } : ({ a, ...rest }: { a: string; b: number; }) => void
+>a : string
+>rest : { b: number; }
+>rest.b : number
+>rest : { b: number; }
+>b : number
+
+// The elements of a partly typed pattern may refer to one another
+const [p, q = p + 1, r: string] = [2, 3, "hi"];
+>p : number
+>q : number
+>p + 1 : number
+>p : number
+>1 : 1
+>r : string
+>[2, 3, "hi"] : [number, number, string]
+>2 : 2
+>3 : 3
+>"hi" : "hi"
+
+declare const maybeObj: { a?: number } | undefined;
+>maybeObj : { a?: number; } | undefined
+>a : number | undefined
+
+const { a:: number = 1 } = maybeObj || {};
+>a : number
+>1 : 1
+>maybeObj || {} : { a?: number; }
+>maybeObj : { a?: number; } | undefined
+>{} : {}
+
+const { a2:: number, b2:: string = "" } = { a2: 1 };
+>a2 : number
+>b2 : string
+>"" : ""
+>{ a2: 1 } : { a2: number; }
+>a2 : number
+>1 : 1
+
+const [x1: number, y1: string = ""] = [1];
+>x1 : number
+>y1 : string
+>"" : ""
+>[1] : [number]
+>1 : 1
+
+// A renamed binding with an inline type is not an unused renaming
+type F = ({ user: username: string }) => void;
+>F : F
+>user : any
+>username : string
+
+interface I { m({ a: b: string }): void }
+>m : ({ a: b }: { a: string; }) => void
+>a : any
+>b : string
+
+declare function amb({ a: b: string }): void;
+>amb : ({ a: b }: { a: string; }) => void
+>a : any
+>b : string
+
+// An assertion function has to be annotated by name, which destructured names are not when the type is written out
+const { assertString:: (v: unknown) => asserts v is string } = anyObj;
+>assertString : (v: unknown) => asserts v is string
+>v : unknown
+>anyObj : any
+
+declare const u: unknown;
+>u : unknown
+
+assertString(u); // error
+>assertString(u) : void
+>assertString : (v: unknown) => asserts v is string
+>u : unknown
+
+u.length; // error
+>u.length : any
+>u : unknown
+>length : any
+
+function w1({ ok }: { ok: (v: unknown) => asserts v is string }, v: unknown) { ok(v); } // error
+>w1 : ({ ok }: { ok: (v: unknown) => asserts v is string; }, v: unknown) => void
+>ok : (v: unknown) => asserts v is string
+>ok : (v: unknown) => asserts v is string
+>v : unknown
+>v : unknown
+>ok(v) : void
+>ok : (v: unknown) => asserts v is string
+>v : unknown
+
+// Declaration emit keeps the inline types that were written
+export const { id:: Id } = anyObj;
+>id : string
+>anyObj : any
+
+export const g1 = ({ a:: Id }): void => {};
+>g1 : ({ a }: { a: Id; }) => void
+>({ a:: Id }): void => {} : ({ a }: { a: Id; }) => void
+>a : string
+
+export function g2({ a:: Id }): void {}
+>g2 : ({ a }: { a: Id; }) => void
+>a : string
+
+export class C {
+>C : C
+
+    get x(): { a: Id } { return anyObj; }
+>x : { a: Id; }
+>a : string
+>anyObj : any
+
+    set x({ a:: Id }) {}
+>x : { a: Id; }
+>a : string
+}
+
+export const o1 = { m(p: ({ x:: Id }) => void) {} };
+>o1 : { m(p: ({ x }: { x: Id; }) => void): void; }
+>{ m(p: ({ x:: Id }) => void) {} } : { m(p: ({ x }: { x: Id; }) => void): void; }
+>m : (p: ({ x }: { x: Id; }) => void) => void
+>p : ({ x }: { x: Id; }) => void
+>x : string
+
+export function g3({ cb:: ({ x:: Id }) => void }) {}
+>g3 : ({ cb }: { cb: ({ x }: { x: Id; }) => void; }) => void
+>cb : ({ x }: { x: Id; }) => void
+>x : string
+
+// Computed property names
+let key = "k";
+>key : string
+>"k" : "k"
+
+declare function getKey(): string;
+>getKey : () => string
+
+const sym: unique symbol = Symbol();
+>sym : unique symbol
+>Symbol() : unique symbol
+>Symbol : SymbolConstructor
+
+export function k1({ [key]: x: number }) {}
+>k1 : ({ [key]: x }: { [x: string]: number; }) => void
+>key : string
+>x : number
+
+export function k2({ [getKey()]: x: number }) {}
+>k2 : ({ [getKey()]: x }: { [x: string]: number; }) => void
+>getKey() : string
+>getKey : () => string
+>x : number
+
+export function k3({ [sym]: x: number }) {}
+>k3 : ({ [sym]: x }: { [sym]: number; }) => void
+>sym : unique symbol
+>x : number
+

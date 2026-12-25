@@ -3,22 +3,22 @@
 === inlineDestructuringTypesJSDoc.ts ===
 // The documentation of a binding documents the property it declares
 export function f1({
->f1 : ({ name, displayName, age, address: { city, }, }: { address: { city: any; }; age: any; displayName: any; name: any; }) => void
+>f1 : ({ name, displayName, age, address: { city, }, }: { name: string; displayName?: string | undefined; age: number; address: { city: string; }; }) => void
 
     /** The user's name. */
     name:: string,
->name : any
+>name : string
 
     /**
      * A display name.
      * @deprecated Use `name`.
      */
     displayName:?: string,
->displayName : any
+>displayName : string | undefined
 
     // A line comment is not documentation.
     age:: number,
->age : any
+>age : number
 
     /** Where they live. */
     address: {
@@ -26,18 +26,18 @@ export function f1({
 
         /** The city. */
         city:: string,
->city : any
+>city : string
 
     },
 }) {}
 
 // including in a pattern whose type is left to the checker,
 export function f2({
->f2 : ({ a, b, }: { a: any; b?: number | undefined; }) => void
+>f2 : ({ a, b, }: { a: string; b?: number | undefined; }) => void
 
     /** Documented. */
     a:: string,
->a : any
+>a : string
 
     b = 0,
 >b : number
@@ -47,20 +47,20 @@ export function f2({
 
 // and in a function expression.
 export const f3 = ({
->f3 : ({ a, }: { a: any; }) => any
->({    /** Documented. */    a:: string,}) => a : ({ a, }: { a: any; }) => any
+>f3 : ({ a, }: { a: string; }) => string
+>({    /** Documented. */    a:: string,}) => a : ({ a, }: { a: string; }) => string
 
     /** Documented. */
     a:: string,
->a : any
+>a : string
 
 }) => a;
->a : any
+>a : string
 
 // As with other declarations, a comment on the line of the preceding token is not written on its own
 export function f4({ /** On the same line. */ a:: string }) {}
->f4 : ({ a }: { a: any; }) => void
->a : any
+>f4 : ({ a }: { a: string; }) => void
+>a : string
 
 // A binding with no inline type is documented as before
 export function f5({ /** Not a property. */ a }: { a: string }) {}

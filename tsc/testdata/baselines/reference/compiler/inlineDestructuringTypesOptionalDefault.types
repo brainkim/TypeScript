@@ -24,19 +24,19 @@ export function i([a?: number = 1]) {} // error
 >1 : 1
 
 export const { c:?: number = 1 } = { c: 2 }; // error
->c : 1 | 2
+>c : number
 >1 : 1
->{ c: 2 } : { c?: 2; }
->c : 2
+>{ c: 2 } : { c: number; }
+>c : number
 >2 : 2
 
 // 'undefined' is not repeated for the default
 export function j({ a:: number | undefined = 1, b:: undefined = undefined, c:: string | number = 1 }) {}
->j : ({ a, b, c }: { a?: number | undefined; b?: undefined; c?: number | undefined; }) => void
+>j : ({ a, b, c }: { a?: number | undefined; b?: undefined; c?: string | number | undefined; }) => void
 >a : number
 >1 : 1
 >b : undefined
 >undefined : undefined
->c : number
+>c : string | number
 >1 : 1
 

@@ -3,51 +3,51 @@
 === inlineDestructuringTypesRest.ts ===
 // A rest element destructured by a pattern with inline types
 export function r1([a: string, ...[b: number, c?: string]]) { return [a, b, c]; }
->r1 : ([a, ...[b, c]]: [any, ...[any, any][]]) => any[]
->a : any
->b : [any, any]
->c : [any, any]
->[a, b, c] : any[]
->a : any
->b : [any, any]
->c : [any, any]
+>r1 : ([a, ...[b, c]]: [string, number, (string | undefined)?]) => (string | number | undefined)[]
+>a : string
+>b : number
+>c : string | undefined
+>[a, b, c] : (string | number | undefined)[]
+>a : string
+>b : number
+>c : string | undefined
 
 r1(["", 1]);
->r1(["", 1]) : any[]
->r1 : ([a, ...[b, c]]: [any, ...[any, any][]]) => any[]
+>r1(["", 1]) : (string | number | undefined)[]
+>r1 : ([a, ...[b, c]]: [string, number, (string | undefined)?]) => (string | number | undefined)[]
 >["", 1] : [string, number]
 >"" : ""
 >1 : 1
 
 r1(["", 1, ""]);
->r1(["", 1, ""]) : any[]
->r1 : ([a, ...[b, c]]: [any, ...[any, any][]]) => any[]
+>r1(["", 1, ""]) : (string | number | undefined)[]
+>r1 : ([a, ...[b, c]]: [string, number, (string | undefined)?]) => (string | number | undefined)[]
 >["", 1, ""] : [string, number, string]
 >"" : ""
 >1 : 1
 >"" : ""
 
 r1(["", ""]);
->r1(["", ""]) : any[]
->r1 : ([a, ...[b, c]]: [any, ...[any, any][]]) => any[]
+>r1(["", ""]) : (string | number | undefined)[]
+>r1 : ([a, ...[b, c]]: [string, number, (string | undefined)?]) => (string | number | undefined)[]
 >["", ""] : [string, string]
 >"" : ""
 >"" : ""
 
 export function r2([a: string, ...[b: number, ...cs: boolean[]]]) { return [a, b, cs]; }
->r2 : ([a, ...[b, ...cs]]: [any, ...[any, ...any[]][]]) => any[]
->a : any
->b : [any, ...any[]]
->cs : [any, ...any[]][]
->[a, b, cs] : any[]
->a : any
->b : [any, ...any[]]
->cs : [any, ...any[]][]
+>r2 : ([a, ...[b, ...cs]]: [string, number, ...boolean[]]) => (string | number | boolean[])[]
+>a : string
+>b : number
+>cs : boolean[]
+>[a, b, cs] : (string | number | boolean[])[]
+>a : string
+>b : number
+>cs : boolean[]
 
 r2(["", 1, true, false]);
->r2(["", 1, true, false]) : any[]
->r2 : ([a, ...[b, ...cs]]: [any, ...[any, ...any[]][]]) => any[]
->["", 1, true, false] : [string, number, boolean, boolean]
+>r2(["", 1, true, false]) : (string | number | boolean[])[]
+>r2 : ([a, ...[b, ...cs]]: [string, number, ...boolean[]]) => (string | number | boolean[])[]
+>["", 1, true, false] : [string, number, true, false]
 >"" : ""
 >1 : 1
 >true : true
@@ -63,66 +63,66 @@ export const [x1: string, ...[y1: number]] = ["", 1] as [string, number];
 
 // A rest element with both a nested pattern and a type of its own
 export function r3([...[x: string]: [string]]) { return x; }
->r3 : ([...[x]]: Iterable<any, void, undefined>) => any
->x : any
->x : any
+>r3 : ([...[x]]: [string]) => string
+>x : string
+>x : string
 
 export function r4([...[x: number]: string[]]) { return x; }
->r4 : ([...[x]]: Iterable<any, void, undefined>) => any
->x : any
->x : any
+>r4 : ([...[x]]: string[]) => number
+>x : number
+>x : number
 
 // A rest parameter destructured by a pattern with inline types
 export function p1(...[a: string, b?: number]) { return [a, b]; }
->p1 : (a: any, b: any) => any[]
->a : any
->b : any
->[a, b] : any[]
->a : any
->b : any
+>p1 : (a: string, b?: number | undefined) => (string | number | undefined)[]
+>a : string
+>b : number | undefined
+>[a, b] : (string | number | undefined)[]
+>a : string
+>b : number | undefined
 
 p1("");
->p1("") : any[]
->p1 : (a: any, b: any) => any[]
+>p1("") : (string | number | undefined)[]
+>p1 : (a: string, b?: number | undefined) => (string | number | undefined)[]
 >"" : ""
 
 p1("", 1);
->p1("", 1) : any[]
->p1 : (a: any, b: any) => any[]
+>p1("", 1) : (string | number | undefined)[]
+>p1 : (a: string, b?: number | undefined) => (string | number | undefined)[]
 >"" : ""
 >1 : 1
 
 p1(1);
->p1(1) : any[]
->p1 : (a: any, b: any) => any[]
+>p1(1) : (string | number | undefined)[]
+>p1 : (a: string, b?: number | undefined) => (string | number | undefined)[]
 >1 : 1
 
 export const p2 = (...[a: string, ...bs: number[]]) => [a, bs];
->p2 : (a: any, ...bs: any[]) => any[]
->(...[a: string, ...bs: number[]]) => [a, bs] : (a: any, ...bs: any[]) => any[]
->a : any
->bs : any[]
->[a, bs] : any[]
->a : any
->bs : any[]
+>p2 : (a: string, ...bs: number[]) => (string | number[])[]
+>(...[a: string, ...bs: number[]]) => [a, bs] : (a: string, ...bs: number[]) => (string | number[])[]
+>a : string
+>bs : number[]
+>[a, bs] : (string | number[])[]
+>a : string
+>bs : number[]
 
 p2("", 1, 2);
->p2("", 1, 2) : any[]
->p2 : (a: any, ...bs: any[]) => any[]
+>p2("", 1, 2) : (string | number[])[]
+>p2 : (a: string, ...bs: number[]) => (string | number[])[]
 >"" : ""
 >1 : 1
 >2 : 2
 
 export function p3(...{ length:: number }) { return length; }
->p3 : (...{ length }: { length: any; }) => any
->length : any
->length : any
+>p3 : (...{ length }: { length: number; }) => number
+>length : number
+>length : number
 
 export function p4(...[a: string, b]) { return [a, b]; }
->p4 : (a: any, b: any) => any[]
->a : any
+>p4 : (a: string, b: any) => any[]
+>a : string
 >b : any
 >[a, b] : any[]
->a : any
+>a : string
 >b : any
 

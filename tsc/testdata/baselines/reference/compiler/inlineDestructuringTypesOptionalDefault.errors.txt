@@ -1,15 +1,27 @@
 inlineDestructuringTypesOptionalDefault.ts(2,19): error TS1015: Parameter cannot have question mark and initializer.
+inlineDestructuringTypesOptionalDefault.ts(3,21): error TS18156: Binding element cannot have question mark and initializer.
+inlineDestructuringTypesOptionalDefault.ts(4,24): error TS18156: Binding element cannot have question mark and initializer.
+inlineDestructuringTypesOptionalDefault.ts(5,20): error TS18156: Binding element cannot have question mark and initializer.
+inlineDestructuringTypesOptionalDefault.ts(6,16): error TS18156: Binding element cannot have question mark and initializer.
 
 
-==== inlineDestructuringTypesOptionalDefault.ts (1 errors) ====
+==== inlineDestructuringTypesOptionalDefault.ts (5 errors) ====
     // As with a parameter, a binding with a default is already optional
     export function f(a?: number = 1) {} // error
                       ~
 !!! error TS1015: Parameter cannot have question mark and initializer.
     export function g({ a:?: number = 1 }) {} // error
+                        ~
+!!! error TS18156: Binding element cannot have question mark and initializer.
     export function h({ a: b?: number = 1 }) {} // error
+                           ~
+!!! error TS18156: Binding element cannot have question mark and initializer.
     export function i([a?: number = 1]) {} // error
+                       ~
+!!! error TS18156: Binding element cannot have question mark and initializer.
     export const { c:?: number = 1 } = { c: 2 }; // error
+                   ~
+!!! error TS18156: Binding element cannot have question mark and initializer.
     
     // 'undefined' is not repeated for the default
     export function j({ a:: number | undefined = 1, b:: undefined = undefined, c:: string | number = 1 }) {}

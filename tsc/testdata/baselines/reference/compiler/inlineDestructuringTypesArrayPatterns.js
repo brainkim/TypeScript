@@ -162,18 +162,18 @@ const [v6, u6] = xs; // error
 
 
 //// [inlineDestructuringTypesArrayPatterns.d.ts]
-export declare function one([a]: [any]): void;
+export declare function one([a]: [string]): void;
 export declare function untyped([a]: [(string | undefined)?]): void;
-export declare function optional([a]: [any]): void;
+export declare function optional([a]: [(string | undefined)?]): void;
 export declare function withDefault([a]: [(string | undefined)?]): void;
-export declare function rest([a, ...bs]: [any, ...any[]]): void;
-export declare function open([a, ...rest]: [any, ...any[]]): void;
-export declare function hole([, b]: [any, any]): void;
-export declare function nested([[a], { b }]: [[any], {
-    b: any;
+export declare function rest([a, ...bs]: [string, ...number[]]): void;
+export declare function open([a, ...rest]: [(string | undefined)?, ...unknown[]]): void;
+export declare function hole([, b]: [unknown, number]): void;
+export declare function nested([[a], { b }]: [[string], {
+    b: number;
 }]): void;
-export declare function args(...[a, b]: [any, any]): void;
+export declare function args(...[a, b]: [string, (number | undefined)?]): void;
 export declare function written([a]: [string]): void;
-export declare function over([a]: [any]): 1;
-export declare function over([a, b]: [any, any]): 2;
+export declare function over([a]: [string]): 1;
+export declare function over([a, b]: [string, string]): 2;
 export declare const overloaded: 2;

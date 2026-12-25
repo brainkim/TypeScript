@@ -1,18 +1,32 @@
+inlineDestructuringTypesErrors2.ts(8,8): error TS18151: Catch clause variable cannot use an inline type annotation.
 inlineDestructuringTypesErrors2.ts(8,10): error TS2339: Property 'message' does not exist on type 'unknown'.
+inlineDestructuringTypesErrors2.ts(11,12): error TS2483: The left-hand side of a 'for...of' statement cannot use a type annotation.
+inlineDestructuringTypesErrors2.ts(12,12): error TS2483: The left-hand side of a 'for...of' statement cannot use a type annotation.
+inlineDestructuringTypesErrors2.ts(13,12): error TS2404: The left-hand side of a 'for...in' statement cannot use a type annotation.
 inlineDestructuringTypesErrors2.ts(13,12): error TS2491: The left-hand side of a 'for...in' statement cannot be a destructuring pattern.
 inlineDestructuringTypesErrors2.ts(13,14): error TS2339: Property 'a' does not exist on type 'String'.
-inlineDestructuringTypesErrors2.ts(22,20): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesErrors2.ts(23,15): error TS7031: Binding element 'x' implicitly has an 'any' type.
-inlineDestructuringTypesErrors2.ts(37,15): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesErrors2.ts(16,15): error TS2322: Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesErrors2.ts(17,14): error TS2322: Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesErrors2.ts(18,12): error TS2322: Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesErrors2.ts(19,15): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+inlineDestructuringTypesErrors2.ts(22,20): error TS2322: Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesErrors2.ts(23,15): error TS2322: Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesErrors2.ts(26,12): error TS2322: Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesErrors2.ts(27,39): error TS2322: Type 'number' is not assignable to type 'string'.
+inlineDestructuringTypesErrors2.ts(31,9): error TS2322: Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesErrors2.ts(31,27): error TS2322: Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesErrors2.ts(34,15): error TS2322: Type 'string' is not assignable to type 'number'.
 inlineDestructuringTypesErrors2.ts(37,34): error TS7031: Binding element 'c' implicitly has an 'any' type.
-inlineDestructuringTypesErrors2.ts(37,40): error TS7031: Binding element 'd' implicitly has an 'any' type.
 inlineDestructuringTypesErrors2.ts(37,51): error TS7031: Binding element 'e' implicitly has an 'any' type.
-inlineDestructuringTypesErrors2.ts(41,15): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesErrors2.ts(40,18): error TS18155: A rest element cannot be optional.
+inlineDestructuringTypesErrors2.ts(41,34): error TS18155: A rest element cannot be optional.
+inlineDestructuringTypesErrors2.ts(42,15): error TS18151: Catch clause variable cannot use an inline type annotation.
 inlineDestructuringTypesErrors2.ts(42,17): error TS2339: Property 'a' does not exist on type 'unknown'.
 inlineDestructuringTypesErrors2.ts(42,32): error TS1197: Catch clause variable cannot have an initializer.
 
 
-==== inlineDestructuringTypesErrors2.ts (12 errors) ====
+==== inlineDestructuringTypesErrors2.ts (25 errors) ====
     declare const obj: { a: string };
     declare const xs: { a: string }[];
     declare const arr: [string];
@@ -21,13 +35,21 @@ inlineDestructuringTypesErrors2.ts(42,32): error TS1197: Catch clause variable c
     // IDA2: an annotated pattern is a catch binding
     try {}
     catch ({ message:: string }) {}
+           ~~~~~~~~~~~~~~~~~~~~
+!!! error TS18151: Catch clause variable cannot use an inline type annotation.
              ~~~~~~~
 !!! error TS2339: Property 'message' does not exist on type 'unknown'.
     
     // IDA3: an annotated pattern is the head of a for-in or for-of
     for (const { a:: string } of xs) {}
+               ~~~~~~~~~~~~~~
+!!! error TS2483: The left-hand side of a 'for...of' statement cannot use a type annotation.
     for (const [c: string] of [arr]) {}
+               ~~~~~~~~~~~
+!!! error TS2483: The left-hand side of a 'for...of' statement cannot use a type annotation.
     for (const { a:: string } in obj) {}
+               ~~~~~~~~~~~~~~
+!!! error TS2404: The left-hand side of a 'for...in' statement cannot use a type annotation.
                ~~~~~~~~~~~~~~
 !!! error TS2491: The left-hand side of a 'for...in' statement cannot be a destructuring pattern.
                  ~
@@ -35,46 +57,65 @@ inlineDestructuringTypesErrors2.ts(42,32): error TS1197: Catch clause variable c
     
     // An inline type must be consistent with the type annotation of the whole pattern
     const f1 = ({ a:: number }: T) => {};
+                  ~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
     function f2([a: number]: [string]) {}
+                 ~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
     const { a: a2: number }: T = obj;
+               ~~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
     function f3({ a:: string }: { a?: string }) {}
+                  ~
+!!! error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+!!! error TS2322:   Type 'undefined' is not assignable to type 'string'.
     
     // An inline type must be consistent with the type of a nested pattern
     function f4({ k: { a:: number }: T }) {}
                        ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
     function f5([[x: number]: [string]]) {}
                   ~
-!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
     
     // An inline type must be consistent with the initializer of a variable declaration
     const { a: a3: number, b } = { a: "", b: 1 };
+               ~~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
     const [e0: string, e1: string] = ["", 1];
+                                          ~
+!!! error TS2322: Type 'number' is not assignable to type 'string'.
     
     // An inline type must be consistent with the type that the context of a function gives its parameter
     declare function call(cb: (o: { a: string; b: number }, t: [string, number]) => void): void;
     call(({ a:: number, b }, [x: number, y]) => {});
+            ~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
+                              ~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
     
     // An inline type must be consistent with the initializer of a parameter
     function f6({ a:: number, b } = { a: "", b: 1 }) {}
+                  ~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
     
     // A binding that nothing gives a type is implicitly 'any'
     function f7({ a:: string, b = 1, c }, [d: string, e]) {}
-                  ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
                                      ~
 !!! error TS7031: Binding element 'c' implicitly has an 'any' type.
-                                           ~
-!!! error TS7031: Binding element 'd' implicitly has an 'any' type.
                                                       ~
 !!! error TS7031: Binding element 'e' implicitly has an 'any' type.
     
     // A rest element cannot be optional
     function f8([...a?: string[]]) {}
+                     ~
+!!! error TS18155: A rest element cannot be optional.
     function f9({ a:: string, ...rest?: { b: number } }) {}
-                  ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                                     ~
+!!! error TS18155: A rest element cannot be optional.
     try {} catch ({ a:: string } = obj) {}
+                  ~~~~~~~~~~~~~~
+!!! error TS18151: Catch clause variable cannot use an inline type annotation.
                     ~
 !!! error TS2339: Property 'a' does not exist on type 'unknown'.
                                    ~~~
