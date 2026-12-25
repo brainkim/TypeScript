@@ -164,15 +164,15 @@ const [v6, u6] = xs; // error
 //// [inlineDestructuringTypesArrayPatterns.d.ts]
 export declare function one([a]: [string]): void;
 export declare function untyped([a]: [(string | undefined)?]): void;
-export declare function optional([a]: [(string | undefined)?]): void;
-export declare function withDefault([a]: [(string | undefined)?]): void;
+export declare function optional([a]: [string?]): void;
+export declare function withDefault([a]: [string?]): void;
 export declare function rest([a, ...bs]: [string, ...number[]]): void;
-export declare function open([a, ...rest]: [(string | undefined)?, ...unknown[]]): void;
+export declare function open([a, ...rest]: [string?, ...unknown[]]): void;
 export declare function hole([, b]: [unknown, number]): void;
 export declare function nested([[a], { b }]: [[string], {
     b: number;
 }]): void;
-export declare function args(...[a, b]: [string, (number | undefined)?]): void;
+export declare function args(...[a, b]: [string, number?]): void;
 export declare function written([a]: [string]): void;
 export declare function over([a]: [string]): 1;
 export declare function over([a, b]: [string, string]): 2;

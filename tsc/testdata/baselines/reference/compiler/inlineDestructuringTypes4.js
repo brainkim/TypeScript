@@ -110,9 +110,9 @@ export declare function f3({ c }: T, [x, y]: [number, boolean]): readonly [boole
 export declare function f4({ k: { a, b } }: {
     k: T;
 }): readonly [string, number];
-export declare const { a, b }: T;
+export declare const a: string | undefined, b: number;
 export declare const x: "p" | "q", y: number, z: boolean;
-export declare const [t0, t1]: [string, number];
+export declare const t0: unknown, t1: number;
 export declare let { m, n: { o } }: {
     m: number;
     n: {

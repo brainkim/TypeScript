@@ -29,10 +29,10 @@ export function f8({ p = "a" }) { return p; }
 
 //// [inlineDestructuringTypesDefaultUnions.d.ts]
 export declare function f1({ mode }: {
-    mode?: "fast" | "safe" | undefined;
+    mode?: "fast" | "safe";
 }): "fast" | "safe";
 export declare function f2({ cb }: {
-    cb?: (() => void) | null | undefined;
+    cb?: (() => void) | null;
 }): (() => void) | null;
 export declare function f3([a, b]: [string | number | undefined, number]): (string | number)[];
 export declare function f4([a, b]: [string | number | undefined, number]): (string | number | undefined)[];
@@ -41,14 +41,16 @@ export declare function f5({ a: { b } }: {
         b: string;
     } | {
         b: number;
-    } | undefined;
+    };
 }): string | number;
 export declare function f6({ cb }: {
-    cb?: (() => void) | undefined;
+    cb?: () => void;
 }): () => void;
 export declare function f7({ k }: {
-    k?: "a" | undefined;
+    k?: keyof {
+        a: 1;
+    };
 }): "a";
 export declare function f8({ p }: {
-    p?: "a" | "b" | undefined;
+    p?: ("a" | "b");
 }): "a" | "b";

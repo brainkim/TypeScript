@@ -70,25 +70,14 @@ export function f5({ /** Not a property. */ a }) { }
 
 
 //// [inlineDestructuringTypesJSDoc.d.ts]
-export declare function f1({ 
-/** The user's name. */
-name, 
-/**
- * A display name.
- * @deprecated Use `name`.
- */
-displayName, age, 
-/** Where they live. */
-address: { 
-/** The city. */
-city, }, }: {
+export declare function f1({ name, displayName, age, address: { city, }, }: {
     /** The user's name. */
     name: string;
     /**
      * A display name.
      * @deprecated Use `name`.
      */
-    displayName?: string | undefined;
+    displayName?: string;
     age: number;
     /** Where they live. */
     address: {
@@ -96,9 +85,7 @@ city, }, }: {
         city: string;
     };
 }): void;
-export declare function f2({ 
-/** Documented. */
-a, b, }: {
+export declare function f2({ a, b, }: {
     /** Documented. */
     a: string;
     b?: number | undefined;
@@ -107,7 +94,7 @@ export declare const f3: ({ a, }: {
     /** Documented. */
     a: string;
 }) => string;
-export declare function f4({ /** On the same line. */ a }: {
+export declare function f4({ a }: {
     a: string;
 }): void;
 export declare function f5({ /** Not a property. */ a }: {

@@ -114,7 +114,7 @@ export declare function f({ o, p, q: r }: {
     o: Opts;
     p: import("./types").Other;
     q: Other;
-}, [id]: [string]): readonly [number, string, string, string];
+}, [id]: [Id]): readonly [number, string, string, string];
 export declare function g<T, K extends keyof T>({ obj, keys }: {
     obj: T;
     keys: K[];
@@ -139,7 +139,7 @@ export declare class C {
         a: {
             b: Id;
         };
-    }, ...[c, d]: [number, (string | undefined)?]): readonly [string, number, string | undefined];
+    }, ...[c, d]: [number, Id?]): readonly [string, number, string | undefined];
 }
 export declare function unused({ a, b: c }: {
     a: string;
@@ -150,7 +150,7 @@ export declare function selfRef1({ a, b }: {
     b: number;
 }): number;
 export declare function selfRef2({ next, v }: {
-    next?: Parameters<typeof selfRef2>[0] | undefined;
+    next?: Parameters<typeof selfRef2>[0];
     v: string;
 }): string;
 export {};

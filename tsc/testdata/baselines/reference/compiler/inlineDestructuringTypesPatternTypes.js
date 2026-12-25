@@ -95,13 +95,13 @@ export declare function k2({ [n]: x, a }: {
 export declare function n1({ a: { b } }: {
     a?: {
         b: string | number;
-    } | undefined;
+    };
 }): void;
-export declare function n2([[x]]: [([string | number] | undefined)?]): void;
+export declare function n2([[x]]: [[string | number]?]): void;
 export declare function n3({ a: { b } }: {
     a?: {
         b: number;
-    } | undefined;
+    };
 }): void;
 export declare function n4({ a: { b, c } }: {
     a?: {

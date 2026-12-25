@@ -65,16 +65,16 @@ export let v2 = "";
 
 //// [inlineDestructuringTypesRepeatedColon.d.ts]
 export declare function a1([a]: [string]): void;
-export declare function a2([a]: [(string | undefined)?]): void;
-export declare function a3([a]: [(string | undefined)?]): void;
+export declare function a2([a]: [string?]): void;
+export declare function a3([a]: [string?]): void;
 export declare function a4([a, b]: [string, number]): (string | number)[];
-export declare function a5([...rest]: string[]): void;
-export declare function a6([...rest]: string[]): void;
+export declare function a5([...rest]: [...string[]]): void;
+export declare function a6([...rest]: [...string[]]): void;
 export declare function o1({ a: b }: {
     a: string;
 }): void;
 export declare function o2({ a: b }: {
-    a?: string | undefined;
+    a?: string;
 }): void;
 export declare function o3({ a: { b } }: {
     a: {
@@ -84,7 +84,7 @@ export declare function o3({ a: { b } }: {
 export declare function o4({ ...rest }: object): void;
 export declare function o5({ ...rest }: object): void;
 export declare function q1({ a }: {
-    a?: string | undefined;
+    a?: string;
 }): void;
 export declare function p1(a: string): void;
 export declare function p2(a?: string): void;

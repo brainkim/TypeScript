@@ -62,24 +62,16 @@ export {};
 
 
 //// [inlineDestructuringTypesAmbient.d.ts]
-export declare const { a1, b1 }: {
-    a1: string;
-    b1: number;
-};
+export declare const a1: string, b1: number;
 export declare const { a2, b2 }: {
     a2: string;
     b2: number;
 };
-export declare const [c1, d1]: [string, number];
+export declare const c1: string, d1: number;
 export declare const [c2, d2]: [string, number];
-export declare const { e1, e2 }: {
-    e1: string;
-    e2: any;
-};
+export declare const e1: string, e2: any;
 declare global {
-    var { globalVariable }: {
-        globalVariable: string;
-    };
+    var globalVariable: string;
 }
 declare global {
     function globalFunction({ a }: {
