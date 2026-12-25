@@ -1699,6 +1699,8 @@ func (node *ParameterDeclaration) propagateSubtreeFacts() SubtreeFacts {
 func (node *BindingElement) computeSubtreeFacts() SubtreeFacts {
 	return propagateSubtreeFacts(node.PropertyName) |
 		propagateSubtreeFacts(node.name) |
+		propagateEraseableSyntaxSubtreeFacts(node.InlineQuestionToken) |
+		propagateEraseableSyntaxSubtreeFacts(node.InlineType) |
 		propagateSubtreeFacts(node.Initializer) |
 		core.IfElse(node.DotDotDotToken != nil, SubtreeContainsRestOrSpread, SubtreeFactsNone)
 }

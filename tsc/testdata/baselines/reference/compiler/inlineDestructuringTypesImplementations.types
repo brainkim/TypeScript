@@ -5,129 +5,94 @@
 type F1 = ({ a:: string }) => void;
 >F1 : F1
 >a : any
->string : any
->void : undefined
-> : any
 
 type F2 = new ({ a: b: string }) => object;
 >F2 : F2
 >a : any
 >b : any
->string : any
 
 let g: ({ ...rest: { a: string } }) => void;
->g : ({ ...rest: { a: string } }: { [x: string]: any; }) => void
->rest : any
->a : any
->string : any
+>g : ({ ...rest }: { [x: string]: any; }) => void
+>rest : { [x: string]: any; }
+>a : string
 
 interface I {
     m({ a:: string }): void;
->m : ({ a: , string }: { a: any; string: any; }) => void
+>m : ({ a }: { a: any; }) => void
 >a : any
-> : any
->string : any
 
     ({ a:: string }): void;
 >a : any
-> : any
->string : any
 
     new ({ a:: string }): I;
 >a : any
-> : any
->string : any
 }
 declare function d({ a:: string }): void;
->d : ({ a: , string }: { a: any; string: any; }) => void
+>d : ({ a }: { a: any; }) => void
 >a : any
-> : any
->string : any
 
 declare class D {
 >D : D
 
     constructor({ a:: string });
 >a : any
-> : any
->string : any
 
     m([x: number]): void;
->m : ([x, number]: [any, any]) => void
+>m : ([x]: [any]) => void
 >x : any
->number : any
 }
 abstract class A {
 >A : A
 
     abstract m({ a:: string }): void;
->m : ({ a: , string }: { a: any; string: any; }) => void
+>m : ({ a }: { a: any; }) => void
 >a : any
-> : any
->string : any
 }
 export const h: { (o: { a: string }): void } = ({ a:: string }) => {};
 >h : (o: { a: string; }) => void
 >o : { a: string; }
 >a : string
->({ a:: string }) => {} : ({ a: , string }: { a: string; }) => void
+>({ a:: string }) => {} : ({ a }: { a: any; }) => void
 >a : any
-> : string
->string : any
 
 export const k2 = (cb: ({ a:: string }) => void) => {};
->k2 : (cb: ({ a: any; string: any; })) => undefined
->(cb: ({ a:: string }) => void : (cb: ({ a: any; string: any; })) => undefined
->cb : { a: any; string: any; }
+>k2 : (cb: ({ a }: any) => void) => void
+>(cb: ({ a:: string }) => void) => {} : (cb: ({ a }: any) => void) => void
+>cb : ({ a }: { a: any; }) => void
 >a : any
->string : any
->void : undefined
-> : any
 
 declare function d2({ a:: string }): void;
->d2 : { ({ a: , string }: { a: any; string: any; }): void; ({ a: , number }: { a: any; number: any; }): void; }
+>d2 : { ({ a }: { a: any; }): void; ({ a }: { a: any; }): void; }
 >a : any
-> : any
->string : any
 
 declare function d2({ a:: number }): void;
->d2 : { ({ a: , string }: { a: any; string: any; }): void; ({ a: , number }: { a: any; number: any; }): void; }
+>d2 : { ({ a }: { a: any; }): void; ({ a }: { a: any; }): void; }
 >a : any
-> : any
->number : any
 
 // ...but are allowed in implementations and their overloads
 export function o({ a:: string }): string;
->o : { ({ a: , string }: { a: any; string: any; }): string; ({ a: , number }: { a: any; number: any; }): number; }
+>o : { ({ a }: { a: any; }): string; ({ a }: { a: any; }): number; }
 >a : any
-> : any
->string : any
 
 export function o({ a:: number }): number;
->o : { ({ a: , string }: { a: any; string: any; }): string; ({ a: , number }: { a: any; number: any; }): number; }
+>o : { ({ a }: { a: any; }): string; ({ a }: { a: any; }): number; }
 >a : any
-> : any
->number : any
 
 export function o({ a:: string | number }) { return a; }
->o : { ({ a: , string }: { a: any; string: any; }): string; ({ a: , number }: { a: any; number: any; }): number; }
+>o : { ({ a }: { a: any; }): string; ({ a }: { a: any; }): number; }
 >a : any
-> : any
->string : any
-> : any
->number : any
 >a : any
 
 o({ a: "" });
->o({ a: "" }) : never
->o : { ({ a: , string }: { a: any; string: any; }): string; ({ a: , number }: { a: any; number: any; }): number; }
+>o({ a: "" }) : string
+>o : { ({ a }: { a: any; }): string; ({ a }: { a: any; }): number; }
 >{ a: "" } : { a: string; }
 >a : string
 >"" : ""
 
 o({ a: 1 });
->o({ a: 1 }) : never
->o : { ({ a: , string }: { a: any; string: any; }): string; ({ a: , number }: { a: any; number: any; }): number; }
+>o({ a: 1 }) : string
+>o : { ({ a }: { a: any; }): string; ({ a }: { a: any; }): number; }
 >{ a: 1 } : { a: number; }
 >a : number
 >1 : 1
@@ -137,53 +102,30 @@ export class O {
 
     constructor({ a:: string });
 >a : any
-> : any
->string : any
 
     constructor({ a:: number });
 >a : any
-> : any
->number : any
 
     constructor({ a:: string | number }) {}
 >a : any
-> : any
->string : any
-> : any
->number : any
 
     m([x: string]): string;
->m([x: string]) : any
->m : any
->[x: string] : any[]
+>m : { ([x]: [any]): string; ([x]: [any]): number; }
 >x : any
->string : any
->string : any
 
     m([x: number]): number;
->m([x: number]) : any
->m : any
->[x: number] : any[]
+>m : { ([x]: [any]): string; ([x]: [any]): number; }
 >x : any
->number : any
->number : any
 
     m([x: string | number]) { return x; }
->m([x: string | number]) : any
->m : any
->[x: string | number] : any[]
+>m : { ([x]: [any]): string; ([x]: [any]): number; }
 >x : any
->string | number : number
->string : any
->number : any
 >x : any
 }
 export const k = ({ a:: string }, cb: (o: { a: string }) => void) => cb({ a });
->k : ({ a: , string }: { a: any; string: any; }, cb: (o: { a: string; }) => void) => void
->({ a:: string }, cb: (o: { a: string }) => void) => cb({ a }) : ({ a: , string }: { a: any; string: any; }, cb: (o: { a: string; }) => void) => void
+>k : ({ a }: { a: any; }, cb: (o: { a: string; }) => void) => void
+>({ a:: string }, cb: (o: { a: string }) => void) => cb({ a }) : ({ a }: { a: any; }, cb: (o: { a: string; }) => void) => void
 >a : any
-> : any
->string : any
 >cb : (o: { a: string; }) => void
 >o : { a: string; }
 >a : string
@@ -197,13 +139,10 @@ export class E {
 
     constructor({ a:: string }) {}
 >a : any
-> : any
->string : any
 
     m([x: number]) { return x; }
->m : ([x, number]: [any, any]) => any
+>m : ([x]: [any]) => any
 >x : any
->number : any
 >x : any
 
     get p() { return { a: 1 }; }
@@ -214,8 +153,6 @@ export class E {
 
     set p({ a:: number }) {}
 >p : { a: number; }
->a : any
-> : number
->number : any
+>a : number
 }
 

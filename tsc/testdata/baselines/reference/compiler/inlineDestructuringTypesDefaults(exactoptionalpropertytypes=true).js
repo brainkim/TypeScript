@@ -64,13 +64,13 @@ export function d10({ p: { a } = o }: { p?: { a: string } }) { return a; } // er
 //// [inlineDestructuringTypesDefaults.js]
 // A binding with a default declares an optional property, as with the type written outside of the pattern. With
 // exactOptionalPropertyTypes, `undefined` cannot be passed for it explicitly.
-export function inline({ a: , number = 1, b: , string }) { return a; }
+export function inline({ a = 1, b }) { return a; }
 export function written({ a = 1, b }) { return a; }
-export function renamed({ a: x, number = 1 }) { return x; }
+export function renamed({ a: x = 1 }) { return x; }
 export function renamedWritten({ a: x = 1 }) { return x; }
-export function nested({ a: { b: , string = "" } = {} }) { return b; }
+export function nested({ a: { b = "" } = {} }) { return b; }
 export function nestedWritten({ a: { b = "" } = {} }) { return b; }
-export function partial({ a = 1, b: , string }) { return a; }
+export function partial({ a = 1, b }) { return a; }
 inline({ a: undefined, b: "" });
 written({ a: undefined, b: "" });
 renamed({ a: undefined });
@@ -84,116 +84,105 @@ partial({ a: undefined, b: "" });
 export const n = inline({ b: "" });
 // An optional element without a default is like an optional property: with exactOptionalPropertyTypes,
 // `undefined` cannot be passed explicitly.
-export function optional({ a:  }) { return a; }
+export function optional({ a }) { return a; }
 optional({});
 optional({ a: undefined });
 // An explicit annotation on the whole pattern decides the type of the parameter.
-export function annotated({ a: , number = 1 }) { return a; }
+export function annotated({ a = 1 }) { return a; }
 annotated({ a: undefined });
 // Array elements
-export function tuple([x, number = 1, y, string]) { return [x, y]; }
+export function tuple([x = 1, y]) { return [x, y]; }
 export function tupleWritten([x = 1, y]) { return [x, y]; }
-export function trailing([x, string, y, number = 1]) { return [x, y]; }
+export function trailing([x, y = 1]) { return [x, y]; }
 export function trailingWritten([x, y = 1]) { return [x, y]; }
 tuple([undefined, ""]);
 tupleWritten([undefined, ""]);
 trailing(["", undefined]);
 trailingWritten(["", undefined]);
 export const plain = u; // error
-export function d1({ a: , string = u }) { return a; } // error
-export function d2([a, string = u]) { return a; } // error
-export function d3({ a: , string = u, b = 1 }) { return a; } // error
-export function d4({ o: { a: x, string = u } }) { return x; } // error
-export function d5({ a: , string }, , undefined = u) { return a; }
-export function d6({ a: , string = 1 }) { return a; } // error
-export const { v1: , string = u } = {}; // error
-export function d7({ p: { a }, }, { a: string } = {}) { return a; } // error
-export function d8({ p: { a }, }, { a: string } = o) { return a; } // error
-export function d9({ p: { a: , string } = o }) { return a; } // error
+export function d1({ a = u }) { return a; } // error
+export function d2([a = u]) { return a; } // error
+export function d3({ a = u, b = 1 }) { return a; } // error
+export function d4({ o: { a: x = u } }) { return x; } // error
+export function d5({ a = u }) { return a; }
+export function d6({ a = 1 }) { return a; } // error
+export const { v1 = u } = {}; // error
+export function d7({ p: { a } = {} }) { return a; } // error
+export function d8({ p: { a } = o }) { return a; } // error
+export function d9({ p: { a } = o }) { return a; } // error
 export function d10({ p: { a } = o }) { return a; } // error
 
 
 //// [inlineDestructuringTypesDefaults.d.ts]
-export declare function inline({ a: , number, b: , string }: {
-    a: any;
+export declare function inline({ a, b }: {
+    a?: number | undefined;
     b: any;
-    number?: number | undefined;
-    string: any;
-}): any;
+}): number;
 export declare function written({ a, b }: {
     a?: number;
     b: string;
 }): number;
-export declare function renamed({ a: x, number }: {
-    a: any;
-    number?: number | undefined;
-}): any;
+export declare function renamed({ a: x }: {
+    a?: number | undefined;
+}): number;
 export declare function renamedWritten({ a: x }: {
     a?: number;
 }): number;
-export declare function nested({ a: { b: , string } }: {
+export declare function nested({ a: { b } }: {
     a?: {
-        string?: string | undefined;
+        b?: string | undefined;
     } | undefined;
-}): any;
+}): string;
 export declare function nestedWritten({ a: { b } }: {
     a?: {
         b?: string;
     };
 }): string;
-export declare function partial({ a, b: , string }: {
+export declare function partial({ a, b }: {
     a?: number | undefined;
     b: any;
-    string: any;
 }): number;
 export declare const n: number;
-export declare function optional({ a:  }?: number): any;
-export declare function annotated({ a: , number }: {
-    a?: number;
+export declare function optional({ a }: {
+    a: any;
 }): any;
-export declare function tuple([x, number, y, string]: [any, number | undefined, any, any]): readonly [any, any];
+export declare function annotated({ a }: {
+    a?: number;
+}): number;
+export declare function tuple([x, y]: [number | undefined, any]): readonly [number, any];
 export declare function tupleWritten([x, y]: [number | undefined, string]): readonly [number, string];
-export declare function trailing([x, string, y, number]: [any, any, any, (number | undefined)?]): readonly [any, any];
+export declare function trailing([x, y]: [any, (number | undefined)?]): readonly [any, number];
 export declare function trailingWritten([x, y]: [string, number?]): readonly [string, number];
 export declare const plain: string;
-export declare function d1({ a: , string }: {
-    a: any;
-    string?: string | undefined;
-}): any;
-export declare function d2([a, string]: [any, (string | undefined)?]): any;
-export declare function d3({ a: , string, b }: {
-    a: any;
+export declare function d1({ a }: {
+    a?: string | undefined;
+}): string | undefined;
+export declare function d2([a]: [(string | undefined)?]): string | undefined;
+export declare function d3({ a, b }: {
+    a?: string | undefined;
     b?: number | undefined;
-    string?: string | undefined;
-}): any;
-export declare function d4({ o: { a: x, string } }: {
+}): string | undefined;
+export declare function d4({ o: { a: x } }: {
     o: {
-        a: any;
-        string?: string | undefined;
+        a?: string | undefined;
     };
+}): string | undefined;
+export declare function d5({ a }: {
+    a?: string | undefined;
+}): string | undefined;
+export declare function d6({ a }: {
+    a?: number | undefined;
+}): number;
+export declare const v1: string | undefined;
+export declare function d7({ p: { a } }: {
+    p?: {} | undefined;
 }): any;
-export declare function d5({ a: , string }: {
-    a: any;
-    string: any;
-}, : any, undefined?: string | undefined): any;
-export declare function d6({ a: , string }: {
-    a: any;
-    string?: number | undefined;
+export declare function d8({ p: { a } }: {
+    p?: {
+        a: string;
+    } | undefined;
 }): any;
-export declare const : string | undefined, string: any;
-export declare function d7({ p: { a }, }: {
-    p: {
-        a: any;
-    };
-}, { a: string }?: {}): any;
-export declare function d8({ p: { a }, }: {
-    p: {
-        a: any;
-    };
-}, { a: string }?: {
-    a: string;
-} | undefined): any;
-export declare function d9({ p: { a: , string } }: {
+export declare function d9({ p: { a } }: {
     p?: {
         a: string;
     } | undefined;

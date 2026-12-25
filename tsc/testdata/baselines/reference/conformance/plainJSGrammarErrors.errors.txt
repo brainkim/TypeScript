@@ -53,8 +53,10 @@ plainJSGrammarErrors.js(83,25): error TS1014: A rest parameter must be last in a
 plainJSGrammarErrors.js(85,37): error TS1048: A rest parameter cannot have an initializer.
 plainJSGrammarErrors.js(87,41): error TS1013: A rest parameter or binding pattern may not have a trailing comma.
 plainJSGrammarErrors.js(89,8): error TS2501: A rest element cannot contain a binding pattern.
+plainJSGrammarErrors.js(91,12): error TS2451: Cannot redeclare block-scoped variable 'rest'.
 plainJSGrammarErrors.js(91,12): error TS2462: A rest element must be last in a destructuring pattern.
-plainJSGrammarErrors.js(92,33): error TS2566: A rest element cannot have a property name.
+plainJSGrammarErrors.js(92,27): error TS2451: Cannot redeclare block-scoped variable 'rest'.
+plainJSGrammarErrors.js(92,33): error TS8010: Type annotations can only be used in TypeScript files.
 plainJSGrammarErrors.js(93,42): error TS1186: A rest element cannot have an initializer.
 plainJSGrammarErrors.js(96,4): error TS1123: Variable declaration list cannot be empty.
 plainJSGrammarErrors.js(97,9): error TS5076: '||' and '??' operations cannot be mixed without parentheses.
@@ -101,7 +103,7 @@ plainJSGrammarErrors.js(204,30): error TS1450: Dynamic imports can only accept a
 plainJSGrammarErrors.js(205,36): error TS1325: Argument of dynamic import cannot be spread element.
 
 
-==== plainJSGrammarErrors.js (101 errors) ====
+==== plainJSGrammarErrors.js (103 errors) ====
     class C {
         // #private mistakes
         q = #unbound
@@ -304,10 +306,14 @@ plainJSGrammarErrors.js(205,36): error TS1325: Argument of dynamic import cannot
     const doom = { e: 1, m: 1, name: "knee-deep" }
     const { ...rest, e: episode, m: mission } = doom
                ~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'rest'.
+               ~~~~
 !!! error TS2462: A rest element must be last in a destructuring pattern.
     const { e: eep, m: em, ...rest: noRestAllowed } = doom
+                              ~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'rest'.
                                     ~~~~~~~~~~~~~
-!!! error TS2566: A rest element cannot have a property name.
+!!! error TS8010: Type annotations can only be used in TypeScript files.
     const { e: erp, m: erm, ...noInitialiser = true } = doom
                                              ~
 !!! error TS1186: A rest element cannot have an initializer.

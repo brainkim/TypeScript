@@ -34,83 +34,71 @@ export function n4({ a: { b:: number, c } = { b: 1, c: "" } }: { a?: { b: number
 
 
 //// [inlineDestructuringTypesPatternTypes.js]
-export function button({ variant: , string, ...rest: Props }) {
+export function button({ variant, ...rest }) {
     return rest.variant;
 }
 button({ variant: "a", size: 1 });
-export function button2({ variant: , string, ...rest: { size: number } }) {
+export function button2({ variant, ...rest }) {
     return rest.size;
 }
-export function button3({ variant: , string, ...rest: T }) { return rest; }
- > ;
-{
-    return rest;
-}
+export function button3({ variant, ...rest }) { return rest; }
+export function button4({ variant, ...rest }) { return rest; }
 // A computed property name that is not a literal does not declare a property
 let key = "k";
-export function k1({ [key]: x, number }) { return x; }
+export function k1({ [key]: x }) { return x; }
 k1({});
 k1({ k: "" });
-export function k2({ [n]: x, string, a: , boolean }) { return x; }
-const { a: , string, [k]: v } = { a: "", other: 1 };
+export function k2({ [n]: x, a }) { return x; }
+const { a, [k]: v } = { a: "", other: 1 };
 const { a: a2, [k]: v2 } = { a: "", other: 1 };
 // A nested pattern with inline types and a default has the type of its pattern
-export function n1({ a: { b: , string } }, , number, { b: , "":  }) { }
+export function n1({ a: { b } = { b: "" } }) { }
 n1({ a: { b: 1 } });
-[""];
-{ }
+export function n2([[x] = [""]]) { }
 n2([[1]]);
-export function n3({ a: { b: , number } = { b: "" } }) { }
-export function n4({ a: { b: , number, c } = { b: 1, c: "" } }) { }
+export function n3({ a: { b } = { b: "" } }) { }
+export function n4({ a: { b, c } = { b: 1, c: "" } }) { }
 
 
 //// [inlineDestructuringTypesPatternTypes.d.ts]
-export declare function button({ variant: , string, ...rest: Props }: {
+export declare function button({ variant, ...rest }: {
     [x: string]: any;
-    string: any;
     variant: any;
 }): any;
-export declare function button2({ variant: , string, ...rest: { size: number } }: {
+export declare function button2({ variant, ...rest }: {
     [x: string]: any;
-    string: any;
     variant: any;
 }): any;
-export declare function button3<T>({ variant: , string, ...rest: T }: {
+export declare function button3<T>({ variant, ...rest }: {
     [x: string]: any;
-    string: any;
     variant: any;
-}): any;
-export declare function button4<T>({ variant: , string, ...rest: Omit }: {
+}): {
     [x: string]: any;
-    string: any;
+};
+export declare function button4<T>({ variant, ...rest }: {
+    [x: string]: any;
     variant: any;
-}, : any, T: any, : any): any;
+}): {
+    [x: string]: any;
+};
 declare let key: string;
-export declare function k1({ [key]: x, number }: {
-    number: any;
-}): any;
+export declare function k1({ [key]: x }: {}): any;
 declare const n: number;
-export declare function k2({ [n]: x, string, a: , boolean }: {
+export declare function k2({ [n]: x, a }: {
     a: any;
-    boolean: any;
-    string: any;
 }): any;
-export declare function n1({ a: { b: , string } }: {
-    a: {
-        b: any;
-        string: any;
-    };
-}, : any, number: any, { b: , "":  }: {
-    "": any;
-    b: any;
-}): void;
-export declare function n2([[x, string]]: [[any, any]], : any, number: any): any;
-export declare function n3({ a: { b: , number } }: {
+export declare function n1({ a: { b } }: {
     a?: {
         b: string;
     } | undefined;
 }): void;
-export declare function n4({ a: { b: , number, c } }: {
+export declare function n2([[x]]: [([string] | undefined)?]): void;
+export declare function n3({ a: { b } }: {
+    a?: {
+        b: string;
+    } | undefined;
+}): void;
+export declare function n4({ a: { b, c } }: {
     a?: {
         b: number;
         c: string;

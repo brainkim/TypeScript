@@ -16,57 +16,37 @@ export function f8({ p:: ("a" | "b") = "a" }) { return p; }
 
 //// [inlineDestructuringTypesDefaultUnions.js]
 // Only an optional element before a required one gains `undefined`, as another member of a union
-export function f1({ mode: , "fast":  }, , , ) { return mode; }
-(() => void ) | null;
-null;
-{
-    return cb;
-}
-{
-    return [a, b];
-}
-{
-    return [a, b];
-}
-export function f5({ a: { b }, }, { b: string }, , { b: number } = { b: "" }) { return b; }
-() => void ;
-() => { };
-{
-    return cb;
-}
-export function f7({ k: , keyof }, { a: , 1:  } = "a") { return k; }
-("a" | "b") = "a";
-{
-    return p;
-}
+export function f1({ mode = "safe" }) { return mode; }
+export function f2({ cb = null }) { return cb; }
+export function f3([a = 0, b]) { return [a, b]; }
+export function f4([a, b]) { return [a, b]; }
+export function f5({ a: { b } = { b: "" } }) { return b; }
+// Other types
+export function f6({ cb = () => { } }) { return cb; }
+export function f7({ k = "a" }) { return k; }
+export function f8({ p = "a" }) { return p; }
 
 
 //// [inlineDestructuringTypesDefaultUnions.d.ts]
-export declare function f1({ mode: , "fast":  }: {
-    fast: any;
-    mode: any;
-}, : any, : any, : any): any;
-export declare function f2({ cb: , }: {
-    cb: any;
-}): any;
-export declare function f3([a, string]: [any, any], : any, number: number | undefined, b: number): any;
-export declare function f4([a]?: string | number, b: number): any;
-export declare function f5({ a: { b }, }: {
-    a: {
-        b: any;
-    };
-}, { b: string }: {
-    b: any;
-}, : any, { b: number }?: {
-    b: string;
-}): any;
-export declare function f6({ cb: , }: {
-    cb: any;
-}): any;
-export declare function f7({ k: , keyof }: {
-    k: any;
-    keyof: any;
-}, { a: , 1:  }?: string): any;
-export declare function f8({ p: , }: {
-    p: any;
-}): any;
+export declare function f1({ mode }: {
+    mode?: string | undefined;
+}): string;
+export declare function f2({ cb }: {
+    cb?: null | undefined;
+}): null;
+export declare function f3([a, b]: [number | undefined, any]): any[];
+export declare function f4([a, b]: [any, any]): any[];
+export declare function f5({ a: { b } }: {
+    a?: {
+        b: string;
+    } | undefined;
+}): string;
+export declare function f6({ cb }: {
+    cb?: (() => void) | undefined;
+}): () => void;
+export declare function f7({ k }: {
+    k?: string | undefined;
+}): string;
+export declare function f8({ p }: {
+    p?: string | undefined;
+}): string;

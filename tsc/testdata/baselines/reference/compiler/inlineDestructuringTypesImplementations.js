@@ -48,34 +48,24 @@ export class E {
 
 
 //// [inlineDestructuringTypesImplementations.js]
-void ;
 let g;
 class A {
 }
-export const h = ({ a: , string }) => { };
-export const k2 = (cb) => void ;
-{ }
-;
-export function o({ a: , string }, , number) { return a; }
+export const h = ({ a }) => { };
+export const k2 = (cb) => { };
+export function o({ a }) { return a; }
 o({ a: "" });
 o({ a: 1 });
 export class O {
+    constructor({ a }) { }
+    m([x]) { return x; }
 }
-{ }
-m([x, string]);
-string;
-m([x, number]);
-number;
-m([x, string | number]);
-{
-    return x;
-}
-export const k = ({ a: , string }, cb) => cb({ a });
+export const k = ({ a }, cb) => cb({ a });
 export class E {
-    constructor({ a: , string }) { }
-    m([x, number]) { return x; }
+    constructor({ a }) { }
+    m([x]) { return x; }
     get p() { return { a: 1 }; }
-    set p({ a: , number }) { }
+    set p({ a }) { }
 }
 
 
@@ -85,48 +75,37 @@ export declare const h: {
         a: string;
     }): void;
 };
-export declare const k2: (cb: ({
+export declare const k2: (cb: ({ a }: any) => void) => void;
+export declare function o({ a }: {
     a: any;
-    string: any;
-})) => undefined;
-export declare function o({ a: , string }: {
-    a: any;
-    string: any;
 }): string;
-export declare function o({ a: , number }: {
+export declare function o({ a }: {
     a: any;
-    number: any;
 }): number;
 export declare class O {
-    constructor({ a: , string }: {
+    constructor({ a }: {
         a: any;
-        string: any;
     });
-    constructor({ a: , number }: {
+    constructor({ a }: {
         a: any;
-        number: any;
     });
-    constructor({ a: , string }: {
-        a: any;
-        string: any;
-    }, : any, number: any);
+    m([x]: [any]): string;
+    m([x]: [any]): number;
 }
-export declare const k: ({ a: , string }: {
+export declare const k: ({ a }: {
     a: any;
-    string: any;
 }, cb: (o: {
     a: string;
 }) => void) => void;
 export declare class E {
-    constructor({ a: , string }: {
+    constructor({ a }: {
         a: any;
-        string: any;
     });
-    m([x, number]: [any, any]): any;
+    m([x]: [any]): any;
     get p(): {
         a: number;
     };
-    set p({ a: , number }: {
+    set p({ a }: {
         a: number;
     });
 }

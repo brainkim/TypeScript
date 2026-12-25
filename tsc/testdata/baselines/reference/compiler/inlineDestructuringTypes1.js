@@ -129,15 +129,15 @@ export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, 
 
 //// [inlineDestructuringTypes1.js]
 // type, no rename
-function f1({ a: , string }) {
+function f1({ a }) {
     return a;
 }
 // rename and type
-function f2({ a: b, string }) {
+function f2({ a: b }) {
     return b;
 }
 // optional
-function f3({ a:  }) {
+function f3({ a }) {
     return a;
 }
 // optional, renamed
@@ -145,39 +145,39 @@ function f4({ a: b }) {
     return b;
 }
 // typed with default
-function f5({ a: , number = 0 }) {
+function f5({ a = 0 }) {
     return a;
 }
 // typed rest
-function f6({ a: , string, ...rest: ConnectOptions }) {
+function f6({ a, ...rest }) {
     return rest.timeout;
 }
 // only a typed rest
-function f7({ ...rest: ConnectOptions }) {
+function f7({ ...rest }) {
     return rest.timeout;
 }
 // untyped rest
-function f8({ a: , string, ...rest }) {
+function f8({ a, ...rest }) {
     return rest;
 }
 // nested object pattern
-function f9({ a: { b: , string } }) {
+function f9({ a: { b } }) {
     return b;
 }
 // whitespace and comments between the colons
-function f10({ a: , string, b:  /* no rename */, number, c:  }) {
+function f10({ a, b, c }) {
     return [a, b, c];
 }
 // string, numeric and computed keys
 const key = "k";
-function f11({ "x y": xy, string, 0: zero, number, [key]: k, boolean }) {
+function f11({ "x y": xy, 0: zero, [key]: k }) {
     return [xy, zero, k];
 }
 // nested pattern with default
-function f12({ a: { b: , string } = { b: "" } }) {
+function f12({ a: { b } = { b: "" } }) {
     return b;
 }
-function connect({ host: , string, port: , number = 5432, user: username, string, password:  }, ...options) {
+function connect({ host, port = 5432, user: username, password, ...options }) {
     return { host, port, username, password, options };
 }
 f1({ a: "" });
@@ -200,123 +200,118 @@ f6({ a: "", timeout: "" });
 f9({ a: { b: 1 } });
 connect({ host: "localhost" });
 // Arrow functions, methods, constructors, setters
-const g1 = ({ a: , string }) => a;
-const g2 = async ({ a: , string }, [b, number]) => a + b;
-const g3 = ({ a: b, string } = { a: "" }) => b;
-const g4 = cond() ? ({ a: , string }) => a : ({ a: b, number }) => b;
+const g1 = ({ a }) => a;
+const g2 = async ({ a }, [b]) => a + b;
+const g3 = ({ a: b } = { a: "" }) => b;
+const g4 = cond() ? ({ a }) => a : ({ a: b }) => b;
 class C {
-    constructor({ a: , string }) { }
-    m({ a: b, string }) { return b; }
-    set s({ a: , string }) { }
+    constructor({ a }) { }
+    m({ a: b }) { return b; }
+    set s({ a }) { }
 }
 // Types that contain function types
-function h1({ cb: , }) { }
-(o) => void ;
-{
+function h1({ cb }) {
     cb({ x: 1 });
     cb({ x: "" });
 }
-const { id: , string, meta: { tags: , string, []:  }, ...rest: Extra } = load();
-let { p: , number = 1, q: r, string } = load();
-var { v: , boolean } = load();
+const { id, meta: { tags }, ...rest } = load();
+let { p = 1, q: r } = load();
+var { v } = load();
 export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, h1 };
 
 
 //// [inlineDestructuringTypes1.d.ts]
-interface ConnectOptions {
-    timeout?: number;
-}
-declare function f1({ a: , string }: {
+declare function f1({ a }: {
     a: any;
-    string: any;
 }): any;
-declare function f2({ a: b, string }: {
+declare function f2({ a: b }: {
     a: any;
-    string: any;
 }): any;
-declare function f3({ a:  }?: string): any;
-declare function f4({ a: b }?: string): any;
-declare function f5({ a: , number }: {
+declare function f3({ a }: {
     a: any;
-    number?: number | undefined;
 }): any;
-declare function f6({ a: , string, ...rest: ConnectOptions }: {
+declare function f4({ a: b }: {
+    a: any;
+}): any;
+declare function f5({ a }: {
+    a?: number | undefined;
+}): number;
+declare function f6({ a, ...rest }: {
     [x: string]: any;
     a: any;
-    string: any;
 }): any;
-declare function f7({ ...rest: ConnectOptions }: {
+declare function f7({ ...rest }: {
     [x: string]: any;
 }): any;
-declare function f8({ a: , string, ...rest }: {
+declare function f8({ a, ...rest }: {
     [x: string]: any;
     a: any;
-    string: any;
 }): {
     [x: string]: any;
 };
-declare function f9({ a: { b: , string } }: {
+declare function f9({ a: { b } }: {
     a: {
         b: any;
-        string: any;
     };
 }): any;
-declare function f10({ a: , string, b: , number, c:  }?: boolean): readonly [any, any, any];
+declare function f10({ a, b, c }: {
+    a: any;
+    b: any;
+    c: any;
+}): readonly [any, any, any];
 declare const key = "k";
-declare function f11({ "x y": xy, string, 0: zero, number, [key]: k, boolean }: {
+declare function f11({ "x y": xy, 0: zero, [key]: k }: {
     0: any;
-    boolean: any;
     k: any;
-    number: any;
-    string: any;
     "x y": any;
 }): readonly [any, any, any];
-declare function f12({ a: { b: , string } }: {
+declare function f12({ a: { b } }: {
     a?: {
         b: string;
     } | undefined;
-}): any;
-declare function connect({ host: , string, port: , number, user: username, string, password:  }?: string, ...options: ConnectOptions): {
+}): string;
+declare function connect({ host, port, user: username, password, ...options }: {
+    [x: string]: any;
     host: any;
-    port: any;
+    password: any;
+    port?: number | undefined;
+    user: any;
+}): {
+    host: any;
+    port: number;
     username: any;
     password: any;
-    options: ConnectOptions;
+    options: {
+        [x: string]: any;
+    };
 };
-declare const g1: ({ a: , string }: {
+declare const g1: ({ a }: {
     a: any;
-    string: any;
 }) => any;
-declare const g2: ({ a: , string }: {
+declare const g2: ({ a }: {
     a: any;
-    string: any;
-}, [b, number]: [any, any]) => Promise<any>;
-declare const g3: ({ a: b, string }?: {
+}, [b]: [any]) => Promise<any>;
+declare const g3: ({ a: b }?: {
     a: string;
 }) => string;
-declare const g4: (({ a: , string }: {
+declare const g4: ({ a }: {
     a: any;
-    string: any;
-}) => any) | (({ a: b, number }: {
-    a: any;
-    number: any;
-}) => any);
+}) => any;
 declare class C {
-    constructor({ a: , string }: {
+    constructor({ a }: {
         a: any;
-        string: any;
     });
-    m({ a: b, string }: {
+    m({ a: b }: {
         a: any;
-        string: any;
     }): any;
-    set s({ a: , string }: {
+    set s({ a }: {
         a: any;
-        string: any;
     });
 }
-declare function h1({ cb: , }: {
+declare function h1({ cb }: {
     cb: any;
-}): any;
-declare let r: any;
+}): void;
+declare const { id, meta: { tags }, ...rest }: any;
+declare let p: any, r: any;
+declare var { v }: any;
 export { id, tags, rest, p, r, v, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, connect, g1, g2, g3, g4, C, h1 };

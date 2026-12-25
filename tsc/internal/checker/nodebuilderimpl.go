@@ -1832,6 +1832,8 @@ func (b *NodeBuilderImpl) cloneBindingName(node *ast.Node) *ast.Node {
 			bindingElement.DotDotDotToken,
 			bindingElement.PropertyName,
 			bindingElement.Name(),
+			nil, // remove inline question token
+			nil, // remove inline type
 			nil, // remove initializer
 		)
 	}

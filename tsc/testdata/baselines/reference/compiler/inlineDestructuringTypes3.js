@@ -62,58 +62,39 @@ export function selfRef2({ next:?: Parameters<typeof selfRef2>[0], v:: string })
 //// [types.js]
 export {};
 //// [main.js]
-("./types").Other, q;
-r: Other;
-[id, Id];
-{
+export function f({ o, p, q: r }, [id]) {
     return [o.x, p.y, r.y, id];
 }
 // Type parameters
-export function g({ obj: , T, keys: , K, []:  }, [first, K, ...others, K, []]) {
+export function g({ obj, keys }, [first, ...others]) {
     return [obj[first], keys, others];
 }
 const picked = g({ obj: { a: 1, b: "" }, keys: ["a"] }, ["b"]);
 export const n = picked[0];
- > (value);
-U;
-U,
-    lit;
-{
-    readonly[key];
-    string;
-    number;
-}
-cond: : Opts;
-infer;
-V ? V : never,
-    q;
-typeof picked,
-;
-{
+// Types that declare their own names
+export function h({ fn, lit, cond, q, }) {
     return [fn(1), lit.x, cond.x, q];
 }
-each([{ a: 1 }], ({ a: , number }) => a.toFixed());
-each([{ a: 1 }], ({ a: , string }) => a);
-each([[1, ""]], ([x, number, y, string]) => x.toFixed() + y);
+each([{ a: 1 }], ({ a }) => a.toFixed());
+each([{ a: 1 }], ({ a }) => a);
+each([[1, ""]], ([x, y]) => x.toFixed() + y);
 // Class members and parameter properties
 export class C {
     opts;
-    constructor(opts, { a: , Id }) {
+    constructor(opts, { a }) {
         this.opts = opts;
         this.a = a;
     }
     a;
-}
-{
-    return [b, c, d];
+    static s({ a: { b } }, ...[c, d]) { return [b, c, d]; }
 }
 // Unused bindings in annotated patterns are still reported
-export function unused({ a: , string, b: c, number }, [d, boolean]) { }
+export function unused({ a, b: c }, [d]) { }
 // The type of an element may refer to the declaration it is part of
-export function selfRef1({ a: , typeof: b, b: , number }) {
+export function selfRef1({ a, b }) {
     return a + b;
 }
-export function selfRef2({ next:  }, v, string) {
+export function selfRef2({ next, v }) {
     return v + (next?.v ?? "");
 }
 
@@ -128,46 +109,43 @@ export interface Other {
 export type Id = string;
 //// [main.d.ts]
 import { Opts, Id } from "./types";
-export declare function f({ o: , Opts, p: , import:  }: {
-    Opts: any;
-    import: any;
+export declare function f({ o, p, q: r }: {
     o: any;
     p: any;
-}): any;
-export declare function g<T, K extends keyof T>({ obj: , T, keys: , K, []:  }: {
-    K: any;
-    T: any;
+    q: any;
+}, [id]: [any]): readonly [any, any, any, any];
+export declare function g<T, K extends keyof T>({ obj, keys }: {
     keys: any;
     obj: any;
-}, [first, K, ...others, K, []]: [any, any, any, any, Iterable<any, void, undefined>]): readonly [any, any, [any, any, Iterable<any, void, undefined>]];
+}, [first, ...others]: [any, ...any[]]): readonly [any, any, any[]];
 export declare const n: string | number;
-export declare function h({ fn: , }: {
+export declare function h({ fn, lit, cond, q, }: {
+    cond: any;
     fn: any;
-}, : any, U: any): any;
+    lit: any;
+    q: any;
+}): readonly [any, any, any, any];
 export declare class C {
     readonly opts: Opts;
-    constructor(opts: Opts, { a: , Id }: {
-        Id: any;
+    constructor(opts: Opts, { a }: {
         a: any;
     });
     a: Id;
-    static s({ a: { b: , Id } }: {
+    static s({ a: { b } }: {
         a: {
-            Id: any;
             b: any;
         };
-    }, ...[c, number, d]?: Id): any;
+    }, ...[c, d]: [any, any]): readonly [any, any, any];
 }
-export declare function unused({ a: , string, b: c, number }: {
+export declare function unused({ a, b: c }: {
     a: any;
     b: any;
-    number: any;
-    string: any;
-}, [d, boolean]: [any, any]): void;
-export declare function selfRef1({ a: , typeof: b, b: , number }: {
+}, [d]: [any]): void;
+export declare function selfRef1({ a, b }: {
     a: any;
     b: any;
-    number: any;
-    typeof: any;
 }): any;
-export declare function selfRef2({ next:  }?: Parameters<typeof selfRef2>[0], v: , string: any): string;
+export declare function selfRef2({ next, v }: {
+    next: any;
+    v: any;
+}): string;

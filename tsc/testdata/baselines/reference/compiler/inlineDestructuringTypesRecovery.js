@@ -22,9 +22,9 @@ let a: string;
 // The `?` of an optional binding with an elided name follows the first colon
 function t1({ a }) { }
 // An extra colon
-function t2({ ...rest: , T }) { }
-function t3({ a: b, T }) { }
-function t4({ a: , T }) { }
+function t2({ ...rest }) { }
+function t3({ a: b }) { }
+function t4({ a }) { }
 // An array assignment pattern
 let a;
 [a, string] = arr;

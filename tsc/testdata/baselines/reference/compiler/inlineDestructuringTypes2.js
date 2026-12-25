@@ -106,56 +106,59 @@ export { a, b, x, y, s, ns, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f
 
 //// [inlineDestructuringTypes2.js]
 // array elements
-function f1([a, string, b, number]) {
+function f1([a, b]) {
     return [a, b];
 }
-{
+// optional array element
+function f2([a, b]) {
     return [a, b];
 }
 // array rest
-function f3([a, string, ...xs, number, []]) {
+function f3([a, ...xs]) {
     return [a, xs];
 }
 // object pattern inside an array
-function f4([x, number, { a: , string }]) {
+function f4([x, { a }]) {
     return [x, a];
 }
 // array pattern as the rename target
-function f5({ k: [x, number, y, number] }) {
+function f5({ k: [x, y] }) {
     return x + y;
 }
 // default before a required element
-function f6([a, string = "x", b, number]) {
+function f6([a = "x", b]) {
     return [a, b];
 }
-{
+// optional before a required element
+function f7([a, b]) {
     return [a, b];
 }
 // trailing default
-function f8([a, string, b, number = 1]) {
+function f8([a, b = 1]) {
     return [a, b];
 }
 // holes
-function f9([, b, number]) {
+function f9([, b]) {
     return b;
 }
 // nested array patterns and nested rest patterns
-function f10([[a, string], ...[b, number, c, boolean]]) {
+function f10([[a], ...[b, c]]) {
     return [a, b, c];
 }
 // untyped rest
-function f11([a, string, ...xs]) {
+function f11([a, ...xs]) {
     return xs;
 }
-{
+// optional function types
+function f12([f, g = null, h]) {
     return [f, g, h];
 }
-{
+function first([{ id, label }, ...others]) {
     return [id, label, others];
 }
 // rest parameter holding a pattern
-const r1 = (...[a, string, b, number]) => a + b;
-const r2 = (...{ length: , number }) => length;
+const r1 = (...[a, b]) => a + b;
+const r2 = (...{ length }) => length;
 f1(["", 1]);
 f2([""]);
 f3(["", 1, 2, 3]);
@@ -179,37 +182,38 @@ f4([1, { a: 1 }]);
 f6([1]);
 first([{ label: "" }]);
 r1(1, "");
-const [a, string = "x", b, number] = pair;
-const [x, number, y, number] = pt;
-let [s, string, ...ns, number, []] = ["", 1, 2];
+const [a = "x", b] = pair;
+const [x, y] = pt;
+let [s, ...ns] = ["", 1, 2];
 export { a, b, x, y, s, ns, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, first, r1, r2 };
 
 
 //// [inlineDestructuringTypes2.d.ts]
-declare function f1([a, string, b, number]: [any, any, any, any]): readonly [any, any];
-declare function f2([a, string, b]?: number): any;
-declare function f3([a, string, ...xs, number, []]: [any, any, any, any, Iterable<any, void, undefined>]): readonly [any, [any, any, Iterable<any, void, undefined>]];
-declare function f4([x, number, { a: , string }]: [any, any, {
+declare function f1([a, b]: [any, any]): readonly [any, any];
+declare function f2([a, b]: [any, any]): readonly [any, any];
+declare function f3([a, ...xs]: [any, ...any[]]): readonly [any, any[]];
+declare function f4([x, { a }]: [any, {
     a: any;
-    string: any;
-}]): readonly [any, string | undefined];
-declare function f5({ k: [x, number, y, number] }: {
-    k: [any, any, any, any];
+}]): readonly [any, any];
+declare function f5({ k: [x, y] }: {
+    k: [any, any];
 }): any;
-declare function f6([a, string, b, number]: [any, string | undefined, any, any]): readonly [any, any];
-declare function f7([a]?: string, b: number): any;
-declare function f8([a, string, b, number]: [any, any, any, (number | undefined)?]): readonly [any, any];
-declare function f9([, b, number]: [any, any, any]): any;
-declare function f10([[a, string], ...[b, number, c, boolean]]: [[any, any], ...[any, any, any, any][]]): readonly [any, [any, any, any, any], [any, any, any, any]];
-declare function f11([a, string, ...xs]: [any, any, ...any[]]): any[];
-declare function f12([f]?: () => void, g: (() => void) | null | undefined, h: number): any;
-declare function first([{ id: , number, label:  }]?: string, ...others: string[]): any;
-declare const r1: (a: any, string: any, b: any, number: any) => any;
-declare const r2: (...{ length: , number }: {
+declare function f6([a, b]: [string | undefined, any]): readonly [string, any];
+declare function f7([a, b]: [any, any]): readonly [any, any];
+declare function f8([a, b]: [any, (number | undefined)?]): readonly [any, number];
+declare function f9([, b]: [any, any]): any;
+declare function f10([[a], ...[b, c]]: [[any], ...[any, any][]]): readonly [any, [any, any], [any, any]];
+declare function f11([a, ...xs]: [any, ...any[]]): any[];
+declare function f12([f, g, h]: [any, null | undefined, any]): readonly [any, null, any];
+declare function first([{ id, label }, ...others]: [{
+    id: any;
+    label: any;
+}, ...any[]]): readonly [any, any, any[]];
+declare const r1: (a: any, b: any) => any;
+declare const r2: (...{ length }: {
     length: any;
-    number: any;
-}) => number;
-declare const a: string | undefined, b: undefined;
-declare const [x, number, y, number]: [number, number];
-declare let [s, string, ...ns, number, []]: [string, number, number];
+}) => any;
+declare const a: string, b: number;
+declare const [x, y]: [number, number];
+declare let [s, ...ns]: [string, number, number];
 export { a, b, x, y, s, ns, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, first, r1, r2 };

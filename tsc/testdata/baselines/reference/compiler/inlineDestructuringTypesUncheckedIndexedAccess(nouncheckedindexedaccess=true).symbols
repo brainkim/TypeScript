@@ -14,75 +14,61 @@ declare const pair: [string, string];
 // Errors with noUncheckedIndexedAccess, like 'const a: string = xs[0]'
 const [a1: string, u1] = xs;
 >a1 : Symbol(a1, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 5, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 5, 10))
 >u1 : Symbol(u1, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 5, 18))
 >xs : Symbol(xs, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 0, 13))
 
 const { a2:: string, u2 } = record;
-> : Symbol((Missing), Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 6, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 6, 12))
+>a2 : Symbol(a2, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 6, 7))
 >u2 : Symbol(u2, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 6, 20))
 >record : Symbol(record, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 1, 13))
 
 function f1([a: string]: string[]) {}
 >f1 : Symbol(f1, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 6, 35))
 >a : Symbol(a, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 7, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 7, 15))
 
 function f2({ a:: string }: Record<string, string>) {}
 >f2 : Symbol(f2, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 7, 37))
-> : Symbol((Missing), Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 8, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 8, 17))
+>a : Symbol(a, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 8, 13))
 >Record : Symbol(Record, Decl(lib.es5.d.ts, --, --))
 
 // An optional binding, a default, a rest element or 'undefined' accepts what may be missing
 const [b1?: string, u3] = xs;
 >b1 : Symbol(b1, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 11, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 11, 11))
 >u3 : Symbol(u3, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 11, 19))
 >xs : Symbol(xs, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 0, 13))
 
 const { b2:?: string } = record;
-> : Symbol((Missing), Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 12, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 12, 13))
+>b2 : Symbol(b2, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 12, 7))
 >record : Symbol(record, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 1, 13))
 
 const [b3: string = "", u4] = xs;
 >b3 : Symbol(b3, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 13, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 13, 10))
 >u4 : Symbol(u4, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 13, 23))
 >xs : Symbol(xs, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 0, 13))
 
 const [...b4: string[]] = xs;
 >b4 : Symbol(b4, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 14, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 14, 13))
 >xs : Symbol(xs, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 0, 13))
 
 const [b5: string | undefined, u5] = xs;
 >b5 : Symbol(b5, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 15, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 15, 10))
->undefined : Symbol(undefined)
+>u5 : Symbol(u5, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 15, 30))
 >xs : Symbol(xs, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 0, 13))
 
 function f3([a?: string]: string[]) {}
 >f3 : Symbol(f3, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 15, 40))
 >a : Symbol(a, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 16, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 5, 10))
 
 // The elements of a tuple are not missing
 const [c1: string, c2: string] = pair;
 >c1 : Symbol(c1, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 19, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 19, 10))
 >c2 : Symbol(c2, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 19, 18))
->string : Symbol(string, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 19, 22))
 >pair : Symbol(pair, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 2, 13))
 
 function f4([a: string, b: string]) {}
 >f4 : Symbol(f4, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 19, 38))
 >a : Symbol(a, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 20, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 20, 15))
 >b : Symbol(b, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 20, 23))
->string : Symbol(string, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 20, 26))
 
 f4(pair);
 >f4 : Symbol(f4, Decl(inlineDestructuringTypesUncheckedIndexedAccess.ts, 19, 38))

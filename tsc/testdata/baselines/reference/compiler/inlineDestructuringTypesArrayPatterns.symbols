@@ -11,7 +11,6 @@ declare const pair: [string, number];
 export function one([a: string]) {}
 >one : Symbol(one, Decl(inlineDestructuringTypesArrayPatterns.ts, 1, 37))
 >a : Symbol(a, Decl(inlineDestructuringTypesArrayPatterns.ts, 4, 21))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 4, 23))
 
 one([""]);
 >one : Symbol(one, Decl(inlineDestructuringTypesArrayPatterns.ts, 1, 37))
@@ -63,7 +62,6 @@ optional([1]); // error
 export function withDefault([a: string = ""]) {}
 >withDefault : Symbol(withDefault, Decl(inlineDestructuringTypesArrayPatterns.ts, 19, 14))
 >a : Symbol(a, Decl(inlineDestructuringTypesArrayPatterns.ts, 20, 29))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 20, 31))
 
 withDefault([]);
 >withDefault : Symbol(withDefault, Decl(inlineDestructuringTypesArrayPatterns.ts, 19, 14))
@@ -76,9 +74,7 @@ withDefault(xs); // error
 export function rest([a: string, ...bs: number[]]) {}
 >rest : Symbol(rest, Decl(inlineDestructuringTypesArrayPatterns.ts, 22, 16))
 >a : Symbol(a, Decl(inlineDestructuringTypesArrayPatterns.ts, 25, 22))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 25, 24))
 >bs : Symbol(bs, Decl(inlineDestructuringTypesArrayPatterns.ts, 25, 32))
->number : Symbol(number, Decl(inlineDestructuringTypesArrayPatterns.ts, 25, 39))
 
 rest(["", 1, 2]);
 >rest : Symbol(rest, Decl(inlineDestructuringTypesArrayPatterns.ts, 22, 16))
@@ -103,7 +99,6 @@ open(pair);
 export function hole([, b: number]) {}
 >hole : Symbol(hole, Decl(inlineDestructuringTypesArrayPatterns.ts, 30, 11))
 >b : Symbol(b, Decl(inlineDestructuringTypesArrayPatterns.ts, 33, 23))
->number : Symbol(number, Decl(inlineDestructuringTypesArrayPatterns.ts, 33, 26))
 
 hole(pair);
 >hole : Symbol(hole, Decl(inlineDestructuringTypesArrayPatterns.ts, 30, 11))
@@ -112,10 +107,7 @@ hole(pair);
 export function nested([[a: string], { b:: number }]) {}
 >nested : Symbol(nested, Decl(inlineDestructuringTypesArrayPatterns.ts, 34, 11))
 >a : Symbol(a, Decl(inlineDestructuringTypesArrayPatterns.ts, 35, 25))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 35, 27))
->b : Symbol(b)
-> : Symbol((Missing), Decl(inlineDestructuringTypesArrayPatterns.ts, 35, 38))
->number : Symbol(number, Decl(inlineDestructuringTypesArrayPatterns.ts, 35, 42))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrayPatterns.ts, 35, 38))
 
 nested([[""], { b: 1 }]);
 >nested : Symbol(nested, Decl(inlineDestructuringTypesArrayPatterns.ts, 34, 11))
@@ -137,7 +129,6 @@ one(readonlyOne); // error
 export function args(...[a: string, b?: number]) {}
 >args : Symbol(args, Decl(inlineDestructuringTypesArrayPatterns.ts, 41, 17))
 >a : Symbol(a, Decl(inlineDestructuringTypesArrayPatterns.ts, 44, 25))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 44, 27))
 >b : Symbol(b, Decl(inlineDestructuringTypesArrayPatterns.ts, 44, 35))
 
 args("");
@@ -175,19 +166,16 @@ written(xs); // error
 export function over([a: string]): 1;
 >over : Symbol(over, Decl(inlineDestructuringTypesArrayPatterns.ts, 55, 12), Decl(inlineDestructuringTypesArrayPatterns.ts, 58, 37), Decl(inlineDestructuringTypesArrayPatterns.ts, 59, 48))
 >a : Symbol(a, Decl(inlineDestructuringTypesArrayPatterns.ts, 58, 22))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 58, 24))
 
 export function over([a: string, b: string]): 2;
 >over : Symbol(over, Decl(inlineDestructuringTypesArrayPatterns.ts, 55, 12), Decl(inlineDestructuringTypesArrayPatterns.ts, 58, 37), Decl(inlineDestructuringTypesArrayPatterns.ts, 59, 48))
 >a : Symbol(a, Decl(inlineDestructuringTypesArrayPatterns.ts, 59, 22))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 59, 24))
 >b : Symbol(b, Decl(inlineDestructuringTypesArrayPatterns.ts, 59, 32))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 59, 35))
 
 export function over([a: string, b?: unknown]): 1 | 2 { return b === undefined ? 1 : 2; }
 >over : Symbol(over, Decl(inlineDestructuringTypesArrayPatterns.ts, 55, 12), Decl(inlineDestructuringTypesArrayPatterns.ts, 58, 37), Decl(inlineDestructuringTypesArrayPatterns.ts, 59, 48))
 >a : Symbol(a, Decl(inlineDestructuringTypesArrayPatterns.ts, 60, 22))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 60, 24))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrayPatterns.ts, 60, 32))
 >b : Symbol(b, Decl(inlineDestructuringTypesArrayPatterns.ts, 60, 32))
 >undefined : Symbol(undefined)
 
@@ -204,7 +192,6 @@ Object.entries({ x: 1 }).map(([key: string]) => key); // error
 >x : Symbol(x, Decl(inlineDestructuringTypesArrayPatterns.ts, 64, 16))
 >map : Symbol(Array.map, Decl(lib.es5.d.ts, --, --))
 >key : Symbol(key, Decl(inlineDestructuringTypesArrayPatterns.ts, 64, 31))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 64, 35))
 >key : Symbol(key, Decl(inlineDestructuringTypesArrayPatterns.ts, 64, 31))
 
 Object.entries({ x: 1 }).map(([key]: [string]) => key); // error
@@ -225,7 +212,6 @@ Object.entries({ x: 1 }).map(([key: string, _]) => key);
 >x : Symbol(x, Decl(inlineDestructuringTypesArrayPatterns.ts, 66, 16))
 >map : Symbol(Array.map, Decl(lib.es5.d.ts, --, --))
 >key : Symbol(key, Decl(inlineDestructuringTypesArrayPatterns.ts, 66, 31))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 66, 35))
 >_ : Symbol(_, Decl(inlineDestructuringTypesArrayPatterns.ts, 66, 43))
 >key : Symbol(key, Decl(inlineDestructuringTypesArrayPatterns.ts, 66, 31))
 
@@ -237,9 +223,10 @@ Object.entries({ x: 1 }).map(([key: string, value]) => value.toFixed());
 >x : Symbol(x, Decl(inlineDestructuringTypesArrayPatterns.ts, 67, 16))
 >map : Symbol(Array.map, Decl(lib.es5.d.ts, --, --))
 >key : Symbol(key, Decl(inlineDestructuringTypesArrayPatterns.ts, 67, 31))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 67, 35))
 >value : Symbol(value, Decl(inlineDestructuringTypesArrayPatterns.ts, 67, 43))
+>value.toFixed : Symbol(Number.toFixed, Decl(lib.es5.d.ts, --, --))
 >value : Symbol(value, Decl(inlineDestructuringTypesArrayPatterns.ts, 67, 43))
+>toFixed : Symbol(Number.toFixed, Decl(lib.es5.d.ts, --, --))
 
 declare function call(cb: (x: string[]) => void): void;
 >call : Symbol(call, Decl(inlineDestructuringTypesArrayPatterns.ts, 67, 72))
@@ -249,25 +236,23 @@ declare function call(cb: (x: string[]) => void): void;
 call(([a: string]) => {}); // error
 >call : Symbol(call, Decl(inlineDestructuringTypesArrayPatterns.ts, 67, 72))
 >a : Symbol(a, Decl(inlineDestructuringTypesArrayPatterns.ts, 69, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 69, 9))
 
 call(([a?: string]) => {}); // error
 >call : Symbol(call, Decl(inlineDestructuringTypesArrayPatterns.ts, 67, 72))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 75, 10))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrayPatterns.ts, 70, 7))
 
 call(([a?: string, b]) => {});
 >call : Symbol(call, Decl(inlineDestructuringTypesArrayPatterns.ts, 67, 72))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 75, 10))
+>a : Symbol(a, Decl(inlineDestructuringTypesArrayPatterns.ts, 71, 7))
+>b : Symbol(b, Decl(inlineDestructuringTypesArrayPatterns.ts, 71, 18))
 
 call(([a: string]: string[]) => {});
 >call : Symbol(call, Decl(inlineDestructuringTypesArrayPatterns.ts, 67, 72))
 >a : Symbol(a, Decl(inlineDestructuringTypesArrayPatterns.ts, 72, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 72, 9))
 
 // A variable whose bindings are all typed is checked like one with the type written out
 const [v1: string] = xs; // error
 >v1 : Symbol(v1, Decl(inlineDestructuringTypesArrayPatterns.ts, 75, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 75, 10))
 >xs : Symbol(xs, Decl(inlineDestructuringTypesArrayPatterns.ts, 0, 13))
 
 const [w1]: [string] = xs; // error
@@ -276,7 +261,6 @@ const [w1]: [string] = xs; // error
 
 const [v2: string] = pair; // error
 >v2 : Symbol(v2, Decl(inlineDestructuringTypesArrayPatterns.ts, 77, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 77, 10))
 >pair : Symbol(pair, Decl(inlineDestructuringTypesArrayPatterns.ts, 1, 13))
 
 const [w2]: [string] = pair; // error
@@ -285,7 +269,6 @@ const [w2]: [string] = pair; // error
 
 const [v3: string] = new Set([""]); // error
 >v3 : Symbol(v3, Decl(inlineDestructuringTypesArrayPatterns.ts, 79, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 79, 10))
 >Set : Symbol(Set, Decl(lib.es2015.collection.d.ts, --, --), Decl(lib.es2015.collection.d.ts, --, --), Decl(lib.es2015.iterable.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --), Decl(lib.es2025.collection.d.ts, --, --))
 
 const [w3]: [string] = new Set([""]); // error
@@ -294,7 +277,6 @@ const [w3]: [string] = new Set([""]); // error
 
 const [v4?: string] = xs; // error
 >v4 : Symbol(v4, Decl(inlineDestructuringTypesArrayPatterns.ts, 81, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 81, 11))
 >xs : Symbol(xs, Decl(inlineDestructuringTypesArrayPatterns.ts, 0, 13))
 
 const [w4]: [string?] = xs; // error
@@ -304,13 +286,11 @@ const [w4]: [string?] = xs; // error
 // With an untyped binding, the variable has the type of its initializer
 const [v5: string, u5] = xs;
 >v5 : Symbol(v5, Decl(inlineDestructuringTypesArrayPatterns.ts, 85, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesArrayPatterns.ts, 85, 10))
 >u5 : Symbol(u5, Decl(inlineDestructuringTypesArrayPatterns.ts, 85, 18))
 >xs : Symbol(xs, Decl(inlineDestructuringTypesArrayPatterns.ts, 0, 13))
 
 const [v6: number, u6] = xs; // error
 >v6 : Symbol(v6, Decl(inlineDestructuringTypesArrayPatterns.ts, 86, 7))
->number : Symbol(number, Decl(inlineDestructuringTypesArrayPatterns.ts, 86, 10))
 >u6 : Symbol(u6, Decl(inlineDestructuringTypesArrayPatterns.ts, 86, 18))
 >xs : Symbol(xs, Decl(inlineDestructuringTypesArrayPatterns.ts, 0, 13))
 

@@ -1,109 +1,16 @@
-inlineDestructuringTypesOptionalDefault.ts(3,21): error TS2339: Property 'a' does not exist on type 'Number'.
-inlineDestructuringTypesOptionalDefault.ts(3,23): error TS1003: Identifier expected.
-inlineDestructuringTypesOptionalDefault.ts(3,37): error TS1005: ',' expected.
-inlineDestructuringTypesOptionalDefault.ts(4,21): error TS2339: Property 'a' does not exist on type 'Number'.
-inlineDestructuringTypesOptionalDefault.ts(4,25): error TS1005: ',' expected.
-inlineDestructuringTypesOptionalDefault.ts(4,39): error TS1005: ',' expected.
-inlineDestructuringTypesOptionalDefault.ts(5,17): error TS7010: 'i', which lacks return-type annotation, implicitly has an 'any' return type.
-inlineDestructuringTypesOptionalDefault.ts(5,19): error TS2488: Type 'number' must have a '[Symbol.iterator]()' method that returns an iterator.
-inlineDestructuringTypesOptionalDefault.ts(5,19): error TS2371: A parameter initializer is only allowed in a function or constructor implementation.
-inlineDestructuringTypesOptionalDefault.ts(5,21): error TS1005: ',' expected.
-inlineDestructuringTypesOptionalDefault.ts(5,34): error TS1005: ')' expected.
-inlineDestructuringTypesOptionalDefault.ts(5,35): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesOptionalDefault.ts(6,18): error TS1003: Identifier expected.
-inlineDestructuringTypesOptionalDefault.ts(6,19): error TS1180: Property destructuring pattern expected.
-inlineDestructuringTypesOptionalDefault.ts(9,23): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesOptionalDefault.ts(9,23): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesOptionalDefault.ts(9,23): error TS1003: Identifier expected.
-inlineDestructuringTypesOptionalDefault.ts(9,25): error TS2300: Duplicate identifier 'number'.
-inlineDestructuringTypesOptionalDefault.ts(9,25): error TS7031: Binding element 'number' implicitly has an 'any' type.
-inlineDestructuringTypesOptionalDefault.ts(9,31): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesOptionalDefault.ts(9,31): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesOptionalDefault.ts(9,32): error TS1005: ',' expected.
-inlineDestructuringTypesOptionalDefault.ts(9,34): error TS2300: Duplicate identifier 'undefined'.
-inlineDestructuringTypesOptionalDefault.ts(9,51): error TS1110: Type expected.
-inlineDestructuringTypesOptionalDefault.ts(9,53): error TS2300: Duplicate identifier 'undefined'.
-inlineDestructuringTypesOptionalDefault.ts(9,78): error TS1110: Type expected.
-inlineDestructuringTypesOptionalDefault.ts(9,80): error TS7006: Parameter 'string' implicitly has an 'any' type.
-inlineDestructuringTypesOptionalDefault.ts(9,86): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesOptionalDefault.ts(9,86): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesOptionalDefault.ts(9,87): error TS1005: ',' expected.
-inlineDestructuringTypesOptionalDefault.ts(9,89): error TS2300: Duplicate identifier 'number'.
-inlineDestructuringTypesOptionalDefault.ts(9,100): error TS1005: ',' expected.
+inlineDestructuringTypesOptionalDefault.ts(2,19): error TS1015: Parameter cannot have question mark and initializer.
 
 
-==== inlineDestructuringTypesOptionalDefault.ts (32 errors) ====
+==== inlineDestructuringTypesOptionalDefault.ts (1 errors) ====
     // As with a parameter, a binding with a default is already optional
     export function f(a?: number = 1) {} // error
-    export function g({ a:?: number = 1 }) {} // error
-                        ~
-!!! error TS2339: Property 'a' does not exist on type 'Number'.
-                          ~
-!!! error TS1003: Identifier expected.
-                                        ~
-!!! error TS1005: ',' expected.
-    export function h({ a: b?: number = 1 }) {} // error
-                        ~
-!!! error TS2339: Property 'a' does not exist on type 'Number'.
-                            ~
-!!! error TS1005: ',' expected.
-                                          ~
-!!! error TS1005: ',' expected.
-    export function i([a?: number = 1]) {} // error
-                    ~
-!!! error TS7010: 'i', which lacks return-type annotation, implicitly has an 'any' return type.
-                      ~~
-!!! error TS2488: Type 'number' must have a '[Symbol.iterator]()' method that returns an iterator.
-                      ~~~~~~~~~~~~~~~
-!!! error TS2371: A parameter initializer is only allowed in a function or constructor implementation.
-                        ~
-!!! error TS1005: ',' expected.
-                                     ~
-!!! error TS1005: ')' expected.
-                                      ~
-!!! error TS1128: Declaration or statement expected.
-    export const { c:?: number = 1 } = { c: 2 }; // error
-                     ~
-!!! error TS1003: Identifier expected.
                       ~
-!!! error TS1180: Property destructuring pattern expected.
+!!! error TS1015: Parameter cannot have question mark and initializer.
+    export function g({ a:?: number = 1 }) {} // error
+    export function h({ a: b?: number = 1 }) {} // error
+    export function i([a?: number = 1]) {} // error
+    export const { c:?: number = 1 } = { c: 2 }; // error
     
     // 'undefined' is not repeated for the default
     export function j({ a:: number | undefined = 1, b:: undefined = undefined, c:: string | number = 1 }) {}
-                          
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                          
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                          ~
-!!! error TS1003: Identifier expected.
-                            ~~~~~~
-!!! error TS2300: Duplicate identifier 'number'.
-                            ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
-                                  
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                                  
-!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
-                                   ~
-!!! error TS1005: ',' expected.
-                                     ~~~~~~~~~
-!!! error TS2300: Duplicate identifier 'undefined'.
-                                                      ~
-!!! error TS1110: Type expected.
-                                                        ~~~~~~~~~
-!!! error TS2300: Duplicate identifier 'undefined'.
-                                                                                 ~
-!!! error TS1110: Type expected.
-                                                                                   ~~~~~~
-!!! error TS7006: Parameter 'string' implicitly has an 'any' type.
-                                                                                         
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                                                                                         
-!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
-                                                                                          ~
-!!! error TS1005: ',' expected.
-                                                                                            ~~~~~~
-!!! error TS2300: Duplicate identifier 'number'.
-                                                                                                       ~
-!!! error TS1005: ',' expected.
     

@@ -19,82 +19,64 @@ interface T { a: string }
 // IDA2: an annotated pattern is a catch binding
 try {}
 catch ({ message:: string }) {}
-> : Symbol((Missing), Decl(inlineDestructuringTypesErrors2.ts, 7, 8))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors2.ts, 7, 18))
+>message : Symbol(message, Decl(inlineDestructuringTypesErrors2.ts, 7, 8))
 
 // IDA3: an annotated pattern is the head of a for-in or for-of
 for (const { a:: string } of xs) {}
->a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 1, 19))
-> : Symbol((Missing), Decl(inlineDestructuringTypesErrors2.ts, 10, 12))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors2.ts, 10, 16))
+>a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 10, 12))
 >xs : Symbol(xs, Decl(inlineDestructuringTypesErrors2.ts, 1, 13))
 
 for (const [c: string] of [arr]) {}
 >c : Symbol(c, Decl(inlineDestructuringTypesErrors2.ts, 11, 12))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors2.ts, 11, 14))
 >arr : Symbol(arr, Decl(inlineDestructuringTypesErrors2.ts, 2, 13))
 
 for (const { a:: string } in obj) {}
-> : Symbol((Missing), Decl(inlineDestructuringTypesErrors2.ts, 12, 12))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors2.ts, 12, 16))
+>a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 12, 12))
 >obj : Symbol(obj, Decl(inlineDestructuringTypesErrors2.ts, 0, 13))
 
 // An inline type must be consistent with the type annotation of the whole pattern
 const f1 = ({ a:: number }: T) => {};
 >f1 : Symbol(f1, Decl(inlineDestructuringTypesErrors2.ts, 15, 5))
->a : Symbol(T.a, Decl(inlineDestructuringTypesErrors2.ts, 3, 13))
-> : Symbol((Missing), Decl(inlineDestructuringTypesErrors2.ts, 15, 13))
->number : Symbol(number, Decl(inlineDestructuringTypesErrors2.ts, 15, 17))
+>a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 15, 13))
 >T : Symbol(T, Decl(inlineDestructuringTypesErrors2.ts, 2, 28))
 
 function f2([a: number]: [string]) {}
 >f2 : Symbol(f2, Decl(inlineDestructuringTypesErrors2.ts, 15, 37))
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 16, 13))
->number : Symbol(number, Decl(inlineDestructuringTypesErrors2.ts, 16, 15))
 
 const { a: a2: number }: T = obj;
 >a : Symbol(T.a, Decl(inlineDestructuringTypesErrors2.ts, 3, 13))
 >a2 : Symbol(a2, Decl(inlineDestructuringTypesErrors2.ts, 17, 7))
->number : Symbol(number, Decl(inlineDestructuringTypesErrors2.ts, 17, 14))
 >T : Symbol(T, Decl(inlineDestructuringTypesErrors2.ts, 2, 28))
 >obj : Symbol(obj, Decl(inlineDestructuringTypesErrors2.ts, 0, 13))
 
 function f3({ a:: string }: { a?: string }) {}
 >f3 : Symbol(f3, Decl(inlineDestructuringTypesErrors2.ts, 17, 33))
->a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 18, 29))
-> : Symbol((Missing), Decl(inlineDestructuringTypesErrors2.ts, 18, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors2.ts, 18, 17))
+>a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 18, 13))
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 18, 29))
 
 // An inline type must be consistent with the type of a nested pattern
 function f4({ k: { a:: number }: T }) {}
 >f4 : Symbol(f4, Decl(inlineDestructuringTypesErrors2.ts, 18, 46))
 >k : Symbol(k)
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesErrors2.ts, 21, 18))
->number : Symbol(number, Decl(inlineDestructuringTypesErrors2.ts, 21, 22))
->T : Symbol(T, Decl(inlineDestructuringTypesErrors2.ts, 21, 32))
+>a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 21, 18))
+>T : Symbol(T, Decl(inlineDestructuringTypesErrors2.ts, 2, 28))
 
 function f5([[x: number]: [string]]) {}
 >f5 : Symbol(f5, Decl(inlineDestructuringTypesErrors2.ts, 21, 40))
 >x : Symbol(x, Decl(inlineDestructuringTypesErrors2.ts, 22, 14))
->number : Symbol(number, Decl(inlineDestructuringTypesErrors2.ts, 22, 16))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors2.ts, 22, 27))
 
 // An inline type must be consistent with the initializer of a variable declaration
 const { a: a3: number, b } = { a: "", b: 1 };
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 25, 30))
 >a3 : Symbol(a3, Decl(inlineDestructuringTypesErrors2.ts, 25, 7))
->number : Symbol(number, Decl(inlineDestructuringTypesErrors2.ts, 25, 14))
 >b : Symbol(b, Decl(inlineDestructuringTypesErrors2.ts, 25, 22))
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 25, 30))
 >b : Symbol(b, Decl(inlineDestructuringTypesErrors2.ts, 25, 37))
 
 const [e0: string, e1: string] = ["", 1];
 >e0 : Symbol(e0, Decl(inlineDestructuringTypesErrors2.ts, 26, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors2.ts, 26, 10))
 >e1 : Symbol(e1, Decl(inlineDestructuringTypesErrors2.ts, 26, 18))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors2.ts, 26, 22))
 
 // An inline type must be consistent with the type that the context of a function gives its parameter
 declare function call(cb: (o: { a: string; b: number }, t: [string, number]) => void): void;
@@ -107,20 +89,15 @@ declare function call(cb: (o: { a: string; b: number }, t: [string, number]) => 
 
 call(({ a:: number, b }, [x: number, y]) => {});
 >call : Symbol(call, Decl(inlineDestructuringTypesErrors2.ts, 26, 41))
->a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 29, 31))
-> : Symbol((Missing), Decl(inlineDestructuringTypesErrors2.ts, 30, 7))
->number : Symbol(number, Decl(inlineDestructuringTypesErrors2.ts, 30, 11))
+>a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 30, 7))
 >b : Symbol(b, Decl(inlineDestructuringTypesErrors2.ts, 30, 19))
 >x : Symbol(x, Decl(inlineDestructuringTypesErrors2.ts, 30, 26))
->number : Symbol(number, Decl(inlineDestructuringTypesErrors2.ts, 30, 28))
 >y : Symbol(y, Decl(inlineDestructuringTypesErrors2.ts, 30, 36))
 
 // An inline type must be consistent with the initializer of a parameter
 function f6({ a:: number, b } = { a: "", b: 1 }) {}
 >f6 : Symbol(f6, Decl(inlineDestructuringTypesErrors2.ts, 30, 48))
->a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 33, 33))
-> : Symbol((Missing), Decl(inlineDestructuringTypesErrors2.ts, 33, 13))
->number : Symbol(number, Decl(inlineDestructuringTypesErrors2.ts, 33, 17))
+>a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 33, 13))
 >b : Symbol(b, Decl(inlineDestructuringTypesErrors2.ts, 33, 25))
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 33, 33))
 >b : Symbol(b, Decl(inlineDestructuringTypesErrors2.ts, 33, 40))
@@ -128,13 +105,10 @@ function f6({ a:: number, b } = { a: "", b: 1 }) {}
 // A binding that nothing gives a type is implicitly 'any'
 function f7({ a:: string, b = 1, c }, [d: string, e]) {}
 >f7 : Symbol(f7, Decl(inlineDestructuringTypesErrors2.ts, 33, 51))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesErrors2.ts, 36, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors2.ts, 36, 17))
+>a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 36, 13))
 >b : Symbol(b, Decl(inlineDestructuringTypesErrors2.ts, 36, 25))
 >c : Symbol(c, Decl(inlineDestructuringTypesErrors2.ts, 36, 32))
 >d : Symbol(d, Decl(inlineDestructuringTypesErrors2.ts, 36, 39))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors2.ts, 36, 41))
 >e : Symbol(e, Decl(inlineDestructuringTypesErrors2.ts, 36, 49))
 
 // A rest element cannot be optional
@@ -144,13 +118,11 @@ function f8([...a?: string[]]) {}
 
 function f9({ a:: string, ...rest?: { b: number } }) {}
 >f9 : Symbol(f9, Decl(inlineDestructuringTypesErrors2.ts, 39, 33))
-> : Symbol((Missing), Decl(inlineDestructuringTypesErrors2.ts, 40, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors2.ts, 40, 17))
+>a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 40, 13))
 >rest : Symbol(rest, Decl(inlineDestructuringTypesErrors2.ts, 40, 25))
 >b : Symbol(b, Decl(inlineDestructuringTypesErrors2.ts, 40, 37))
 
 try {} catch ({ a:: string } = obj) {}
-> : Symbol((Missing), Decl(inlineDestructuringTypesErrors2.ts, 41, 15))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors2.ts, 41, 19))
+>a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 41, 15))
 >obj : Symbol(obj, Decl(inlineDestructuringTypesErrors2.ts, 0, 13))
 

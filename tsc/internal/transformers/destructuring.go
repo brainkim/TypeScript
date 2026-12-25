@@ -137,7 +137,7 @@ func (f *flattener) createObjectBindingPattern(elements []*ast.Node) *ast.Node {
 }
 
 func (f *flattener) createArrayBindingElement(expr *ast.Node) *ast.Node {
-	return f.tx.Factory().NewBindingElement(nil, nil, expr, nil)
+	return f.tx.Factory().NewBindingElement(nil, nil, expr, nil, nil, nil)
 }
 
 func (f *flattener) emitBinding(target *ast.Node, value *ast.Node, location core.TextRange, original *ast.Node) {

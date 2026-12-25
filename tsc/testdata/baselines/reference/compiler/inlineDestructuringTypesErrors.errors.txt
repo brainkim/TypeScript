@@ -1,48 +1,26 @@
-inlineDestructuringTypesErrors.ts(9,6): error TS1109: Expression expected.
-inlineDestructuringTypesErrors.ts(9,8): error TS2339: Property 'string' does not exist on type '{ a: string; }'.
-inlineDestructuringTypesErrors.ts(9,8): error TS2448: Block-scoped variable 'string' used before its declaration.
-inlineDestructuringTypesErrors.ts(9,8): error TS2588: Cannot assign to 'string' because it is a constant.
-inlineDestructuringTypesErrors.ts(10,8): error TS1005: ',' expected.
-inlineDestructuringTypesErrors.ts(10,10): error TS2339: Property 'string' does not exist on type '{ a: string; }'.
-inlineDestructuringTypesErrors.ts(10,10): error TS2448: Block-scoped variable 'string' used before its declaration.
-inlineDestructuringTypesErrors.ts(10,10): error TS2588: Cannot assign to 'string' because it is a constant.
-inlineDestructuringTypesErrors.ts(11,6): error TS1109: Expression expected.
-inlineDestructuringTypesErrors.ts(11,6): error TS2364: The left-hand side of an assignment expression must be a variable or a property access.
-inlineDestructuringTypesErrors.ts(11,7): error TS1109: Expression expected.
-inlineDestructuringTypesErrors.ts(11,9): error TS2448: Block-scoped variable 'string' used before its declaration.
+inlineDestructuringTypesErrors.ts(9,6): error TS18150: Inline type annotations can only be used in a variable or parameter declaration.
+inlineDestructuringTypesErrors.ts(10,8): error TS18150: Inline type annotations can only be used in a variable or parameter declaration.
+inlineDestructuringTypesErrors.ts(11,6): error TS18150: Inline type annotations can only be used in a variable or parameter declaration.
 inlineDestructuringTypesErrors.ts(12,3): error TS1005: ',' expected.
-inlineDestructuringTypesErrors.ts(12,5): error TS2448: Block-scoped variable 'string' used before its declaration.
 inlineDestructuringTypesErrors.ts(12,5): error TS2493: Tuple type '[string]' of length '1' has no element at index '1'.
-inlineDestructuringTypesErrors.ts(12,5): error TS2588: Cannot assign to 'string' because it is a constant.
+inlineDestructuringTypesErrors.ts(12,5): error TS2693: 'string' only refers to a type, but is being used as a value here.
 inlineDestructuringTypesErrors.ts(15,14): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesErrors.ts(15,15): error TS1005: ',' expected.
-inlineDestructuringTypesErrors.ts(15,16): error TS1181: Array element destructuring pattern expected.
-inlineDestructuringTypesErrors.ts(15,18): error TS7031: Binding element 'string' implicitly has an 'any' type.
-inlineDestructuringTypesErrors.ts(18,17): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesErrors.ts(18,17): error TS1003: Identifier expected.
-inlineDestructuringTypesErrors.ts(18,19): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesErrors.ts(15,15): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesErrors.ts(18,15): error TS7031: Binding element 'a' implicitly has an 'any' type.
 inlineDestructuringTypesErrors.ts(18,27): error TS7031: Binding element 'b' implicitly has an 'any' type.
 inlineDestructuringTypesErrors.ts(18,35): error TS7031: Binding element 'd' implicitly has an 'any' type.
 inlineDestructuringTypesErrors.ts(18,44): error TS7031: Binding element 'f' implicitly has an 'any' type.
 inlineDestructuringTypesErrors.ts(19,14): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesErrors.ts(19,15): error TS1005: ',' expected.
-inlineDestructuringTypesErrors.ts(19,17): error TS7031: Binding element 'string' implicitly has an 'any' type.
 inlineDestructuringTypesErrors.ts(19,25): error TS7031: Binding element 'b' implicitly has an 'any' type.
 inlineDestructuringTypesErrors.ts(19,31): error TS7031: Binding element 'c' implicitly has an 'any' type.
-inlineDestructuringTypesErrors.ts(20,18): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesErrors.ts(20,18): error TS1003: Identifier expected.
-inlineDestructuringTypesErrors.ts(20,20): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesErrors.ts(20,16): error TS7031: Binding element 'a' implicitly has an 'any' type.
 inlineDestructuringTypesErrors.ts(20,33): error TS7031: Binding element 'b' implicitly has an 'any' type.
 inlineDestructuringTypesErrors.ts(20,47): error TS7031: Binding element 'x' implicitly has an 'any' type.
-inlineDestructuringTypesErrors.ts(20,48): error TS1005: ',' expected.
-inlineDestructuringTypesErrors.ts(20,50): error TS7031: Binding element 'number' implicitly has an 'any' type.
 inlineDestructuringTypesErrors.ts(20,59): error TS7031: Binding element 'y' implicitly has an 'any' type.
 inlineDestructuringTypesErrors.ts(20,65): error TS7031: Binding element 'z' implicitly has an 'any' type.
-inlineDestructuringTypesErrors.ts(23,14): error TS1005: ',' expected.
-inlineDestructuringTypesErrors.ts(23,16): error TS2339: Property 'string' does not exist on type '{ a: string; b: number; }'.
 
 
-==== inlineDestructuringTypesErrors.ts (42 errors) ====
+==== inlineDestructuringTypesErrors.ts (20 errors) ====
     declare const obj: { a: string };
     declare const xs: { a: string }[];
     declare const arr: [string];
@@ -53,64 +31,32 @@ inlineDestructuringTypesErrors.ts(23,16): error TS2339: Property 'string' does n
     // IDA1: an annotated pattern is an assignment target
     ({ a:: string } = obj);
          ~
-!!! error TS1109: Expression expected.
-           ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type '{ a: string; }'.
-           ~~~~~~
-!!! error TS2448: Block-scoped variable 'string' used before its declaration.
-!!! related TS2728 inlineDestructuringTypesErrors.ts:23:16: 'string' is declared here.
-           ~~~~~~
-!!! error TS2588: Cannot assign to 'string' because it is a constant.
+!!! error TS18150: Inline type annotations can only be used in a variable or parameter declaration.
     ({ a: a: string } = obj);
            ~
-!!! error TS1005: ',' expected.
-             ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type '{ a: string; }'.
-             ~~~~~~
-!!! error TS2448: Block-scoped variable 'string' used before its declaration.
-!!! related TS2728 inlineDestructuringTypesErrors.ts:23:16: 'string' is declared here.
-             ~~~~~~
-!!! error TS2588: Cannot assign to 'string' because it is a constant.
+!!! error TS18150: Inline type annotations can only be used in a variable or parameter declaration.
     ({ a:?: string } = obj);
          ~
-!!! error TS1109: Expression expected.
-         ~~~~~~~~~
-!!! error TS2364: The left-hand side of an assignment expression must be a variable or a property access.
-          ~
-!!! error TS1109: Expression expected.
-            ~~~~~~
-!!! error TS2448: Block-scoped variable 'string' used before its declaration.
-!!! related TS2728 inlineDestructuringTypesErrors.ts:23:16: 'string' is declared here.
+!!! error TS18150: Inline type annotations can only be used in a variable or parameter declaration.
     [a: string] = arr;
       ~
 !!! error TS1005: ',' expected.
         ~~~~~~
-!!! error TS2448: Block-scoped variable 'string' used before its declaration.
-!!! related TS2728 inlineDestructuringTypesErrors.ts:23:16: 'string' is declared here.
-        ~~~~~~
 !!! error TS2493: Tuple type '[string]' of length '1' has no element at index '1'.
         ~~~~~~
-!!! error TS2588: Cannot assign to 'string' because it is a constant.
+!!! error TS2693: 'string' only refers to a type, but is being used as a value here.
     
     // An array element has no rename slot
     function f6([a:: string]) {}
                  ~
 !!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                  ~
-!!! error TS1005: ',' expected.
-                   ~
-!!! error TS1181: Array element destructuring pattern expected.
-                     ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                  ~~
+!!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
     
     // Unannotated elements of an annotated parameter pattern are implicitly 'any'
     function f8({ a:: string, b, c: { d }, e: [f], ...rest }) {}
-                    
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                    ~
-!!! error TS1003: Identifier expected.
-                      ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                  ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
                               ~
 !!! error TS7031: Binding element 'b' implicitly has an 'any' type.
                                       ~
@@ -120,29 +66,17 @@ inlineDestructuringTypesErrors.ts(23,16): error TS2339: Property 'string' does n
     function f9([a: string, b, ...c]) {}
                  ~
 !!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                  ~
-!!! error TS1005: ',' expected.
-                    ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
                             ~
 !!! error TS7031: Binding element 'b' implicitly has an 'any' type.
                                   ~
 !!! error TS7031: Binding element 'c' implicitly has an 'any' type.
     function f10({ a:: string, k: { b, ...r } }, [x: number, [y, ...z]]) {}
-                     
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                     ~
-!!! error TS1003: Identifier expected.
-                       ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                   ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
                                     ~
 !!! error TS7031: Binding element 'b' implicitly has an 'any' type.
                                                   ~
 !!! error TS7031: Binding element 'x' implicitly has an 'any' type.
-                                                   ~
-!!! error TS1005: ',' expected.
-                                                     ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
                                                               ~
 !!! error TS7031: Binding element 'y' implicitly has an 'any' type.
                                                                     ~
@@ -150,8 +84,4 @@ inlineDestructuringTypesErrors.ts(23,16): error TS2339: Property 'string' does n
     
     // Unannotated elements of an annotated variable declaration pattern are 'any'
     const { a: a3: string, b } = { a: "", b: 1 };
-                 ~
-!!! error TS1005: ',' expected.
-                   ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type '{ a: string; b: number; }'.
     

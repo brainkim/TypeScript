@@ -637,6 +637,8 @@ export interface BindingElement extends NodeBase, DeclarationBase {
     readonly dotDotDotToken?: DotDotDotToken;
     readonly propertyName?: PropertyName;
     readonly name?: BindingName;
+    readonly inlineQuestionToken?: QuestionToken;
+    readonly inlineType?: TypeNode;
     readonly initializer?: Expression;
 }
 export interface MissingDeclaration extends StatementBase, DeclarationBase, ModifiersBase {

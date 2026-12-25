@@ -24,13 +24,13 @@ declare class C {
 
 //// [inlineDestructuringTypesNarrowing.js]
 "use strict";
-function f({ kind, payload: , any }) { payload.anything; }
-function g({ kind, payload: , unknown }) {
+function f({ kind, payload }) { payload.anything; }
+function g({ kind, payload }) {
     if (kind === "a") {
         payload.toUpperCase();
     }
 }
-function h({ kind, payload: , string }, , number, Action) {
+function h({ kind, payload }) {
     const p = payload;
     if (kind === "a") {
         return p;

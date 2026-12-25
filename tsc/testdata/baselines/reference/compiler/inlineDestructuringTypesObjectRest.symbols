@@ -2,18 +2,18 @@
 
 === inlineDestructuringTypesObjectRest.ts ===
 interface Props { variant: string; size: number }
->Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0), Decl(inlineDestructuringTypesObjectRest.ts, 36, 26))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0))
 >variant : Symbol(Props.variant, Decl(inlineDestructuringTypesObjectRest.ts, 0, 17))
 >size : Symbol(Props.size, Decl(inlineDestructuringTypesObjectRest.ts, 0, 34))
 
 // The type of an object rest is part of the type of the parameter, and the rest is what the other elements leave of it
 export function f1<T>({ variant:: string, ...rest: T }) { return rest; }
 >f1 : Symbol(f1, Decl(inlineDestructuringTypesObjectRest.ts, 0, 49))
->T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 3, 19), Decl(inlineDestructuringTypesObjectRest.ts, 3, 41))
->variant : Symbol(variant)
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 3, 23))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 3, 33))
->T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 3, 19), Decl(inlineDestructuringTypesObjectRest.ts, 3, 41))
+>T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 3, 19))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 3, 23))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 3, 41))
+>T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 3, 19))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 3, 41))
 
 export function w1<T>({ variant, ...rest }: { variant: string } & T) { return rest; }
 >w1 : Symbol(w1, Decl(inlineDestructuringTypesObjectRest.ts, 3, 72))
@@ -26,60 +26,56 @@ export function w1<T>({ variant, ...rest }: { variant: string } & T) { return re
 
 export function f2<T extends object>({ variant:: string, ...rest: T & { size: number } }) { return rest; }
 >f2 : Symbol(f2, Decl(inlineDestructuringTypesObjectRest.ts, 4, 85))
->T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 5, 19), Decl(inlineDestructuringTypesObjectRest.ts, 5, 56))
->variant : Symbol(variant)
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 5, 38))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 5, 48))
->T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 5, 19), Decl(inlineDestructuringTypesObjectRest.ts, 5, 56))
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 5, 67))
->size : Symbol(size)
->number : Symbol(number, Decl(inlineDestructuringTypesObjectRest.ts, 5, 71))
+>T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 5, 19))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 5, 38))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 5, 56))
+>T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 5, 19))
+>size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 5, 71))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 5, 56))
 
 export function f3<T>({ variant:: string, ...rest: Omit<T, "variant"> }) { return rest; }
 >f3 : Symbol(f3, Decl(inlineDestructuringTypesObjectRest.ts, 5, 106))
->T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 6, 19), Decl(inlineDestructuringTypesObjectRest.ts, 6, 56))
->variant : Symbol(variant)
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 6, 23))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 6, 33))
->Omit : Symbol(Omit, Decl(inlineDestructuringTypesObjectRest.ts, 6, 41))
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 6, 55))
->T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 6, 19), Decl(inlineDestructuringTypesObjectRest.ts, 6, 56))
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 6, 58))
+>T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 6, 19))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 6, 23))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 6, 41))
+>Omit : Symbol(Omit, Decl(lib.es5.d.ts, --, --))
+>T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 6, 19))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 6, 41))
 
 export function f4<K extends keyof Props>({ size:: number, ...rest: Pick<Props, K> }) { return rest; }
 >f4 : Symbol(f4, Decl(inlineDestructuringTypesObjectRest.ts, 6, 89))
->K : Symbol(K, Decl(inlineDestructuringTypesObjectRest.ts, 7, 19), Decl(inlineDestructuringTypesObjectRest.ts, 7, 79))
->Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0), Decl(inlineDestructuringTypesObjectRest.ts, 36, 26))
->size : Symbol(size)
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 7, 43))
->number : Symbol(number, Decl(inlineDestructuringTypesObjectRest.ts, 7, 50))
->Pick : Symbol(Pick, Decl(inlineDestructuringTypesObjectRest.ts, 7, 58))
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 7, 72))
->Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 7, 73))
->K : Symbol(K, Decl(inlineDestructuringTypesObjectRest.ts, 7, 19), Decl(inlineDestructuringTypesObjectRest.ts, 7, 79))
+>K : Symbol(K, Decl(inlineDestructuringTypesObjectRest.ts, 7, 19))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0))
+>size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 7, 43))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 7, 58))
+>Pick : Symbol(Pick, Decl(lib.es5.d.ts, --, --))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0))
+>K : Symbol(K, Decl(inlineDestructuringTypesObjectRest.ts, 7, 19))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 7, 58))
 
 export function f5<T>({ ...rest: T }) { return rest; }
 >f5 : Symbol(f5, Decl(inlineDestructuringTypesObjectRest.ts, 7, 102))
->T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 8, 19), Decl(inlineDestructuringTypesObjectRest.ts, 8, 23))
->T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 8, 19), Decl(inlineDestructuringTypesObjectRest.ts, 8, 23))
+>T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 8, 19))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 8, 23))
+>T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 8, 19))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 8, 23))
 
 export function f6<T>({ variant:: string, ...rest: Readonly<T> }) { return rest; }
 >f6 : Symbol(f6, Decl(inlineDestructuringTypesObjectRest.ts, 8, 54))
->T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 9, 19), Decl(inlineDestructuringTypesObjectRest.ts, 9, 60))
->variant : Symbol(variant)
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 9, 23))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 9, 33))
->Readonly : Symbol(Readonly, Decl(inlineDestructuringTypesObjectRest.ts, 9, 41))
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 9, 59))
->T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 9, 19), Decl(inlineDestructuringTypesObjectRest.ts, 9, 60))
+>T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 9, 19))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 9, 23))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 9, 41))
+>Readonly : Symbol(Readonly, Decl(lib.es5.d.ts, --, --))
+>T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 9, 19))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 9, 41))
 
 export function f7<T>({ variant:: string, ...rest: { value: T } }) { return { variant, rest }; }
 >f7 : Symbol(f7, Decl(inlineDestructuringTypesObjectRest.ts, 9, 82))
->T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 10, 19), Decl(inlineDestructuringTypesObjectRest.ts, 10, 52))
->variant : Symbol(variant)
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 10, 23))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 10, 33))
->T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 10, 19), Decl(inlineDestructuringTypesObjectRest.ts, 10, 52))
+>T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 10, 19))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 10, 23))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 10, 41))
+>value : Symbol(value, Decl(inlineDestructuringTypesObjectRest.ts, 10, 52))
+>T : Symbol(T, Decl(inlineDestructuringTypesObjectRest.ts, 10, 19))
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 10, 77))
 >rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 10, 86))
 
@@ -123,24 +119,24 @@ interface Clash { variant: number; size: number }
 
 export function g1({ variant:: string, ...rest: Props }) { return rest.size; }
 >g1 : Symbol(g1, Decl(inlineDestructuringTypesObjectRest.ts, 19, 49))
->variant : Symbol(variant)
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 20, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 20, 30))
->Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 20, 38))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 20, 20))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 20, 38))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 20, 38))
 
 export function g2({ variant:: string, ...rest: Props }) { return rest.variant; } // error
 >g2 : Symbol(g2, Decl(inlineDestructuringTypesObjectRest.ts, 20, 78))
->variant : Symbol(variant)
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 21, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 21, 30))
->Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 21, 38))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 21, 20))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 21, 38))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 21, 38))
 
 export function g3({ variant:: string, ...rest: Clash }) { return rest.size; }
 >g3 : Symbol(g3, Decl(inlineDestructuringTypesObjectRest.ts, 21, 81))
->variant : Symbol(variant)
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 22, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 22, 30))
->Clash : Symbol(Clash, Decl(inlineDestructuringTypesObjectRest.ts, 22, 38))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 22, 20))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 22, 38))
+>Clash : Symbol(Clash, Decl(inlineDestructuringTypesObjectRest.ts, 16, 41))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 22, 38))
 
 export function v3({ variant, ...rest }: { variant: string } & Clash) { return rest.size; }
 >v3 : Symbol(v3, Decl(inlineDestructuringTypesObjectRest.ts, 22, 78))
@@ -179,26 +175,25 @@ v3({ variant: "", size: 1 }); // error
 export function g4({ p: { variant:: string, ...rest: Props } }) { return rest; }
 >g4 : Symbol(g4, Decl(inlineDestructuringTypesObjectRest.ts, 28, 29))
 >p : Symbol(p)
->variant : Symbol(variant)
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 29, 25))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 29, 35))
->Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 29, 43))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 29, 25))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 29, 43))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 29, 43))
 
 export function g5({ variant:: string, ...rest: Props } = { variant: "", size: 1 }) { return rest; }
 >g5 : Symbol(g5, Decl(inlineDestructuringTypesObjectRest.ts, 29, 80))
->variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 30, 59))
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 30, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 30, 30))
->Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 30, 38))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 30, 20))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 30, 38))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0))
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 30, 59))
 >size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 30, 72))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 30, 38))
 
 export const g6 = ({ variant:: string, ...rest: Props }) => ({ variant, rest });
 >g6 : Symbol(g6, Decl(inlineDestructuringTypesObjectRest.ts, 31, 12))
->variant : Symbol(variant)
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 31, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 31, 30))
->Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 31, 38))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 31, 20))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 31, 38))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0))
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 31, 62))
 >rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 31, 71))
 
@@ -209,27 +204,24 @@ declare const props: { variant: string; size: string };
 >size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 34, 39))
 
 const { variant:: string, ...rest1: { size: number } } = props; // error
->variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 34, 22))
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 35, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 35, 17))
->size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 34, 39))
->number : Symbol(number, Decl(inlineDestructuringTypesObjectRest.ts, 35, 37))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 35, 7))
+>rest1 : Symbol(rest1, Decl(inlineDestructuringTypesObjectRest.ts, 35, 25))
+>size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 35, 37))
 >props : Symbol(props, Decl(inlineDestructuringTypesObjectRest.ts, 34, 13))
 
 const { variant: variant2, ...rest2: Props } = { variant: "", size: 1 }; // error
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 36, 48))
 >variant2 : Symbol(variant2, Decl(inlineDestructuringTypesObjectRest.ts, 36, 7))
->Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0), Decl(inlineDestructuringTypesObjectRest.ts, 36, 26))
+>rest2 : Symbol(rest2, Decl(inlineDestructuringTypesObjectRest.ts, 36, 26))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0))
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 36, 48))
 >size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 36, 61))
 
 export function h1({ variant:: string, ...rest: { size: number } }: { variant: string; size: string }) {} // error
 >h1 : Symbol(h1, Decl(inlineDestructuringTypesObjectRest.ts, 36, 72))
->variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 37, 69))
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 37, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 37, 30))
->size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 37, 86))
->number : Symbol(number, Decl(inlineDestructuringTypesObjectRest.ts, 37, 49))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 37, 20))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 37, 38))
+>size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 37, 49))
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 37, 69))
 >size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 37, 86))
 
@@ -242,56 +234,61 @@ declare function call(cb: (x: { variant: string; size: string }) => void): void;
 
 call(({ variant:: string, ...rest: { size: number } }) => {}); // error
 >call : Symbol(call, Decl(inlineDestructuringTypesObjectRest.ts, 37, 105))
->variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 38, 31))
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 39, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 39, 17))
->size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 38, 48))
->number : Symbol(number, Decl(inlineDestructuringTypesObjectRest.ts, 39, 36))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 39, 7))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 39, 25))
+>size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 39, 36))
 
 call(({ variant, ...rest: { size: number } }) => {}); // error
 >call : Symbol(call, Decl(inlineDestructuringTypesObjectRest.ts, 37, 105))
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 40, 7))
->size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 38, 48))
->number : Symbol(number, Decl(inlineDestructuringTypesObjectRest.ts, 40, 27))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 40, 16))
+>size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 40, 27))
 
 call(({ variant:: string, ...rest: { size: string } }) => { rest.size.length; });
 >call : Symbol(call, Decl(inlineDestructuringTypesObjectRest.ts, 37, 105))
->variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 38, 31))
-> : Symbol((Missing), Decl(inlineDestructuringTypesObjectRest.ts, 41, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 41, 17))
->size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 38, 48))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 41, 36))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 41, 7))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 41, 25))
+>size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 41, 36))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 41, 25))
 
 // A parameter with an untyped binding takes its type from its default value or its context, and otherwise from its pattern
 export function i1({ variant = "a", ...rest: { size: string } } = { variant: "b", size: 1 }) { return rest; } // error
 >i1 : Symbol(i1, Decl(inlineDestructuringTypesObjectRest.ts, 41, 81))
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 44, 20))
->size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 44, 81))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 44, 46))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 44, 35))
+>size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 44, 46))
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 44, 67))
 >size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 44, 81))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 44, 35))
 
 export const i2 = ({ variant = "a", ...rest: { size: string } } = { variant: "b", size: 1 }) => rest; // error
 >i2 : Symbol(i2, Decl(inlineDestructuringTypesObjectRest.ts, 45, 12))
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 45, 20))
->size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 45, 81))
->string : Symbol(string, Decl(inlineDestructuringTypesObjectRest.ts, 45, 46))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 45, 35))
+>size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 45, 46))
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 45, 67))
 >size : Symbol(size, Decl(inlineDestructuringTypesObjectRest.ts, 45, 81))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 45, 35))
 
 export function i3({ variant = "a", ...rest: Props }) { return rest; }
 >i3 : Symbol(i3, Decl(inlineDestructuringTypesObjectRest.ts, 45, 101))
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 46, 20))
->Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 46, 35))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 46, 35))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 46, 35))
 
 export const i4 = ({ variant = "a", ...rest: Props }) => rest;
 >i4 : Symbol(i4, Decl(inlineDestructuringTypesObjectRest.ts, 47, 12))
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 47, 20))
->Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 47, 35))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 47, 35))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 47, 35))
 
 export const i5 = { m({ variant = "a", ...rest: Props }) { return rest; } };
 >i5 : Symbol(i5, Decl(inlineDestructuringTypesObjectRest.ts, 48, 12))
 >m : Symbol(m, Decl(inlineDestructuringTypesObjectRest.ts, 48, 19))
 >variant : Symbol(variant, Decl(inlineDestructuringTypesObjectRest.ts, 48, 23))
->Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 48, 38))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 48, 38))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesObjectRest.ts, 0, 0))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesObjectRest.ts, 48, 38))
 

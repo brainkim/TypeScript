@@ -1679,7 +1679,7 @@ func (p *Parser) parseVariableDeclarationWorker(allowExclamation bool) *ast.Node
 	if allowExclamation && name.Kind == ast.KindIdentifier && p.token == ast.KindExclamationToken && !p.hasPrecedingLineBreak() {
 		exclamationToken = p.parseTokenNode()
 	}
-	typeNode := p.parseTypeAnnotation()
+	_, typeNode := p.parseTypeAnnotationOfBinding(false /*isParameter*/, false /*canBeOptional*/)
 	var initializer *ast.Expression
 	if p.token != ast.KindInKeyword && p.token != ast.KindOfKeyword {
 		initializer = p.parseInitializer()
@@ -1688,6 +1688,19 @@ func (p *Parser) parseVariableDeclarationWorker(allowExclamation bool) *ast.Node
 	p.withJSDoc(result, jsdoc)
 	p.checkJSSyntax(result)
 	return result
+}
+
+// Indicates whether an object pattern, at any depth, has an inline type. Such a pattern can't also be a type.
+func hasObjectInlineType(pattern *ast.Node) bool {
+	for _, element := range pattern.AsBindingPattern().Elements.Nodes {
+		if element.AsBindingElement().InlineType != nil && ast.IsObjectBindingPattern(pattern) {
+			return true
+		}
+		if name := element.Name(); name != nil && ast.IsBindingPattern(name) && hasObjectInlineType(name) {
+			return true
+		}
+	}
+	return false
 }
 
 func (p *Parser) parseIdentifierOrPattern() *ast.Node {
@@ -1719,14 +1732,17 @@ func (p *Parser) parseArrayBindingElement() *ast.Node {
 	pos := p.nodePos()
 	var dotDotDotToken *ast.Node
 	var name *ast.Node
+	var questionToken *ast.Node
+	var typeNode *ast.TypeNode
 	var initializer *ast.Expression
 	if p.token != ast.KindCommaToken {
 		// These are all nil for a missing element
 		dotDotDotToken = p.parseOptionalToken(ast.KindDotDotDotToken)
 		name = p.parseIdentifierOrPattern()
+		questionToken, typeNode = p.parseInlineType(dotDotDotToken != nil)
 		initializer = p.parseInitializer()
 	}
-	return p.finishNode(p.factory.NewBindingElement(dotDotDotToken, nil /*propertyName*/, name, initializer), pos)
+	return p.checkJSSyntax(p.finishNode(p.factory.NewBindingElement(dotDotDotToken, nil /*propertyName*/, name, questionToken, typeNode, initializer), pos))
 }
 
 func (p *Parser) parseObjectBindingPattern() *ast.Node {
@@ -1742,19 +1758,121 @@ func (p *Parser) parseObjectBindingPattern() *ast.Node {
 
 func (p *Parser) parseObjectBindingElement() *ast.Node {
 	pos := p.nodePos()
+	jsdoc := p.jsdocScannerInfo()
 	dotDotDotToken := p.parseOptionalToken(ast.KindDotDotDotToken)
 	tokenIsIdentifier := p.isBindingIdentifier()
 	propertyName := p.parsePropertyName()
 	var name *ast.Node
-	if tokenIsIdentifier && p.token != ast.KindColonToken {
+	var questionToken *ast.Node
+	var typeNode *ast.TypeNode
+	switch {
+	case tokenIsIdentifier && dotDotDotToken != nil:
+		// { ...rest } and { ...rest: T }
 		name = propertyName
 		propertyName = nil
-	} else {
+		questionToken, typeNode = p.parseInlineType(true /*isRest*/)
+	case tokenIsIdentifier && p.token != ast.KindColonToken:
+		// { a }
+		name = propertyName
+		propertyName = nil
+		if p.isStartOfInlineType() {
+			// { a?: T }, which is written { a:?: T }
+			p.parseErrorAtCurrentToken(diagnostics.X_cannot_follow_a_property_name_in_an_object_binding_pattern_Did_you_mean_0_Colon_Colon, name.Text())
+			questionToken, typeNode = p.parseInlineType(false /*isRest*/)
+		}
+	default:
 		p.parseExpected(ast.KindColonToken)
-		name = p.parseIdentifierOrPattern()
+		if tokenIsIdentifier && p.isStartOfInlineType() {
+			// { a:: T } and { a:?: T }
+			name = propertyName
+			propertyName = nil
+		} else {
+			// { k: b }, { k: b: T } and { k: b?: T }
+			name = p.parseIdentifierOrPattern()
+		}
+		questionToken, typeNode = p.parseInlineType(false /*isRest*/)
 	}
 	initializer := p.parseInitializer()
-	return p.finishNode(p.factory.NewBindingElement(dotDotDotToken, propertyName, name, initializer), pos)
+	result := p.checkJSSyntax(p.finishNode(p.factory.NewBindingElement(dotDotDotToken, propertyName, name, questionToken, typeNode, initializer), pos))
+	if !p.isJavaScript() && (typeNode != nil || ast.IsBindingPattern(name) && ast.HasInlineTypes(name)) {
+		// A binding with an inline type also declares a property, which can have documentation.
+		p.withJSDoc(result, jsdoc)
+	}
+	return result
+}
+
+func (p *Parser) isStartOfInlineType() bool {
+	return p.token == ast.KindColonToken || p.token == ast.KindQuestionToken && p.lookAhead((*Parser).nextTokenIsColon)
+}
+
+func (p *Parser) nextTokenIsColon() bool {
+	return p.nextToken() == ast.KindColonToken
+}
+
+// Parses `: T` or `?: T` after the name of a binding element. For `{ a:: T }`, the first colon has already been parsed.
+func (p *Parser) parseInlineType(isRest bool) (questionToken *ast.Node, typeNode *ast.TypeNode) {
+	if !p.isStartOfInlineType() {
+		return nil, nil
+	}
+	pos := p.scanner.TokenStart()
+	questionToken = p.parseOptionalToken(ast.KindQuestionToken)
+	p.parseExpected(ast.KindColonToken)
+	if repeatedQuestionToken := p.skipRepeatedColonOfTypeAnnotation(pos, questionToken != nil, !isRest); questionToken == nil {
+		questionToken = repeatedQuestionToken
+	}
+	typeNode = p.parseType()
+	return questionToken, typeNode
+}
+
+// Parses the type annotation of a variable or parameter. The checker reports the '?' of a rest parameter.
+func (p *Parser) parseTypeAnnotationOfBinding(isParameter bool, canBeOptional bool) (questionToken *ast.Node, typeNode *ast.TypeNode) {
+	pos := p.scanner.TokenStart()
+	if isParameter {
+		questionToken = p.parseOptionalToken(ast.KindQuestionToken)
+	}
+	if p.token != ast.KindColonToken {
+		return questionToken, nil
+	}
+	p.nextToken()
+	if repeatedQuestionToken := p.skipRepeatedColonOfTypeAnnotation(pos, questionToken != nil, canBeOptional); questionToken == nil {
+		questionToken = repeatedQuestionToken
+	}
+	return questionToken, p.parseType()
+}
+
+// Reports and skips the extra ':' or '?:' in `[a:: T]`, `[a:?: T]` or `let x:: T`. Returns the '?' if the binding can be
+// optional, so that `[a:?: T]` is recovered as `[a?: T]`.
+func (p *Parser) skipRepeatedColonOfTypeAnnotation(pos int, isOptional bool, canBeOptional bool) *ast.Node {
+	var questionToken *ast.Node
+	written := "::"
+	if p.token == ast.KindQuestionToken && p.lookAhead((*Parser).nextTokenIsColon) {
+		written = ":?:"
+		questionToken = p.parseTokenNode()
+	} else if p.token != ast.KindColonToken {
+		return nil
+	}
+	suggestion := ":"
+	if canBeOptional && (isOptional || questionToken != nil) {
+		suggestion = "?:"
+	}
+	p.parseErrorAt(pos, p.scanner.TokenEnd(), diagnostics.Did_you_mean_0_1_can_only_follow_a_property_name_in_an_object_binding_pattern, suggestion, written)
+	p.nextToken()
+	if !canBeOptional {
+		return nil
+	}
+	return questionToken
+}
+
+// Reports and skips an inline type in an assignment, as in `({ a:: T } = obj)`.
+func (p *Parser) skipInlineTypesInAssignmentPattern() bool {
+	if !p.isStartOfInlineType() {
+		return false
+	}
+	p.parseErrorAtCurrentToken(diagnostics.Inline_type_annotations_can_only_be_used_in_a_variable_or_parameter_declaration)
+	p.parseOptional(ast.KindQuestionToken)
+	p.parseExpected(ast.KindColonToken)
+	p.parseType()
+	return true
 }
 
 func (p *Parser) parseInitializer() *ast.Expression {
@@ -3492,14 +3610,9 @@ func (p *Parser) parseParameterEx(inOuterAwaitContext bool, allowAmbiguity bool)
 	if !allowAmbiguity && !p.isParameterNameStart() {
 		return nil
 	}
-	result := p.factory.NewParameterDeclaration(
-		modifiers,
-		dotDotDotToken,
-		p.parseNameOfParameter(modifiers),
-		p.parseOptionalToken(ast.KindQuestionToken),
-		p.parseTypeAnnotation(),
-		p.parseInitializer(),
-	)
+	name := p.parseNameOfParameter(modifiers)
+	questionToken, typeNode := p.parseTypeAnnotationOfBinding(true /*isParameter*/, dotDotDotToken == nil)
+	result := p.factory.NewParameterDeclaration(modifiers, dotDotDotToken, name, questionToken, typeNode, p.parseInitializer())
 	p.withJSDoc(p.finishNode(result, pos), jsdoc)
 	return result
 }
@@ -3995,10 +4108,11 @@ func (p *Parser) skipParameterStart() bool {
 		return true
 	}
 	if p.token == ast.KindOpenBracketToken || p.token == ast.KindOpenBraceToken {
-		// Return true if we can parse an array or object binding pattern with no errors
+		// Return true if we can parse an array or object binding pattern with no errors. A pattern such as `[x: number]` is
+		// also a tuple type, and stays one: `(): ([x: number]) => [1]` is an arrow function returning a tuple.
 		previousErrorCount := len(p.diagnostics)
-		p.parseIdentifierOrPattern()
-		return previousErrorCount == len(p.diagnostics)
+		pattern := p.parseIdentifierOrPattern()
+		return previousErrorCount == len(p.diagnostics) && (!ast.HasInlineTypes(pattern) || hasObjectInlineType(pattern))
 	}
 	return false
 }
@@ -5880,7 +5994,15 @@ func (p *Parser) parseObjectLiteralElement() *ast.Node {
 		node = p.factory.NewShorthandPropertyAssignment(modifiers, name, postfixToken, nil /*typeNode*/, equalsToken, initializer)
 	} else {
 		p.parseExpected(ast.KindColonToken)
-		initializer := p.doInContext(ast.NodeFlagsDisallowInContext, false, (*Parser).parseAssignmentExpressionOrHigher)
+		var initializer *ast.Expression
+		if tokenIsIdentifier && p.skipInlineTypesInAssignmentPattern() {
+			// { a:: T } = ...
+			initializer = p.createMissingIdentifier()
+		} else {
+			initializer = p.doInContext(ast.NodeFlagsDisallowInContext, false, (*Parser).parseAssignmentExpressionOrHigher)
+			// { a: b: T } = ...
+			p.skipInlineTypesInAssignmentPattern()
+		}
 		node = p.factory.NewPropertyAssignment(modifiers, name, postfixToken, nil /*typeNode*/, initializer)
 	}
 	p.finishNode(node, pos)
@@ -6938,6 +7060,10 @@ func (p *Parser) checkJSSyntax(node *ast.Node) *ast.Node {
 		if ast.IsFunctionLike(node) && node.Body() == nil {
 			p.jsErrorAtRange(node.Loc, diagnostics.Signature_declarations_can_only_be_used_in_TypeScript_files)
 		} else if t := node.Type(); t != nil && t.Flags&ast.NodeFlagsReparsed == 0 {
+			p.jsErrorAtRange(t.Loc, diagnostics.Type_annotations_can_only_be_used_in_TypeScript_files)
+		}
+	case ast.KindBindingElement:
+		if t := node.AsBindingElement().InlineType; t != nil {
 			p.jsErrorAtRange(t.Loc, diagnostics.Type_annotations_can_only_be_used_in_TypeScript_files)
 		}
 	case ast.KindImportDeclaration:

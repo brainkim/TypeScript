@@ -1825,6 +1825,16 @@
                         "private": true
                     },
                     {
+                        "name": "InlineQuestionToken",
+                        "type": "QuestionToken",
+                        "optional": true
+                    },
+                    {
+                        "name": "InlineType",
+                        "type": "TypeNode",
+                        "optional": true
+                    },
+                    {
                         "name": "Initializer",
                         "type": "Expression",
                         "optional": true

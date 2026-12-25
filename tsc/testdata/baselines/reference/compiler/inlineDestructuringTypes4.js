@@ -59,50 +59,41 @@ export function f6({ a:: string, b } = { a: "", b: 1 }) {
 //// [inlineDestructuringTypes4.js]
 // A pattern with inline types may also have a type annotation. The annotation is the type of the parameter, an
 // inline type is the type of its own binding, and a binding with no inline type is typed by the annotation.
-export function f1({ a: , string, b }) {
+export function f1({ a, b }) {
     return [a, b];
 }
-export function f2({ a: , string }, , number, c, boolean, T) {
+export function f2({ a, c }) {
     return [a, c];
 }
-[number, boolean];
-{
+export function f3({ c = true }, [x, y]) {
     return [c, x, y];
 }
 f1(obj);
 f1({ a: "", b: 1, c: true });
 // A nested pattern may have a type of its own
-export function f4({ k: { a: , string } }, , undefined, b, T) {
+export function f4({ k: { a, b } }) {
     return [a, b];
 }
 f4({ k: obj });
 // In a variable declaration the initializer gives the bindings with no inline type their types
-export const { a: , string };
- | undefined, b;
-obj;
-export const { x: , "p":  };
- | "q", y, z = true;
-{
-    x: "p", y;
-    1;
-}
-;
-export const [t0, unknown, t1] = ["", 1];
-export let { m: , number, n: { o: , string, []:  } } = load();
+export const { a, b } = obj;
+export const { x, y, z = true } = { x: "p", y: 1 };
+export const [t0, t1] = ["", 1];
+export let { m, n: { o } } = load();
 m = 1;
 o = [a ?? x];
-call(({ a: , string, b }, [s, unknown, n]) => {
+call(({ a, b }, [s, n]) => {
     const r = [a, b, s, n];
 });
-export const inferred = infer(({ a: , string, b: { c: , number } }) => { });
+export const inferred = infer(({ a, b: { c } }) => { });
 // With nothing else to go by, a binding with a default has the type of the default
-export function f5({ a: , string, b = 1, c: [d = ""] = [] }) {
+export function f5({ a, b = 1, c: [d = ""] = [] }) {
     return [a, b, d];
 }
 f5({ a: "" });
 f5({ a: "", b: 2, c: ["x"] });
 // The initializer of a parameter gives the bindings with no inline type their types
-export function f6({ a: , string, b } = { a: "", b: 1 }) {
+export function f6({ a, b } = { a: "", b: 1 }) {
     return [a, b];
 }
 
@@ -113,37 +104,32 @@ interface T {
     b: number;
     c?: boolean;
 }
-export declare function f1({ a: , string, b }: T): readonly [any, number];
-export declare function f2({ a: , string }: {
-    a: any;
-    string: any;
-}, : any, number: any, c:  | null, boolean: any, T: any): readonly [any, any];
-export declare function f3({ c: , boolean }: T, [x, number]: [any, any], : any, string: any, y: any): any;
-export declare function f4({ k: { a: , string } }: {
+export declare function f1({ a, b }: T): readonly [string, number];
+export declare function f2({ a, c }: T): readonly [string, boolean | undefined];
+export declare function f3({ c }: T, [x, y]: [number, boolean]): readonly [boolean, number, boolean];
+export declare function f4({ k: { a, b } }: {
     k: {
         a: any;
-        string: any;
+        b: any;
     };
-}, : any, undefined: any, b: any, T: any): readonly [any, any];
-export declare const { a: , string }: {
+}): readonly [any, any];
+export declare const { a, b }: T;
+export declare const x: string, y: number, z: boolean;
+export declare const [t0, t1]: [string, number];
+export declare let { m, n: { o } }: any;
+export declare const inferred: {
     a: any;
-    string: any;
+    b: {
+        c: any;
+    };
 };
-export declare const { x: , "p":  }: {
-    p: any;
-    x: any;
-};
-export declare const [t0, unknown, t1]: [string, number];
-export declare let { m: , number, n: { o: , string, []:  } }: any;
-export declare const inferred: unknown;
-export declare function f5({ a: , string, b, c: [d] }: {
+export declare function f5({ a, b, c: [d] }: {
     a: any;
     b?: number | undefined;
     c?: [(string | undefined)?] | undefined;
-    string: any;
 }): readonly [any, number, string];
-export declare function f6({ a: , string, b }?: {
+export declare function f6({ a, b }?: {
     a: string;
     b: number;
-}): readonly [any, number];
+}): readonly [string, number];
 export {};

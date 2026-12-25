@@ -8,10 +8,11 @@ export function f(a?: number = 1) {} // error
 
 export function g({ a:?: number = 1 }) {} // error
 >g : Symbol(g, Decl(inlineDestructuringTypesOptionalDefault.ts, 1, 36))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOptionalDefault.ts, 2, 19))
+>a : Symbol(a, Decl(inlineDestructuringTypesOptionalDefault.ts, 2, 19))
 
 export function h({ a: b?: number = 1 }) {} // error
 >h : Symbol(h, Decl(inlineDestructuringTypesOptionalDefault.ts, 2, 41))
+>a : Symbol(a)
 >b : Symbol(b, Decl(inlineDestructuringTypesOptionalDefault.ts, 3, 19))
 
 export function i([a?: number = 1]) {} // error
@@ -19,26 +20,14 @@ export function i([a?: number = 1]) {} // error
 >a : Symbol(a, Decl(inlineDestructuringTypesOptionalDefault.ts, 4, 19))
 
 export const { c:?: number = 1 } = { c: 2 }; // error
->c : Symbol(c, Decl(inlineDestructuringTypesOptionalDefault.ts, 5, 36))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOptionalDefault.ts, 5, 14))
->number : Symbol(number, Decl(inlineDestructuringTypesOptionalDefault.ts, 5, 19))
+>c : Symbol(c, Decl(inlineDestructuringTypesOptionalDefault.ts, 5, 14))
 >c : Symbol(c, Decl(inlineDestructuringTypesOptionalDefault.ts, 5, 36))
 
 // 'undefined' is not repeated for the default
 export function j({ a:: number | undefined = 1, b:: undefined = undefined, c:: string | number = 1 }) {}
 >j : Symbol(j, Decl(inlineDestructuringTypesOptionalDefault.ts, 5, 44))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesOptionalDefault.ts, 8, 19))
->number : Symbol(number, Decl(inlineDestructuringTypesOptionalDefault.ts, 8, 23))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOptionalDefault.ts, 8, 30))
->undefined : Symbol(undefined, Decl(inlineDestructuringTypesOptionalDefault.ts, 8, 32))
+>a : Symbol(a, Decl(inlineDestructuringTypesOptionalDefault.ts, 8, 19))
 >b : Symbol(b, Decl(inlineDestructuringTypesOptionalDefault.ts, 8, 47))
-> : Symbol(unknown)
->undefined : Symbol(undefined, Decl(inlineDestructuringTypesOptionalDefault.ts, 8, 51))
->undefined : Symbol(undefined, Decl(inlineDestructuringTypesOptionalDefault.ts, 8, 32))
+>undefined : Symbol(undefined)
 >c : Symbol(c, Decl(inlineDestructuringTypesOptionalDefault.ts, 8, 74))
-> : Symbol(unknown)
->string : Symbol(string, Decl(inlineDestructuringTypesOptionalDefault.ts, 8, 78))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOptionalDefault.ts, 8, 85))
->number : Symbol(number, Decl(inlineDestructuringTypesOptionalDefault.ts, 8, 87))
 

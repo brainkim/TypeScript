@@ -49,28 +49,29 @@ try {} catch ({ a:: string } = obj) {}
 "use strict";
 // IDA2: an annotated pattern is a catch binding
 try { }
-catch ({ message: , string }) { }
+catch ({ message }) { }
 // IDA3: an annotated pattern is the head of a for-in or for-of
-for (const { a: , string } of xs) { }
-for (const [c, string] of [arr]) { }
-for (const { a: , string } in obj) { }
+for (const { a } of xs) { }
+for (const [c] of [arr]) { }
+for (const { a } in obj) { }
 // An inline type must be consistent with the type annotation of the whole pattern
-const f1 = ({ a: , number }) => { };
-function f2([a, number]) { }
-const { a: a2, number } = obj;
-function f3({ a: , string }) { }
+const f1 = ({ a }) => { };
+function f2([a]) { }
+const { a: a2 } = obj;
+function f3({ a }) { }
 // An inline type must be consistent with the type of a nested pattern
-function f4({ k: { a: , number }, T }) { }
-function f5([[x, number], [string]]) { }
+function f4({ k: { a } }) { }
+function f5([[x]]) { }
 // An inline type must be consistent with the initializer of a variable declaration
-const { a: a3, number, b } = { a: "", b: 1 };
-const [e0, string, e1, string] = ["", 1];
-call(({ a: , number, b }, [x, number, y]) => { });
+const { a: a3, b } = { a: "", b: 1 };
+const [e0, e1] = ["", 1];
+call(({ a, b }, [x, y]) => { });
 // An inline type must be consistent with the initializer of a parameter
-function f6({ a: , number, b } = { a: "", b: 1 }) { }
+function f6({ a, b } = { a: "", b: 1 }) { }
 // A binding that nothing gives a type is implicitly 'any'
-function f7({ a: , string, b = 1, c }, [d, string, e]) { }
-{ }
-function f9({ a: , string, ...rest }) { }
+function f7({ a, b = 1, c }, [d, e]) { }
+// A rest element cannot be optional
+function f8([...a]) { }
+function f9({ a, ...rest }) { }
 try { }
-catch ({ a: , string } = obj) { }
+catch ({ a } = obj) { }

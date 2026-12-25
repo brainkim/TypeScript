@@ -9,12 +9,12 @@ interface Props { variant: string; size: number }
 
 export function button({ variant:: string, ...rest: Props }) {
 >button : Symbol(button, Decl(inlineDestructuringTypesPatternTypes.ts, 1, 49))
->variant : Symbol(variant)
-> : Symbol((Missing), Decl(inlineDestructuringTypesPatternTypes.ts, 2, 24))
->string : Symbol(string, Decl(inlineDestructuringTypesPatternTypes.ts, 2, 34))
->Props : Symbol(Props, Decl(inlineDestructuringTypesPatternTypes.ts, 2, 42))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesPatternTypes.ts, 2, 24))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesPatternTypes.ts, 2, 42))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesPatternTypes.ts, 0, 0))
 
     return rest.variant;
+>rest : Symbol(rest, Decl(inlineDestructuringTypesPatternTypes.ts, 2, 42))
 }
 button({ variant: "a", size: 1 });
 >button : Symbol(button, Decl(inlineDestructuringTypesPatternTypes.ts, 1, 49))
@@ -23,31 +23,29 @@ button({ variant: "a", size: 1 });
 
 export function button2({ variant:: string, ...rest: { size: number } }) {
 >button2 : Symbol(button2, Decl(inlineDestructuringTypesPatternTypes.ts, 5, 34))
->variant : Symbol(variant)
-> : Symbol((Missing), Decl(inlineDestructuringTypesPatternTypes.ts, 6, 25))
->string : Symbol(string, Decl(inlineDestructuringTypesPatternTypes.ts, 6, 35))
->number : Symbol(number, Decl(inlineDestructuringTypesPatternTypes.ts, 6, 54))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesPatternTypes.ts, 6, 25))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesPatternTypes.ts, 6, 43))
+>size : Symbol(size, Decl(inlineDestructuringTypesPatternTypes.ts, 6, 54))
 
     return rest.size;
+>rest : Symbol(rest, Decl(inlineDestructuringTypesPatternTypes.ts, 6, 43))
 }
 export function button3<T>({ variant:: string, ...rest: T }) { return rest; }
 >button3 : Symbol(button3, Decl(inlineDestructuringTypesPatternTypes.ts, 8, 1))
->T : Symbol(T, Decl(inlineDestructuringTypesPatternTypes.ts, 9, 24), Decl(inlineDestructuringTypesPatternTypes.ts, 9, 46))
->variant : Symbol(variant)
-> : Symbol((Missing), Decl(inlineDestructuringTypesPatternTypes.ts, 9, 28))
->string : Symbol(string, Decl(inlineDestructuringTypesPatternTypes.ts, 9, 38))
->T : Symbol(T, Decl(inlineDestructuringTypesPatternTypes.ts, 9, 24), Decl(inlineDestructuringTypesPatternTypes.ts, 9, 46))
+>T : Symbol(T, Decl(inlineDestructuringTypesPatternTypes.ts, 9, 24))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesPatternTypes.ts, 9, 28))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesPatternTypes.ts, 9, 46))
+>T : Symbol(T, Decl(inlineDestructuringTypesPatternTypes.ts, 9, 24))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesPatternTypes.ts, 9, 46))
 
 export function button4<T>({ variant:: string, ...rest: Omit<T, "variant"> }) { return rest; }
 >button4 : Symbol(button4, Decl(inlineDestructuringTypesPatternTypes.ts, 9, 77))
->T : Symbol(T, Decl(inlineDestructuringTypesPatternTypes.ts, 10, 24), Decl(inlineDestructuringTypesPatternTypes.ts, 10, 61))
->variant : Symbol(variant)
-> : Symbol((Missing), Decl(inlineDestructuringTypesPatternTypes.ts, 10, 28))
->string : Symbol(string, Decl(inlineDestructuringTypesPatternTypes.ts, 10, 38))
->Omit : Symbol(Omit, Decl(inlineDestructuringTypesPatternTypes.ts, 10, 46))
-> : Symbol((Missing), Decl(inlineDestructuringTypesPatternTypes.ts, 10, 60))
->T : Symbol(T, Decl(inlineDestructuringTypesPatternTypes.ts, 10, 24), Decl(inlineDestructuringTypesPatternTypes.ts, 10, 61))
-> : Symbol((Missing), Decl(inlineDestructuringTypesPatternTypes.ts, 10, 63))
+>T : Symbol(T, Decl(inlineDestructuringTypesPatternTypes.ts, 10, 24))
+>variant : Symbol(variant, Decl(inlineDestructuringTypesPatternTypes.ts, 10, 28))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesPatternTypes.ts, 10, 46))
+>Omit : Symbol(Omit, Decl(lib.es5.d.ts, --, --))
+>T : Symbol(T, Decl(inlineDestructuringTypesPatternTypes.ts, 10, 24))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesPatternTypes.ts, 10, 46))
 
 // A computed property name that is not a literal does not declare a property
 let key = "k";
@@ -57,7 +55,6 @@ export function k1({ [key]: x: number }) { return x; }
 >k1 : Symbol(k1, Decl(inlineDestructuringTypesPatternTypes.ts, 13, 14))
 >key : Symbol(key, Decl(inlineDestructuringTypesPatternTypes.ts, 13, 3))
 >x : Symbol(x, Decl(inlineDestructuringTypesPatternTypes.ts, 14, 20))
->number : Symbol(number, Decl(inlineDestructuringTypesPatternTypes.ts, 14, 30))
 >x : Symbol(x, Decl(inlineDestructuringTypesPatternTypes.ts, 14, 20))
 
 k1({});
@@ -74,19 +71,14 @@ export function k2({ [n]: x: string, a:: boolean }) { return x; }
 >k2 : Symbol(k2, Decl(inlineDestructuringTypesPatternTypes.ts, 17, 24))
 >n : Symbol(n, Decl(inlineDestructuringTypesPatternTypes.ts, 17, 13))
 >x : Symbol(x, Decl(inlineDestructuringTypesPatternTypes.ts, 18, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesPatternTypes.ts, 18, 28))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesPatternTypes.ts, 18, 36))
->boolean : Symbol(boolean, Decl(inlineDestructuringTypesPatternTypes.ts, 18, 40))
+>a : Symbol(a, Decl(inlineDestructuringTypesPatternTypes.ts, 18, 36))
 >x : Symbol(x, Decl(inlineDestructuringTypesPatternTypes.ts, 18, 20))
 
 declare const k: string;
 >k : Symbol(k, Decl(inlineDestructuringTypesPatternTypes.ts, 19, 13))
 
 const { a:: string, [k]: v } = { a: "", other: 1 };
->a : Symbol(a, Decl(inlineDestructuringTypesPatternTypes.ts, 20, 32))
-> : Symbol((Missing), Decl(inlineDestructuringTypesPatternTypes.ts, 20, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesPatternTypes.ts, 20, 11))
+>a : Symbol(a, Decl(inlineDestructuringTypesPatternTypes.ts, 20, 7))
 >k : Symbol(k, Decl(inlineDestructuringTypesPatternTypes.ts, 19, 13))
 >v : Symbol(v, Decl(inlineDestructuringTypesPatternTypes.ts, 20, 19))
 >a : Symbol(a, Decl(inlineDestructuringTypesPatternTypes.ts, 20, 32))
@@ -104,14 +96,8 @@ const { a: a2, [k]: v2 } = { a: "", other: 1 };
 export function n1({ a: { b:: string | number } = { b: "" } }) {}
 >n1 : Symbol(n1, Decl(inlineDestructuringTypesPatternTypes.ts, 21, 47))
 >a : Symbol(a)
->b : Symbol(b)
-> : Symbol((Missing), Decl(inlineDestructuringTypesPatternTypes.ts, 24, 25))
->string : Symbol(string, Decl(inlineDestructuringTypesPatternTypes.ts, 24, 29))
-> : Symbol((Missing), Decl(inlineDestructuringTypesPatternTypes.ts, 24, 36))
->number : Symbol(number, Decl(inlineDestructuringTypesPatternTypes.ts, 24, 38))
->b : Symbol(b)
-> : Symbol((Missing), Decl(inlineDestructuringTypesPatternTypes.ts, 24, 51))
-> : Symbol((Missing), Decl(inlineDestructuringTypesPatternTypes.ts, 24, 54))
+>b : Symbol(b, Decl(inlineDestructuringTypesPatternTypes.ts, 24, 25))
+>b : Symbol(b, Decl(inlineDestructuringTypesPatternTypes.ts, 24, 51))
 
 n1({ a: { b: 1 } });
 >n1 : Symbol(n1, Decl(inlineDestructuringTypesPatternTypes.ts, 21, 47))
@@ -121,9 +107,6 @@ n1({ a: { b: 1 } });
 export function n2([[x: string | number] = [""]]) {}
 >n2 : Symbol(n2, Decl(inlineDestructuringTypesPatternTypes.ts, 25, 20))
 >x : Symbol(x, Decl(inlineDestructuringTypesPatternTypes.ts, 26, 21))
->string : Symbol(string, Decl(inlineDestructuringTypesPatternTypes.ts, 26, 23))
-> : Symbol((Missing), Decl(inlineDestructuringTypesPatternTypes.ts, 26, 30))
->number : Symbol(number, Decl(inlineDestructuringTypesPatternTypes.ts, 26, 32))
 
 n2([[1]]);
 >n2 : Symbol(n2, Decl(inlineDestructuringTypesPatternTypes.ts, 25, 20))
@@ -131,17 +114,13 @@ n2([[1]]);
 export function n3({ a: { b:: number } = { b: "" } }) {}
 >n3 : Symbol(n3, Decl(inlineDestructuringTypesPatternTypes.ts, 27, 10))
 >a : Symbol(a)
->b : Symbol(b, Decl(inlineDestructuringTypesPatternTypes.ts, 28, 42))
-> : Symbol((Missing), Decl(inlineDestructuringTypesPatternTypes.ts, 28, 25))
->number : Symbol(number, Decl(inlineDestructuringTypesPatternTypes.ts, 28, 29))
+>b : Symbol(b, Decl(inlineDestructuringTypesPatternTypes.ts, 28, 25))
 >b : Symbol(b, Decl(inlineDestructuringTypesPatternTypes.ts, 28, 42))
 
 export function n4({ a: { b:: number, c } = { b: 1, c: "" } }: { a?: { b: number; c: string } }) {}
 >n4 : Symbol(n4, Decl(inlineDestructuringTypesPatternTypes.ts, 28, 56))
 >a : Symbol(a, Decl(inlineDestructuringTypesPatternTypes.ts, 29, 64))
->b : Symbol(b, Decl(inlineDestructuringTypesPatternTypes.ts, 29, 70))
-> : Symbol((Missing), Decl(inlineDestructuringTypesPatternTypes.ts, 29, 25))
->number : Symbol(number, Decl(inlineDestructuringTypesPatternTypes.ts, 29, 29))
+>b : Symbol(b, Decl(inlineDestructuringTypesPatternTypes.ts, 29, 25))
 >c : Symbol(c, Decl(inlineDestructuringTypesPatternTypes.ts, 29, 37))
 >b : Symbol(b, Decl(inlineDestructuringTypesPatternTypes.ts, 29, 45))
 >c : Symbol(c, Decl(inlineDestructuringTypesPatternTypes.ts, 29, 51))

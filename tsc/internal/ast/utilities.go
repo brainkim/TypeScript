@@ -3951,6 +3951,58 @@ func IsDeclarationBindingElement(bindingElement *Node) bool {
 	}
 }
 
+// Indicates whether any element of a binding pattern, at any depth, has an inline type.
+func HasInlineTypes(pattern *Node) bool {
+	for _, element := range pattern.AsBindingPattern().Elements.Nodes {
+		if element.AsBindingElement().InlineType != nil {
+			return true
+		}
+		if name := element.Name(); name != nil && IsBindingPattern(name) && HasInlineTypes(name) {
+			return true
+		}
+	}
+	return false
+}
+
+// Indicates whether every binding of a binding pattern has an inline type. False for a pattern with no bindings.
+func HasCompleteInlineTypes(pattern *Node) bool {
+	hasInlineType := false
+	for _, element := range pattern.AsBindingPattern().Elements.Nodes {
+		if element.AsBindingElement().InlineType == nil {
+			name := element.Name()
+			if name == nil {
+				continue
+			}
+			if !IsBindingPattern(name) || !HasCompleteInlineTypes(name) {
+				return false
+			}
+		}
+		hasInlineType = true
+	}
+	return hasInlineType
+}
+
+// Indicates whether a declaration is typed by its binding pattern alone, as in `function f({ a:: string }) {}`.
+func HasPatternAnnotation(declaration *Node) bool {
+	if declaration.Type() == nil && (IsParameterDeclaration(declaration) || IsVariableDeclaration(declaration) && declaration.Initializer() != nil &&
+		declaration.Parent != nil && IsVariableDeclarationList(declaration.Parent) && !IsForInOrOfStatement(declaration.Parent.Parent)) {
+		if name := declaration.Name(); name != nil && IsBindingPattern(name) {
+			return HasCompleteInlineTypes(name)
+		}
+	}
+	return false
+}
+
+// Returns the binding element that declares a property, as `{ a: b: string }` does for `a`, or nil for any other symbol.
+func GetBindingElementDeclarationOfProperty(symbol *Symbol) *Node {
+	if symbol.Flags()&SymbolFlagsProperty != 0 && symbol.Flags()&SymbolFlagsVariable == 0 {
+		if declarations := symbol.Declarations(); len(declarations) == 1 && IsBindingElement(declarations[0]) {
+			return declarations[0]
+		}
+	}
+	return nil
+}
+
 /**
  * Gets the name of an BindingOrAssignmentElement.
  */
@@ -4305,7 +4357,7 @@ func HasContextSensitiveParameters(node *Node) bool {
 	// Functions with type parameters are not context sensitive.
 	if node.TypeParameters() == nil {
 		// Functions with any parameters that lack type annotations are context sensitive.
-		if core.Some(node.Parameters(), func(p *Node) bool { return p.Type() == nil }) {
+		if core.Some(node.Parameters(), func(p *Node) bool { return p.Type() == nil && !HasPatternAnnotation(p) }) {
 			return true
 		}
 		if !IsArrowFunction(node) {

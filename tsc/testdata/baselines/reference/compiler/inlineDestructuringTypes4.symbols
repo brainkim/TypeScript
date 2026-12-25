@@ -18,46 +18,37 @@ declare function load(): any;
 // inline type is the type of its own binding, and a binding with no inline type is typed by the annotation.
 export function f1({ a:: string, b }: T) {
 >f1 : Symbol(f1, Decl(inlineDestructuringTypes4.ts, 2, 29))
->a : Symbol(T.a, Decl(inlineDestructuringTypes4.ts, 0, 13))
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 6, 20))
->string : Symbol(string, Decl(inlineDestructuringTypes4.ts, 6, 24))
+>a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 6, 20))
 >b : Symbol(b, Decl(inlineDestructuringTypes4.ts, 6, 32))
 >T : Symbol(T, Decl(inlineDestructuringTypes4.ts, 0, 0))
 
     return [a, b] as const;
+>a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 6, 20))
 >b : Symbol(b, Decl(inlineDestructuringTypes4.ts, 6, 32))
 >const : Symbol(const)
 }
 export function f2({ a:: string | number, c:?: boolean }: T) {
 >f2 : Symbol(f2, Decl(inlineDestructuringTypes4.ts, 8, 1))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 9, 20))
->string : Symbol(string, Decl(inlineDestructuringTypes4.ts, 9, 24))
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 9, 31))
->number : Symbol(number, Decl(inlineDestructuringTypes4.ts, 9, 33))
+>a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 9, 20))
 >c : Symbol(c, Decl(inlineDestructuringTypes4.ts, 9, 41))
-> : Symbol(unknown)
->boolean : Symbol(boolean, Decl(inlineDestructuringTypes4.ts, 9, 46))
->T : Symbol(T, Decl(inlineDestructuringTypes4.ts, 9, 57))
+>T : Symbol(T, Decl(inlineDestructuringTypes4.ts, 0, 0))
 
     return [a, c] as const;
+>a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 9, 20))
 >c : Symbol(c, Decl(inlineDestructuringTypes4.ts, 9, 41))
 >const : Symbol(const)
 }
 export function f3({ c:: boolean = true }: T, [x: number | string, y]: [number, boolean]) {
 >f3 : Symbol(f3, Decl(inlineDestructuringTypes4.ts, 11, 1))
->c : Symbol(T.c, Decl(inlineDestructuringTypes4.ts, 0, 35))
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 12, 20))
->boolean : Symbol(boolean, Decl(inlineDestructuringTypes4.ts, 12, 24))
+>c : Symbol(c, Decl(inlineDestructuringTypes4.ts, 12, 20))
 >T : Symbol(T, Decl(inlineDestructuringTypes4.ts, 0, 0))
 >x : Symbol(x, Decl(inlineDestructuringTypes4.ts, 12, 47))
->number : Symbol(number, Decl(inlineDestructuringTypes4.ts, 12, 49))
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 12, 56))
->string : Symbol(string, Decl(inlineDestructuringTypes4.ts, 12, 58))
 >y : Symbol(y, Decl(inlineDestructuringTypes4.ts, 12, 66))
->number : Symbol(number, Decl(inlineDestructuringTypes4.ts, 28, 16))
 
     return [c, x, y] as const;
+>c : Symbol(c, Decl(inlineDestructuringTypes4.ts, 12, 20))
+>x : Symbol(x, Decl(inlineDestructuringTypes4.ts, 12, 47))
+>y : Symbol(y, Decl(inlineDestructuringTypes4.ts, 12, 66))
 >const : Symbol(const)
 }
 f1(obj);
@@ -74,15 +65,12 @@ f1({ a: "", b: 1, c: true });
 export function f4({ k: { a:: string | undefined, b }: T }) {
 >f4 : Symbol(f4, Decl(inlineDestructuringTypes4.ts, 16, 29))
 >k : Symbol(k)
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 19, 25))
->string : Symbol(string, Decl(inlineDestructuringTypes4.ts, 19, 29))
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 19, 36))
->undefined : Symbol(undefined, Decl(inlineDestructuringTypes4.ts, 19, 38))
+>a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 19, 25))
 >b : Symbol(b, Decl(inlineDestructuringTypes4.ts, 19, 49))
->T : Symbol(T, Decl(inlineDestructuringTypes4.ts, 19, 54))
+>T : Symbol(T, Decl(inlineDestructuringTypes4.ts, 0, 0))
 
     return [a, b] as const;
+>a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 19, 25))
 >b : Symbol(b, Decl(inlineDestructuringTypes4.ts, 19, 49))
 >const : Symbol(const)
 }
@@ -93,32 +81,33 @@ f4({ k: obj });
 
 // In a variable declaration the initializer gives the bindings with no inline type their types
 export const { a:: string | undefined, b } = obj;
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 25, 14))
->string : Symbol(string, Decl(inlineDestructuringTypes4.ts, 25, 18))
->undefined : Symbol(undefined)
+>a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 25, 14))
+>b : Symbol(b, Decl(inlineDestructuringTypes4.ts, 25, 38))
 >obj : Symbol(obj, Decl(inlineDestructuringTypes4.ts, 1, 13))
 
 export const { x:: "p" | "q", y, z = true } = { x: "p", y: 1 };
->x : Symbol(x)
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 26, 14))
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 26, 18))
+>x : Symbol(x, Decl(inlineDestructuringTypes4.ts, 26, 14))
+>y : Symbol(y, Decl(inlineDestructuringTypes4.ts, 26, 29))
+>z : Symbol(z, Decl(inlineDestructuringTypes4.ts, 26, 32))
+>x : Symbol(x, Decl(inlineDestructuringTypes4.ts, 26, 47))
+>y : Symbol(y, Decl(inlineDestructuringTypes4.ts, 26, 55))
 
 export const [t0: unknown, t1] = ["", 1];
 >t0 : Symbol(t0, Decl(inlineDestructuringTypes4.ts, 27, 14))
->unknown : Symbol(unknown, Decl(inlineDestructuringTypes4.ts, 27, 17))
 >t1 : Symbol(t1, Decl(inlineDestructuringTypes4.ts, 27, 26))
 
 export let { m:: number, n: { o:: string[] } } = load();
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 28, 12))
->number : Symbol(number, Decl(inlineDestructuringTypes4.ts, 28, 16))
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 28, 29))
->string : Symbol(string, Decl(inlineDestructuringTypes4.ts, 28, 33))
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 28, 40))
+>m : Symbol(m, Decl(inlineDestructuringTypes4.ts, 28, 12))
+>o : Symbol(o, Decl(inlineDestructuringTypes4.ts, 28, 29))
 >load : Symbol(load, Decl(inlineDestructuringTypes4.ts, 1, 21))
 
 m = 1;
+>m : Symbol(m, Decl(inlineDestructuringTypes4.ts, 28, 12))
+
 o = [a ?? x];
+>o : Symbol(o, Decl(inlineDestructuringTypes4.ts, 28, 29))
+>a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 25, 14))
+>x : Symbol(x, Decl(inlineDestructuringTypes4.ts, 26, 14))
 
 // In a function expression the context gives the bindings with no inline type their types
 declare function call(cb: (o: { a: string; b: number }, t: [string, number]) => void): void;
@@ -131,16 +120,14 @@ declare function call(cb: (o: { a: string; b: number }, t: [string, number]) => 
 
 call(({ a:: string, b }, [s: unknown, n]) => {
 >call : Symbol(call, Decl(inlineDestructuringTypes4.ts, 30, 13))
->a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 33, 31))
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 34, 7))
->string : Symbol(string, Decl(inlineDestructuringTypes4.ts, 34, 11))
+>a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 34, 7))
 >b : Symbol(b, Decl(inlineDestructuringTypes4.ts, 34, 19))
 >s : Symbol(s, Decl(inlineDestructuringTypes4.ts, 34, 26))
->unknown : Symbol(unknown, Decl(inlineDestructuringTypes4.ts, 34, 28))
 >n : Symbol(n, Decl(inlineDestructuringTypes4.ts, 34, 37))
 
     const r: [string, number, unknown, number] = [a, b, s, n];
 >r : Symbol(r, Decl(inlineDestructuringTypes4.ts, 35, 9))
+>a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 34, 7))
 >b : Symbol(b, Decl(inlineDestructuringTypes4.ts, 34, 19))
 >s : Symbol(s, Decl(inlineDestructuringTypes4.ts, 34, 26))
 >n : Symbol(n, Decl(inlineDestructuringTypes4.ts, 34, 37))
@@ -159,23 +146,20 @@ declare function infer<U>(cb: (o: U) => void): U;
 export const inferred = infer(({ a:: string, b: { c:: number } }) => {});
 >inferred : Symbol(inferred, Decl(inlineDestructuringTypes4.ts, 40, 12))
 >infer : Symbol(infer, Decl(inlineDestructuringTypes4.ts, 36, 3))
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 40, 32))
->string : Symbol(string, Decl(inlineDestructuringTypes4.ts, 40, 36))
->c : Symbol(c)
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 40, 49))
->number : Symbol(number, Decl(inlineDestructuringTypes4.ts, 40, 53))
+>a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 40, 32))
+>b : Symbol(b)
+>c : Symbol(c, Decl(inlineDestructuringTypes4.ts, 40, 49))
 
 // With nothing else to go by, a binding with a default has the type of the default
 export function f5({ a:: string, b = 1, c: [d = ""] = [] }) {
 >f5 : Symbol(f5, Decl(inlineDestructuringTypes4.ts, 40, 73))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 43, 20))
->string : Symbol(string, Decl(inlineDestructuringTypes4.ts, 43, 24))
+>a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 43, 20))
 >b : Symbol(b, Decl(inlineDestructuringTypes4.ts, 43, 32))
 >c : Symbol(c)
 >d : Symbol(d, Decl(inlineDestructuringTypes4.ts, 43, 44))
 
     return [a, b, d] as const;
+>a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 43, 20))
 >b : Symbol(b, Decl(inlineDestructuringTypes4.ts, 43, 32))
 >d : Symbol(d, Decl(inlineDestructuringTypes4.ts, 43, 44))
 >const : Symbol(const)
@@ -193,14 +177,13 @@ f5({ a: "", b: 2, c: ["x"] });
 // The initializer of a parameter gives the bindings with no inline type their types
 export function f6({ a:: string, b } = { a: "", b: 1 }) {
 >f6 : Symbol(f6, Decl(inlineDestructuringTypes4.ts, 47, 30))
->a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 50, 40))
-> : Symbol((Missing), Decl(inlineDestructuringTypes4.ts, 50, 20))
->string : Symbol(string, Decl(inlineDestructuringTypes4.ts, 50, 24))
+>a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 50, 20))
 >b : Symbol(b, Decl(inlineDestructuringTypes4.ts, 50, 32))
 >a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 50, 40))
 >b : Symbol(b, Decl(inlineDestructuringTypes4.ts, 50, 47))
 
     return [a, b] as const;
+>a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 50, 20))
 >b : Symbol(b, Decl(inlineDestructuringTypes4.ts, 50, 32))
 >const : Symbol(const)
 }

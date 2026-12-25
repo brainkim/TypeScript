@@ -1,134 +1,38 @@
-inlineDestructuringTypesEmit.ts(3,17): error TS7010: 'f', which lacks return-type annotation, implicitly has an 'any' return type.
-inlineDestructuringTypesEmit.ts(3,19): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypesEmit.ts(3,21): error TS2339: Property 'a' does not exist on type 'Number'.
-inlineDestructuringTypesEmit.ts(3,23): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
-inlineDestructuringTypesEmit.ts(3,23): error TS1003: Identifier expected.
-inlineDestructuringTypesEmit.ts(3,25): error TS2339: Property 'string' does not exist on type 'Number'.
-inlineDestructuringTypesEmit.ts(3,33): error TS2339: Property 'b' does not exist on type 'Number'.
-inlineDestructuringTypesEmit.ts(3,36): error TS2842: 'c' is an unused renaming of 'b'. Did you intend to use it as a type annotation?
-inlineDestructuringTypesEmit.ts(3,37): error TS1005: ',' expected.
-inlineDestructuringTypesEmit.ts(3,50): error TS1110: Type expected.
-inlineDestructuringTypesEmit.ts(3,52): error TS2300: Duplicate identifier 'number'.
-inlineDestructuringTypesEmit.ts(3,52): error TS2371: A parameter initializer is only allowed in a function or constructor implementation.
-inlineDestructuringTypesEmit.ts(3,64): error TS2370: A rest parameter must be of an array type.
-inlineDestructuringTypesEmit.ts(3,75): error TS1005: ',' expected.
-inlineDestructuringTypesEmit.ts(3,76): error TS1138: Parameter declaration expected.
-inlineDestructuringTypesEmit.ts(3,78): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypesEmit.ts(3,80): error TS1005: ',' expected.
-inlineDestructuringTypesEmit.ts(3,82): error TS2300: Duplicate identifier 'number'.
-inlineDestructuringTypesEmit.ts(3,91): error TS1005: ',' expected.
-inlineDestructuringTypesEmit.ts(3,118): error TS1005: ')' expected.
-inlineDestructuringTypesEmit.ts(3,119): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesEmit.ts(4,13): error TS2304: Cannot find name 'a'.
-inlineDestructuringTypesEmit.ts(4,16): error TS2552: Cannot find name 'c'. Did you mean 'C'?
-inlineDestructuringTypesEmit.ts(4,19): error TS2304: Cannot find name 'd'.
-inlineDestructuringTypesEmit.ts(4,22): error TS2304: Cannot find name 'rest'.
-inlineDestructuringTypesEmit.ts(4,28): error TS2304: Cannot find name 'x'.
-inlineDestructuringTypesEmit.ts(4,31): error TS2304: Cannot find name 'y'.
-inlineDestructuringTypesEmit.ts(4,34): error TS2304: Cannot find name 'zs'.
-inlineDestructuringTypesEmit.ts(7,28): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesEmit.ts(7,28): error TS1003: Identifier expected.
-inlineDestructuringTypesEmit.ts(7,30): error TS7031: Binding element 'string' implicitly has an 'any' type.
-inlineDestructuringTypesEmit.ts(7,45): error TS2304: Cannot find name 'b'.
-inlineDestructuringTypesEmit.ts(9,18): error TS1003: Identifier expected.
-inlineDestructuringTypesEmit.ts(9,20): error TS2339: Property 'string' does not exist on type '{ p: string; q: [number]; }'.
-inlineDestructuringTypesEmit.ts(9,33): error TS1005: ',' expected.
-inlineDestructuringTypesEmit.ts(9,35): error TS2493: Tuple type '[number]' of length '1' has no element at index '1'.
-inlineDestructuringTypesEmit.ts(12,39): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesEmit.ts(12,39): error TS1003: Identifier expected.
-inlineDestructuringTypesEmit.ts(12,41): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesEmit.ts(3,21): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesEmit.ts(3,36): error TS7031: Binding element 'c' implicitly has an 'any' type.
+inlineDestructuringTypesEmit.ts(3,79): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesEmit.ts(3,90): error TS7031: Binding element 'y' implicitly has an 'any' type.
+inlineDestructuringTypesEmit.ts(3,105): error TS7031: Binding element 'zs' implicitly has an 'any' type.
+inlineDestructuringTypesEmit.ts(7,26): error TS7031: Binding element 'b' implicitly has an 'any' type.
+inlineDestructuringTypesEmit.ts(12,37): error TS7031: Binding element 'a' implicitly has an 'any' type.
 
 
-==== inlineDestructuringTypesEmit.ts (39 errors) ====
+==== inlineDestructuringTypesEmit.ts (7 errors) ====
     interface R { z?: number }
     
     export function f({ a:: string, b: c?: number, d:: number = 0, ...rest: R }, [x: number, y?: string, ...zs: boolean[]]) {
-                    ~
-!!! error TS7010: 'f', which lacks return-type annotation, implicitly has an 'any' return type.
-                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
                         ~
-!!! error TS2339: Property 'a' does not exist on type 'Number'.
-                          
-!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
-                          ~
-!!! error TS1003: Identifier expected.
-                            ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type 'Number'.
-                                    ~
-!!! error TS2339: Property 'b' does not exist on type 'Number'.
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
                                        ~
-!!! error TS2842: 'c' is an unused renaming of 'b'. Did you intend to use it as a type annotation?
-                                        ~
-!!! error TS1005: ',' expected.
-                                                     ~
-!!! error TS1110: Type expected.
-                                                       ~~~~~~
-!!! error TS2300: Duplicate identifier 'number'.
-                                                       ~~~~~~~~~~
-!!! error TS2371: A parameter initializer is only allowed in a function or constructor implementation.
-                                                                   ~~~~~~~~~~
-!!! error TS2370: A rest parameter must be of an array type.
-                                                                              ~
-!!! error TS1005: ',' expected.
-                                                                               ~
-!!! error TS1138: Parameter declaration expected.
-                                                                                 ~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-                                                                                   ~
-!!! error TS1005: ',' expected.
-                                                                                     ~~~~~~
-!!! error TS2300: Duplicate identifier 'number'.
-                                                                                              ~
-!!! error TS1005: ',' expected.
-                                                                                                                         ~
-!!! error TS1005: ')' expected.
-                                                                                                                          ~
-!!! error TS1128: Declaration or statement expected.
+!!! error TS7031: Binding element 'c' implicitly has an 'any' type.
+                                                                                  ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                                                                                             ~
+!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
+                                                                                                            ~~
+!!! error TS7031: Binding element 'zs' implicitly has an 'any' type.
         return [a, c, d, rest, x, y, zs] as const;
-                ~
-!!! error TS2304: Cannot find name 'a'.
-                   ~
-!!! error TS2552: Cannot find name 'c'. Did you mean 'C'?
-                      ~
-!!! error TS2304: Cannot find name 'd'.
-                         ~~~~
-!!! error TS2304: Cannot find name 'rest'.
-                               ~
-!!! error TS2304: Cannot find name 'x'.
-                                  ~
-!!! error TS2304: Cannot find name 'y'.
-                                     ~~
-!!! error TS2304: Cannot find name 'zs'.
     }
     
     export const g = ({ a: { b:: string } }) => b;
-                               
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                               ~
-!!! error TS1003: Identifier expected.
-                                 ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
-                                                ~
-!!! error TS2304: Cannot find name 'b'.
+                             ~
+!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
     
     export const { p:: string, q: [r: number] } = { p: "", q: [1] as [number] };
-                     ~
-!!! error TS1003: Identifier expected.
-                       ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type '{ p: string; q: [number]; }'.
-                                    ~
-!!! error TS1005: ',' expected.
-                                      ~~~~~~
-!!! error TS2493: Tuple type '[number]' of length '1' has no element at index '1'.
     
     export class C {
         constructor(public x: number, { a:: string }) {}
-                                          
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                                          ~
-!!! error TS1003: Identifier expected.
-                                            ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                        ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
     }
     

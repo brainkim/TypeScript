@@ -410,6 +410,8 @@ func transformNamedEvaluationOfBindingElement(emitContext *printer.EmitContext, 
 		node.DotDotDotToken,
 		node.PropertyName,
 		node.Name(),
+		node.InlineQuestionToken,
+		node.InlineType,
 		initializer,
 	)
 }

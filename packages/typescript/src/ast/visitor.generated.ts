@@ -644,8 +644,10 @@ const visitEachChildTable: Record<number, VisitEachChildFunction> = {
         const _dotDotDotToken = visitNode(node.dotDotDotToken, visitor, isDotDotDotToken);
         const _propertyName = visitNode(node.propertyName, visitor, isPropertyName);
         const _name = visitNode(node.name, visitor, isBindingName);
+        const _inlineQuestionToken = visitNode(node.inlineQuestionToken, visitor, isQuestionToken);
+        const _inlineType = visitNode(node.inlineType, visitor, isTypeNode);
         const _initializer = visitNode(node.initializer, visitor, isExpression);
-        return updateBindingElement(node, _dotDotDotToken, _propertyName, _name, _initializer);
+        return updateBindingElement(node, _dotDotDotToken, _propertyName, _name, _inlineQuestionToken, _inlineType, _initializer);
     },
     [SyntaxKind.MissingDeclaration]: (node: MissingDeclaration, visitor: Visitor): MissingDeclaration => {
         const _modifiers = visitNodes(node.modifiers, visitor);

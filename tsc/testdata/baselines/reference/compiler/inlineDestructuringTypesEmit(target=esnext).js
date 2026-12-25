@@ -17,14 +17,14 @@ export class C {
 
 
 //// [inlineDestructuringTypesEmit.js]
-{
+export function f({ a, b: c, d = 0, ...rest }, [x, y, ...zs]) {
     return [a, c, d, rest, x, y, zs];
 }
-export const g = ({ a: { b: , string } }) => b;
-export const { p: , string, q: [r, number] } = { p: "", q: [1] };
+export const g = ({ a: { b } }) => b;
+export const { p, q: [r] } = { p: "", q: [1] };
 export class C {
     x;
-    constructor(x, { a: , string }) {
+    constructor(x, { a }) {
         this.x = x;
     }
 }

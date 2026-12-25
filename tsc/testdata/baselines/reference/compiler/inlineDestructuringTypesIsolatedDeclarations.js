@@ -40,32 +40,24 @@ export const { d2 = maybe }: { d2?: string | undefined } = {}; // error
 
 
 //// [inlineDestructuringTypesIsolatedDeclarations.js]
-export const { id: , Id } = anyObj;
-export const g1 = ({ a: , Id }) => { };
-export function g2({ a: , Id }) { }
+export const { id } = anyObj;
+export const g1 = ({ a }) => { };
+export function g2({ a }) { }
 export class C {
     get x() { return anyObj; }
-    set x({ a: , Id }) { }
+    set x({ a }) { }
 }
 // Optional bindings and repeated properties can be written from their syntax
-export const { b: , Id } = anyObj;
-export function g3({ a: x, Id, a: y, Id }) { }
-export function g4({ [getKey()]: x, number }) { } // error
-export function g5({ p: { [getKey()]: x, number } }) { } // error
-export function g6({ ["k"]: x, number }) { }
-export function g7({ [k]: x, number }) { }
+export const { b } = anyObj;
+export function g3({ a: x, a: y }) { }
+export function g4({ [getKey()]: x }) { } // error
+export function g5({ p: { [getKey()]: x } }) { } // error
+export function g6({ ["k"]: x }) { }
+export function g7({ [k]: x }) { }
 export function g8({ [k]: x }) { }
 export function g9({ [getKey()]: x }) { } // error
-export const { a: v1, string, ...v2: Props } = p;
+export const { a: v1, ...v2 } = p;
 export const { a: w1, ...w2 } = p;
-export const { a: v3, string = "", ...v4: Props } = p; // error, the type of 'v4' is computed
-export const { d1: , string };
- | undefined;
-maybe;
-{ }
-as;
-{
-    d1 ?  : string;
-}
-; // error
+export const { a: v3 = "", ...v4 } = p; // error, the type of 'v4' is computed
+export const { d1 = maybe } = {}; // error
 export const { d2 = maybe } = {}; // error

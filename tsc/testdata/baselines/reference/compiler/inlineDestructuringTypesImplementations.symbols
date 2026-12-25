@@ -5,114 +5,84 @@
 type F1 = ({ a:: string }) => void;
 >F1 : Symbol(F1, Decl(inlineDestructuringTypesImplementations.ts, 0, 0))
 >a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 1, 12))
-> : Symbol(unknown)
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 1, 16))
 
 type F2 = new ({ a: b: string }) => object;
 >F2 : Symbol(F2, Decl(inlineDestructuringTypesImplementations.ts, 1, 35))
 >a : Symbol(a)
 >b : Symbol(b, Decl(inlineDestructuringTypesImplementations.ts, 2, 16))
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 2, 22))
 
 let g: ({ ...rest: { a: string } }) => void;
 >g : Symbol(g, Decl(inlineDestructuringTypesImplementations.ts, 3, 3))
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 3, 20))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesImplementations.ts, 3, 9))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 3, 20))
 
 interface I {
 >I : Symbol(I, Decl(inlineDestructuringTypesImplementations.ts, 3, 44))
 
     m({ a:: string }): void;
 >m : Symbol(I.m, Decl(inlineDestructuringTypesImplementations.ts, 4, 13))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 5, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 5, 11))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 5, 7))
 
     ({ a:: string }): void;
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 6, 6))
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 6, 10))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 6, 6))
 
     new ({ a:: string }): I;
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 7, 10))
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 7, 14))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 7, 10))
 >I : Symbol(I, Decl(inlineDestructuringTypesImplementations.ts, 3, 44))
 }
 declare function d({ a:: string }): void;
 >d : Symbol(d, Decl(inlineDestructuringTypesImplementations.ts, 8, 1))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 9, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 9, 24))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 9, 20))
 
 declare class D {
 >D : Symbol(D, Decl(inlineDestructuringTypesImplementations.ts, 9, 41))
 
     constructor({ a:: string });
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 11, 17))
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 11, 21))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 11, 17))
 
     m([x: number]): void;
 >m : Symbol(D.m, Decl(inlineDestructuringTypesImplementations.ts, 11, 32))
 >x : Symbol(x, Decl(inlineDestructuringTypesImplementations.ts, 12, 7))
->number : Symbol(number, Decl(inlineDestructuringTypesImplementations.ts, 12, 9))
 }
 abstract class A {
 >A : Symbol(A, Decl(inlineDestructuringTypesImplementations.ts, 13, 1))
 
     abstract m({ a:: string }): void;
 >m : Symbol(A.m, Decl(inlineDestructuringTypesImplementations.ts, 14, 18))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 15, 16))
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 15, 20))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 15, 16))
 }
 export const h: { (o: { a: string }): void } = ({ a:: string }) => {};
 >h : Symbol(h, Decl(inlineDestructuringTypesImplementations.ts, 17, 12))
 >o : Symbol(o, Decl(inlineDestructuringTypesImplementations.ts, 17, 19))
 >a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 17, 23))
->a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 17, 23))
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 17, 49))
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 17, 53))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 17, 49))
 
 export const k2 = (cb: ({ a:: string }) => void) => {};
 >k2 : Symbol(k2, Decl(inlineDestructuringTypesImplementations.ts, 19, 12))
 >cb : Symbol(cb, Decl(inlineDestructuringTypesImplementations.ts, 19, 19))
 >a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 19, 25))
-> : Symbol(unknown)
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 19, 29))
 
 declare function d2({ a:: string }): void;
 >d2 : Symbol(d2, Decl(inlineDestructuringTypesImplementations.ts, 19, 55), Decl(inlineDestructuringTypesImplementations.ts, 20, 42))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 20, 21))
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 20, 25))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 20, 21))
 
 declare function d2({ a:: number }): void;
 >d2 : Symbol(d2, Decl(inlineDestructuringTypesImplementations.ts, 19, 55), Decl(inlineDestructuringTypesImplementations.ts, 20, 42))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 21, 21))
->number : Symbol(number, Decl(inlineDestructuringTypesImplementations.ts, 21, 25))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 21, 21))
 
 // ...but are allowed in implementations and their overloads
 export function o({ a:: string }): string;
 >o : Symbol(o, Decl(inlineDestructuringTypesImplementations.ts, 21, 42), Decl(inlineDestructuringTypesImplementations.ts, 24, 42), Decl(inlineDestructuringTypesImplementations.ts, 25, 42))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 24, 19))
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 24, 23))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 24, 19))
 
 export function o({ a:: number }): number;
 >o : Symbol(o, Decl(inlineDestructuringTypesImplementations.ts, 21, 42), Decl(inlineDestructuringTypesImplementations.ts, 24, 42), Decl(inlineDestructuringTypesImplementations.ts, 25, 42))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 25, 19))
->number : Symbol(number, Decl(inlineDestructuringTypesImplementations.ts, 25, 23))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 25, 19))
 
 export function o({ a:: string | number }) { return a; }
 >o : Symbol(o, Decl(inlineDestructuringTypesImplementations.ts, 21, 42), Decl(inlineDestructuringTypesImplementations.ts, 24, 42), Decl(inlineDestructuringTypesImplementations.ts, 25, 42))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 26, 19))
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 26, 23))
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 26, 30))
->number : Symbol(number, Decl(inlineDestructuringTypesImplementations.ts, 26, 32))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 26, 19))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 26, 19))
 
 o({ a: "" });
 >o : Symbol(o, Decl(inlineDestructuringTypesImplementations.ts, 21, 42), Decl(inlineDestructuringTypesImplementations.ts, 24, 42), Decl(inlineDestructuringTypesImplementations.ts, 25, 42))
@@ -126,31 +96,30 @@ export class O {
 >O : Symbol(O, Decl(inlineDestructuringTypesImplementations.ts, 28, 12))
 
     constructor({ a:: string });
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 30, 17))
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 30, 21))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 30, 17))
 
     constructor({ a:: number });
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 31, 17))
->number : Symbol(number, Decl(inlineDestructuringTypesImplementations.ts, 31, 21))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 31, 17))
 
     constructor({ a:: string | number }) {}
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 32, 17))
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 32, 21))
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 32, 28))
->number : Symbol(number, Decl(inlineDestructuringTypesImplementations.ts, 32, 30))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 32, 17))
 
     m([x: string]): string;
+>m : Symbol(O.m, Decl(inlineDestructuringTypesImplementations.ts, 32, 43), Decl(inlineDestructuringTypesImplementations.ts, 33, 27), Decl(inlineDestructuringTypesImplementations.ts, 34, 27))
+>x : Symbol(x, Decl(inlineDestructuringTypesImplementations.ts, 33, 7))
+
     m([x: number]): number;
+>m : Symbol(O.m, Decl(inlineDestructuringTypesImplementations.ts, 32, 43), Decl(inlineDestructuringTypesImplementations.ts, 33, 27), Decl(inlineDestructuringTypesImplementations.ts, 34, 27))
+>x : Symbol(x, Decl(inlineDestructuringTypesImplementations.ts, 34, 7))
+
     m([x: string | number]) { return x; }
+>m : Symbol(O.m, Decl(inlineDestructuringTypesImplementations.ts, 32, 43), Decl(inlineDestructuringTypesImplementations.ts, 33, 27), Decl(inlineDestructuringTypesImplementations.ts, 34, 27))
+>x : Symbol(x, Decl(inlineDestructuringTypesImplementations.ts, 35, 7))
+>x : Symbol(x, Decl(inlineDestructuringTypesImplementations.ts, 35, 7))
 }
 export const k = ({ a:: string }, cb: (o: { a: string }) => void) => cb({ a });
 >k : Symbol(k, Decl(inlineDestructuringTypesImplementations.ts, 37, 12))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 37, 19))
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 37, 23))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 37, 19))
 >cb : Symbol(cb, Decl(inlineDestructuringTypesImplementations.ts, 37, 33))
 >o : Symbol(o, Decl(inlineDestructuringTypesImplementations.ts, 37, 39))
 >a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 37, 43))
@@ -161,14 +130,11 @@ export class E {
 >E : Symbol(E, Decl(inlineDestructuringTypesImplementations.ts, 37, 79))
 
     constructor({ a:: string }) {}
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 39, 17))
->string : Symbol(string, Decl(inlineDestructuringTypesImplementations.ts, 39, 21))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 39, 17))
 
     m([x: number]) { return x; }
 >m : Symbol(E.m, Decl(inlineDestructuringTypesImplementations.ts, 39, 34))
 >x : Symbol(x, Decl(inlineDestructuringTypesImplementations.ts, 40, 7))
->number : Symbol(number, Decl(inlineDestructuringTypesImplementations.ts, 40, 9))
 >x : Symbol(x, Decl(inlineDestructuringTypesImplementations.ts, 40, 7))
 
     get p() { return { a: 1 }; }
@@ -177,8 +143,6 @@ export class E {
 
     set p({ a:: number }) {}
 >p : Symbol(E.p, Decl(inlineDestructuringTypesImplementations.ts, 40, 32), Decl(inlineDestructuringTypesImplementations.ts, 41, 32))
->a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 41, 22))
-> : Symbol((Missing), Decl(inlineDestructuringTypesImplementations.ts, 42, 11))
->number : Symbol(number, Decl(inlineDestructuringTypesImplementations.ts, 42, 15))
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 42, 11))
 }
 

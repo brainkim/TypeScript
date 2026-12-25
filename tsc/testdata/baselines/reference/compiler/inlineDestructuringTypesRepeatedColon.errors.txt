@@ -1,81 +1,34 @@
 inlineDestructuringTypesRepeatedColon.ts(5,21): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(5,22): error TS1005: ',' expected.
-inlineDestructuringTypesRepeatedColon.ts(5,23): error TS1181: Array element destructuring pattern expected.
-inlineDestructuringTypesRepeatedColon.ts(5,25): error TS7031: Binding element 'string' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(6,17): error TS7010: 'a2', which lacks return-type annotation, implicitly has an 'any' return type.
-inlineDestructuringTypesRepeatedColon.ts(6,20): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypesRepeatedColon.ts(6,22): error TS1005: ',' expected.
-inlineDestructuringTypesRepeatedColon.ts(6,23): error TS1181: Array element destructuring pattern expected.
-inlineDestructuringTypesRepeatedColon.ts(6,32): error TS1005: ')' expected.
-inlineDestructuringTypesRepeatedColon.ts(6,33): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesRepeatedColon.ts(7,17): error TS7010: 'a3', which lacks return-type annotation, implicitly has an 'any' return type.
-inlineDestructuringTypesRepeatedColon.ts(7,20): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypesRepeatedColon.ts(7,22): error TS1005: ',' expected.
-inlineDestructuringTypesRepeatedColon.ts(7,24): error TS1110: Type expected.
-inlineDestructuringTypesRepeatedColon.ts(7,26): error TS7006: Parameter 'string' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(7,32): error TS1005: ')' expected.
-inlineDestructuringTypesRepeatedColon.ts(7,33): error TS1128: Declaration or statement expected.
+inlineDestructuringTypesRepeatedColon.ts(5,22): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesRepeatedColon.ts(6,21): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesRepeatedColon.ts(6,22): error TS18152: Did you mean '?:'? ':?:' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesRepeatedColon.ts(7,21): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesRepeatedColon.ts(7,22): error TS18152: Did you mean '?:'? '::' can only follow a property name in an object binding pattern.
 inlineDestructuringTypesRepeatedColon.ts(8,21): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(8,22): error TS1005: ',' expected.
-inlineDestructuringTypesRepeatedColon.ts(8,23): error TS1181: Array element destructuring pattern expected.
-inlineDestructuringTypesRepeatedColon.ts(8,25): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesRepeatedColon.ts(8,22): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
 inlineDestructuringTypesRepeatedColon.ts(8,33): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(8,34): error TS1005: ',' expected.
-inlineDestructuringTypesRepeatedColon.ts(8,36): error TS7031: Binding element 'number' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(9,24): error TS7031: Binding element 'rest' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(9,28): error TS1005: ',' expected.
-inlineDestructuringTypesRepeatedColon.ts(9,29): error TS1181: Array element destructuring pattern expected.
-inlineDestructuringTypesRepeatedColon.ts(9,31): error TS7031: Binding element 'string' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(9,37): error TS1005: ',' expected.
-inlineDestructuringTypesRepeatedColon.ts(10,17): error TS7010: 'a6', which lacks return-type annotation, implicitly has an 'any' return type.
-inlineDestructuringTypesRepeatedColon.ts(10,20): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypesRepeatedColon.ts(10,28): error TS1005: ',' expected.
-inlineDestructuringTypesRepeatedColon.ts(10,29): error TS1181: Array element destructuring pattern expected.
-inlineDestructuringTypesRepeatedColon.ts(10,40): error TS1005: ')' expected.
-inlineDestructuringTypesRepeatedColon.ts(10,41): error TS1128: Declaration or statement expected.
+inlineDestructuringTypesRepeatedColon.ts(9,28): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesRepeatedColon.ts(10,28): error TS18152: Did you mean ':'? ':?:' can only follow a property name in an object binding pattern.
 inlineDestructuringTypesRepeatedColon.ts(13,25): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(13,26): error TS1005: ',' expected.
-inlineDestructuringTypesRepeatedColon.ts(13,27): error TS1180: Property destructuring pattern expected.
-inlineDestructuringTypesRepeatedColon.ts(13,29): error TS7031: Binding element 'string' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(14,20): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypesRepeatedColon.ts(14,22): error TS2339: Property 'a' does not exist on type 'String'.
-inlineDestructuringTypesRepeatedColon.ts(14,26): error TS1005: ',' expected.
-inlineDestructuringTypesRepeatedColon.ts(14,27): error TS1180: Property destructuring pattern expected.
-inlineDestructuringTypesRepeatedColon.ts(14,37): error TS1005: ',' expected.
+inlineDestructuringTypesRepeatedColon.ts(13,26): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesRepeatedColon.ts(14,25): error TS7031: Binding element 'b' implicitly has an 'any' type.
+inlineDestructuringTypesRepeatedColon.ts(14,26): error TS18152: Did you mean '?:'? ':?:' can only follow a property name in an object binding pattern.
 inlineDestructuringTypesRepeatedColon.ts(15,27): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(15,30): error TS1005: ',' expected.
-inlineDestructuringTypesRepeatedColon.ts(15,31): error TS1180: Property destructuring pattern expected.
-inlineDestructuringTypesRepeatedColon.ts(15,33): error TS1180: Property destructuring pattern expected.
-inlineDestructuringTypesRepeatedColon.ts(15,38): error TS7031: Binding element 'string' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(15,47): error TS1005: ',' expected.
-inlineDestructuringTypesRepeatedColon.ts(16,30): error TS1003: Identifier expected.
-inlineDestructuringTypesRepeatedColon.ts(16,32): error TS7031: Binding element 'object' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(17,20): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypesRepeatedColon.ts(17,30): error TS1003: Identifier expected.
-inlineDestructuringTypesRepeatedColon.ts(17,40): error TS1005: ',' expected.
-inlineDestructuringTypesRepeatedColon.ts(20,20): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypesRepeatedColon.ts(20,23): error TS1005: ',' expected.
-inlineDestructuringTypesRepeatedColon.ts(20,25): error TS1110: Type expected.
-inlineDestructuringTypesRepeatedColon.ts(20,27): error TS7006: Parameter 'string' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(20,34): error TS1005: ',' expected.
-inlineDestructuringTypesRepeatedColon.ts(23,22): error TS1110: Type expected.
-inlineDestructuringTypesRepeatedColon.ts(23,24): error TS7006: Parameter 'string' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(24,23): error TS1110: Type expected.
-inlineDestructuringTypesRepeatedColon.ts(24,25): error TS7006: Parameter 'string' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(25,23): error TS1110: Type expected.
-inlineDestructuringTypesRepeatedColon.ts(25,25): error TS7006: Parameter 'string' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(26,25): error TS1110: Type expected.
-inlineDestructuringTypesRepeatedColon.ts(26,27): error TS7006: Parameter 'string' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(26,33): error TS1005: ',' expected.
-inlineDestructuringTypesRepeatedColon.ts(27,22): error TS1110: Type expected.
-inlineDestructuringTypesRepeatedColon.ts(27,24): error TS7006: Parameter 'string' implicitly has an 'any' type.
-inlineDestructuringTypesRepeatedColon.ts(30,15): error TS1110: Type expected.
-inlineDestructuringTypesRepeatedColon.ts(30,17): error TS2451: Cannot redeclare block-scoped variable 'string'.
-inlineDestructuringTypesRepeatedColon.ts(31,16): error TS1110: Type expected.
-inlineDestructuringTypesRepeatedColon.ts(31,18): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesRepeatedColon.ts(15,30): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesRepeatedColon.ts(16,29): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesRepeatedColon.ts(17,29): error TS18152: Did you mean ':'? ':?:' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesRepeatedColon.ts(20,22): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesRepeatedColon.ts(20,23): error TS18153: '?' cannot follow a property name in an object binding pattern. Did you mean 'a:?:'?
+inlineDestructuringTypesRepeatedColon.ts(23,21): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesRepeatedColon.ts(24,21): error TS18152: Did you mean '?:'? ':?:' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesRepeatedColon.ts(25,21): error TS18152: Did you mean '?:'? '::' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesRepeatedColon.ts(26,24): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesRepeatedColon.ts(27,21): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesRepeatedColon.ts(30,14): error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
+inlineDestructuringTypesRepeatedColon.ts(31,14): error TS18152: Did you mean ':'? ':?:' can only follow a property name in an object binding pattern.
 
 
-==== inlineDestructuringTypesRepeatedColon.ts (75 errors) ====
+==== inlineDestructuringTypesRepeatedColon.ts (28 errors) ====
     // `::` and `:?:` follow only a property name in an object binding pattern, as in `{ a:: T }` and `{ a:?: T }`.
     // Anywhere else, the type annotation of a binding has a single colon.
     
@@ -83,178 +36,84 @@ inlineDestructuringTypesRepeatedColon.ts(31,18): error TS2451: Cannot redeclare 
     export function a1([a:: string]) {}
                         ~
 !!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                         ~
-!!! error TS1005: ',' expected.
-                          ~
-!!! error TS1181: Array element destructuring pattern expected.
-                            ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                         ~~
+!!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
     export function a2([a:?: string]) {}
-                    ~~
-!!! error TS7010: 'a2', which lacks return-type annotation, implicitly has an 'any' return type.
-                       ~~~~~~~~~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-                         ~
-!!! error TS1005: ',' expected.
-                          ~
-!!! error TS1181: Array element destructuring pattern expected.
-                                   ~
-!!! error TS1005: ')' expected.
-                                    ~
-!!! error TS1128: Declaration or statement expected.
+                        ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                         ~~~
+!!! error TS18152: Did you mean '?:'? ':?:' can only follow a property name in an object binding pattern.
     export function a3([a?:: string]) {}
-                    ~~
-!!! error TS7010: 'a3', which lacks return-type annotation, implicitly has an 'any' return type.
-                       ~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-                         ~
-!!! error TS1005: ',' expected.
-                           ~
-!!! error TS1110: Type expected.
-                             ~~~~~~
-!!! error TS7006: Parameter 'string' implicitly has an 'any' type.
-                                   ~
-!!! error TS1005: ')' expected.
-                                    ~
-!!! error TS1128: Declaration or statement expected.
+                        ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                         ~~~
+!!! error TS18152: Did you mean '?:'? '::' can only follow a property name in an object binding pattern.
     export function a4([a:: string, b: number]) { return [a, b]; }
                         ~
 !!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                         ~
-!!! error TS1005: ',' expected.
-                          ~
-!!! error TS1181: Array element destructuring pattern expected.
-                            ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                         ~~
+!!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
                                     ~
 !!! error TS7031: Binding element 'b' implicitly has an 'any' type.
-                                     ~
-!!! error TS1005: ',' expected.
-                                       ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
     export function a5([...rest:: string[]]) {}
-                           ~~~~
-!!! error TS7031: Binding element 'rest' implicitly has an 'any' type.
-                               ~
-!!! error TS1005: ',' expected.
-                                ~
-!!! error TS1181: Array element destructuring pattern expected.
-                                  ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
-                                        ~
-!!! error TS1005: ',' expected.
+                               ~~
+!!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
     export function a6([...rest:?: string[]]) {}
-                    ~~
-!!! error TS7010: 'a6', which lacks return-type annotation, implicitly has an 'any' return type.
-                       ~~~~~~~~~~~~~~~~~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-                               ~
-!!! error TS1005: ',' expected.
-                                ~
-!!! error TS1181: Array element destructuring pattern expected.
-                                           ~
-!!! error TS1005: ')' expected.
-                                            ~
-!!! error TS1128: Declaration or statement expected.
+                               ~~~
+!!! error TS18152: Did you mean ':'? ':?:' can only follow a property name in an object binding pattern.
     
     // Object binding elements with a binding name or a pattern after the property name
     export function o1({ a: b:: string }) {}
                             ~
 !!! error TS7031: Binding element 'b' implicitly has an 'any' type.
-                             ~
-!!! error TS1005: ',' expected.
-                              ~
-!!! error TS1180: Property destructuring pattern expected.
-                                ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                             ~~
+!!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
     export function o2({ a: b:?: string }) {}
-                       ~~~~~~~~~~~~~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-                         ~
-!!! error TS2339: Property 'a' does not exist on type 'String'.
-                             ~
-!!! error TS1005: ',' expected.
-                              ~
-!!! error TS1180: Property destructuring pattern expected.
-                                        ~
-!!! error TS1005: ',' expected.
+                            ~
+!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
+                             ~~~
+!!! error TS18152: Did you mean '?:'? ':?:' can only follow a property name in an object binding pattern.
     export function o3({ a: { b }:: { b: string } }) {}
                               ~
 !!! error TS7031: Binding element 'b' implicitly has an 'any' type.
-                                 ~
-!!! error TS1005: ',' expected.
-                                  ~
-!!! error TS1180: Property destructuring pattern expected.
-                                    ~
-!!! error TS1180: Property destructuring pattern expected.
-                                         ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
-                                                  ~
-!!! error TS1005: ',' expected.
+                                 ~~
+!!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
     export function o4({ ...rest:: object }) {}
-                                 ~
-!!! error TS1003: Identifier expected.
-                                   ~~~~~~
-!!! error TS7031: Binding element 'object' implicitly has an 'any' type.
+                                ~~
+!!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
     export function o5({ ...rest:?: object }) {}
-                       ~~~~~~~~~~~~~~~~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-                                 ~
-!!! error TS1003: Identifier expected.
-                                           ~
-!!! error TS1005: ',' expected.
+                                ~~~
+!!! error TS18152: Did you mean ':'? ':?:' can only follow a property name in an object binding pattern.
     
     // A '?' before the first colon of an object binding element
     export function q1({ a?:: string }) {}
-                       ~~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+                         ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
                           ~
-!!! error TS1005: ',' expected.
-                            ~
-!!! error TS1110: Type expected.
-                              ~~~~~~
-!!! error TS7006: Parameter 'string' implicitly has an 'any' type.
-                                     ~
-!!! error TS1005: ',' expected.
+!!! error TS18153: '?' cannot follow a property name in an object binding pattern. Did you mean 'a:?:'?
     
     // Parameters
     export function p1(a:: string) {}
-                         ~
-!!! error TS1110: Type expected.
-                           ~~~~~~
-!!! error TS7006: Parameter 'string' implicitly has an 'any' type.
+                        ~~
+!!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
     export function p2(a:?: string) {}
-                          ~
-!!! error TS1110: Type expected.
-                            ~~~~~~
-!!! error TS7006: Parameter 'string' implicitly has an 'any' type.
+                        ~~~
+!!! error TS18152: Did you mean '?:'? ':?:' can only follow a property name in an object binding pattern.
     export function p3(a?:: string) {}
-                          ~
-!!! error TS1110: Type expected.
-                            ~~~~~~
-!!! error TS7006: Parameter 'string' implicitly has an 'any' type.
+                        ~~~
+!!! error TS18152: Did you mean '?:'? '::' can only follow a property name in an object binding pattern.
     export function p4(...a:: string[]) {}
-                            ~
-!!! error TS1110: Type expected.
-                              ~~~~~~
-!!! error TS7006: Parameter 'string' implicitly has an 'any' type.
-                                    ~
-!!! error TS1005: ',' expected.
+                           ~~
+!!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
     export const p5 = (a:: string) => a;
-                         ~
-!!! error TS1110: Type expected.
-                           ~~~~~~
-!!! error TS7006: Parameter 'string' implicitly has an 'any' type.
+                        ~~
+!!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
     
     // Variables
     export let v1:: string = "";
-                  ~
-!!! error TS1110: Type expected.
-                    ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+                 ~~
+!!! error TS18152: Did you mean ':'? '::' can only follow a property name in an object binding pattern.
     export let v2:?: string = "";
-                   ~
-!!! error TS1110: Type expected.
-                     ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+                 ~~~
+!!! error TS18152: Did you mean ':'? ':?:' can only follow a property name in an object binding pattern.
     

@@ -339,7 +339,7 @@ func addElementToBindingPattern(
 	name string,
 	propertyName string,
 ) {
-	element := ct.NodeFactory.NewBindingElement(nil, nil, ct.NodeFactory.NewIdentifier(name), core.IfElse(propertyName == "", nil, ct.NodeFactory.NewIdentifier(propertyName)))
+	element := ct.NodeFactory.NewBindingElement(nil, nil, ct.NodeFactory.NewIdentifier(name), nil, nil, core.IfElse(propertyName == "", nil, ct.NodeFactory.NewIdentifier(propertyName)))
 	if len(bindingPattern.Elements.Nodes) > 0 {
 		ct.InsertNodeInListAfter(file, bindingPattern.Elements.Nodes[len(bindingPattern.Elements.Nodes)-1], element, bindingPattern.Elements)
 	} else {
@@ -443,6 +443,8 @@ func getNewRequires(
 				/*dotDotDotToken*/ nil,
 				propertyName,
 				changeTracker.NodeFactory.NewIdentifier(namedImport.name),
+				/*inlineQuestionToken*/ nil,
+				/*inlineType*/ nil,
 				/*initializer*/ nil,
 			))
 		}
@@ -452,6 +454,8 @@ func getNewRequires(
 					/*dotDotDotToken*/ nil,
 					changeTracker.NodeFactory.NewIdentifier("default"),
 					changeTracker.NodeFactory.NewIdentifier(defaultImport.name),
+					/*inlineQuestionToken*/ nil,
+					/*inlineType*/ nil,
 					/*initializer*/ nil,
 				),
 			}, bindingElements...)
