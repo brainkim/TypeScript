@@ -74,7 +74,7 @@ export function f14({ a:?: string | number }: { a?: string }) {
 
 //// [inlineDestructuringTypesOuterTypes.js]
 // Callers see the annotation. The variable has its inline type, narrowed to what it is given.
-export function f1({ a: , string }, , number, b, P) {
+export function f1({ a, b }) {
     a.length;
     a = 1;
     a.toFixed();
@@ -82,55 +82,47 @@ export function f1({ a: , string }, , number, b, P) {
 f1(p);
 f1({ a: 1, b: "" }); // error
 // As in a variable declaration
-let { a: , string };
- | number;
-p;
+let { a } = p;
 a.length;
 a = 1;
 a.toFixed();
 // The annotation has to fit the inline type
-export function f2({ a: , number }) { } // error
-export function f3({ a: , string }) { } // error
-export function f4({ a:  }, { a }) { }
-export function f5({ a: , string = "" }) { }
+export function f2({ a }) { } // error
+export function f3({ a }) { } // error
+export function f4({ a }) { }
+export function f5({ a = "" }) { }
 // A default is assigned too
-export function f6({ a: , string }, , number = 1, { a }) {
+export function f6({ a = 1 }) {
     a.length; // error
 }
-string[];
-{
-    x.length;
-}
-export function f8({ p: { a: , string } }, , number, { p: P }) { a.length; }
-call(({ a: , string } | number), P);
-{
-    a.length;
-}
-;
+// Array and nested patterns
+export function f7([x]) { x.length; }
+export function f8({ p: { a } }) { a.length; }
+call(({ a }) => { a.length; });
 // A function created after the last assignment sees the type that was assigned
-export function f9({ a: , string }, , number, P) {
+export function f9({ a }) {
     a = 1;
     return () => a.length; // error
 }
 // The initializer of a parameter is not the type that callers see
-export function f10({ a: , string }, , number, { a: , 1:  }) {
+export function f10({ a } = { a: 1 }) {
     a.toFixed(); // error
 }
 f10({ a: "" });
 // Only a union type is narrowed
-export function f11({ a: , unknown }) {
+export function f11({ a }) {
     a.length; // error
 }
 // A function that may run after a later assignment sees the inline type
-export function f12({ a: , string }, , number, P) {
+export function f12({ a }) {
     const g = () => a.length; // error
     a = 1;
     return g;
 }
 // A nested pattern with a type of its own
-export function f13({ p: { a: , string } }, , number, P) { a.length; }
+export function f13({ p: { a } }) { a.length; }
 // A binding that may be missing
-export function f14({ a:  }, { a }) {
+export function f14({ a }) {
     a.length; // error
     a?.length;
 }
@@ -141,52 +133,36 @@ interface P {
     a: string;
     b: string;
 }
-export declare function f1({ a: , string }: {
-    a: any;
-    string: any;
-}, : any, number: any, b: any, P: any): void;
-export declare function f2({ a: , number }: P): void;
-export declare function f3({ a: , string }: {
+export declare function f1({ a, b }: P): void;
+export declare function f2({ a }: P): void;
+export declare function f3({ a }: {
     a?: string;
 }): void;
-export declare function f4({ a:  }?: string, { a }?: string): void;
-export declare function f5({ a: , string }: {
+export declare function f4({ a }: {
     a?: string;
 }): void;
-export declare function f6({ a: , string }: {
-    a: any;
-    string: any;
-}, : any, number?: number, { a }?: string): void;
-export declare function f7([x, string]: [any, any], : any, number: any): any;
-export declare function f8({ p: { a: , string } }: {
+export declare function f5({ a }: {
+    a?: string;
+}): void;
+export declare function f6({ a }: {
+    a?: string;
+}): void;
+export declare function f7([x]: string[]): void;
+export declare function f8({ p: { a } }: {
+    p: P;
+}): void;
+export declare function f9({ a }: P): () => number;
+export declare function f10({ a }?: {
+    a: number;
+}): void;
+export declare function f11({ a }: P): void;
+export declare function f12({ a }: P): () => number;
+export declare function f13({ p: { a } }: {
     p: {
         a: any;
-        string: any;
     };
-}, : any, number: any, { p: P }: {
-    p: any;
 }): void;
-export declare function f9({ a: , string }: {
-    a: any;
-    string: any;
-}, : any, number: any, P: any): () => any;
-export declare function f10({ a: , string }: {
-    a: any;
-    string: any;
-}, : any, number: any, { a: , 1:  }: {
-    1: any;
-    a: any;
+export declare function f14({ a }: {
+    a?: string;
 }): void;
-export declare function f11({ a: , unknown }: P): void;
-export declare function f12({ a: , string }: {
-    a: any;
-    string: any;
-}, : any, number: any, P: any): () => any;
-export declare function f13({ p: { a: , string } }: {
-    p: {
-        a: any;
-        string: any;
-    };
-}, : any, number: any, P: any): void;
-export declare function f14({ a:  }?: string | number, { a }?: string): void;
 export {};

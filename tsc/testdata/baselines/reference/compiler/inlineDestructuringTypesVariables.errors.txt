@@ -1,55 +1,16 @@
-inlineDestructuringTypesVariables.ts(7,14): error TS1005: ',' expected.
-inlineDestructuringTypesVariables.ts(7,16): error TS2339: Property 'string' does not exist on type 'P'.
-inlineDestructuringTypesVariables.ts(7,16): error TS2451: Cannot redeclare block-scoped variable 'string'.
-inlineDestructuringTypesVariables.ts(9,14): error TS1005: ',' expected.
-inlineDestructuringTypesVariables.ts(9,16): error TS2339: Property 'number' does not exist on type 'P'.
-inlineDestructuringTypesVariables.ts(9,16): error TS2451: Cannot redeclare block-scoped variable 'number'.
 inlineDestructuringTypesVariables.ts(10,7): error TS2322: Type 'P' is not assignable to type '{ a: number; }'.
   Types of property 'a' are incompatible.
     Type 'string' is not assignable to type 'number'.
-inlineDestructuringTypesVariables.ts(11,14): error TS1005: ',' expected.
-inlineDestructuringTypesVariables.ts(11,16): error TS2451: Cannot redeclare block-scoped variable 'string'.
 inlineDestructuringTypesVariables.ts(12,7): error TS2741: Property 'a' is missing in type 'Record<string, string>' but required in type '{ a: string; }'.
-inlineDestructuringTypesVariables.ts(13,14): error TS1005: ',' expected.
-inlineDestructuringTypesVariables.ts(13,15): error TS1180: Property destructuring pattern expected.
-inlineDestructuringTypesVariables.ts(13,17): error TS2339: Property 'string' does not exist on type '{ a?: string | undefined; }'.
-inlineDestructuringTypesVariables.ts(13,17): error TS2451: Cannot redeclare block-scoped variable 'string'.
-inlineDestructuringTypesVariables.ts(15,14): error TS1005: ',' expected.
-inlineDestructuringTypesVariables.ts(15,16): error TS2339: Property 'string' does not exist on type '{ a: string; b: number; }'.
-inlineDestructuringTypesVariables.ts(15,16): error TS2451: Cannot redeclare block-scoped variable 'string'.
-inlineDestructuringTypesVariables.ts(15,36): error TS2353: Object literal may only specify known properties, and 'b' does not exist in type '{ a: any; string: any; }'.
+inlineDestructuringTypesVariables.ts(15,36): error TS2353: Object literal may only specify known properties, and 'b' does not exist in type '{ a: any; }'.
 inlineDestructuringTypesVariables.ts(16,43): error TS2353: Object literal may only specify known properties, and 'b' does not exist in type '{ a: string; }'.
-inlineDestructuringTypesVariables.ts(17,12): error TS7031: Binding element 'i6' implicitly has an 'any' type.
-inlineDestructuringTypesVariables.ts(17,14): error TS1005: ',' expected.
-inlineDestructuringTypesVariables.ts(17,16): error TS1180: Property destructuring pattern expected.
-inlineDestructuringTypesVariables.ts(17,36): error TS1109: Expression expected.
-inlineDestructuringTypesVariables.ts(17,38): error TS1128: Declaration or statement expected.
 inlineDestructuringTypesVariables.ts(17,45): error TS7006: Parameter 'x' implicitly has an 'any' type.
-inlineDestructuringTypesVariables.ts(19,21): error TS1005: ',' expected.
-inlineDestructuringTypesVariables.ts(19,23): error TS2339: Property 'string' does not exist on type 'P'.
-inlineDestructuringTypesVariables.ts(19,23): error TS2451: Cannot redeclare block-scoped variable 'string'.
-inlineDestructuringTypesVariables.ts(19,43): error TS2451: Cannot redeclare block-scoped variable 'number'.
-inlineDestructuringTypesVariables.ts(21,10): error TS7031: Binding element 'i8' implicitly has an 'any' type.
-inlineDestructuringTypesVariables.ts(21,12): error TS1005: ',' expected.
-inlineDestructuringTypesVariables.ts(21,14): error TS2451: Cannot redeclare block-scoped variable 'string'.
-inlineDestructuringTypesVariables.ts(21,14): error TS7031: Binding element 'string' implicitly has an 'any' type.
-inlineDestructuringTypesVariables.ts(21,21): error TS1005: ',' expected.
-inlineDestructuringTypesVariables.ts(21,30): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesVariables.ts(21,32): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesVariables.ts(27,14): error TS1005: ',' expected.
-inlineDestructuringTypesVariables.ts(27,16): error TS2339: Property 'string' does not exist on type 'P'.
-inlineDestructuringTypesVariables.ts(27,16): error TS2451: Cannot redeclare block-scoped variable 'string'.
-inlineDestructuringTypesVariables.ts(28,14): error TS1005: ',' expected.
-inlineDestructuringTypesVariables.ts(28,16): error TS2339: Property 'string' does not exist on type '{ a: string; c: number; d: number; }'.
-inlineDestructuringTypesVariables.ts(28,16): error TS2451: Cannot redeclare block-scoped variable 'string'.
-inlineDestructuringTypesVariables.ts(28,49): error TS2353: Object literal may only specify known properties, and 'd' does not exist in type '{ a: any; c: any; string: any; }'.
+inlineDestructuringTypesVariables.ts(28,49): error TS2353: Object literal may only specify known properties, and 'd' does not exist in type '{ a: any; c: any; }'.
 inlineDestructuringTypesVariables.ts(29,41): error TS2353: Object literal may only specify known properties, and 'd' does not exist in type '{ a: any; c: any; }'.
-inlineDestructuringTypesVariables.ts(36,22): error TS1005: ',' expected.
-inlineDestructuringTypesVariables.ts(36,29): error TS1005: ':' expected.
 inlineDestructuringTypesVariables.ts(37,31): error TS2526: A 'this' type is available only in a non-static member of a class or interface.
 
 
-==== inlineDestructuringTypesVariables.ts (47 errors) ====
+==== inlineDestructuringTypesVariables.ts (8 errors) ====
     interface P { a: string; b: number }
     declare const p: P;
     declare const record: Record<string, string>;
@@ -57,116 +18,42 @@ inlineDestructuringTypesVariables.ts(37,31): error TS2526: A 'this' type is avai
     
     // A variable whose bindings are all typed is checked like one with the type written out
     const { a: i1: string } = p;
-                 ~
-!!! error TS1005: ',' expected.
-                   ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type 'P'.
-                   ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
     const { a: o1 }: { a: string } = p;
     const { a: i2: number } = p; // error
-                 ~
-!!! error TS1005: ',' expected.
-                   ~~~~~~
-!!! error TS2339: Property 'number' does not exist on type 'P'.
-                   ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'number'.
     const { a: o2 }: { a: number } = p; // error
           ~~~~~~~~~
 !!! error TS2322: Type 'P' is not assignable to type '{ a: number; }'.
 !!! error TS2322:   Types of property 'a' are incompatible.
 !!! error TS2322:     Type 'string' is not assignable to type 'number'.
     const { a: i3: string } = record; // error
-                 ~
-!!! error TS1005: ',' expected.
-                   ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
     const { a: o3 }: { a: string } = record; // error
           ~~~~~~~~~
 !!! error TS2741: Property 'a' is missing in type 'Record<string, string>' but required in type '{ a: string; }'.
 !!! related TS2728 inlineDestructuringTypesVariables.ts:12:20: 'a' is declared here.
     const { a: i4?: string } = maybe;
-                 ~
-!!! error TS1005: ',' expected.
-                  ~
-!!! error TS1180: Property destructuring pattern expected.
-                    ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type '{ a?: string | undefined; }'.
-                    ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
     const { a: o4 }: { a?: string } = maybe;
     const { a: i5: string } = { a: "", b: 1 }; // error
-                 ~
-!!! error TS1005: ',' expected.
-                   ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type '{ a: string; b: number; }'.
-                   ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
                                        ~
-!!! error TS2353: Object literal may only specify known properties, and 'b' does not exist in type '{ a: any; string: any; }'.
+!!! error TS2353: Object literal may only specify known properties, and 'b' does not exist in type '{ a: any; }'.
     const { a: o5 }: { a: string } = { a: "", b: 1 }; // error
                                               ~
 !!! error TS2353: Object literal may only specify known properties, and 'b' does not exist in type '{ a: string; }'.
     const { a: i6: (x: number) => void } = { a: x => { x.toFixed(); } };
-               ~~
-!!! error TS7031: Binding element 'i6' implicitly has an 'any' type.
-                 ~
-!!! error TS1005: ',' expected.
-                   ~
-!!! error TS1180: Property destructuring pattern expected.
-                                       ~
-!!! error TS1109: Expression expected.
-                                         ~
-!!! error TS1128: Declaration or statement expected.
                                                 ~
 !!! error TS7006: Parameter 'x' implicitly has an 'any' type.
     const { a: o6 }: { a: (x: number) => void } = { a: x => { x.toFixed(); } };
     export const { a: i7: string, ...ri: { b: number } } = p;
-                        ~
-!!! error TS1005: ',' expected.
-                          ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type 'P'.
-                          ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
-                                              ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'number'.
     export const { a: o7, ...ro }: { a: string } & { b: number } = p;
     let { a: i8: string | number } = p;
-             ~~
-!!! error TS7031: Binding element 'i8' implicitly has an 'any' type.
-               ~
-!!! error TS1005: ',' expected.
-                 ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
-                 ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
-                        ~
-!!! error TS1005: ',' expected.
-                                 ~
-!!! error TS1128: Declaration or statement expected.
-                                   ~
-!!! error TS1128: Declaration or statement expected.
     let { a: o8 }: { a: string | number } = p;
     i8.length;
     o8.length;
     
     // With an untyped binding, the variable has the type of its initializer
     const { a: m1: string, b: m2 } = p;
-                 ~
-!!! error TS1005: ',' expected.
-                   ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type 'P'.
-                   ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
     const { a: m3: string, c: m4 } = { a: "", c: 1, d: 2 }; // error
-                 ~
-!!! error TS1005: ',' expected.
-                   ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type '{ a: string; c: number; d: number; }'.
-                   ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
                                                     ~
-!!! error TS2353: Object literal may only specify known properties, and 'd' does not exist in type '{ a: any; c: any; string: any; }'.
+!!! error TS2353: Object literal may only specify known properties, and 'd' does not exist in type '{ a: any; c: any; }'.
     const { a: m5, c: m6 } = { a: "", c: 1, d: 2 }; // error
                                             ~
 !!! error TS2353: Object literal may only specify known properties, and 'd' does not exist in type '{ a: any; c: any; }'.
@@ -177,10 +64,6 @@ inlineDestructuringTypesVariables.ts(37,31): error TS2526: A 'this' type is avai
     class C {
         m(x: any) {
             const { a: t1: this } = x; // error
-                         ~
-!!! error TS1005: ',' expected.
-                                ~
-!!! error TS1005: ':' expected.
             const { a: t2 }: { a: this } = x; // error
                                   ~~~~
 !!! error TS2526: A 'this' type is available only in a non-static member of a class or interface.

@@ -209,7 +209,8 @@ const { e: eep, m: em, ...rest: noRestAllowed } = doom
 >eep : Symbol(eep, Decl(plainJSGrammarErrors.js, 91, 7))
 >m : Symbol(m, Decl(plainJSGrammarErrors.js, 89, 20))
 >em : Symbol(em, Decl(plainJSGrammarErrors.js, 91, 15))
->noRestAllowed : Symbol(noRestAllowed, Decl(plainJSGrammarErrors.js, 91, 22))
+>rest : Symbol(rest, Decl(plainJSGrammarErrors.js, 91, 22))
+>noRestAllowed : Symbol(noRestAllowed)
 >doom : Symbol(doom, Decl(plainJSGrammarErrors.js, 89, 5))
 
 const { e: erp, m: erm, ...noInitialiser = true } = doom

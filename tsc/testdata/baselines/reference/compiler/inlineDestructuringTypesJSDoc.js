@@ -43,26 +43,28 @@ export function f5({ /** Not a property. */ a }: { a: string }) {}
 // The documentation of a binding documents the property it declares
 export function f1({ 
 /** The user's name. */
-name: , string, 
+name, 
 /**
  * A display name.
  * @deprecated Use `name`.
  */
-displayName:  }, 
+displayName, 
 // A line comment is not documentation.
-age, number, 
+age, 
 /** Where they live. */
-address) { }
+address: { 
+/** The city. */
+city, }, }) { }
 // including in a pattern whose type is left to the checker,
 export function f2({ 
 /** Documented. */
-a: , string, b = 0, }) { }
+a, b = 0, }) { }
 // and in a function expression.
 export const f3 = ({ 
 /** Documented. */
-a: , string, }) => a;
+a, }) => a;
 // As with other declarations, a comment on the line of the preceding token is not written on its own
-export function f4({ /** On the same line. */ a: , string }) { }
+export function f4({ /** On the same line. */ a }) { }
 // A binding with no inline type is documented as before
 export function f5({ /** Not a property. */ a }) { }
 
@@ -70,32 +72,34 @@ export function f5({ /** Not a property. */ a }) { }
 //// [inlineDestructuringTypesJSDoc.d.ts]
 export declare function f1({ 
 /** The user's name. */
-name: , string, 
+name, 
 /**
  * A display name.
  * @deprecated Use `name`.
  */
-displayName:  }?: string, age: , number: any, 
+displayName, age, 
 /** Where they live. */
-address: {
-    /** The city. */
-    city: ;
-    string: any;
+address: { 
+/** The city. */
+city, }, }: {
+    address: {
+        city: any;
+    };
+    age: any;
+    displayName: any;
+    name: any;
 }): void;
 export declare function f2({ 
 /** Documented. */
-a: , string, b, }: {
+a, b, }: {
     a: any;
     b?: number | undefined;
-    string: any;
 }): void;
-export declare const f3: ({ a: , string, }: {
+export declare const f3: ({ a, }: {
     a: any;
-    string: any;
 }) => any;
-export declare function f4({ /** On the same line. */ a: , string }: {
+export declare function f4({ /** On the same line. */ a }: {
     a: any;
-    string: any;
 }): void;
 export declare function f5({ /** Not a property. */ a }: {
     a: string;

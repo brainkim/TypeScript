@@ -78,65 +78,55 @@ export const o2: "number" = on(({ a:: number, b }) => { b.toFixed(); }); // erro
 
 //// [inlineDestructuringTypesCallbacks.js]
 // A binding has its inline type, whether or not the other bindings have types
-call(({ a: , string } | number, b), string);
-{
+call(({ a, b }) => {
     a.length; // error
-}
-;
-call(({ a: , string } | number, b));
-{
+});
+call(({ a, b }) => {
     a.length; // error
     b.length;
-}
-;
+});
 // The pattern is the type of the parameter if every binding has a type. Otherwise the context is.
-call(function f({ a: , string }, , number, b, string) {
+call(function f({ a, b }) {
     f({ a: 1, b: "" });
 });
-call(function f({ a: , string }, , number, b) {
+call(function f({ a, b }) {
     f({ a: 1, b: "" }); // error
 });
 // The context has to fit the inline type
-call(({ a: , number, b }) => { }); // error
-call(({ a: , string, c: , number }) => { }); // error
-call(({ a: , string, c:  }) => { });
-callOptional(({ a: , string, b }) => {
+call(({ a, b }) => { }); // error
+call(({ a, c }) => { }); // error
+call(({ a, c }) => { });
+callOptional(({ a, b }) => {
     b.toFixed(); // error
 });
-callOptional(({ a: , string, b = 1 }) => {
+callOptional(({ a, b = 1 }) => {
     b.toFixed();
 });
-call(({ a: , string, ...rest }) => {
+call(({ a, ...rest }) => {
     rest.b.length;
     rest.a; // error
 });
-call(({ a: , string, z }) => { }); // error
-callNested(({ p: { a: , string } | number, b }, q));
-{
+call(({ a, z }) => { }); // error
+callNested(({ p: { a, b }, q }) => {
     a.length; // error
     b.length;
     q.toFixed();
-}
-;
-callUnion(({ kind, v, id: , number }) => {
+});
+callUnion(({ kind, v, id }) => {
     if (kind === "a") {
         v.length;
     }
 });
-callUnion(({ kind, v: , string } | number));
-{
+callUnion(({ kind, v }) => {
     if (kind === "a") {
         v.length; // error
     }
-}
-;
-export const m1 = map([{ a: "", b: 1 }], ({ a: , string, b }) => b);
-export const m2 = map([{ a: "", b: 1 }], ({ a: , string } | number, b));
-a;
-;
-export const i1 = infer(({ a: , string }) => { });
-export const o1 = on(({ a: , number, b: , number }) => { });
-export const o2 = on(({ a: , number, b }) => { b.toFixed(); }); // error
+});
+export const m1 = map([{ a: "", b: 1 }], ({ a, b }) => b);
+export const m2 = map([{ a: "", b: 1 }], ({ a, b }) => a);
+export const i1 = infer(({ a }) => { });
+export const o1 = on(({ a, b }) => { });
+export const o2 = on(({ a, b }) => { b.toFixed(); }); // error
 
 
 //// [inlineDestructuringTypesCallbacks.d.ts]

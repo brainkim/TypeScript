@@ -9,24 +9,23 @@ declare const pair: [string, number];
 
 // An array pattern gives a tuple type, so further elements are errors, as with an untyped '[a]'
 export function one([a: string]) {}
->one : ([a, string]: [any, any]) => void
+>one : ([a]: [any]) => void
 >a : any
->string : any
 
 one([""]);
 >one([""]) : void
->one : ([a, string]: [any, any]) => void
+>one : ([a]: [any]) => void
 >[""] : [string]
 >"" : ""
 
 one(pair); // error
 >one(pair) : void
->one : ([a, string]: [any, any]) => void
+>one : ([a]: [any]) => void
 >pair : [string, number]
 
 one(["", 1]); // error
 >one(["", 1]) : void
->one : ([a, string]: [any, any]) => void
+>one : ([a]: [any]) => void
 >["", 1] : [string, number]
 >"" : ""
 >1 : 1
@@ -43,73 +42,70 @@ untyped(pair); // error
 
 one([1]); // error
 >one([1]) : void
->one : ([a, string]: [any, any]) => void
+>one : ([a]: [any]) => void
 >[1] : [number]
 >1 : 1
 
 // A missing element is an error unless the binding is optional or has a default
 one([]); // error
 >one([]) : void
->one : ([a, string]: [any, any]) => void
+>one : ([a]: [any]) => void
 >[] : []
 
 one(xs); // error
 >one(xs) : void
->one : ([a, string]: [any, any]) => void
+>one : ([a]: [any]) => void
 >xs : string[]
 
 export function optional([a?: string]) {}
->optional : ([a]?: string) => any
->a : string
+>optional : ([a]: [any]) => void
+>a : any
 
 optional([]);
->optional([]) : any
->optional : ([a]?: string) => any
->[] : never[]
+>optional([]) : void
+>optional : ([a]: [any]) => void
+>[] : []
 
 optional(xs); // error
->optional(xs) : any
->optional : ([a]?: string) => any
+>optional(xs) : void
+>optional : ([a]: [any]) => void
 >xs : string[]
 
 optional(pair); // error
->optional(pair) : any
->optional : ([a]?: string) => any
+>optional(pair) : void
+>optional : ([a]: [any]) => void
 >pair : [string, number]
 
 optional([1]); // error
->optional([1]) : any
->optional : ([a]?: string) => any
->[1] : number[]
+>optional([1]) : void
+>optional : ([a]: [any]) => void
+>[1] : [number]
 >1 : 1
 
 export function withDefault([a: string = ""]) {}
->withDefault : ([a, string]: [any, (string | undefined)?]) => void
->a : any
->string : string
+>withDefault : ([a]: [(string | undefined)?]) => void
+>a : string
 >"" : ""
 
 withDefault([]);
 >withDefault([]) : void
->withDefault : ([a, string]: [any, (string | undefined)?]) => void
+>withDefault : ([a]: [(string | undefined)?]) => void
 >[] : []
 
 withDefault(xs); // error
 >withDefault(xs) : void
->withDefault : ([a, string]: [any, (string | undefined)?]) => void
+>withDefault : ([a]: [(string | undefined)?]) => void
 >xs : string[]
 
 // A rest element types the further elements
 export function rest([a: string, ...bs: number[]]) {}
->rest : ([a, string, ...bs, number, []]: [any, any, any, any, Iterable<any, void, undefined>]) => void
+>rest : ([a, ...bs]: [any, ...any[]]) => void
 >a : any
->string : any
->bs : [any, any, Iterable<any, void, undefined>]
->number : any
+>bs : any[]
 
 rest(["", 1, 2]);
 >rest(["", 1, 2]) : void
->rest : ([a, string, ...bs, number, []]: [any, any, any, any, Iterable<any, void, undefined>]) => void
+>rest : ([a, ...bs]: [any, ...any[]]) => void
 >["", 1, 2] : [string, number, number]
 >"" : ""
 >1 : 1
@@ -117,48 +113,44 @@ rest(["", 1, 2]);
 
 rest(["", ""]); // error
 >rest(["", ""]) : void
->rest : ([a, string, ...bs, number, []]: [any, any, any, any, Iterable<any, void, undefined>]) => void
+>rest : ([a, ...bs]: [any, ...any[]]) => void
 >["", ""] : [string, string]
 >"" : ""
 >"" : ""
 
 export function open([a?: string, ...rest: unknown[]]) {}
->open : ([a]?: string, ...rest: unknown[]) => any
->a : string
->rest : unknown[]
+>open : ([a, ...rest]: [any, ...any[]]) => void
+>a : any
+>rest : any[]
 
 open(xs);
->open(xs) : any
->open : ([a]?: string, ...rest: unknown[]) => any
+>open(xs) : void
+>open : ([a, ...rest]: [any, ...any[]]) => void
 >xs : string[]
 
 open(pair);
->open(pair) : any
->open : ([a]?: string, ...rest: unknown[]) => any
+>open(pair) : void
+>open : ([a, ...rest]: [any, ...any[]]) => void
 >pair : [string, number]
 
 // Holes and nested patterns
 export function hole([, b: number]) {}
->hole : ([, b, number]: [any, any, any]) => void
+>hole : ([, b]: [any, any]) => void
 >b : any
->number : any
 
 hole(pair);
 >hole(pair) : void
->hole : ([, b, number]: [any, any, any]) => void
+>hole : ([, b]: [any, any]) => void
 >pair : [string, number]
 
 export function nested([[a: string], { b:: number }]) {}
->nested : ([[a, string], { b: , number }]: [[any, any], { b: any; number: any; }]) => void
+>nested : ([[a], { b }]: [[any], { b: any; }]) => void
 >a : any
->string : any
 >b : any
-> : any
->number : any
 
 nested([[""], { b: 1 }]);
 >nested([[""], { b: 1 }]) : void
->nested : ([[a, string], { b: , number }]: [[any, any], { b: any; number: any; }]) => void
+>nested : ([[a], { b }]: [[any], { b: any; }]) => void
 >[[""], { b: 1 }] : [[string], { b: number; }]
 >[""] : [string]
 >"" : ""
@@ -168,7 +160,7 @@ nested([[""], { b: 1 }]);
 
 nested([["", 1], { b: 1 }]); // error
 >nested([["", 1], { b: 1 }]) : void
->nested : ([[a, string], { b: , number }]: [[any, any], { b: any; number: any; }]) => void
+>nested : ([[a], { b }]: [[any], { b: any; }]) => void
 >[["", 1], { b: 1 }] : [[string, number], { b: number; }]
 >["", 1] : [string, number]
 >"" : ""
@@ -183,30 +175,29 @@ declare const readonlyOne: readonly [string];
 
 one(readonlyOne); // error
 >one(readonlyOne) : void
->one : ([a, string]: [any, any]) => void
+>one : ([a]: [any]) => void
 >readonlyOne : readonly [string]
 
 // The elements of a rest parameter are arguments
 export function args(...[a: string, b?: number]) {}
->args : (...[a, string, b]?: number) => any
+>args : (a: any, b: any) => void
 >a : any
->string : any
 >b : any
 
 args("");
->args("") : any
->args : (...[a, string, b]?: number) => any
+>args("") : void
+>args : (a: any, b: any) => void
 >"" : ""
 
 args("", 1);
->args("", 1) : any
->args : (...[a, string, b]?: number) => any
+>args("", 1) : void
+>args : (a: any, b: any) => void
 >"" : ""
 >1 : 1
 
 args("", 1, true); // error
->args("", 1, true) : any
->args : (...[a, string, b]?: number) => any
+>args("", 1, true) : void
+>args : (a: any, b: any) => void
 >"" : ""
 >1 : 1
 >true : true
@@ -246,25 +237,18 @@ written(xs); // error
 
 // The first overload that matches is chosen, and '[a: string]' does not match longer arrays
 export function over([a: string]): 1;
->over : { ([a, string]: [any, any]): 1; ([a, string, b, string]: [any, any, any, any]): 2; }
+>over : { ([a]: [any]): 1; ([a, b]: [any, any]): 2; }
 >a : any
->string : any
 
 export function over([a: string, b: string]): 2;
->over : { ([a, string]: [any, any]): 1; ([a, string, b, string]: [any, any, any, any]): 2; }
+>over : { ([a]: [any]): 1; ([a, b]: [any, any]): 2; }
 >a : any
->string : any
 >b : any
->string : any
 
 export function over([a: string, b?: unknown]): 1 | 2 { return b === undefined ? 1 : 2; }
->over : { ([a, string]: [any, any]): 1; ([a, string, b, string]: [any, any, any, any]): 2; }
+>over : { ([a]: [any]): 1; ([a, b]: [any, any]): 2; }
 >a : any
->string : any
 >b : any
->1 | 2 : number
->1 : 1
->2 : 2
 >b === undefined ? 1 : 2 : 1 | 2
 >b === undefined : boolean
 >b : any
@@ -274,15 +258,15 @@ export function over([a: string, b?: unknown]): 1 | 2 { return b === undefined ?
 
 export const overloaded: 2 = over(["", ""]);
 >overloaded : 2
->over(["", ""]) : 1
->over : { ([a, string]: [any, any]): 1; ([a, string, b, string]: [any, any, any, any]): 2; }
+>over(["", ""]) : 2
+>over : { ([a]: [any]): 1; ([a, b]: [any, any]): 2; }
 >["", ""] : [string, string]
 >"" : ""
 >"" : ""
 
 // Callbacks
 Object.entries({ x: 1 }).map(([key: string]) => key); // error
->Object.entries({ x: 1 }).map(([key: string]) => key) : string[]
+>Object.entries({ x: 1 }).map(([key: string]) => key) : any[]
 >Object.entries({ x: 1 }).map : <U>(callbackfn: (value: [string, number], index: number, array: [string, number][]) => U, thisArg?: any) => U[]
 >Object.entries({ x: 1 }) : [string, number][]
 >Object.entries : { <T>(o: { [s: string]: T; } | ArrayLike<T>): [string, T][]; (o: {}): [string, any][]; }
@@ -292,10 +276,9 @@ Object.entries({ x: 1 }).map(([key: string]) => key); // error
 >x : number
 >1 : 1
 >map : <U>(callbackfn: (value: [string, number], index: number, array: [string, number][]) => U, thisArg?: any) => U[]
->([key: string]) => key : ([key, string]: [string, number]) => string
->key : string
->string : number
->key : string
+>([key: string]) => key : ([key]: [any]) => any
+>key : any
+>key : any
 
 Object.entries({ x: 1 }).map(([key]: [string]) => key); // error
 >Object.entries({ x: 1 }).map(([key]: [string]) => key) : string[]
@@ -323,14 +306,13 @@ Object.entries({ x: 1 }).map(([key: string, _]) => key);
 >x : number
 >1 : 1
 >map : <U>(callbackfn: (value: [string, number], index: number, array: [string, number][]) => U, thisArg?: any) => U[]
->([key: string, _]) => key : ([key, string, _]: [string, number]) => string
+>([key: string, _]) => key : ([key, _]: [string, number]) => string
 >key : string
->string : number
->_ : undefined
+>_ : number
 >key : string
 
 Object.entries({ x: 1 }).map(([key: string, value]) => value.toFixed());
->Object.entries({ x: 1 }).map(([key: string, value]) => value.toFixed()) : any[]
+>Object.entries({ x: 1 }).map(([key: string, value]) => value.toFixed()) : string[]
 >Object.entries({ x: 1 }).map : <U>(callbackfn: (value: [string, number], index: number, array: [string, number][]) => U, thisArg?: any) => U[]
 >Object.entries({ x: 1 }) : [string, number][]
 >Object.entries : { <T>(o: { [s: string]: T; } | ArrayLike<T>): [string, T][]; (o: {}): [string, any][]; }
@@ -340,14 +322,13 @@ Object.entries({ x: 1 }).map(([key: string, value]) => value.toFixed());
 >x : number
 >1 : 1
 >map : <U>(callbackfn: (value: [string, number], index: number, array: [string, number][]) => U, thisArg?: any) => U[]
->([key: string, value]) => value.toFixed() : ([key, string, value]: [string, number]) => any
+>([key: string, value]) => value.toFixed() : ([key, value]: [string, number]) => string
 >key : string
->string : number
->value : undefined
->value.toFixed() : any
->value.toFixed : any
->value : undefined
->toFixed : any
+>value : number
+>value.toFixed() : string
+>value.toFixed : (fractionDigits?: number) => string
+>value : number
+>toFixed : (fractionDigits?: number) => string
 
 declare function call(cb: (x: string[]) => void): void;
 >call : (cb: (x: string[]) => void) => void
@@ -357,44 +338,31 @@ declare function call(cb: (x: string[]) => void): void;
 call(([a: string]) => {}); // error
 >call(([a: string]) => {}) : void
 >call : (cb: (x: string[]) => void) => void
->([a: string]) => {} : ([a, string]: string[]) => void
->a : string
->string : string
+>([a: string]) => {} : ([a]: [any]) => void
+>a : any
 
 call(([a?: string]) => {}); // error
 >call(([a?: string]) => {}) : void
 >call : (cb: (x: string[]) => void) => void
->([a?: string]) : any[]
->[a?: string] : any[]
->a?: string : any
+>([a?: string]) => {} : ([a]: [any]) => void
 >a : any
-> : any
->string : string
->{} : {}
 
 call(([a?: string, b]) => {});
 >call(([a?: string, b]) => {}) : void
 >call : (cb: (x: string[]) => void) => void
->([a?: string, b]) : any[]
->[a?: string, b] : any[]
->a?: string : any
->a : any
-> : any
->string : string
->b : any
->{} : {}
+>([a?: string, b]) => {} : ([a, b]: string[]) => void
+>a : string
+>b : string
 
 call(([a: string]: string[]) => {});
 >call(([a: string]: string[]) => {}) : void
 >call : (cb: (x: string[]) => void) => void
->([a: string]: string[]) => {} : ([a, string]: string[]) => void
+>([a: string]: string[]) => {} : ([a]: string[]) => void
 >a : string
->string : string
 
 // A variable whose bindings are all typed is checked like one with the type written out
 const [v1: string] = xs; // error
 >v1 : string
->string : string
 >xs : string[]
 
 const [w1]: [string] = xs; // error
@@ -403,7 +371,6 @@ const [w1]: [string] = xs; // error
 
 const [v2: string] = pair; // error
 >v2 : string
->string : number
 >pair : [string, number]
 
 const [w2]: [string] = pair; // error
@@ -412,7 +379,6 @@ const [w2]: [string] = pair; // error
 
 const [v3: string] = new Set([""]); // error
 >v3 : string
->string : string
 >new Set([""]) : Set<string>
 >Set : SetConstructor
 >[""] : string[]
@@ -427,7 +393,6 @@ const [w3]: [string] = new Set([""]); // error
 
 const [v4?: string] = xs; // error
 >v4 : string
->string : string
 >xs : string[]
 
 const [w4]: [string?] = xs; // error
@@ -437,13 +402,11 @@ const [w4]: [string?] = xs; // error
 // With an untyped binding, the variable has the type of its initializer
 const [v5: string, u5] = xs;
 >v5 : string
->string : string
 >u5 : string
 >xs : string[]
 
 const [v6: number, u6] = xs; // error
 >v6 : string
->number : string
 >u6 : string
 >xs : string[]
 

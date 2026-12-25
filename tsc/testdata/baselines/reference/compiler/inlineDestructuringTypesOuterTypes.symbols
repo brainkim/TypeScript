@@ -13,17 +13,20 @@ declare const p: P;
 // Callers see the annotation. The variable has its inline type, narrowed to what it is given.
 export function f1({ a:: string | number, b }: P) {
 >f1 : Symbol(f1, Decl(inlineDestructuringTypesOuterTypes.ts, 1, 19))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 4, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesOuterTypes.ts, 4, 24))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 4, 31))
->number : Symbol(number, Decl(inlineDestructuringTypesOuterTypes.ts, 4, 33))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 4, 20))
 >b : Symbol(b, Decl(inlineDestructuringTypesOuterTypes.ts, 4, 41))
->P : Symbol(P, Decl(inlineDestructuringTypesOuterTypes.ts, 4, 46))
+>P : Symbol(P, Decl(inlineDestructuringTypesOuterTypes.ts, 0, 0))
 
     a.length;
+>a.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 4, 20))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+
     a = 1;
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 4, 20))
+
     a.toFixed();
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 4, 20))
 }
 f1(p);
 >f1 : Symbol(f1, Decl(inlineDestructuringTypesOuterTypes.ts, 1, 19))
@@ -36,75 +39,70 @@ f1({ a: 1, b: "" }); // error
 
 // As in a variable declaration
 let { a:: string | number } = p;
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 13, 5))
->string : Symbol(string, Decl(inlineDestructuringTypesOuterTypes.ts, 13, 9))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 13, 5))
 >p : Symbol(p, Decl(inlineDestructuringTypesOuterTypes.ts, 1, 13))
 
 a.length;
+>a.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 13, 5))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+
 a = 1;
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 13, 5))
+
 a.toFixed();
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 13, 5))
 
 // The annotation has to fit the inline type
 export function f2({ a:: number }: P) {} // error
 >f2 : Symbol(f2, Decl(inlineDestructuringTypesOuterTypes.ts, 16, 12))
->a : Symbol(P.a, Decl(inlineDestructuringTypesOuterTypes.ts, 0, 13))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 19, 20))
->number : Symbol(number, Decl(inlineDestructuringTypesOuterTypes.ts, 19, 24))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 19, 20))
 >P : Symbol(P, Decl(inlineDestructuringTypesOuterTypes.ts, 0, 0))
 
 export function f3({ a:: string }: { a?: string }) {} // error
 >f3 : Symbol(f3, Decl(inlineDestructuringTypesOuterTypes.ts, 19, 40))
->a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 20, 36))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 20, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesOuterTypes.ts, 20, 24))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 20, 20))
 >a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 20, 36))
 
 export function f4({ a:?: string }: { a?: string }) {}
 >f4 : Symbol(f4, Decl(inlineDestructuringTypesOuterTypes.ts, 20, 53))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 21, 20))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 21, 20))
 >a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 21, 37))
 
 export function f5({ a:: string = "" }: { a?: string }) {}
 >f5 : Symbol(f5, Decl(inlineDestructuringTypesOuterTypes.ts, 21, 54))
->a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 22, 41))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 22, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesOuterTypes.ts, 22, 24))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 22, 20))
 >a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 22, 41))
 
 // A default is assigned too
 export function f6({ a:: string | number = 1 }: { a?: string }) {
 >f6 : Symbol(f6, Decl(inlineDestructuringTypesOuterTypes.ts, 22, 58))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 25, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesOuterTypes.ts, 25, 24))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 25, 31))
->number : Symbol(number, Decl(inlineDestructuringTypesOuterTypes.ts, 25, 33))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 25, 20))
 >a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 25, 49))
 
     a.length; // error
->a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 25, 49))
+>a.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 25, 20))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 }
 
 // Array and nested patterns
 export function f7([x: string | number]: string[]) { x.length; }
 >f7 : Symbol(f7, Decl(inlineDestructuringTypesOuterTypes.ts, 27, 1))
 >x : Symbol(x, Decl(inlineDestructuringTypesOuterTypes.ts, 30, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesOuterTypes.ts, 30, 22))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 30, 29))
->number : Symbol(number, Decl(inlineDestructuringTypesOuterTypes.ts, 30, 31))
->string : Symbol(string, Decl(inlineDestructuringTypesOuterTypes.ts, 13, 9))
+>x.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>x : Symbol(x, Decl(inlineDestructuringTypesOuterTypes.ts, 30, 20))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 
 export function f8({ p: { a:: string | number } }: { p: P }) { a.length; }
 >f8 : Symbol(f8, Decl(inlineDestructuringTypesOuterTypes.ts, 30, 64))
->p : Symbol(p)
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 31, 25))
->string : Symbol(string, Decl(inlineDestructuringTypesOuterTypes.ts, 31, 29))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 31, 36))
->number : Symbol(number, Decl(inlineDestructuringTypesOuterTypes.ts, 31, 38))
->p : Symbol(p)
->P : Symbol(P, Decl(inlineDestructuringTypesOuterTypes.ts, 31, 52))
+>p : Symbol(p, Decl(inlineDestructuringTypesOuterTypes.ts, 31, 52))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 31, 25))
+>p : Symbol(p, Decl(inlineDestructuringTypesOuterTypes.ts, 31, 52))
+>P : Symbol(P, Decl(inlineDestructuringTypesOuterTypes.ts, 0, 0))
+>a.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 31, 25))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 
 // A callback with an annotation
 declare function call(cb: (x: P) => void): void;
@@ -116,35 +114,36 @@ declare function call(cb: (x: P) => void): void;
 call(({ a:: string | number }: P) => { a.length; });
 >call : Symbol(call, Decl(inlineDestructuringTypesOuterTypes.ts, 31, 74))
 >a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 35, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesOuterTypes.ts, 35, 11))
+>P : Symbol(P, Decl(inlineDestructuringTypesOuterTypes.ts, 0, 0))
+>a.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 35, 7))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 
 // A function created after the last assignment sees the type that was assigned
 export function f9({ a:: string | number }: P) {
 >f9 : Symbol(f9, Decl(inlineDestructuringTypesOuterTypes.ts, 35, 52))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 38, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesOuterTypes.ts, 38, 24))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 38, 31))
->number : Symbol(number, Decl(inlineDestructuringTypesOuterTypes.ts, 38, 33))
->P : Symbol(P, Decl(inlineDestructuringTypesOuterTypes.ts, 38, 43))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 38, 20))
+>P : Symbol(P, Decl(inlineDestructuringTypesOuterTypes.ts, 0, 0))
 
     a = 1;
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 38, 20))
+
     return () => a.length; // error
+>a.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 38, 20))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 }
 
 // The initializer of a parameter is not the type that callers see
 export function f10({ a:: string | number } = { a: 1 }) {
 >f10 : Symbol(f10, Decl(inlineDestructuringTypesOuterTypes.ts, 41, 1))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 44, 21))
->string : Symbol(string, Decl(inlineDestructuringTypesOuterTypes.ts, 44, 25))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 44, 32))
->number : Symbol(number, Decl(inlineDestructuringTypesOuterTypes.ts, 44, 34))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 44, 47))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 44, 50))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 44, 21))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 44, 47))
 
     a.toFixed(); // error
+>a.toFixed : Symbol(Number.toFixed, Decl(lib.es5.d.ts, --, --))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 44, 21))
+>toFixed : Symbol(Number.toFixed, Decl(lib.es5.d.ts, --, --))
 }
 f10({ a: "" });
 >f10 : Symbol(f10, Decl(inlineDestructuringTypesOuterTypes.ts, 41, 1))
@@ -153,28 +152,30 @@ f10({ a: "" });
 // Only a union type is narrowed
 export function f11({ a:: unknown }: P) {
 >f11 : Symbol(f11, Decl(inlineDestructuringTypesOuterTypes.ts, 47, 15))
->a : Symbol(P.a, Decl(inlineDestructuringTypesOuterTypes.ts, 0, 13))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 50, 21))
->unknown : Symbol(unknown, Decl(inlineDestructuringTypesOuterTypes.ts, 50, 25))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 50, 21))
 >P : Symbol(P, Decl(inlineDestructuringTypesOuterTypes.ts, 0, 0))
 
     a.length; // error
+>a.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 50, 21))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 }
 
 // A function that may run after a later assignment sees the inline type
 export function f12({ a:: string | number }: P) {
 >f12 : Symbol(f12, Decl(inlineDestructuringTypesOuterTypes.ts, 52, 1))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 55, 21))
->string : Symbol(string, Decl(inlineDestructuringTypesOuterTypes.ts, 55, 25))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 55, 32))
->number : Symbol(number, Decl(inlineDestructuringTypesOuterTypes.ts, 55, 34))
->P : Symbol(P, Decl(inlineDestructuringTypesOuterTypes.ts, 55, 44))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 55, 21))
+>P : Symbol(P, Decl(inlineDestructuringTypesOuterTypes.ts, 0, 0))
 
     const g = () => a.length; // error
 >g : Symbol(g, Decl(inlineDestructuringTypesOuterTypes.ts, 56, 9))
+>a.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 55, 21))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 
     a = 1;
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 55, 21))
+
     return g;
 >g : Symbol(g, Decl(inlineDestructuringTypesOuterTypes.ts, 56, 9))
 }
@@ -183,23 +184,24 @@ export function f12({ a:: string | number }: P) {
 export function f13({ p: { a:: string | number }: P }) { a.length; }
 >f13 : Symbol(f13, Decl(inlineDestructuringTypesOuterTypes.ts, 59, 1))
 >p : Symbol(p)
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 62, 26))
->string : Symbol(string, Decl(inlineDestructuringTypesOuterTypes.ts, 62, 30))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 62, 37))
->number : Symbol(number, Decl(inlineDestructuringTypesOuterTypes.ts, 62, 39))
->P : Symbol(P, Decl(inlineDestructuringTypesOuterTypes.ts, 62, 49))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 62, 26))
+>P : Symbol(P, Decl(inlineDestructuringTypesOuterTypes.ts, 0, 0))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 62, 26))
 
 // A binding that may be missing
 export function f14({ a:?: string | number }: { a?: string }) {
 >f14 : Symbol(f14, Decl(inlineDestructuringTypesOuterTypes.ts, 62, 68))
-> : Symbol((Missing), Decl(inlineDestructuringTypesOuterTypes.ts, 65, 21))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 65, 21))
 >a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 65, 47))
 
     a.length; // error
->a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 65, 47))
+>a.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 65, 21))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 
     a?.length;
->a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 65, 47))
+>a?.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>a : Symbol(a, Decl(inlineDestructuringTypesOuterTypes.ts, 65, 21))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 }
 

@@ -1,483 +1,132 @@
-inlineDestructuringTypesCallbacks.ts(5,7): error TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-inlineDestructuringTypesCallbacks.ts(5,7): error TS2695: Left side of comma operator is unused and has no side effects.
-inlineDestructuringTypesCallbacks.ts(5,11): error TS1109: Expression expected.
-inlineDestructuringTypesCallbacks.ts(5,13): error TS2693: 'string' only refers to a type, but is being used as a value here.
-inlineDestructuringTypesCallbacks.ts(5,20): error TS1005: ',' expected.
-inlineDestructuringTypesCallbacks.ts(5,22): error TS2693: 'number' only refers to a type, but is being used as a value here.
-inlineDestructuringTypesCallbacks.ts(5,30): error TS2304: Cannot find name 'b'.
-inlineDestructuringTypesCallbacks.ts(5,31): error TS1005: ')' expected.
-inlineDestructuringTypesCallbacks.ts(5,32): error TS1135: Argument expression expected.
-inlineDestructuringTypesCallbacks.ts(5,34): error TS2554: Expected 1 arguments, but got 2.
-inlineDestructuringTypesCallbacks.ts(5,34): error TS2693: 'string' only refers to a type, but is being used as a value here.
-inlineDestructuringTypesCallbacks.ts(5,41): error TS1005: ',' expected.
-inlineDestructuringTypesCallbacks.ts(5,44): error TS1005: ';' expected.
-inlineDestructuringTypesCallbacks.ts(6,5): error TS2304: Cannot find name 'a'.
-inlineDestructuringTypesCallbacks.ts(7,2): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesCallbacks.ts(8,7): error TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-inlineDestructuringTypesCallbacks.ts(8,7): error TS2695: Left side of comma operator is unused and has no side effects.
-inlineDestructuringTypesCallbacks.ts(8,11): error TS1109: Expression expected.
-inlineDestructuringTypesCallbacks.ts(8,13): error TS2693: 'string' only refers to a type, but is being used as a value here.
-inlineDestructuringTypesCallbacks.ts(8,20): error TS1005: ',' expected.
-inlineDestructuringTypesCallbacks.ts(8,22): error TS2693: 'number' only refers to a type, but is being used as a value here.
-inlineDestructuringTypesCallbacks.ts(8,30): error TS2304: Cannot find name 'b'.
-inlineDestructuringTypesCallbacks.ts(8,32): error TS1005: ')' expected.
-inlineDestructuringTypesCallbacks.ts(8,35): error TS1005: ';' expected.
-inlineDestructuringTypesCallbacks.ts(9,5): error TS2304: Cannot find name 'a'.
-inlineDestructuringTypesCallbacks.ts(10,5): error TS2304: Cannot find name 'b'.
-inlineDestructuringTypesCallbacks.ts(11,2): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesCallbacks.ts(14,15): error TS2345: Argument of type '({ a: , string }: { a: any; string: any; }, : any, number: any, b: any, string: any) => void' is not assignable to parameter of type '(x: P) => void'.
-  Target signature provides too few arguments. Expected 5 or more, but got 1.
-inlineDestructuringTypesCallbacks.ts(14,21): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesCallbacks.ts(14,21): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(14,21): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(14,23): error TS2300: Duplicate identifier 'string'.
-inlineDestructuringTypesCallbacks.ts(14,23): error TS7031: Binding element 'string' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(14,29): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesCallbacks.ts(14,29): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(14,30): error TS1005: ',' expected.
-inlineDestructuringTypesCallbacks.ts(14,32): error TS7006: Parameter 'number' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(14,42): error TS1110: Type expected.
-inlineDestructuringTypesCallbacks.ts(14,44): error TS2300: Duplicate identifier 'string'.
-inlineDestructuringTypesCallbacks.ts(14,44): error TS7006: Parameter 'string' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(14,51): error TS1005: ',' expected.
-inlineDestructuringTypesCallbacks.ts(15,5): error TS2554: Expected 5 arguments, but got 1.
-inlineDestructuringTypesCallbacks.ts(17,15): error TS2345: Argument of type '({ a: , string }: { a: any; string: any; }, : any, number: any, b: any) => void' is not assignable to parameter of type '(x: P) => void'.
-  Target signature provides too few arguments. Expected 4 or more, but got 1.
-inlineDestructuringTypesCallbacks.ts(17,21): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesCallbacks.ts(17,21): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(17,21): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(17,23): error TS7031: Binding element 'string' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(17,29): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesCallbacks.ts(17,29): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(17,30): error TS1005: ',' expected.
-inlineDestructuringTypesCallbacks.ts(17,32): error TS7006: Parameter 'number' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(17,40): error TS7006: Parameter 'b' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(17,42): error TS1005: ',' expected.
-inlineDestructuringTypesCallbacks.ts(18,5): error TS2554: Expected 4 arguments, but got 1.
-inlineDestructuringTypesCallbacks.ts(22,11): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(22,13): error TS2339: Property 'number' does not exist on type 'P'.
-inlineDestructuringTypesCallbacks.ts(23,11): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesCallbacks.ts(23,11): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(23,13): error TS2339: Property 'string' does not exist on type 'P'.
-inlineDestructuringTypesCallbacks.ts(23,21): error TS2339: Property 'c' does not exist on type 'P'.
-inlineDestructuringTypesCallbacks.ts(23,23): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesCallbacks.ts(23,23): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(23,25): error TS2339: Property 'number' does not exist on type 'P'.
-inlineDestructuringTypesCallbacks.ts(24,6): error TS2345: Argument of type '({ a: , string, c:  }?: number) => void' is not assignable to parameter of type '(x: P) => void'.
+inlineDestructuringTypesCallbacks.ts(5,9): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesCallbacks.ts(5,30): error TS7031: Binding element 'b' implicitly has an 'any' type.
+inlineDestructuringTypesCallbacks.ts(14,19): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesCallbacks.ts(14,40): error TS7031: Binding element 'b' implicitly has an 'any' type.
+inlineDestructuringTypesCallbacks.ts(18,9): error TS2322: Type 'number' is not assignable to type 'string'.
+inlineDestructuringTypesCallbacks.ts(23,6): error TS2345: Argument of type '({ a, c }: { a: any; c: any; }) => void' is not assignable to parameter of type '(x: P) => void'.
   Types of parameters '__0' and 'x' are incompatible.
-    Type 'P' is not assignable to type 'number'.
-inlineDestructuringTypesCallbacks.ts(24,7): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypesCallbacks.ts(24,9): error TS2339: Property 'a' does not exist on type 'Number'.
-inlineDestructuringTypesCallbacks.ts(24,11): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesCallbacks.ts(24,11): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(24,13): error TS2339: Property 'string' does not exist on type 'Number'.
-inlineDestructuringTypesCallbacks.ts(24,21): error TS2339: Property 'c' does not exist on type 'Number'.
-inlineDestructuringTypesCallbacks.ts(24,23): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesCallbacks.ts(24,23): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(24,33): error TS1005: ',' expected.
-inlineDestructuringTypesCallbacks.ts(28,19): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(28,21): error TS2339: Property 'string' does not exist on type '{ a: string; b?: number | undefined; }'.
+    Property 'c' is missing in type 'P' but required in type '{ a: any; c: any; }'.
+inlineDestructuringTypesCallbacks.ts(23,9): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesCallbacks.ts(23,21): error TS7031: Binding element 'c' implicitly has an 'any' type.
+inlineDestructuringTypesCallbacks.ts(24,6): error TS2345: Argument of type '({ a, c }: { a: any; c: any; }) => void' is not assignable to parameter of type '(x: P) => void'.
+  Types of parameters '__0' and 'x' are incompatible.
+    Property 'c' is missing in type 'P' but required in type '{ a: any; c: any; }'.
+inlineDestructuringTypesCallbacks.ts(24,9): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesCallbacks.ts(24,21): error TS7031: Binding element 'c' implicitly has an 'any' type.
 inlineDestructuringTypesCallbacks.ts(29,5): error TS18048: 'b' is possibly 'undefined'.
-inlineDestructuringTypesCallbacks.ts(31,19): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(31,21): error TS2339: Property 'string' does not exist on type '{ a: string; b?: number | undefined; }'.
-inlineDestructuringTypesCallbacks.ts(34,11): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(34,13): error TS2339: Property 'string' does not exist on type 'P'.
 inlineDestructuringTypesCallbacks.ts(36,10): error TS2339: Property 'a' does not exist on type '{ b: string; }'.
-inlineDestructuringTypesCallbacks.ts(38,11): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(38,13): error TS2339: Property 'string' does not exist on type 'P'.
 inlineDestructuringTypesCallbacks.ts(38,21): error TS2339: Property 'z' does not exist on type 'P'.
-inlineDestructuringTypesCallbacks.ts(42,13): error TS2695: Left side of comma operator is unused and has no side effects.
-inlineDestructuringTypesCallbacks.ts(42,18): error TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-inlineDestructuringTypesCallbacks.ts(42,22): error TS1109: Expression expected.
-inlineDestructuringTypesCallbacks.ts(42,24): error TS2693: 'string' only refers to a type, but is being used as a value here.
-inlineDestructuringTypesCallbacks.ts(42,31): error TS1005: ',' expected.
-inlineDestructuringTypesCallbacks.ts(42,33): error TS2693: 'number' only refers to a type, but is being used as a value here.
-inlineDestructuringTypesCallbacks.ts(42,41): error TS18004: No value exists in scope for the shorthand property 'b'. Either declare one or provide an initializer.
-inlineDestructuringTypesCallbacks.ts(42,46): error TS2304: Cannot find name 'q'.
-inlineDestructuringTypesCallbacks.ts(42,48): error TS1005: ')' expected.
-inlineDestructuringTypesCallbacks.ts(42,51): error TS1005: ';' expected.
-inlineDestructuringTypesCallbacks.ts(43,5): error TS2304: Cannot find name 'a'.
-inlineDestructuringTypesCallbacks.ts(44,5): error TS2304: Cannot find name 'b'.
-inlineDestructuringTypesCallbacks.ts(45,5): error TS2304: Cannot find name 'q'.
-inlineDestructuringTypesCallbacks.ts(46,2): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesCallbacks.ts(51,26): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(51,28): error TS2339: Property 'number' does not exist on type 'Action'.
-inlineDestructuringTypesCallbacks.ts(56,12): error TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-inlineDestructuringTypesCallbacks.ts(56,12): error TS2345: Argument of type 'number' is not assignable to parameter of type '(x: Action) => void'.
-inlineDestructuringTypesCallbacks.ts(56,14): error TS18004: No value exists in scope for the shorthand property 'kind'. Either declare one or provide an initializer.
-inlineDestructuringTypesCallbacks.ts(56,22): error TS1109: Expression expected.
-inlineDestructuringTypesCallbacks.ts(56,24): error TS2693: 'string' only refers to a type, but is being used as a value here.
-inlineDestructuringTypesCallbacks.ts(56,31): error TS1005: ',' expected.
-inlineDestructuringTypesCallbacks.ts(56,33): error TS2693: 'number' only refers to a type, but is being used as a value here.
-inlineDestructuringTypesCallbacks.ts(56,40): error TS1005: ')' expected.
-inlineDestructuringTypesCallbacks.ts(56,43): error TS1005: ';' expected.
-inlineDestructuringTypesCallbacks.ts(57,9): error TS2304: Cannot find name 'kind'.
-inlineDestructuringTypesCallbacks.ts(58,9): error TS2304: Cannot find name 'v'.
-inlineDestructuringTypesCallbacks.ts(60,2): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesCallbacks.ts(65,57): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(65,59): error TS2339: Property 'string' does not exist on type '{ a: string; b: number; }'.
-inlineDestructuringTypesCallbacks.ts(66,64): error TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-inlineDestructuringTypesCallbacks.ts(66,64): error TS2695: Left side of comma operator is unused and has no side effects.
-inlineDestructuringTypesCallbacks.ts(66,68): error TS1109: Expression expected.
-inlineDestructuringTypesCallbacks.ts(66,70): error TS2693: 'string' only refers to a type, but is being used as a value here.
-inlineDestructuringTypesCallbacks.ts(66,77): error TS1005: ',' expected.
-inlineDestructuringTypesCallbacks.ts(66,79): error TS2693: 'number' only refers to a type, but is being used as a value here.
-inlineDestructuringTypesCallbacks.ts(66,87): error TS2304: Cannot find name 'b'.
-inlineDestructuringTypesCallbacks.ts(66,89): error TS1005: ')' expected.
-inlineDestructuringTypesCallbacks.ts(66,90): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesCallbacks.ts(66,92): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesCallbacks.ts(66,95): error TS1434: Unexpected keyword or identifier.
-inlineDestructuringTypesCallbacks.ts(66,95): error TS2304: Cannot find name 'a'.
-inlineDestructuringTypesCallbacks.ts(66,96): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesCallbacks.ts(67,45): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(67,47): error TS2339: Property 'string' does not exist on type '{ a: string; }'.
+inlineDestructuringTypesCallbacks.ts(67,43): error TS7031: Binding element 'a' implicitly has an 'any' type.
 inlineDestructuringTypesCallbacks.ts(72,14): error TS2322: Type '"string"' is not assignable to type '"number"'.
-inlineDestructuringTypesCallbacks.ts(72,37): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesCallbacks.ts(72,37): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(72,39): error TS2300: Duplicate identifier 'number'.
-inlineDestructuringTypesCallbacks.ts(72,39): error TS2339: Property 'number' does not exist on type '{ a: string; b: string; }'.
-inlineDestructuringTypesCallbacks.ts(72,49): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesCallbacks.ts(72,49): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(72,51): error TS2300: Duplicate identifier 'number'.
-inlineDestructuringTypesCallbacks.ts(72,51): error TS2339: Property 'number' does not exist on type '{ a: string; b: string; }'.
+inlineDestructuringTypesCallbacks.ts(72,35): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesCallbacks.ts(72,47): error TS7031: Binding element 'b' implicitly has an 'any' type.
 inlineDestructuringTypesCallbacks.ts(73,14): error TS2322: Type '"string"' is not assignable to type '"number"'.
-inlineDestructuringTypesCallbacks.ts(73,37): error TS1003: Identifier expected.
-inlineDestructuringTypesCallbacks.ts(73,39): error TS2339: Property 'number' does not exist on type '{ a: string; b: string; }'.
 inlineDestructuringTypesCallbacks.ts(73,59): error TS2551: Property 'toFixed' does not exist on type 'string'. Did you mean 'fixed'?
 
 
-==== inlineDestructuringTypesCallbacks.ts (142 errors) ====
+==== inlineDestructuringTypesCallbacks.ts (20 errors) ====
     interface P { a: string; b: string }
     declare function call(cb: (x: P) => void): void;
     
     // A binding has its inline type, whether or not the other bindings have types
     call(({ a:: string | number, b:: string }) => {
-          ~~~~~~~~~~~~
-!!! error TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-          ~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2695: Left side of comma operator is unused and has no side effects.
-              ~
-!!! error TS1109: Expression expected.
-                ~~~~~~
-!!! error TS2693: 'string' only refers to a type, but is being used as a value here.
-                       ~
-!!! error TS1005: ',' expected.
-                         ~~~~~~
-!!! error TS2693: 'number' only refers to a type, but is being used as a value here.
+            ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
                                  ~
-!!! error TS2304: Cannot find name 'b'.
-                                  ~
-!!! error TS1005: ')' expected.
-                                   ~
-!!! error TS1135: Argument expression expected.
-                                     ~~~~~~
-!!! error TS2554: Expected 1 arguments, but got 2.
-                                     ~~~~~~
-!!! error TS2693: 'string' only refers to a type, but is being used as a value here.
-                                            ~
-!!! error TS1005: ',' expected.
-                                               ~~
-!!! error TS1005: ';' expected.
+!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
         a.length; // error
-        ~
-!!! error TS2304: Cannot find name 'a'.
     });
-     ~
-!!! error TS1128: Declaration or statement expected.
     call(({ a:: string | number, b }) => {
-          ~~~~~~~~~~~~
-!!! error TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-          ~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2695: Left side of comma operator is unused and has no side effects.
-              ~
-!!! error TS1109: Expression expected.
-                ~~~~~~
-!!! error TS2693: 'string' only refers to a type, but is being used as a value here.
-                       ~
-!!! error TS1005: ',' expected.
-                         ~~~~~~
-!!! error TS2693: 'number' only refers to a type, but is being used as a value here.
-                                 ~
-!!! error TS2304: Cannot find name 'b'.
-                                   ~
-!!! error TS1005: ')' expected.
-                                      ~~
-!!! error TS1005: ';' expected.
         a.length; // error
-        ~
-!!! error TS2304: Cannot find name 'a'.
         b.length;
-        ~
-!!! error TS2304: Cannot find name 'b'.
     });
-     ~
-!!! error TS1128: Declaration or statement expected.
     
     // The pattern is the type of the parameter if every binding has a type. Otherwise the context is.
     call(function f({ a:: string | number, b:: string }) {
-                  ~
-!!! error TS2345: Argument of type '({ a: , string }: { a: any; string: any; }, : any, number: any, b: any, string: any) => void' is not assignable to parameter of type '(x: P) => void'.
-!!! error TS2345:   Target signature provides too few arguments. Expected 5 or more, but got 1.
-                        
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                        
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                        ~
-!!! error TS1003: Identifier expected.
-                          ~~~~~~
-!!! error TS2300: Duplicate identifier 'string'.
-                          ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
-                                
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                                
-!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
-                                 ~
-!!! error TS1005: ',' expected.
-                                   ~~~~~~
-!!! error TS7006: Parameter 'number' implicitly has an 'any' type.
-                                             ~
-!!! error TS1110: Type expected.
-                                               ~~~~~~
-!!! error TS2300: Duplicate identifier 'string'.
-                                               ~~~~~~
-!!! error TS7006: Parameter 'string' implicitly has an 'any' type.
-                                                      ~
-!!! error TS1005: ',' expected.
+                      ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                                           ~
+!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
         f({ a: 1, b: "" });
-        ~
-!!! error TS2554: Expected 5 arguments, but got 1.
-!!! related TS6210 inlineDestructuringTypesCallbacks.ts:14:29: An argument for '' was not provided.
     });
     call(function f({ a:: string | number, b }) {
-                  ~
-!!! error TS2345: Argument of type '({ a: , string }: { a: any; string: any; }, : any, number: any, b: any) => void' is not assignable to parameter of type '(x: P) => void'.
-!!! error TS2345:   Target signature provides too few arguments. Expected 4 or more, but got 1.
-                        
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                        
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                        ~
-!!! error TS1003: Identifier expected.
-                          ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
-                                
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                                
-!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
-                                 ~
-!!! error TS1005: ',' expected.
-                                   ~~~~~~
-!!! error TS7006: Parameter 'number' implicitly has an 'any' type.
-                                           ~
-!!! error TS7006: Parameter 'b' implicitly has an 'any' type.
-                                             ~
-!!! error TS1005: ',' expected.
         f({ a: 1, b: "" }); // error
-        ~
-!!! error TS2554: Expected 4 arguments, but got 1.
-!!! related TS6210 inlineDestructuringTypesCallbacks.ts:17:29: An argument for '' was not provided.
+            ~
+!!! error TS2322: Type 'number' is not assignable to type 'string'.
+!!! related TS6500 inlineDestructuringTypesCallbacks.ts:1:15: The expected type comes from property 'a' which is declared here on type 'P'
     });
     
     // The context has to fit the inline type
     call(({ a:: number, b }) => {}); // error
-              ~
-!!! error TS1003: Identifier expected.
-                ~~~~~~
-!!! error TS2339: Property 'number' does not exist on type 'P'.
     call(({ a:: string, c:: number }) => {}); // error
-              
-!!! error TS2300: Duplicate identifier '(Missing)'.
-              ~
-!!! error TS1003: Identifier expected.
-                ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type 'P'.
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type '({ a, c }: { a: any; c: any; }) => void' is not assignable to parameter of type '(x: P) => void'.
+!!! error TS2345:   Types of parameters '__0' and 'x' are incompatible.
+!!! error TS2345:     Property 'c' is missing in type 'P' but required in type '{ a: any; c: any; }'.
+            ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
                         ~
-!!! error TS2339: Property 'c' does not exist on type 'P'.
-                          
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                          ~
-!!! error TS1003: Identifier expected.
-                            ~~~~~~
-!!! error TS2339: Property 'number' does not exist on type 'P'.
+!!! error TS7031: Binding element 'c' implicitly has an 'any' type.
     call(({ a:: string, c:?: number }) => {});
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2345: Argument of type '({ a: , string, c:  }?: number) => void' is not assignable to parameter of type '(x: P) => void'.
+!!! error TS2345: Argument of type '({ a, c }: { a: any; c: any; }) => void' is not assignable to parameter of type '(x: P) => void'.
 !!! error TS2345:   Types of parameters '__0' and 'x' are incompatible.
-!!! error TS2345:     Type 'P' is not assignable to type 'number'.
-          ~~~~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+!!! error TS2345:     Property 'c' is missing in type 'P' but required in type '{ a: any; c: any; }'.
             ~
-!!! error TS2339: Property 'a' does not exist on type 'Number'.
-              
-!!! error TS2300: Duplicate identifier '(Missing)'.
-              ~
-!!! error TS1003: Identifier expected.
-                ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type 'Number'.
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
                         ~
-!!! error TS2339: Property 'c' does not exist on type 'Number'.
-                          
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                          ~
-!!! error TS1003: Identifier expected.
-                                    ~
-!!! error TS1005: ',' expected.
+!!! error TS7031: Binding element 'c' implicitly has an 'any' type.
     
     // The context types a binding with no inline type, including whether it is optional
     declare function callOptional(cb: (x: { a: string; b?: number }) => void): void;
     callOptional(({ a:: string, b }) => {
-                      ~
-!!! error TS1003: Identifier expected.
-                        ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type '{ a: string; b?: number | undefined; }'.
         b.toFixed(); // error
         ~
 !!! error TS18048: 'b' is possibly 'undefined'.
     });
     callOptional(({ a:: string, b = 1 }) => {
-                      ~
-!!! error TS1003: Identifier expected.
-                        ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type '{ a: string; b?: number | undefined; }'.
         b.toFixed();
     });
     call(({ a:: string, ...rest }) => {
-              ~
-!!! error TS1003: Identifier expected.
-                ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type 'P'.
         rest.b.length;
         rest.a; // error
              ~
 !!! error TS2339: Property 'a' does not exist on type '{ b: string; }'.
     });
     call(({ a:: string, z }) => {}); // error
-              ~
-!!! error TS1003: Identifier expected.
-                ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type 'P'.
                         ~
 !!! error TS2339: Property 'z' does not exist on type 'P'.
     
     // Nested patterns
     declare function callNested(cb: (x: { p: P; q: number }) => void): void;
     callNested(({ p: { a:: string | number, b }, q }) => {
-                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2695: Left side of comma operator is unused and has no side effects.
-                     ~~~~~~~~~~~~
-!!! error TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-                         ~
-!!! error TS1109: Expression expected.
-                           ~~~~~~
-!!! error TS2693: 'string' only refers to a type, but is being used as a value here.
-                                  ~
-!!! error TS1005: ',' expected.
-                                    ~~~~~~
-!!! error TS2693: 'number' only refers to a type, but is being used as a value here.
-                                            ~
-!!! error TS18004: No value exists in scope for the shorthand property 'b'. Either declare one or provide an initializer.
-                                                 ~
-!!! error TS2304: Cannot find name 'q'.
-                                                   ~
-!!! error TS1005: ')' expected.
-                                                      ~~
-!!! error TS1005: ';' expected.
         a.length; // error
-        ~
-!!! error TS2304: Cannot find name 'a'.
         b.length;
-        ~
-!!! error TS2304: Cannot find name 'b'.
         q.toFixed();
-        ~
-!!! error TS2304: Cannot find name 'q'.
     });
-     ~
-!!! error TS1128: Declaration or statement expected.
     
     // Bindings with no inline type are still narrowed together
     type Action = { kind: "a"; v: string; id: number } | { kind: "b"; v: number; id: number };
     declare function callUnion(cb: (x: Action) => void): void;
     callUnion(({ kind, v, id:: number }) => {
-                             ~
-!!! error TS1003: Identifier expected.
-                               ~~~~~~
-!!! error TS2339: Property 'number' does not exist on type 'Action'.
         if (kind === "a") {
             v.length;
         }
     });
     callUnion(({ kind, v:: string | number }) => {
-               ~~~~~~~~~~~~~~~~~~
-!!! error TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2345: Argument of type 'number' is not assignable to parameter of type '(x: Action) => void'.
-                 ~~~~
-!!! error TS18004: No value exists in scope for the shorthand property 'kind'. Either declare one or provide an initializer.
-                         ~
-!!! error TS1109: Expression expected.
-                           ~~~~~~
-!!! error TS2693: 'string' only refers to a type, but is being used as a value here.
-                                  ~
-!!! error TS1005: ',' expected.
-                                    ~~~~~~
-!!! error TS2693: 'number' only refers to a type, but is being used as a value here.
-                                           ~
-!!! error TS1005: ')' expected.
-                                              ~~
-!!! error TS1005: ';' expected.
         if (kind === "a") {
-            ~~~~
-!!! error TS2304: Cannot find name 'kind'.
             v.length; // error
-            ~
-!!! error TS2304: Cannot find name 'v'.
         }
     });
-     ~
-!!! error TS1128: Declaration or statement expected.
     
     // Inference
     declare function map<T, U>(xs: T[], cb: (x: T) => U): U[];
     declare function infer<T>(cb: (x: T) => void): T;
     export const m1: number[] = map([{ a: "", b: 1 }], ({ a:: string, b }) => b);
-                                                            ~
-!!! error TS1003: Identifier expected.
-                                                              ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type '{ a: string; b: number; }'.
     export const m2: (string | number)[] = map([{ a: "", b: 1 }], ({ a:: string | number, b }) => a);
-                                                                   ~~~~~~~~~~~~
-!!! error TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-                                                                   ~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2695: Left side of comma operator is unused and has no side effects.
-                                                                       ~
-!!! error TS1109: Expression expected.
-                                                                         ~~~~~~
-!!! error TS2693: 'string' only refers to a type, but is being used as a value here.
-                                                                                ~
-!!! error TS1005: ',' expected.
-                                                                                  ~~~~~~
-!!! error TS2693: 'number' only refers to a type, but is being used as a value here.
-                                                                                          ~
-!!! error TS2304: Cannot find name 'b'.
-                                                                                            ~
-!!! error TS1005: ')' expected.
-                                                                                             ~
-!!! error TS1128: Declaration or statement expected.
-                                                                                               ~~
-!!! error TS1128: Declaration or statement expected.
-                                                                                                  ~
-!!! error TS1434: Unexpected keyword or identifier.
-                                                                                                  ~
-!!! error TS2304: Cannot find name 'a'.
-                                                                                                   ~
-!!! error TS1128: Declaration or statement expected.
     export const i1: { a: string } = infer(({ a:: string }) => {});
-                                                ~
-!!! error TS1003: Identifier expected.
-                                                  ~~~~~~
-!!! error TS2339: Property 'string' does not exist on type '{ a: string; }'.
+                                              ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
     
     // Overloads
     declare function on(cb: (x: { a: string; b: string }) => void): "string";
@@ -485,29 +134,13 @@ inlineDestructuringTypesCallbacks.ts(73,59): error TS2551: Property 'toFixed' do
     export const o1: "number" = on(({ a:: number, b:: number }) => {});
                  ~~
 !!! error TS2322: Type '"string"' is not assignable to type '"number"'.
-                                        
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                                        ~
-!!! error TS1003: Identifier expected.
-                                          ~~~~~~
-!!! error TS2300: Duplicate identifier 'number'.
-                                          ~~~~~~
-!!! error TS2339: Property 'number' does not exist on type '{ a: string; b: string; }'.
-                                                    
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                                                    ~
-!!! error TS1003: Identifier expected.
-                                                      ~~~~~~
-!!! error TS2300: Duplicate identifier 'number'.
-                                                      ~~~~~~
-!!! error TS2339: Property 'number' does not exist on type '{ a: string; b: string; }'.
+                                      ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                                                  ~
+!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
     export const o2: "number" = on(({ a:: number, b }) => { b.toFixed(); }); // error
                  ~~
 !!! error TS2322: Type '"string"' is not assignable to type '"number"'.
-                                        ~
-!!! error TS1003: Identifier expected.
-                                          ~~~~~~
-!!! error TS2339: Property 'number' does not exist on type '{ a: string; b: string; }'.
                                                               ~~~~~~~
 !!! error TS2551: Property 'toFixed' does not exist on type 'string'. Did you mean 'fixed'?
 !!! related TS2728 lib.es2015.core.d.ts:--:--: 'fixed' is declared here.

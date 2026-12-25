@@ -1,218 +1,39 @@
-inlineDestructuringTypesThisTypes.ts(4,11): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesThisTypes.ts(4,11): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(4,11): error TS1003: Identifier expected.
-inlineDestructuringTypesThisTypes.ts(4,17): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesThisTypes.ts(4,17): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(4,18): error TS1005: ':' expected.
-inlineDestructuringTypesThisTypes.ts(4,30): error TS2304: Cannot find name 'a'.
-inlineDestructuringTypesThisTypes.ts(5,5): error TS7010: 'n', which lacks return-type annotation, implicitly has an 'any' return type.
+inlineDestructuringTypesThisTypes.ts(4,9): error TS7031: Binding element 'a' implicitly has an 'any' type.
 inlineDestructuringTypesThisTypes.ts(5,8): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(5,9): error TS1005: ',' expected.
-inlineDestructuringTypesThisTypes.ts(5,11): error TS1181: Array element destructuring pattern expected.
-inlineDestructuringTypesThisTypes.ts(5,11): error TS2680: A 'this' parameter must be the first parameter.
-inlineDestructuringTypesThisTypes.ts(5,11): error TS7006: Parameter 'this' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(5,15): error TS1005: ')' expected.
-inlineDestructuringTypesThisTypes.ts(5,16): error TS1068: Unexpected token. A constructor, method, accessor, or property was expected.
-inlineDestructuringTypesThisTypes.ts(5,18): error TS1068: Unexpected token. A constructor, method, accessor, or property was expected.
-inlineDestructuringTypesThisTypes.ts(5,27): error TS2304: Cannot find name 'a'.
-inlineDestructuringTypesThisTypes.ts(7,5): error TS2304: Cannot find name 'o'.
-inlineDestructuringTypesThisTypes.ts(7,7): error TS2304: Cannot find name 'call'.
-inlineDestructuringTypesThisTypes.ts(7,11): error TS1005: ',' expected.
-inlineDestructuringTypesThisTypes.ts(7,59): error TS1109: Expression expected.
-inlineDestructuringTypesThisTypes.ts(7,61): error TS1005: ';' expected.
-inlineDestructuringTypesThisTypes.ts(8,9): error TS2304: Cannot find name 'call'.
-inlineDestructuringTypesThisTypes.ts(8,19): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(8,19): error TS1003: Identifier expected.
-inlineDestructuringTypesThisTypes.ts(8,21): error TS7031: Binding element 'C' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(8,24): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(8,32): error TS2304: Cannot find name 'a'.
-inlineDestructuringTypesThisTypes.ts(10,5): error TS2304: Cannot find name 'p'.
-inlineDestructuringTypesThisTypes.ts(10,11): error TS1005: ',' expected.
-inlineDestructuringTypesThisTypes.ts(10,19): error TS2304: Cannot find name 'call'.
-inlineDestructuringTypesThisTypes.ts(10,23): error TS1005: ',' expected.
-inlineDestructuringTypesThisTypes.ts(10,84): error TS1109: Expression expected.
-inlineDestructuringTypesThisTypes.ts(10,86): error TS1005: ';' expected.
-inlineDestructuringTypesThisTypes.ts(11,9): error TS2304: Cannot find name 'call'.
-inlineDestructuringTypesThisTypes.ts(11,25): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesThisTypes.ts(11,25): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(11,25): error TS1003: Identifier expected.
-inlineDestructuringTypesThisTypes.ts(11,31): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesThisTypes.ts(11,31): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(11,31): error TS1005: ':' expected.
-inlineDestructuringTypesThisTypes.ts(11,33): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(11,41): error TS2304: Cannot find name 'a'.
-inlineDestructuringTypesThisTypes.ts(12,9): error TS2304: Cannot find name 'call'.
-inlineDestructuringTypesThisTypes.ts(12,25): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesThisTypes.ts(12,25): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(12,25): error TS1003: Identifier expected.
-inlineDestructuringTypesThisTypes.ts(12,31): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesThisTypes.ts(12,31): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(12,31): error TS1005: ':' expected.
-inlineDestructuringTypesThisTypes.ts(12,35): error TS2300: Duplicate identifier '(Missing)'.
-inlineDestructuringTypesThisTypes.ts(12,35): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(12,35): error TS1003: Identifier expected.
-inlineDestructuringTypesThisTypes.ts(12,37): error TS7031: Binding element 'number' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(12,50): error TS2304: Cannot find name 'a'.
-inlineDestructuringTypesThisTypes.ts(12,56): error TS2304: Cannot find name 'b'.
-inlineDestructuringTypesThisTypes.ts(14,5): error TS2304: Cannot find name 'q'.
-inlineDestructuringTypesThisTypes.ts(14,11): error TS1109: Expression expected.
-inlineDestructuringTypesThisTypes.ts(14,17): error TS1005: ':' expected.
-inlineDestructuringTypesThisTypes.ts(14,28): error TS1005: ';' expected.
-inlineDestructuringTypesThisTypes.ts(14,37): error TS2304: Cannot find name 'a'.
-inlineDestructuringTypesThisTypes.ts(15,1): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesThisTypes.ts(19,9): error TS2554: Expected 2 arguments, but got 1.
-inlineDestructuringTypesThisTypes.ts(20,9): error TS2554: Expected 2 arguments, but got 1.
+inlineDestructuringTypesThisTypes.ts(12,23): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesThisTypes.ts(12,33): error TS7031: Binding element 'b' implicitly has an 'any' type.
+inlineDestructuringTypesThisTypes.ts(14,9): error TS7031: Binding element 'a' implicitly has an 'any' type.
 
 
-==== inlineDestructuringTypesThisTypes.ts (64 errors) ====
+==== inlineDestructuringTypesThisTypes.ts (5 errors) ====
     // As in 'm({ a }: { a: this })', an object type cannot refer to the 'this' type of a class
     export class C {
         x = 1;
         m({ a:: this }) { return a; } // error
-              
-!!! error TS2300: Duplicate identifier '(Missing)'.
-              
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-              ~
-!!! error TS1003: Identifier expected.
-                    
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                    
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                     ~
-!!! error TS1005: ':' expected.
-                                 ~
-!!! error TS2304: Cannot find name 'a'.
+            ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
         n([a: this]) { return a; }
-        ~
-!!! error TS7010: 'n', which lacks return-type annotation, implicitly has an 'any' return type.
            ~
 !!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-            ~
-!!! error TS1005: ',' expected.
-              ~~~~
-!!! error TS1181: Array element destructuring pattern expected.
-              ~~~~
-!!! error TS2680: A 'this' parameter must be the first parameter.
-              ~~~~
-!!! error TS7006: Parameter 'this' implicitly has an 'any' type.
-                  ~
-!!! error TS1005: ')' expected.
-                   ~
-!!! error TS1068: Unexpected token. A constructor, method, accessor, or property was expected.
-                     ~
-!!! error TS1068: Unexpected token. A constructor, method, accessor, or property was expected.
-                              ~
-!!! error TS2304: Cannot find name 'a'.
         // The context types the parameter, so 'this' is only the type of a variable
         o(call: (cb: (p: { a: C; b: number }) => void) => void) {
-        ~
-!!! error TS2304: Cannot find name 'o'.
-          ~~~~
-!!! error TS2304: Cannot find name 'call'.
-              ~
-!!! error TS1005: ',' expected.
-                                                              ~
-!!! error TS1109: Expression expected.
-                                                                ~
-!!! error TS1005: ';' expected.
             call(({ a:: C, b }) => a.x + b);
-            ~~~~
-!!! error TS2304: Cannot find name 'call'.
-                      
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                      ~
-!!! error TS1003: Identifier expected.
-                        ~
-!!! error TS7031: Binding element 'C' implicitly has an 'any' type.
-                           ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
-                                   ~
-!!! error TS2304: Cannot find name 'a'.
         }
         p(self: this, call: <T>(value: T, cb: (p: { a: T; b: number }) => void) => void) {
-        ~
-!!! error TS2304: Cannot find name 'p'.
-              ~
-!!! error TS1005: ',' expected.
-                      ~~~~
-!!! error TS2304: Cannot find name 'call'.
-                          ~
-!!! error TS1005: ',' expected.
-                                                                                       ~
-!!! error TS1109: Expression expected.
-                                                                                         ~
-!!! error TS1005: ';' expected.
             call(self, ({ a:: this, b }) => a.x + b);
-            ~~~~
-!!! error TS2304: Cannot find name 'call'.
-                            
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                            
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                            ~
-!!! error TS1003: Identifier expected.
-                                  
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                                  
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                                  ~
-!!! error TS1005: ':' expected.
+            call(self, ({ a:: this, b:: number }) => a.x + b); // error
+                          ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
                                     ~
 !!! error TS7031: Binding element 'b' implicitly has an 'any' type.
-                                            ~
-!!! error TS2304: Cannot find name 'a'.
-            call(self, ({ a:: this, b:: number }) => a.x + b); // error
-            ~~~~
-!!! error TS2304: Cannot find name 'call'.
-                            
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                            
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                            ~
-!!! error TS1003: Identifier expected.
-                                  
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                                  
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                                  ~
-!!! error TS1005: ':' expected.
-                                      
-!!! error TS2300: Duplicate identifier '(Missing)'.
-                                      
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                                      ~
-!!! error TS1003: Identifier expected.
-                                        ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
-                                                     ~
-!!! error TS2304: Cannot find name 'a'.
-                                                           ~
-!!! error TS2304: Cannot find name 'b'.
         }
         q({ a:: this, b = 1 }) { return a; } // error
-        ~
-!!! error TS2304: Cannot find name 'q'.
-              ~
-!!! error TS1109: Expression expected.
-                    ~
-!!! error TS1005: ':' expected.
-                               ~
-!!! error TS1005: ';' expected.
-                                        ~
-!!! error TS2304: Cannot find name 'a'.
+            ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
     }
-    ~
-!!! error TS1128: Declaration or statement expected.
     export class D extends C {
         y = 1;
     }
     new D().n([new D()]).y;
-            ~
-!!! error TS2554: Expected 2 arguments, but got 1.
-!!! related TS6210 inlineDestructuringTypesThisTypes.ts:5:11: An argument for 'this' was not provided.
     new D().n([new C()]); // error
-            ~
-!!! error TS2554: Expected 2 arguments, but got 1.
-!!! related TS6210 inlineDestructuringTypesThisTypes.ts:5:11: An argument for 'this' was not provided.
     

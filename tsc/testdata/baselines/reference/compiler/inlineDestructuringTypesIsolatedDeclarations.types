@@ -9,22 +9,16 @@ type Id = string;
 
 export const { id:: Id } = anyObj;
 >id : any
-> : any
->Id : any
 >anyObj : any
 
 export const g1 = ({ a:: Id }): void => {};
->g1 : ({ a: , Id }: { Id: any; a: any; }) => void
->({ a:: Id }): void => {} : ({ a: , Id }: { Id: any; a: any; }) => void
+>g1 : ({ a }: { a: any; }) => void
+>({ a:: Id }): void => {} : ({ a }: { a: any; }) => void
 >a : any
-> : any
->Id : any
 
 export function g2({ a:: Id }): void {}
->g2 : ({ a: , Id }: { Id: any; a: any; }) => void
+>g2 : ({ a }: { a: any; }) => void
 >a : any
-> : any
->Id : any
 
 export class C {
 >C : C
@@ -36,51 +30,42 @@ export class C {
 
     set x({ a:: Id }) {}
 >x : { a: Id; }
->a : any
-> : string
->Id : any
+>a : string
 }
 
 // Optional bindings and repeated properties can be written from their syntax
 export const { b:?: Id } = anyObj;
 >b : any
-> : any
->Id : any
 >anyObj : any
 
 export function g3({ a: x: Id, a: y: Id }): void {}
->g3 : ({ a: x, Id, a: y, Id }: { Id: any; a: any; }) => void
+>g3 : ({ a: x, a: y }: { a: any; }) => void
 >a : any
 >x : any
->Id : any
 >a : any
 >y : any
->Id : any
 
 // The property that a computed name declares is not known without its type
 declare function getKey(): "k";
 >getKey : () => "k"
 
 export function g4({ [getKey()]: x: number }): void {} // error
->g4 : ({ [getKey()]: x, number }: { k: any; number: any; }) => void
+>g4 : ({ [getKey()]: x }: { k: any; }) => void
 >getKey() : "k"
 >getKey : () => "k"
 >x : any
->number : any
 
 export function g5({ p: { [getKey()]: x: number } }): void {} // error
->g5 : ({ p: { [getKey()]: x, number } }: { p: { k: any; number: any; }; }) => void
+>g5 : ({ p: { [getKey()]: x } }: { p: { k: any; }; }) => void
 >p : any
 >getKey() : "k"
 >getKey : () => "k"
 >x : any
->number : any
 
 export function g6({ ["k"]: x: number }): void {}
->g6 : ({ ["k"]: x, number }: { k: any; number: any; }) => void
+>g6 : ({ ["k"]: x }: { k: any; }) => void
 >"k" : "k"
 >x : any
->number : any
 
 // A variable is declared like one with the type written out
 interface Props { a: string; b: number }
@@ -93,9 +78,7 @@ declare const p: Props;
 export const { a: v1: string, ...v2: Props } = p;
 >a : any
 >v1 : string
->string : any
->v2 : any
->Props : { b: number; }
+>v2 : { b: number; }
 >p : Props
 
 export const { a: w1, ...w2 }: { a: string } & Props = p;
@@ -108,10 +91,8 @@ export const { a: w1, ...w2 }: { a: string } & Props = p;
 export const { a: v3: string = "", ...v4: Props } = p; // error, the type of 'v4' is computed
 >a : any
 >v3 : string
->string : any
 >"" : ""
->v4 : any
->Props : { b: number; }
+>v4 : { b: number; }
 >p : Props
 
 // The type of a binding with a default depends on its default, as it does with the type written outside of the pattern
@@ -119,9 +100,7 @@ declare const maybe: string | undefined;
 >maybe : string | undefined
 
 export const { d1:: string = maybe } = {} as { d1?: string }; // error
->d1 : any
-> : string | undefined
->string : any
+>d1 : string | undefined
 >maybe : string | undefined
 >{} as { d1?: string } : { d1?: string; }
 >{} : {}

@@ -2536,6 +2536,8 @@ func (b *Binder) bindBindingElementFlow(node *ast.Node) {
 	elem := node.AsBindingElement()
 	b.bind(elem.DotDotDotToken)
 	b.bind(elem.PropertyName)
+	b.bind(elem.InlineQuestionToken)
+	b.bind(elem.InlineType)
 	b.bindInitializer(elem.Initializer)
 	b.bind(elem.Name())
 }

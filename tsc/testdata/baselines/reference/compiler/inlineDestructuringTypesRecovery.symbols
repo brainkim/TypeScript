@@ -15,20 +15,19 @@ function t1({ a?: string }) {}
 // An extra colon
 function t2({ ...rest:: T }) {}
 >t2 : Symbol(t2, Decl(inlineDestructuringTypesRecovery.ts, 4, 30))
-> : Symbol((Missing), Decl(inlineDestructuringTypesRecovery.ts, 7, 13))
->T : Symbol(T, Decl(inlineDestructuringTypesRecovery.ts, 7, 23))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesRecovery.ts, 7, 13))
+>T : Symbol(T, Decl(inlineDestructuringTypesRecovery.ts, 0, 28))
 
 function t3({ a: b:: T }) {}
 >t3 : Symbol(t3, Decl(inlineDestructuringTypesRecovery.ts, 7, 31))
 >a : Symbol(a)
 >b : Symbol(b, Decl(inlineDestructuringTypesRecovery.ts, 8, 13))
->T : Symbol(T, Decl(inlineDestructuringTypesRecovery.ts, 8, 20))
+>T : Symbol(T, Decl(inlineDestructuringTypesRecovery.ts, 0, 28))
 
 function t4({ a::: T }) {}
 >t4 : Symbol(t4, Decl(inlineDestructuringTypesRecovery.ts, 8, 28))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesRecovery.ts, 9, 13))
->T : Symbol(T, Decl(inlineDestructuringTypesRecovery.ts, 9, 18))
+>a : Symbol(a, Decl(inlineDestructuringTypesRecovery.ts, 9, 13))
+>T : Symbol(T, Decl(inlineDestructuringTypesRecovery.ts, 0, 28))
 
 // An array assignment pattern
 let a: string;

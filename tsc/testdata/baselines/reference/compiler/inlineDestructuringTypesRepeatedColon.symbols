@@ -8,7 +8,6 @@
 export function a1([a:: string]) {}
 >a1 : Symbol(a1, Decl(inlineDestructuringTypesRepeatedColon.ts, 0, 0))
 >a : Symbol(a, Decl(inlineDestructuringTypesRepeatedColon.ts, 4, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesRepeatedColon.ts, 4, 23))
 
 export function a2([a:?: string]) {}
 >a2 : Symbol(a2, Decl(inlineDestructuringTypesRepeatedColon.ts, 4, 35))
@@ -17,22 +16,17 @@ export function a2([a:?: string]) {}
 export function a3([a?:: string]) {}
 >a3 : Symbol(a3, Decl(inlineDestructuringTypesRepeatedColon.ts, 5, 36))
 >a : Symbol(a, Decl(inlineDestructuringTypesRepeatedColon.ts, 6, 20))
-> : Symbol(unknown)
->string : Symbol(string, Decl(inlineDestructuringTypesRepeatedColon.ts, 6, 24))
 
 export function a4([a:: string, b: number]) { return [a, b]; }
 >a4 : Symbol(a4, Decl(inlineDestructuringTypesRepeatedColon.ts, 6, 36))
 >a : Symbol(a, Decl(inlineDestructuringTypesRepeatedColon.ts, 7, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesRepeatedColon.ts, 7, 23))
 >b : Symbol(b, Decl(inlineDestructuringTypesRepeatedColon.ts, 7, 31))
->number : Symbol(number, Decl(inlineDestructuringTypesRepeatedColon.ts, 7, 34))
 >a : Symbol(a, Decl(inlineDestructuringTypesRepeatedColon.ts, 7, 20))
 >b : Symbol(b, Decl(inlineDestructuringTypesRepeatedColon.ts, 7, 31))
 
 export function a5([...rest:: string[]]) {}
 >a5 : Symbol(a5, Decl(inlineDestructuringTypesRepeatedColon.ts, 7, 62))
 >rest : Symbol(rest, Decl(inlineDestructuringTypesRepeatedColon.ts, 8, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesRepeatedColon.ts, 8, 29))
 
 export function a6([...rest:?: string[]]) {}
 >a6 : Symbol(a6, Decl(inlineDestructuringTypesRepeatedColon.ts, 8, 43))
@@ -43,75 +37,57 @@ export function o1({ a: b:: string }) {}
 >o1 : Symbol(o1, Decl(inlineDestructuringTypesRepeatedColon.ts, 9, 44))
 >a : Symbol(a)
 >b : Symbol(b, Decl(inlineDestructuringTypesRepeatedColon.ts, 12, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesRepeatedColon.ts, 12, 27))
 
 export function o2({ a: b:?: string }) {}
 >o2 : Symbol(o2, Decl(inlineDestructuringTypesRepeatedColon.ts, 12, 40))
+>a : Symbol(a)
 >b : Symbol(b, Decl(inlineDestructuringTypesRepeatedColon.ts, 13, 20))
 
 export function o3({ a: { b }:: { b: string } }) {}
 >o3 : Symbol(o3, Decl(inlineDestructuringTypesRepeatedColon.ts, 13, 41))
 >a : Symbol(a)
 >b : Symbol(b, Decl(inlineDestructuringTypesRepeatedColon.ts, 14, 25))
->b : Symbol(b)
->string : Symbol(string, Decl(inlineDestructuringTypesRepeatedColon.ts, 14, 33))
+>b : Symbol(b, Decl(inlineDestructuringTypesRepeatedColon.ts, 14, 33))
 
 export function o4({ ...rest:: object }) {}
 >o4 : Symbol(o4, Decl(inlineDestructuringTypesRepeatedColon.ts, 14, 51))
-> : Symbol((Missing), Decl(inlineDestructuringTypesRepeatedColon.ts, 15, 20))
->object : Symbol(object, Decl(inlineDestructuringTypesRepeatedColon.ts, 15, 30))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesRepeatedColon.ts, 15, 20))
 
 export function o5({ ...rest:?: object }) {}
 >o5 : Symbol(o5, Decl(inlineDestructuringTypesRepeatedColon.ts, 15, 43))
-> : Symbol((Missing), Decl(inlineDestructuringTypesRepeatedColon.ts, 16, 20))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesRepeatedColon.ts, 16, 20))
 
 // A '?' before the first colon of an object binding element
 export function q1({ a?:: string }) {}
 >q1 : Symbol(q1, Decl(inlineDestructuringTypesRepeatedColon.ts, 16, 44))
 >a : Symbol(a, Decl(inlineDestructuringTypesRepeatedColon.ts, 19, 20))
-> : Symbol(unknown)
->string : Symbol(string, Decl(inlineDestructuringTypesRepeatedColon.ts, 19, 25))
 
 // Parameters
 export function p1(a:: string) {}
 >p1 : Symbol(p1, Decl(inlineDestructuringTypesRepeatedColon.ts, 19, 38))
 >a : Symbol(a, Decl(inlineDestructuringTypesRepeatedColon.ts, 22, 19))
-> : Symbol(unknown)
->string : Symbol(string, Decl(inlineDestructuringTypesRepeatedColon.ts, 22, 22))
 
 export function p2(a:?: string) {}
 >p2 : Symbol(p2, Decl(inlineDestructuringTypesRepeatedColon.ts, 22, 33))
 >a : Symbol(a, Decl(inlineDestructuringTypesRepeatedColon.ts, 23, 19))
-> : Symbol(unknown)
->string : Symbol(string, Decl(inlineDestructuringTypesRepeatedColon.ts, 23, 23))
 
 export function p3(a?:: string) {}
 >p3 : Symbol(p3, Decl(inlineDestructuringTypesRepeatedColon.ts, 23, 34))
 >a : Symbol(a, Decl(inlineDestructuringTypesRepeatedColon.ts, 24, 19))
-> : Symbol(unknown)
->string : Symbol(string, Decl(inlineDestructuringTypesRepeatedColon.ts, 24, 23))
 
 export function p4(...a:: string[]) {}
 >p4 : Symbol(p4, Decl(inlineDestructuringTypesRepeatedColon.ts, 24, 34))
 >a : Symbol(a, Decl(inlineDestructuringTypesRepeatedColon.ts, 25, 19))
-> : Symbol(unknown)
->string : Symbol(string, Decl(inlineDestructuringTypesRepeatedColon.ts, 25, 25))
 
 export const p5 = (a:: string) => a;
 >p5 : Symbol(p5, Decl(inlineDestructuringTypesRepeatedColon.ts, 26, 12))
 >a : Symbol(a, Decl(inlineDestructuringTypesRepeatedColon.ts, 26, 19))
-> : Symbol(unknown)
->string : Symbol(string, Decl(inlineDestructuringTypesRepeatedColon.ts, 26, 22))
 >a : Symbol(a, Decl(inlineDestructuringTypesRepeatedColon.ts, 26, 19))
 
 // Variables
 export let v1:: string = "";
 >v1 : Symbol(v1, Decl(inlineDestructuringTypesRepeatedColon.ts, 29, 10))
-> : Symbol(unknown)
->string : Symbol(string, Decl(inlineDestructuringTypesRepeatedColon.ts, 29, 15))
 
 export let v2:?: string = "";
 >v2 : Symbol(v2, Decl(inlineDestructuringTypesRepeatedColon.ts, 30, 10))
-> : Symbol(unknown)
->string : Symbol(string, Decl(inlineDestructuringTypesRepeatedColon.ts, 30, 16))
 

@@ -781,6 +781,12 @@ export class RemoteNode extends RemoteNodeBase implements Node {
     get initializer(): RemoteNode | undefined {
         return this.getNamedChild("initializer") as RemoteNode;
     }
+    get inlineQuestionToken(): RemoteNode | undefined {
+        return this.getNamedChild("inlineQuestionToken") as RemoteNode;
+    }
+    get inlineType(): RemoteNode | undefined {
+        return this.getNamedChild("inlineType") as RemoteNode;
+    }
     get jsdocPropertyTags(): RemoteNode | undefined {
         return this.getNamedChild("jsdocPropertyTags") as RemoteNode;
     }

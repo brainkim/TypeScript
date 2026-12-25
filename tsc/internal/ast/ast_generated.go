@@ -1999,24 +1999,28 @@ type BindingElement struct {
 	ExportableBase
 	FlowNodeBase
 	CompositeBase
-	DotDotDotToken *DotDotDotToken // Optional
-	PropertyName   *PropertyName   // Optional
-	name           *BindingName    // Optional
-	Initializer    *Expression     // Optional
+	DotDotDotToken      *DotDotDotToken // Optional
+	PropertyName        *PropertyName   // Optional
+	name                *BindingName    // Optional
+	InlineQuestionToken *QuestionToken  // Optional
+	InlineType          *TypeNode       // Optional
+	Initializer         *Expression     // Optional
 }
 
-func (f *NodeFactory) NewBindingElement(dotDotDotToken *DotDotDotToken, propertyName *PropertyName, name *BindingName, initializer *Expression) *Node {
+func (f *NodeFactory) NewBindingElement(dotDotDotToken *DotDotDotToken, propertyName *PropertyName, name *BindingName, inlineQuestionToken *QuestionToken, inlineType *TypeNode, initializer *Expression) *Node {
 	data := &BindingElement{}
 	data.DotDotDotToken = dotDotDotToken
 	data.PropertyName = propertyName
 	data.name = name
+	data.InlineQuestionToken = inlineQuestionToken
+	data.InlineType = inlineType
 	data.Initializer = initializer
 	return f.newNode(KindBindingElement, data.AsNode())
 }
 
-func (f *NodeFactory) UpdateBindingElement(node *BindingElement, dotDotDotToken *DotDotDotToken, propertyName *PropertyName, name *BindingName, initializer *Expression) *Node {
-	if dotDotDotToken != node.DotDotDotToken || propertyName != node.PropertyName || name != node.name || initializer != node.Initializer {
-		return updateNode(f.NewBindingElement(dotDotDotToken, propertyName, name, initializer), node.AsNode(), f.hooks)
+func (f *NodeFactory) UpdateBindingElement(node *BindingElement, dotDotDotToken *DotDotDotToken, propertyName *PropertyName, name *BindingName, inlineQuestionToken *QuestionToken, inlineType *TypeNode, initializer *Expression) *Node {
+	if dotDotDotToken != node.DotDotDotToken || propertyName != node.PropertyName || name != node.name || inlineQuestionToken != node.InlineQuestionToken || inlineType != node.InlineType || initializer != node.Initializer {
+		return updateNode(f.NewBindingElement(dotDotDotToken, propertyName, name, inlineQuestionToken, inlineType, initializer), node.AsNode(), f.hooks)
 	}
 	return node.AsNode()
 }
@@ -2025,15 +2029,17 @@ func (node *BindingElement) ForEachChild(v Visitor) bool {
 	return visit(v, node.DotDotDotToken) ||
 		visit(v, node.PropertyName) ||
 		visit(v, node.name) ||
+		visit(v, node.InlineQuestionToken) ||
+		visit(v, node.InlineType) ||
 		visit(v, node.Initializer)
 }
 
 func (node *BindingElement) VisitEachChild(v *NodeVisitor) *Node {
-	return v.Factory.UpdateBindingElement(node, v.visitNode(node.DotDotDotToken), v.visitNode(node.PropertyName), v.visitNode(node.name), v.visitNode(node.Initializer))
+	return v.Factory.UpdateBindingElement(node, v.visitNode(node.DotDotDotToken), v.visitNode(node.PropertyName), v.visitNode(node.name), v.visitNode(node.InlineQuestionToken), v.visitNode(node.InlineType), v.visitNode(node.Initializer))
 }
 
 func (node *BindingElement) Clone(f NodeFactoryCoercible) *Node {
-	return cloneNode(f.AsNodeFactory().NewBindingElement(node.DotDotDotToken, node.PropertyName, node.name, node.Initializer), node.AsNode(), f.AsNodeFactory().hooks)
+	return cloneNode(f.AsNodeFactory().NewBindingElement(node.DotDotDotToken, node.PropertyName, node.name, node.InlineQuestionToken, node.InlineType, node.Initializer), node.AsNode(), f.AsNodeFactory().hooks)
 }
 
 func (node *BindingElement) Name() *DeclarationName {

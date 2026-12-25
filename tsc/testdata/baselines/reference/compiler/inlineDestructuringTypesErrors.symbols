@@ -22,37 +22,30 @@ let a: string;
 // IDA1: an annotated pattern is an assignment target
 ({ a:: string } = obj);
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors.ts, 8, 2))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors.ts, 8, 6))
 >obj : Symbol(obj, Decl(inlineDestructuringTypesErrors.ts, 0, 13))
 
 ({ a: a: string } = obj);
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors.ts, 9, 2))
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors.ts, 5, 3))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors.ts, 9, 8))
 >obj : Symbol(obj, Decl(inlineDestructuringTypesErrors.ts, 0, 13))
 
 ({ a:?: string } = obj);
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors.ts, 10, 2))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors.ts, 22, 14))
 >obj : Symbol(obj, Decl(inlineDestructuringTypesErrors.ts, 0, 13))
 
 [a: string] = arr;
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors.ts, 5, 3))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors.ts, 22, 14))
 >arr : Symbol(arr, Decl(inlineDestructuringTypesErrors.ts, 2, 13))
 
 // An array element has no rename slot
 function f6([a:: string]) {}
 >f6 : Symbol(f6, Decl(inlineDestructuringTypesErrors.ts, 11, 18))
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors.ts, 14, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors.ts, 14, 16))
 
 // Unannotated elements of an annotated parameter pattern are implicitly 'any'
 function f8({ a:: string, b, c: { d }, e: [f], ...rest }) {}
 >f8 : Symbol(f8, Decl(inlineDestructuringTypesErrors.ts, 14, 28))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesErrors.ts, 17, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors.ts, 17, 17))
+>a : Symbol(a, Decl(inlineDestructuringTypesErrors.ts, 17, 13))
 >b : Symbol(b, Decl(inlineDestructuringTypesErrors.ts, 17, 25))
 >c : Symbol(c)
 >d : Symbol(d, Decl(inlineDestructuringTypesErrors.ts, 17, 33))
@@ -63,20 +56,16 @@ function f8({ a:: string, b, c: { d }, e: [f], ...rest }) {}
 function f9([a: string, b, ...c]) {}
 >f9 : Symbol(f9, Decl(inlineDestructuringTypesErrors.ts, 17, 60))
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors.ts, 18, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors.ts, 18, 15))
 >b : Symbol(b, Decl(inlineDestructuringTypesErrors.ts, 18, 23))
 >c : Symbol(c, Decl(inlineDestructuringTypesErrors.ts, 18, 26))
 
 function f10({ a:: string, k: { b, ...r } }, [x: number, [y, ...z]]) {}
 >f10 : Symbol(f10, Decl(inlineDestructuringTypesErrors.ts, 18, 36))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesErrors.ts, 19, 14))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors.ts, 19, 18))
+>a : Symbol(a, Decl(inlineDestructuringTypesErrors.ts, 19, 14))
 >k : Symbol(k)
 >b : Symbol(b, Decl(inlineDestructuringTypesErrors.ts, 19, 31))
 >r : Symbol(r, Decl(inlineDestructuringTypesErrors.ts, 19, 34))
 >x : Symbol(x, Decl(inlineDestructuringTypesErrors.ts, 19, 46))
->number : Symbol(number, Decl(inlineDestructuringTypesErrors.ts, 19, 48))
 >y : Symbol(y, Decl(inlineDestructuringTypesErrors.ts, 19, 58))
 >z : Symbol(z, Decl(inlineDestructuringTypesErrors.ts, 19, 60))
 
@@ -84,7 +73,6 @@ function f10({ a:: string, k: { b, ...r } }, [x: number, [y, ...z]]) {}
 const { a: a3: string, b } = { a: "", b: 1 };
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors.ts, 22, 30))
 >a3 : Symbol(a3, Decl(inlineDestructuringTypesErrors.ts, 22, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesErrors.ts, 22, 14))
 >b : Symbol(b, Decl(inlineDestructuringTypesErrors.ts, 22, 22))
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors.ts, 22, 30))
 >b : Symbol(b, Decl(inlineDestructuringTypesErrors.ts, 22, 37))

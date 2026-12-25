@@ -23,24 +23,23 @@ function computed2({ a: x: string, [k]: y: string }) { return y; }
 
 //// [inlineDestructuringTypesDuplicateProperties.js]
 // The same property may be bound more than once
-function d1({ a: x, string, a: y, number }) { }
+function d1({ a: x, a: y }) { }
 d1({ a: 123 });
-function d2({ a: x, string, a: y, string }) { }
+function d2({ a: x, a: y }) { }
 d2({ a: "" });
 // An element with no type has that of the property, whichever element declares it
-function d3({ a: x, string, a: y }) { return y.length; }
-function d4({ a: { x: , string }, a: y }) { return y.x.length; }
-function d5({ a: x, a: y, string }) { } // error, for 'x'
-function d7({ a: { b = 1 }, a: y, z: , number }) { return y.b?.toFixed(); }
-export function d6({ a: x, string, a: y, string }) { }
+function d3({ a: x, a: y }) { return y.length; }
+function d4({ a: { x }, a: y }) { return y.x.length; }
+function d5({ a: x, a: y }) { } // error, for 'x'
+function d7({ a: { b = 1 }, a: y, z }) { return y.b?.toFixed(); }
+export function d6({ a: x, a: y }) { }
 // A computed name of a property that another binding declares
 const k = "a";
-function computed({ a: x, string, [k]: y, number }) { return y; } // error
-function computed2({ a: x, string, [k]: y, string }) { return y; }
+function computed({ a: x, [k]: y }) { return y; } // error
+function computed2({ a: x, [k]: y }) { return y; }
 
 
 //// [inlineDestructuringTypesDuplicateProperties.d.ts]
-export declare function d6({ a: x, string, a: y, string }: {
+export declare function d6({ a: x, a: y }: {
     a: any;
-    string: any;
 }): void;

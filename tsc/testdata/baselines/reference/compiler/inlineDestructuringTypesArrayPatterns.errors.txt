@@ -1,75 +1,39 @@
 inlineDestructuringTypesArrayPatterns.ts(5,22): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesArrayPatterns.ts(5,23): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(5,25): error TS7031: Binding element 'string' implicitly has an 'any' type.
-inlineDestructuringTypesArrayPatterns.ts(6,5): error TS2345: Argument of type '[string]' is not assignable to parameter of type '[any, any]'.
-  Source has 1 element(s) but target requires 2.
+inlineDestructuringTypesArrayPatterns.ts(7,5): error TS2345: Argument of type '[string, number]' is not assignable to parameter of type '[any]'.
+  Source has 2 element(s) but target allows only 1.
+inlineDestructuringTypesArrayPatterns.ts(8,5): error TS2345: Argument of type '[string, number]' is not assignable to parameter of type '[any]'.
+  Source has 2 element(s) but target allows only 1.
 inlineDestructuringTypesArrayPatterns.ts(10,9): error TS2345: Argument of type '[string, number]' is not assignable to parameter of type '[(string | undefined)?]'.
   Source has 2 element(s) but target allows only 1.
-inlineDestructuringTypesArrayPatterns.ts(11,5): error TS2345: Argument of type '[number]' is not assignable to parameter of type '[any, any]'.
-  Source has 1 element(s) but target requires 2.
-inlineDestructuringTypesArrayPatterns.ts(14,5): error TS2345: Argument of type '[]' is not assignable to parameter of type '[any, any]'.
-  Source has 0 element(s) but target requires 2.
-inlineDestructuringTypesArrayPatterns.ts(15,5): error TS2345: Argument of type 'string[]' is not assignable to parameter of type '[any, any]'.
-  Target requires 2 element(s) but source may have fewer.
-inlineDestructuringTypesArrayPatterns.ts(16,17): error TS7010: 'optional', which lacks return-type annotation, implicitly has an 'any' return type.
-inlineDestructuringTypesArrayPatterns.ts(16,26): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypesArrayPatterns.ts(16,28): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(16,37): error TS1005: ')' expected.
-inlineDestructuringTypesArrayPatterns.ts(16,38): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesArrayPatterns.ts(17,10): error TS2345: Argument of type 'never[]' is not assignable to parameter of type 'string'.
-inlineDestructuringTypesArrayPatterns.ts(18,10): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'string'.
-inlineDestructuringTypesArrayPatterns.ts(19,10): error TS2345: Argument of type '[string, number]' is not assignable to parameter of type 'string'.
-inlineDestructuringTypesArrayPatterns.ts(20,10): error TS2345: Argument of type 'number[]' is not assignable to parameter of type 'string'.
-inlineDestructuringTypesArrayPatterns.ts(21,30): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesArrayPatterns.ts(21,31): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(22,13): error TS2345: Argument of type '[]' is not assignable to parameter of type '[any, (string | undefined)?]'.
+inlineDestructuringTypesArrayPatterns.ts(14,5): error TS2345: Argument of type '[]' is not assignable to parameter of type '[any]'.
   Source has 0 element(s) but target requires 1.
-inlineDestructuringTypesArrayPatterns.ts(23,13): error TS2345: Argument of type 'string[]' is not assignable to parameter of type '[any, (string | undefined)?]'.
+inlineDestructuringTypesArrayPatterns.ts(15,5): error TS2345: Argument of type 'string[]' is not assignable to parameter of type '[any]'.
   Target requires 1 element(s) but source may have fewer.
+inlineDestructuringTypesArrayPatterns.ts(16,27): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesArrayPatterns.ts(17,10): error TS2345: Argument of type '[]' is not assignable to parameter of type '[any]'.
+  Source has 0 element(s) but target requires 1.
+inlineDestructuringTypesArrayPatterns.ts(18,10): error TS2345: Argument of type 'string[]' is not assignable to parameter of type '[any]'.
+  Target requires 1 element(s) but source may have fewer.
+inlineDestructuringTypesArrayPatterns.ts(19,10): error TS2345: Argument of type '[string, number]' is not assignable to parameter of type '[any]'.
+  Source has 2 element(s) but target allows only 1.
+inlineDestructuringTypesArrayPatterns.ts(23,13): error TS2345: Argument of type 'string[]' is not assignable to parameter of type '[(string | undefined)?]'.
+  Target allows only 1 element(s) but source may have more.
 inlineDestructuringTypesArrayPatterns.ts(26,23): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesArrayPatterns.ts(26,24): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(26,26): error TS7031: Binding element 'string' implicitly has an 'any' type.
 inlineDestructuringTypesArrayPatterns.ts(26,37): error TS7031: Binding element 'bs' implicitly has an 'any' type.
-inlineDestructuringTypesArrayPatterns.ts(26,39): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(26,41): error TS7031: Binding element 'number' implicitly has an 'any' type.
-inlineDestructuringTypesArrayPatterns.ts(26,47): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(27,6): error TS2345: Argument of type '[string, number, number]' is not assignable to parameter of type '[any, any, any, any, Iterable<any, void, undefined>]'.
-  Source has 3 element(s) but target requires 5.
-inlineDestructuringTypesArrayPatterns.ts(28,6): error TS2345: Argument of type '[string, string]' is not assignable to parameter of type '[any, any, any, any, Iterable<any, void, undefined>]'.
-  Source has 2 element(s) but target requires 5.
-inlineDestructuringTypesArrayPatterns.ts(29,17): error TS7010: 'open', which lacks return-type annotation, implicitly has an 'any' return type.
-inlineDestructuringTypesArrayPatterns.ts(29,22): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypesArrayPatterns.ts(29,24): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(29,53): error TS1005: ')' expected.
-inlineDestructuringTypesArrayPatterns.ts(29,54): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesArrayPatterns.ts(30,6): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'string'.
-inlineDestructuringTypesArrayPatterns.ts(31,6): error TS2345: Argument of type '[string, number]' is not assignable to parameter of type 'string'.
+inlineDestructuringTypesArrayPatterns.ts(29,23): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesArrayPatterns.ts(29,38): error TS7031: Binding element 'rest' implicitly has an 'any' type.
+inlineDestructuringTypesArrayPatterns.ts(30,6): error TS2345: Argument of type 'string[]' is not assignable to parameter of type '[any, ...any[]]'.
+  Source provides no match for required element at position 0 in target.
 inlineDestructuringTypesArrayPatterns.ts(34,25): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypesArrayPatterns.ts(34,26): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(34,28): error TS7031: Binding element 'number' implicitly has an 'any' type.
-inlineDestructuringTypesArrayPatterns.ts(35,6): error TS2345: Argument of type '[string, number]' is not assignable to parameter of type '[any, any, any]'.
-  Source has 2 element(s) but target requires 3.
 inlineDestructuringTypesArrayPatterns.ts(36,26): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesArrayPatterns.ts(36,27): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(36,29): error TS7031: Binding element 'string' implicitly has an 'any' type.
-inlineDestructuringTypesArrayPatterns.ts(36,42): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-inlineDestructuringTypesArrayPatterns.ts(36,42): error TS1003: Identifier expected.
-inlineDestructuringTypesArrayPatterns.ts(36,44): error TS7031: Binding element 'number' implicitly has an 'any' type.
-inlineDestructuringTypesArrayPatterns.ts(37,9): error TS2322: Type '[string]' is not assignable to type '[any, any]'.
-  Source has 1 element(s) but target requires 2.
-inlineDestructuringTypesArrayPatterns.ts(37,15): error TS2741: Property 'number' is missing in type '{ b: number; }' but required in type '{ b: any; number: any; }'.
-inlineDestructuringTypesArrayPatterns.ts(38,18): error TS2741: Property 'number' is missing in type '{ b: number; }' but required in type '{ b: any; number: any; }'.
-inlineDestructuringTypesArrayPatterns.ts(42,5): error TS4104: The type 'readonly [string]' is 'readonly' and cannot be assigned to the mutable type '[any, any]'.
-inlineDestructuringTypesArrayPatterns.ts(45,17): error TS7010: 'args', which lacks return-type annotation, implicitly has an 'any' return type.
-inlineDestructuringTypesArrayPatterns.ts(45,22): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypesArrayPatterns.ts(45,25): error TS2488: Type 'number' must have a '[Symbol.iterator]()' method that returns an iterator.
-inlineDestructuringTypesArrayPatterns.ts(45,27): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(45,38): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(45,47): error TS1005: ')' expected.
-inlineDestructuringTypesArrayPatterns.ts(45,48): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesArrayPatterns.ts(46,6): error TS2345: Argument of type '[string]' is not assignable to parameter of type 'number'.
-inlineDestructuringTypesArrayPatterns.ts(47,6): error TS2345: Argument of type '[string, number]' is not assignable to parameter of type 'number'.
-inlineDestructuringTypesArrayPatterns.ts(48,6): error TS2345: Argument of type '[string, number, boolean]' is not assignable to parameter of type 'number'.
+inlineDestructuringTypesArrayPatterns.ts(36,40): error TS7031: Binding element 'b' implicitly has an 'any' type.
+inlineDestructuringTypesArrayPatterns.ts(38,9): error TS2322: Type '[string, number]' is not assignable to type '[any]'.
+  Source has 2 element(s) but target allows only 1.
+inlineDestructuringTypesArrayPatterns.ts(42,5): error TS4104: The type 'readonly [string]' is 'readonly' and cannot be assigned to the mutable type '[any]'.
+inlineDestructuringTypesArrayPatterns.ts(45,26): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesArrayPatterns.ts(45,37): error TS7031: Binding element 'b' implicitly has an 'any' type.
+inlineDestructuringTypesArrayPatterns.ts(46,1): error TS2554: Expected 2 arguments, but got 1.
+inlineDestructuringTypesArrayPatterns.ts(48,13): error TS2554: Expected 2 arguments, but got 3.
 inlineDestructuringTypesArrayPatterns.ts(52,9): error TS2345: Argument of type '[string, number]' is not assignable to parameter of type '[string]'.
   Source has 2 element(s) but target allows only 1.
 inlineDestructuringTypesArrayPatterns.ts(53,9): error TS2345: Argument of type '[string, number]' is not assignable to parameter of type '[string]'.
@@ -79,73 +43,41 @@ inlineDestructuringTypesArrayPatterns.ts(55,9): error TS2345: Argument of type '
   Source has 0 element(s) but target requires 1.
 inlineDestructuringTypesArrayPatterns.ts(56,9): error TS2345: Argument of type 'string[]' is not assignable to parameter of type '[string]'.
   Target requires 1 element(s) but source may have fewer.
+inlineDestructuringTypesArrayPatterns.ts(59,17): error TS2394: This overload signature is not compatible with its implementation signature.
 inlineDestructuringTypesArrayPatterns.ts(59,23): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesArrayPatterns.ts(59,24): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(59,26): error TS7031: Binding element 'string' implicitly has an 'any' type.
 inlineDestructuringTypesArrayPatterns.ts(60,23): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesArrayPatterns.ts(60,24): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(60,26): error TS2300: Duplicate identifier 'string'.
-inlineDestructuringTypesArrayPatterns.ts(60,26): error TS7031: Binding element 'string' implicitly has an 'any' type.
 inlineDestructuringTypesArrayPatterns.ts(60,34): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypesArrayPatterns.ts(60,35): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(60,37): error TS2300: Duplicate identifier 'string'.
-inlineDestructuringTypesArrayPatterns.ts(60,37): error TS7031: Binding element 'string' implicitly has an 'any' type.
-inlineDestructuringTypesArrayPatterns.ts(61,17): error TS7010: 'over', which lacks return-type annotation, implicitly has an 'any' return type.
-inlineDestructuringTypesArrayPatterns.ts(61,22): error TS2488: Type 'unknown' must have a '[Symbol.iterator]()' method that returns an iterator.
-inlineDestructuringTypesArrayPatterns.ts(61,22): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-inlineDestructuringTypesArrayPatterns.ts(61,24): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(61,35): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(61,45): error TS1005: ')' expected.
-inlineDestructuringTypesArrayPatterns.ts(61,46): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesArrayPatterns.ts(61,47): error TS1128: Declaration or statement expected.
-inlineDestructuringTypesArrayPatterns.ts(61,55): error TS1005: ';' expected.
-inlineDestructuringTypesArrayPatterns.ts(61,64): error TS2304: Cannot find name 'b'.
-inlineDestructuringTypesArrayPatterns.ts(62,14): error TS2322: Type '1' is not assignable to type '2'.
-inlineDestructuringTypesArrayPatterns.ts(65,35): error TS1005: ',' expected.
+inlineDestructuringTypesArrayPatterns.ts(61,23): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesArrayPatterns.ts(61,34): error TS7031: Binding element 'b' implicitly has an 'any' type.
+inlineDestructuringTypesArrayPatterns.ts(65,30): error TS2345: Argument of type '([key]: [any]) => any' is not assignable to parameter of type '(value: [string, number], index: number, array: [string, number][]) => any'.
+  Types of parameters '__0' and 'value' are incompatible.
+    Type '[string, number]' is not assignable to type '[any]'.
+      Source has 2 element(s) but target allows only 1.
+inlineDestructuringTypesArrayPatterns.ts(65,32): error TS7031: Binding element 'key' implicitly has an 'any' type.
 inlineDestructuringTypesArrayPatterns.ts(66,30): error TS2345: Argument of type '([key]: [string]) => string' is not assignable to parameter of type '(value: [string, number], index: number, array: [string, number][]) => string'.
   Types of parameters '__0' and 'value' are incompatible.
     Type '[string, number]' is not assignable to type '[string]'.
       Source has 2 element(s) but target allows only 1.
-inlineDestructuringTypesArrayPatterns.ts(67,35): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(67,45): error TS2493: Tuple type '[string, number]' of length '2' has no element at index '2'.
-inlineDestructuringTypesArrayPatterns.ts(68,35): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(68,45): error TS2493: Tuple type '[string, number]' of length '2' has no element at index '2'.
-inlineDestructuringTypesArrayPatterns.ts(68,56): error TS18048: 'value' is possibly 'undefined'.
-inlineDestructuringTypesArrayPatterns.ts(70,9): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(71,8): error TS2304: Cannot find name 'a'.
-inlineDestructuringTypesArrayPatterns.ts(71,10): error TS1109: Expression expected.
-inlineDestructuringTypesArrayPatterns.ts(71,12): error TS2448: Block-scoped variable 'string' used before its declaration.
-inlineDestructuringTypesArrayPatterns.ts(71,21): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(71,24): error TS2554: Expected 1 arguments, but got 2.
-inlineDestructuringTypesArrayPatterns.ts(72,8): error TS2304: Cannot find name 'a'.
-inlineDestructuringTypesArrayPatterns.ts(72,10): error TS1109: Expression expected.
-inlineDestructuringTypesArrayPatterns.ts(72,12): error TS2448: Block-scoped variable 'string' used before its declaration.
-inlineDestructuringTypesArrayPatterns.ts(72,20): error TS2304: Cannot find name 'b'.
-inlineDestructuringTypesArrayPatterns.ts(72,24): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(72,27): error TS2554: Expected 1 arguments, but got 2.
-inlineDestructuringTypesArrayPatterns.ts(73,9): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(76,10): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(76,12): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesArrayPatterns.ts(70,6): error TS2345: Argument of type '([a]: [any]) => void' is not assignable to parameter of type '(x: string[]) => void'.
+  Types of parameters '__0' and 'x' are incompatible.
+    Type 'string[]' is not assignable to type '[any]'.
+      Target requires 1 element(s) but source may have fewer.
+inlineDestructuringTypesArrayPatterns.ts(70,8): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesArrayPatterns.ts(71,6): error TS2345: Argument of type '([a]: [any]) => void' is not assignable to parameter of type '(x: string[]) => void'.
+  Types of parameters '__0' and 'x' are incompatible.
+    Type 'string[]' is not assignable to type '[any]'.
+      Target requires 1 element(s) but source may have fewer.
+inlineDestructuringTypesArrayPatterns.ts(71,8): error TS7031: Binding element 'a' implicitly has an 'any' type.
 inlineDestructuringTypesArrayPatterns.ts(77,7): error TS2322: Type 'string[]' is not assignable to type '[string]'.
   Target requires 1 element(s) but source may have fewer.
-inlineDestructuringTypesArrayPatterns.ts(78,10): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(78,12): error TS2451: Cannot redeclare block-scoped variable 'string'.
 inlineDestructuringTypesArrayPatterns.ts(79,7): error TS2322: Type '[string, number]' is not assignable to type '[string]'.
   Source has 2 element(s) but target allows only 1.
-inlineDestructuringTypesArrayPatterns.ts(80,10): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(80,12): error TS2451: Cannot redeclare block-scoped variable 'string'.
 inlineDestructuringTypesArrayPatterns.ts(81,7): error TS2322: Type 'Set<string>' is not assignable to type '[string]'.
-inlineDestructuringTypesArrayPatterns.ts(82,10): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(82,11): error TS1181: Array element destructuring pattern expected.
-inlineDestructuringTypesArrayPatterns.ts(82,13): error TS2451: Cannot redeclare block-scoped variable 'string'.
 inlineDestructuringTypesArrayPatterns.ts(83,7): error TS2322: Type 'string[]' is not assignable to type '[(string | undefined)?]'.
   Target allows only 1 element(s) but source may have more.
-inlineDestructuringTypesArrayPatterns.ts(86,10): error TS1005: ',' expected.
-inlineDestructuringTypesArrayPatterns.ts(86,12): error TS2451: Cannot redeclare block-scoped variable 'string'.
-inlineDestructuringTypesArrayPatterns.ts(87,10): error TS1005: ',' expected.
 
 
-==== inlineDestructuringTypesArrayPatterns.ts (124 errors) ====
+==== inlineDestructuringTypesArrayPatterns.ts (47 errors) ====
     declare const xs: string[];
     declare const pair: [string, number];
     
@@ -153,180 +85,108 @@ inlineDestructuringTypesArrayPatterns.ts(87,10): error TS1005: ',' expected.
     export function one([a: string]) {}
                          ~
 !!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                          ~
-!!! error TS1005: ',' expected.
-                            ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
     one([""]);
-        ~~~~
-!!! error TS2345: Argument of type '[string]' is not assignable to parameter of type '[any, any]'.
-!!! error TS2345:   Source has 1 element(s) but target requires 2.
     one(pair); // error
+        ~~~~
+!!! error TS2345: Argument of type '[string, number]' is not assignable to parameter of type '[any]'.
+!!! error TS2345:   Source has 2 element(s) but target allows only 1.
     one(["", 1]); // error
+        ~~~~~~~
+!!! error TS2345: Argument of type '[string, number]' is not assignable to parameter of type '[any]'.
+!!! error TS2345:   Source has 2 element(s) but target allows only 1.
     export function untyped([a = ""]) {}
     untyped(pair); // error
             ~~~~
 !!! error TS2345: Argument of type '[string, number]' is not assignable to parameter of type '[(string | undefined)?]'.
 !!! error TS2345:   Source has 2 element(s) but target allows only 1.
     one([1]); // error
-        ~~~
-!!! error TS2345: Argument of type '[number]' is not assignable to parameter of type '[any, any]'.
-!!! error TS2345:   Source has 1 element(s) but target requires 2.
     
     // A missing element is an error unless the binding is optional or has a default
     one([]); // error
         ~~
-!!! error TS2345: Argument of type '[]' is not assignable to parameter of type '[any, any]'.
-!!! error TS2345:   Source has 0 element(s) but target requires 2.
+!!! error TS2345: Argument of type '[]' is not assignable to parameter of type '[any]'.
+!!! error TS2345:   Source has 0 element(s) but target requires 1.
     one(xs); // error
         ~~
-!!! error TS2345: Argument of type 'string[]' is not assignable to parameter of type '[any, any]'.
-!!! error TS2345:   Target requires 2 element(s) but source may have fewer.
+!!! error TS2345: Argument of type 'string[]' is not assignable to parameter of type '[any]'.
+!!! error TS2345:   Target requires 1 element(s) but source may have fewer.
     export function optional([a?: string]) {}
-                    ~~~~~~~~
-!!! error TS7010: 'optional', which lacks return-type annotation, implicitly has an 'any' return type.
-                             ~~~~~~~~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-                               ~
-!!! error TS1005: ',' expected.
-                                        ~
-!!! error TS1005: ')' expected.
-                                         ~
-!!! error TS1128: Declaration or statement expected.
+                              ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
     optional([]);
              ~~
-!!! error TS2345: Argument of type 'never[]' is not assignable to parameter of type 'string'.
+!!! error TS2345: Argument of type '[]' is not assignable to parameter of type '[any]'.
+!!! error TS2345:   Source has 0 element(s) but target requires 1.
     optional(xs); // error
              ~~
-!!! error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'string'.
+!!! error TS2345: Argument of type 'string[]' is not assignable to parameter of type '[any]'.
+!!! error TS2345:   Target requires 1 element(s) but source may have fewer.
     optional(pair); // error
              ~~~~
-!!! error TS2345: Argument of type '[string, number]' is not assignable to parameter of type 'string'.
+!!! error TS2345: Argument of type '[string, number]' is not assignable to parameter of type '[any]'.
+!!! error TS2345:   Source has 2 element(s) but target allows only 1.
     optional([1]); // error
-             ~~~
-!!! error TS2345: Argument of type 'number[]' is not assignable to parameter of type 'string'.
     export function withDefault([a: string = ""]) {}
-                                 ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                                  ~
-!!! error TS1005: ',' expected.
     withDefault([]);
-                ~~
-!!! error TS2345: Argument of type '[]' is not assignable to parameter of type '[any, (string | undefined)?]'.
-!!! error TS2345:   Source has 0 element(s) but target requires 1.
     withDefault(xs); // error
                 ~~
-!!! error TS2345: Argument of type 'string[]' is not assignable to parameter of type '[any, (string | undefined)?]'.
-!!! error TS2345:   Target requires 1 element(s) but source may have fewer.
+!!! error TS2345: Argument of type 'string[]' is not assignable to parameter of type '[(string | undefined)?]'.
+!!! error TS2345:   Target allows only 1 element(s) but source may have more.
     
     // A rest element types the further elements
     export function rest([a: string, ...bs: number[]]) {}
                           ~
 !!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                           ~
-!!! error TS1005: ',' expected.
-                             ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
                                         ~~
 !!! error TS7031: Binding element 'bs' implicitly has an 'any' type.
-                                          ~
-!!! error TS1005: ',' expected.
-                                            ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
-                                                  ~
-!!! error TS1005: ',' expected.
     rest(["", 1, 2]);
-         ~~~~~~~~~~
-!!! error TS2345: Argument of type '[string, number, number]' is not assignable to parameter of type '[any, any, any, any, Iterable<any, void, undefined>]'.
-!!! error TS2345:   Source has 3 element(s) but target requires 5.
     rest(["", ""]); // error
-         ~~~~~~~~
-!!! error TS2345: Argument of type '[string, string]' is not assignable to parameter of type '[any, any, any, any, Iterable<any, void, undefined>]'.
-!!! error TS2345:   Source has 2 element(s) but target requires 5.
     export function open([a?: string, ...rest: unknown[]]) {}
-                    ~~~~
-!!! error TS7010: 'open', which lacks return-type annotation, implicitly has an 'any' return type.
-                         ~~~~~~~~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-                           ~
-!!! error TS1005: ',' expected.
-                                                        ~
-!!! error TS1005: ')' expected.
-                                                         ~
-!!! error TS1128: Declaration or statement expected.
+                          ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                                         ~~~~
+!!! error TS7031: Binding element 'rest' implicitly has an 'any' type.
     open(xs);
          ~~
-!!! error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'string'.
+!!! error TS2345: Argument of type 'string[]' is not assignable to parameter of type '[any, ...any[]]'.
+!!! error TS2345:   Source provides no match for required element at position 0 in target.
     open(pair);
-         ~~~~
-!!! error TS2345: Argument of type '[string, number]' is not assignable to parameter of type 'string'.
     
     // Holes and nested patterns
     export function hole([, b: number]) {}
                             ~
 !!! error TS7031: Binding element 'b' implicitly has an 'any' type.
-                             ~
-!!! error TS1005: ',' expected.
-                               ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
     hole(pair);
-         ~~~~
-!!! error TS2345: Argument of type '[string, number]' is not assignable to parameter of type '[any, any, any]'.
-!!! error TS2345:   Source has 2 element(s) but target requires 3.
     export function nested([[a: string], { b:: number }]) {}
                              ~
 !!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                              ~
-!!! error TS1005: ',' expected.
-                                ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
-                                             
-!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
-                                             ~
-!!! error TS1003: Identifier expected.
-                                               ~~~~~~
-!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+                                           ~
+!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
     nested([[""], { b: 1 }]);
-            ~~~~
-!!! error TS2322: Type '[string]' is not assignable to type '[any, any]'.
-!!! error TS2322:   Source has 1 element(s) but target requires 2.
-                  ~~~~~~~~
-!!! error TS2741: Property 'number' is missing in type '{ b: number; }' but required in type '{ b: any; number: any; }'.
     nested([["", 1], { b: 1 }]); // error
-                     ~~~~~~~~
-!!! error TS2741: Property 'number' is missing in type '{ b: number; }' but required in type '{ b: any; number: any; }'.
+            ~~~~~~~
+!!! error TS2322: Type '[string, number]' is not assignable to type '[any]'.
+!!! error TS2322:   Source has 2 element(s) but target allows only 1.
     
     // As with '[a]: [string]', a readonly array is not accepted
     declare const readonlyOne: readonly [string];
     one(readonlyOne); // error
         ~~~~~~~~~~~
-!!! error TS4104: The type 'readonly [string]' is 'readonly' and cannot be assigned to the mutable type '[any, any]'.
+!!! error TS4104: The type 'readonly [string]' is 'readonly' and cannot be assigned to the mutable type '[any]'.
     
     // The elements of a rest parameter are arguments
     export function args(...[a: string, b?: number]) {}
-                    ~~~~
-!!! error TS7010: 'args', which lacks return-type annotation, implicitly has an 'any' return type.
-                         ~~~~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-                            ~~~~~~~~~~~~~
-!!! error TS2488: Type 'number' must have a '[Symbol.iterator]()' method that returns an iterator.
-                              ~
-!!! error TS1005: ',' expected.
-                                         ~
-!!! error TS1005: ',' expected.
-                                                  ~
-!!! error TS1005: ')' expected.
-                                                   ~
-!!! error TS1128: Declaration or statement expected.
+                             ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                                        ~
+!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
     args("");
-         ~~
-!!! error TS2345: Argument of type '[string]' is not assignable to parameter of type 'number'.
+    ~~~~
+!!! error TS2554: Expected 2 arguments, but got 1.
     args("", 1);
-         ~~~~~
-!!! error TS2345: Argument of type '[string, number]' is not assignable to parameter of type 'number'.
     args("", 1, true); // error
-         ~~~~~~~~~~~
-!!! error TS2345: Argument of type '[string, number, boolean]' is not assignable to parameter of type 'number'.
+                ~~~~
+!!! error TS2554: Expected 2 arguments, but got 3.
     
     // The same type written out behaves the same
     export function written([a]: [string]) {}
@@ -352,58 +212,32 @@ inlineDestructuringTypesArrayPatterns.ts(87,10): error TS1005: ',' expected.
     
     // The first overload that matches is chosen, and '[a: string]' does not match longer arrays
     export function over([a: string]): 1;
+                    ~~~~
+!!! error TS2394: This overload signature is not compatible with its implementation signature.
+!!! related TS2750 inlineDestructuringTypesArrayPatterns.ts:61:17: The implementation signature is declared here.
                           ~
 !!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                           ~
-!!! error TS1005: ',' expected.
-                             ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
     export function over([a: string, b: string]): 2;
                           ~
 !!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                           ~
-!!! error TS1005: ',' expected.
-                             ~~~~~~
-!!! error TS2300: Duplicate identifier 'string'.
-                             ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
                                      ~
 !!! error TS7031: Binding element 'b' implicitly has an 'any' type.
-                                      ~
-!!! error TS1005: ',' expected.
-                                        ~~~~~~
-!!! error TS2300: Duplicate identifier 'string'.
-                                        ~~~~~~
-!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
     export function over([a: string, b?: unknown]): 1 | 2 { return b === undefined ? 1 : 2; }
-                    ~~~~
-!!! error TS7010: 'over', which lacks return-type annotation, implicitly has an 'any' return type.
-                         ~~~~~~~~~~~~~
-!!! error TS2488: Type 'unknown' must have a '[Symbol.iterator]()' method that returns an iterator.
-                         ~~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
-                           ~
-!!! error TS1005: ',' expected.
-                                      ~
-!!! error TS1005: ',' expected.
-                                                ~
-!!! error TS1005: ')' expected.
-                                                 ~
-!!! error TS1128: Declaration or statement expected.
-                                                  ~
-!!! error TS1128: Declaration or statement expected.
-                                                          ~
-!!! error TS1005: ';' expected.
-                                                                   ~
-!!! error TS2304: Cannot find name 'b'.
+                          ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                                     ~
+!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
     export const overloaded: 2 = over(["", ""]);
-                 ~~~~~~~~~~
-!!! error TS2322: Type '1' is not assignable to type '2'.
     
     // Callbacks
     Object.entries({ x: 1 }).map(([key: string]) => key); // error
-                                      ~
-!!! error TS1005: ',' expected.
+                                 ~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type '([key]: [any]) => any' is not assignable to parameter of type '(value: [string, number], index: number, array: [string, number][]) => any'.
+!!! error TS2345:   Types of parameters '__0' and 'value' are incompatible.
+!!! error TS2345:     Type '[string, number]' is not assignable to type '[any]'.
+!!! error TS2345:       Source has 2 element(s) but target allows only 1.
+                                   ~~~
+!!! error TS7031: Binding element 'key' implicitly has an 'any' type.
     Object.entries({ x: 1 }).map(([key]: [string]) => key); // error
                                  ~~~~~~~~~~~~~~~~~~~~~~~~
 !!! error TS2345: Argument of type '([key]: [string]) => string' is not assignable to parameter of type '(value: [string, number], index: number, array: [string, number][]) => string'.
@@ -411,85 +245,43 @@ inlineDestructuringTypesArrayPatterns.ts(87,10): error TS1005: ',' expected.
 !!! error TS2345:     Type '[string, number]' is not assignable to type '[string]'.
 !!! error TS2345:       Source has 2 element(s) but target allows only 1.
     Object.entries({ x: 1 }).map(([key: string, _]) => key);
-                                      ~
-!!! error TS1005: ',' expected.
-                                                ~
-!!! error TS2493: Tuple type '[string, number]' of length '2' has no element at index '2'.
     Object.entries({ x: 1 }).map(([key: string, value]) => value.toFixed());
-                                      ~
-!!! error TS1005: ',' expected.
-                                                ~~~~~
-!!! error TS2493: Tuple type '[string, number]' of length '2' has no element at index '2'.
-                                                           ~~~~~
-!!! error TS18048: 'value' is possibly 'undefined'.
     declare function call(cb: (x: string[]) => void): void;
     call(([a: string]) => {}); // error
-            ~
-!!! error TS1005: ',' expected.
+         ~~~~~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type '([a]: [any]) => void' is not assignable to parameter of type '(x: string[]) => void'.
+!!! error TS2345:   Types of parameters '__0' and 'x' are incompatible.
+!!! error TS2345:     Type 'string[]' is not assignable to type '[any]'.
+!!! error TS2345:       Target requires 1 element(s) but source may have fewer.
+           ~
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
     call(([a?: string]) => {}); // error
+         ~~~~~~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type '([a]: [any]) => void' is not assignable to parameter of type '(x: string[]) => void'.
+!!! error TS2345:   Types of parameters '__0' and 'x' are incompatible.
+!!! error TS2345:     Type 'string[]' is not assignable to type '[any]'.
+!!! error TS2345:       Target requires 1 element(s) but source may have fewer.
            ~
-!!! error TS2304: Cannot find name 'a'.
-             ~
-!!! error TS1109: Expression expected.
-               ~~~~~~
-!!! error TS2448: Block-scoped variable 'string' used before its declaration.
-!!! related TS2728 inlineDestructuringTypesArrayPatterns.ts:76:12: 'string' is declared here.
-                        ~~
-!!! error TS1005: ',' expected.
-                           ~~
-!!! error TS2554: Expected 1 arguments, but got 2.
+!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
     call(([a?: string, b]) => {});
-           ~
-!!! error TS2304: Cannot find name 'a'.
-             ~
-!!! error TS1109: Expression expected.
-               ~~~~~~
-!!! error TS2448: Block-scoped variable 'string' used before its declaration.
-!!! related TS2728 inlineDestructuringTypesArrayPatterns.ts:76:12: 'string' is declared here.
-                       ~
-!!! error TS2304: Cannot find name 'b'.
-                           ~~
-!!! error TS1005: ',' expected.
-                              ~~
-!!! error TS2554: Expected 1 arguments, but got 2.
     call(([a: string]: string[]) => {});
-            ~
-!!! error TS1005: ',' expected.
     
     // A variable whose bindings are all typed is checked like one with the type written out
     const [v1: string] = xs; // error
-             ~
-!!! error TS1005: ',' expected.
-               ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
     const [w1]: [string] = xs; // error
           ~~~~
 !!! error TS2322: Type 'string[]' is not assignable to type '[string]'.
 !!! error TS2322:   Target requires 1 element(s) but source may have fewer.
     const [v2: string] = pair; // error
-             ~
-!!! error TS1005: ',' expected.
-               ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
     const [w2]: [string] = pair; // error
           ~~~~
 !!! error TS2322: Type '[string, number]' is not assignable to type '[string]'.
 !!! error TS2322:   Source has 2 element(s) but target allows only 1.
     const [v3: string] = new Set([""]); // error
-             ~
-!!! error TS1005: ',' expected.
-               ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
     const [w3]: [string] = new Set([""]); // error
           ~~~~
 !!! error TS2322: Type 'Set<string>' is not assignable to type '[string]'.
     const [v4?: string] = xs; // error
-             ~
-!!! error TS1005: ',' expected.
-              ~
-!!! error TS1181: Array element destructuring pattern expected.
-                ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
     const [w4]: [string?] = xs; // error
           ~~~~
 !!! error TS2322: Type 'string[]' is not assignable to type '[(string | undefined)?]'.
@@ -497,11 +289,5 @@ inlineDestructuringTypesArrayPatterns.ts(87,10): error TS1005: ',' expected.
     
     // With an untyped binding, the variable has the type of its initializer
     const [v5: string, u5] = xs;
-             ~
-!!! error TS1005: ',' expected.
-               ~~~~~~
-!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
     const [v6: number, u6] = xs; // error
-             ~
-!!! error TS1005: ',' expected.
     

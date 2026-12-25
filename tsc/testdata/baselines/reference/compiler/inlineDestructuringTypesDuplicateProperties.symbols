@@ -6,10 +6,8 @@ function d1({ a: x: string, a: y: number }) {}
 >d1 : Symbol(d1, Decl(inlineDestructuringTypesDuplicateProperties.ts, 0, 0))
 >a : Symbol(a)
 >x : Symbol(x, Decl(inlineDestructuringTypesDuplicateProperties.ts, 1, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesDuplicateProperties.ts, 1, 19))
 >a : Symbol(a)
 >y : Symbol(y, Decl(inlineDestructuringTypesDuplicateProperties.ts, 1, 27))
->number : Symbol(number, Decl(inlineDestructuringTypesDuplicateProperties.ts, 1, 33))
 
 d1({ a: 123 });
 >d1 : Symbol(d1, Decl(inlineDestructuringTypesDuplicateProperties.ts, 0, 0))
@@ -19,10 +17,8 @@ function d2({ a: x: string, a: y: string }) {}
 >d2 : Symbol(d2, Decl(inlineDestructuringTypesDuplicateProperties.ts, 2, 15))
 >a : Symbol(a)
 >x : Symbol(x, Decl(inlineDestructuringTypesDuplicateProperties.ts, 3, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesDuplicateProperties.ts, 3, 19))
 >a : Symbol(a)
 >y : Symbol(y, Decl(inlineDestructuringTypesDuplicateProperties.ts, 3, 27))
->string : Symbol(string, Decl(inlineDestructuringTypesDuplicateProperties.ts, 3, 33))
 
 d2({ a: "" });
 >d2 : Symbol(d2, Decl(inlineDestructuringTypesDuplicateProperties.ts, 2, 15))
@@ -33,7 +29,6 @@ function d3({ a: x: string, a: y }) { return y.length; }
 >d3 : Symbol(d3, Decl(inlineDestructuringTypesDuplicateProperties.ts, 4, 14))
 >a : Symbol(a)
 >x : Symbol(x, Decl(inlineDestructuringTypesDuplicateProperties.ts, 7, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesDuplicateProperties.ts, 7, 19))
 >a : Symbol(a)
 >y : Symbol(y, Decl(inlineDestructuringTypesDuplicateProperties.ts, 7, 27))
 >y : Symbol(y, Decl(inlineDestructuringTypesDuplicateProperties.ts, 7, 27))
@@ -41,8 +36,7 @@ function d3({ a: x: string, a: y }) { return y.length; }
 function d4({ a: { x:: string }, a: y }) { return y.x.length; }
 >d4 : Symbol(d4, Decl(inlineDestructuringTypesDuplicateProperties.ts, 7, 56))
 >a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesDuplicateProperties.ts, 8, 18))
->string : Symbol(string, Decl(inlineDestructuringTypesDuplicateProperties.ts, 8, 22))
+>x : Symbol(x, Decl(inlineDestructuringTypesDuplicateProperties.ts, 8, 18))
 >a : Symbol(a)
 >y : Symbol(y, Decl(inlineDestructuringTypesDuplicateProperties.ts, 8, 32))
 >y : Symbol(y, Decl(inlineDestructuringTypesDuplicateProperties.ts, 8, 32))
@@ -53,7 +47,6 @@ function d5({ a: x, a: y: string }) {} // error, for 'x'
 >x : Symbol(x, Decl(inlineDestructuringTypesDuplicateProperties.ts, 9, 13))
 >a : Symbol(a)
 >y : Symbol(y, Decl(inlineDestructuringTypesDuplicateProperties.ts, 9, 19))
->string : Symbol(string, Decl(inlineDestructuringTypesDuplicateProperties.ts, 9, 25))
 
 function d7({ a: { b = 1 }, a: y, z:: number }) { return y.b?.toFixed(); }
 >d7 : Symbol(d7, Decl(inlineDestructuringTypesDuplicateProperties.ts, 9, 38))
@@ -61,19 +54,15 @@ function d7({ a: { b = 1 }, a: y, z:: number }) { return y.b?.toFixed(); }
 >b : Symbol(b, Decl(inlineDestructuringTypesDuplicateProperties.ts, 10, 18))
 >a : Symbol(a)
 >y : Symbol(y, Decl(inlineDestructuringTypesDuplicateProperties.ts, 10, 27))
->z : Symbol(z)
-> : Symbol((Missing), Decl(inlineDestructuringTypesDuplicateProperties.ts, 10, 33))
->number : Symbol(number, Decl(inlineDestructuringTypesDuplicateProperties.ts, 10, 37))
+>z : Symbol(z, Decl(inlineDestructuringTypesDuplicateProperties.ts, 10, 33))
 >y : Symbol(y, Decl(inlineDestructuringTypesDuplicateProperties.ts, 10, 27))
 
 export function d6({ a: x: string, a: y: string }) {}
 >d6 : Symbol(d6, Decl(inlineDestructuringTypesDuplicateProperties.ts, 10, 74))
 >a : Symbol(a)
 >x : Symbol(x, Decl(inlineDestructuringTypesDuplicateProperties.ts, 11, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesDuplicateProperties.ts, 11, 26))
 >a : Symbol(a)
 >y : Symbol(y, Decl(inlineDestructuringTypesDuplicateProperties.ts, 11, 34))
->string : Symbol(string, Decl(inlineDestructuringTypesDuplicateProperties.ts, 11, 40))
 
 
 // A computed name of a property that another binding declares
@@ -84,19 +73,15 @@ function computed({ a: x: string, [k]: y: number }) { return y; } // error
 >computed : Symbol(computed, Decl(inlineDestructuringTypesDuplicateProperties.ts, 15, 14))
 >a : Symbol(a)
 >x : Symbol(x, Decl(inlineDestructuringTypesDuplicateProperties.ts, 16, 19))
->string : Symbol(string, Decl(inlineDestructuringTypesDuplicateProperties.ts, 16, 25))
 >k : Symbol(k, Decl(inlineDestructuringTypesDuplicateProperties.ts, 15, 5))
 >y : Symbol(y, Decl(inlineDestructuringTypesDuplicateProperties.ts, 16, 33))
->number : Symbol(number, Decl(inlineDestructuringTypesDuplicateProperties.ts, 16, 41))
 >y : Symbol(y, Decl(inlineDestructuringTypesDuplicateProperties.ts, 16, 33))
 
 function computed2({ a: x: string, [k]: y: string }) { return y; }
 >computed2 : Symbol(computed2, Decl(inlineDestructuringTypesDuplicateProperties.ts, 16, 65))
 >a : Symbol(a)
 >x : Symbol(x, Decl(inlineDestructuringTypesDuplicateProperties.ts, 17, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesDuplicateProperties.ts, 17, 26))
 >k : Symbol(k, Decl(inlineDestructuringTypesDuplicateProperties.ts, 15, 5))
 >y : Symbol(y, Decl(inlineDestructuringTypesDuplicateProperties.ts, 17, 34))
->string : Symbol(string, Decl(inlineDestructuringTypesDuplicateProperties.ts, 17, 42))
 >y : Symbol(y, Decl(inlineDestructuringTypesDuplicateProperties.ts, 17, 34))
 

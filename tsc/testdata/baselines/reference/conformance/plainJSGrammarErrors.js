@@ -301,7 +301,7 @@ function restCantHaveTrailingComma(...x) {
 ({ ...{} } = {});
 const doom = { e: 1, m: 1, name: "knee-deep" };
 const { ...rest, e: episode, m: mission } = doom;
-const { e: eep, m: em, ...rest: noRestAllowed } = doom;
+const { e: eep, m: em, ...rest } = doom;
 const { e: erp, m: erm, ...noInitialiser = true } = doom;
 // left-over parsing
 var ;

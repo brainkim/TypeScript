@@ -19,10 +19,9 @@ declare let index: number;
 // A default that may be undefined
 function a1({ a:: string = u }) { return a; }
 >a1 : Symbol(a1, Decl(inlineDestructuringTypesWrittenOut.ts, 6, 26))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 9, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesWrittenOut.ts, 9, 17))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 9, 13))
 >u : Symbol(u, Decl(inlineDestructuringTypesWrittenOut.ts, 3, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 9, 13))
 
 function a2({ a = u }: { a?: string }) { return a; }
 >a2 : Symbol(a2, Decl(inlineDestructuringTypesWrittenOut.ts, 9, 45))
@@ -34,7 +33,6 @@ function a2({ a = u }: { a?: string }) { return a; }
 function a3([a: string = u]) { return a; }
 >a3 : Symbol(a3, Decl(inlineDestructuringTypesWrittenOut.ts, 10, 52))
 >a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 12, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesWrittenOut.ts, 12, 15))
 >u : Symbol(u, Decl(inlineDestructuringTypesWrittenOut.ts, 3, 13))
 >a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 12, 13))
 
@@ -47,10 +45,9 @@ function a4([a = u]: [string?]) { return a; }
 function a5({ o: { a:: string = u } }) { return a; }
 >a5 : Symbol(a5, Decl(inlineDestructuringTypesWrittenOut.ts, 13, 45))
 >o : Symbol(o)
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 15, 18))
->string : Symbol(string, Decl(inlineDestructuringTypesWrittenOut.ts, 15, 22))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 15, 18))
 >u : Symbol(u, Decl(inlineDestructuringTypesWrittenOut.ts, 3, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 15, 18))
 
 function a6({ o: { a = u } }: { o: { a?: string } }) { return a; }
 >a6 : Symbol(a6, Decl(inlineDestructuringTypesWrittenOut.ts, 15, 52))
@@ -64,9 +61,8 @@ function a6({ o: { a = u } }: { o: { a?: string } }) { return a; }
 // A default of the wrong type
 function b1({ a:: string = 1 }) { return a; } // error
 >b1 : Symbol(b1, Decl(inlineDestructuringTypesWrittenOut.ts, 16, 66))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 19, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesWrittenOut.ts, 19, 17))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 19, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 19, 13))
 
 function b2({ a = 1 }: { a?: string }) { return a; } // error
 >b2 : Symbol(b2, Decl(inlineDestructuringTypesWrittenOut.ts, 19, 45))
@@ -77,11 +73,9 @@ function b2({ a = 1 }: { a?: string }) { return a; } // error
 // A void default
 function c1({ a:: void = v() }) { return a; } // error
 >c1 : Symbol(c1, Decl(inlineDestructuringTypesWrittenOut.ts, 20, 52))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 23, 13))
->void : Symbol(void)
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 23, 17))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 23, 13))
 >v : Symbol(v, Decl(inlineDestructuringTypesWrittenOut.ts, 3, 36))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 23, 13))
 
 function c2({ a = v() }: { a?: void }) { return a; } // error
 >c2 : Symbol(c2, Decl(inlineDestructuringTypesWrittenOut.ts, 23, 45))
@@ -92,12 +86,9 @@ function c2({ a = v() }: { a?: void }) { return a; } // error
 
 function c3({ a:: string | void = v() }) { return a; } // error
 >c3 : Symbol(c3, Decl(inlineDestructuringTypesWrittenOut.ts, 24, 52))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 26, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesWrittenOut.ts, 26, 17))
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 26, 24))
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 26, 26))
->v : Symbol(v, Decl(inlineDestructuringTypesWrittenOut.ts, 26, 33))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 26, 13))
+>v : Symbol(v, Decl(inlineDestructuringTypesWrittenOut.ts, 3, 36))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 26, 13))
 
 function c4({ a = v() }: { a?: string | void }) { return a; } // error
 >c4 : Symbol(c4, Decl(inlineDestructuringTypesWrittenOut.ts, 26, 54))
@@ -109,8 +100,8 @@ function c4({ a = v() }: { a?: string | void }) { return a; } // error
 // A default that refers to its own binding
 function d1({ a:: () => any = () => a }) {} // error
 >d1 : Symbol(d1, Decl(inlineDestructuringTypesWrittenOut.ts, 27, 61))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 30, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 30, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 30, 13))
 
 function d2({ a = () => a }: { a?: () => any }) {} // error
 >d2 : Symbol(d2, Decl(inlineDestructuringTypesWrittenOut.ts, 30, 43))
@@ -119,9 +110,8 @@ function d2({ a = () => a }: { a?: () => any }) {} // error
 >a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 31, 30))
 
 const { d3:: number = d3 } = {} as { d3?: number }; // error
->d3 : Symbol(d3, Decl(inlineDestructuringTypesWrittenOut.ts, 33, 36))
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 33, 7))
->number : Symbol(number, Decl(inlineDestructuringTypesWrittenOut.ts, 33, 12))
+>d3 : Symbol(d3, Decl(inlineDestructuringTypesWrittenOut.ts, 33, 7))
+>d3 : Symbol(d3, Decl(inlineDestructuringTypesWrittenOut.ts, 33, 7))
 >d3 : Symbol(d3, Decl(inlineDestructuringTypesWrittenOut.ts, 33, 36))
 
 const { d4 = d4 }: { d4?: number } = {}; // error
@@ -134,7 +124,6 @@ function e1({ [key]: x: number }) { return x; }
 >e1 : Symbol(e1, Decl(inlineDestructuringTypesWrittenOut.ts, 34, 40))
 >key : Symbol(key, Decl(inlineDestructuringTypesWrittenOut.ts, 5, 11))
 >x : Symbol(x, Decl(inlineDestructuringTypesWrittenOut.ts, 37, 13))
->number : Symbol(number, Decl(inlineDestructuringTypesWrittenOut.ts, 37, 23))
 >x : Symbol(x, Decl(inlineDestructuringTypesWrittenOut.ts, 37, 13))
 
 function e2({ [key]: x }: { [key]: number }) { return x; }
@@ -166,10 +155,7 @@ function f1({ [key]: x: number, id:: string }) { return x; }
 >f1 : Symbol(f1, Decl(inlineDestructuringTypesWrittenOut.ts, 42, 14))
 >key : Symbol(key, Decl(inlineDestructuringTypesWrittenOut.ts, 5, 11))
 >x : Symbol(x, Decl(inlineDestructuringTypesWrittenOut.ts, 45, 13))
->number : Symbol(number, Decl(inlineDestructuringTypesWrittenOut.ts, 45, 23))
->id : Symbol(id)
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 45, 31))
->string : Symbol(string, Decl(inlineDestructuringTypesWrittenOut.ts, 45, 36))
+>id : Symbol(id, Decl(inlineDestructuringTypesWrittenOut.ts, 45, 31))
 >x : Symbol(x, Decl(inlineDestructuringTypesWrittenOut.ts, 45, 13))
 
 function f2({ [key]: x, id }: { [key]: number; id: string }) { return x; }
@@ -206,12 +192,8 @@ function f3({ [index]: x: number, id:: string, 0: y: boolean }) { return x; }
 >f3 : Symbol(f3, Decl(inlineDestructuringTypesWrittenOut.ts, 50, 24))
 >index : Symbol(index, Decl(inlineDestructuringTypesWrittenOut.ts, 6, 11))
 >x : Symbol(x, Decl(inlineDestructuringTypesWrittenOut.ts, 52, 13))
->number : Symbol(number, Decl(inlineDestructuringTypesWrittenOut.ts, 52, 25))
->id : Symbol(id)
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 52, 33))
->string : Symbol(string, Decl(inlineDestructuringTypesWrittenOut.ts, 52, 38))
+>id : Symbol(id, Decl(inlineDestructuringTypesWrittenOut.ts, 52, 33))
 >y : Symbol(y, Decl(inlineDestructuringTypesWrittenOut.ts, 52, 46))
->boolean : Symbol(boolean, Decl(inlineDestructuringTypesWrittenOut.ts, 52, 52))
 >x : Symbol(x, Decl(inlineDestructuringTypesWrittenOut.ts, 52, 13))
 
 function f4({ [index]: x, id, 0: y }: { [index]: number; id: string; 0: boolean }) { return x; }
@@ -240,13 +222,10 @@ f4({ id: "", 0: true, 1: 1 });
 
 // Variables
 const { g1:: string = u, [key]: g2: string } = {} as { g1?: string, [key: string]: string | undefined }; // error
->g1 : Symbol(g1, Decl(inlineDestructuringTypesWrittenOut.ts, 58, 54))
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 58, 7))
->string : Symbol(string, Decl(inlineDestructuringTypesWrittenOut.ts, 58, 12))
+>g1 : Symbol(g1, Decl(inlineDestructuringTypesWrittenOut.ts, 58, 7))
 >u : Symbol(u, Decl(inlineDestructuringTypesWrittenOut.ts, 3, 13))
 >key : Symbol(key, Decl(inlineDestructuringTypesWrittenOut.ts, 5, 11))
 >g2 : Symbol(g2, Decl(inlineDestructuringTypesWrittenOut.ts, 58, 24))
->string : Symbol(string, Decl(inlineDestructuringTypesWrittenOut.ts, 58, 35))
 >g1 : Symbol(g1, Decl(inlineDestructuringTypesWrittenOut.ts, 58, 54))
 >key : Symbol(key, Decl(inlineDestructuringTypesWrittenOut.ts, 58, 69))
 
@@ -262,9 +241,7 @@ const { g3 = u, [key]: g4 }: { g3?: string, [key]: string } = {} as { g3?: strin
 >key : Symbol(key, Decl(inlineDestructuringTypesWrittenOut.ts, 59, 84))
 
 export const { h1:: string = u } = {} as { h1?: string };
->h1 : Symbol(h1, Decl(inlineDestructuringTypesWrittenOut.ts, 60, 42))
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 60, 14))
->string : Symbol(string, Decl(inlineDestructuringTypesWrittenOut.ts, 60, 19))
+>h1 : Symbol(h1, Decl(inlineDestructuringTypesWrittenOut.ts, 60, 14))
 >u : Symbol(u, Decl(inlineDestructuringTypesWrittenOut.ts, 3, 13))
 >h1 : Symbol(h1, Decl(inlineDestructuringTypesWrittenOut.ts, 60, 42))
 
@@ -283,18 +260,11 @@ type Shape = { kind: "a"; v: string } | { kind: "b"; v: number };
 
 function i1({ kind:: "a" | "b", v:: string | number, ...rest: Shape }) { if (kind === "a") return v.length; return 0; }
 >i1 : Symbol(i1, Decl(inlineDestructuringTypesWrittenOut.ts, 64, 65))
->kind : Symbol(kind)
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 65, 13))
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 65, 20))
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 65, 24))
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 65, 26))
+>kind : Symbol(kind, Decl(inlineDestructuringTypesWrittenOut.ts, 65, 13))
 >v : Symbol(v, Decl(inlineDestructuringTypesWrittenOut.ts, 65, 31))
-> : Symbol(unknown)
->string : Symbol(string, Decl(inlineDestructuringTypesWrittenOut.ts, 65, 35))
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 65, 42))
->number : Symbol(number, Decl(inlineDestructuringTypesWrittenOut.ts, 65, 44))
 >rest : Symbol(rest, Decl(inlineDestructuringTypesWrittenOut.ts, 65, 52))
 >Shape : Symbol(Shape, Decl(inlineDestructuringTypesWrittenOut.ts, 61, 46))
+>kind : Symbol(kind, Decl(inlineDestructuringTypesWrittenOut.ts, 65, 13))
 >v : Symbol(v, Decl(inlineDestructuringTypesWrittenOut.ts, 65, 31))
 
 function i2({ kind, v, ...rest }: { kind: "a" | "b"; v: string | number } & Shape) { if (kind === "a") return v.length; return 0; }
@@ -313,13 +283,10 @@ function i2({ kind, v, ...rest }: { kind: "a" | "b"; v: string | number } & Shap
 // A binding that may be missing
 function j1({ a:?: string, b:: { c: string } | undefined }) { return a.length + b.c.length; } // error
 >j1 : Symbol(j1, Decl(inlineDestructuringTypesWrittenOut.ts, 66, 131))
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 69, 13))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 69, 13))
 >b : Symbol(b, Decl(inlineDestructuringTypesWrittenOut.ts, 69, 26))
-> : Symbol(unknown)
->c : Symbol(c)
->string : Symbol(string, Decl(inlineDestructuringTypesWrittenOut.ts, 69, 32))
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 69, 44))
->undefined : Symbol(undefined, Decl(inlineDestructuringTypesWrittenOut.ts, 69, 46))
+>c : Symbol(c, Decl(inlineDestructuringTypesWrittenOut.ts, 69, 32))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 69, 13))
 >b : Symbol(b, Decl(inlineDestructuringTypesWrittenOut.ts, 69, 26))
 
 function j2({ a, b }: { a?: string; b: { c: string } | undefined }) { return a.length + b.c.length; } // error
@@ -341,13 +308,10 @@ function j2({ a, b }: { a?: string; b: { c: string } | undefined }) { return a.l
 // Types that refer to the bindings beside them
 function k1({ a:: string, b:: typeof a }) { return b; }
 >k1 : Symbol(k1, Decl(inlineDestructuringTypesWrittenOut.ts, 70, 101))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 73, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesWrittenOut.ts, 73, 17))
->b : Symbol(b)
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 73, 25))
->typeof : Symbol(typeof)
->a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 73, 29))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 73, 13))
+>b : Symbol(b, Decl(inlineDestructuringTypesWrittenOut.ts, 73, 25))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 73, 13))
+>b : Symbol(b, Decl(inlineDestructuringTypesWrittenOut.ts, 73, 25))
 
 function k2({ a, b }: { a: string; b: typeof a }) { return b; }
 >k2 : Symbol(k2, Decl(inlineDestructuringTypesWrittenOut.ts, 73, 55))
@@ -361,10 +325,9 @@ function k2({ a, b }: { a: string; b: typeof a }) { return b; }
 function k3([a: string, b: typeof a]) { return b; } // error
 >k3 : Symbol(k3, Decl(inlineDestructuringTypesWrittenOut.ts, 74, 63))
 >a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 75, 13))
->string : Symbol(string, Decl(inlineDestructuringTypesWrittenOut.ts, 75, 15))
 >b : Symbol(b, Decl(inlineDestructuringTypesWrittenOut.ts, 75, 23))
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 75, 26))
->a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 75, 33))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 75, 13))
+>b : Symbol(b, Decl(inlineDestructuringTypesWrittenOut.ts, 75, 23))
 
 function k4([a, b]: [string, typeof a]) { return b; } // error
 >k4 : Symbol(k4, Decl(inlineDestructuringTypesWrittenOut.ts, 75, 51))
@@ -376,13 +339,10 @@ function k4([a, b]: [string, typeof a]) { return b; } // error
 // Exported functions
 export function l1({ a:: string = u, [key]: x: number }) { return { a, x }; }
 >l1 : Symbol(l1, Decl(inlineDestructuringTypesWrittenOut.ts, 76, 53))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesWrittenOut.ts, 79, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesWrittenOut.ts, 79, 24))
+>a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 79, 20))
 >u : Symbol(u, Decl(inlineDestructuringTypesWrittenOut.ts, 3, 13))
 >key : Symbol(key, Decl(inlineDestructuringTypesWrittenOut.ts, 5, 11))
 >x : Symbol(x, Decl(inlineDestructuringTypesWrittenOut.ts, 79, 36))
->number : Symbol(number, Decl(inlineDestructuringTypesWrittenOut.ts, 79, 46))
 >a : Symbol(a, Decl(inlineDestructuringTypesWrittenOut.ts, 79, 67))
 >x : Symbol(x, Decl(inlineDestructuringTypesWrittenOut.ts, 79, 70))
 

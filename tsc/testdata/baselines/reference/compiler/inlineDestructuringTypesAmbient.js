@@ -53,49 +53,36 @@ function h2(cb: ({ a:: string }) => void): ({ a:: string }) => void { return cb;
 
 //// [inlineDestructuringTypesAmbient.js]
 // An ambient variable is written with its types outside of its pattern, as it is in declaration files
-void ; // error
-({ a: , string }) => void  > ;
-F; // error
-infer;
-R ? R : never; // error
 class C1 {
-    q;
-    void; // error
+    q; // error
 }
-function h1({ cb: , }) { }
-({ a: , string }) => void ;
-{ } // error
-void { return: cb, }; // error
+function h1({ cb }) { } // error
+function h2(cb) { return cb; } // error
 export {};
 
 
 //// [inlineDestructuringTypesAmbient.d.ts]
-export declare const { a1: , string, b1: , number }: {
+export declare const { a1, b1 }: {
     a1: any;
     b1: any;
-    number: any;
-    string: any;
 };
 export declare const { a2, b2 }: {
     a2: string;
     b2: number;
 };
-export declare const [c1, string, d1, number]: [any, any, any, any];
+export declare const [c1, d1]: [any, any];
 export declare const [c2, d2]: [string, number];
-export declare const { e1: , string, e2 }: {
+export declare const { e1, e2 }: {
     e1: any;
     e2: any;
-    string: any;
 };
 declare global {
-    var { globalVariable: , string }: {
+    var { globalVariable }: {
         globalVariable: any;
-        string: any;
     };
 }
 declare global {
-    function globalFunction({ a: , string }: {
+    function globalFunction({ a }: {
         a: any;
-        string: any;
     }): void;
 }

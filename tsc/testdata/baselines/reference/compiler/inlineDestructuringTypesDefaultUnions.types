@@ -3,91 +3,61 @@
 === inlineDestructuringTypesDefaultUnions.ts ===
 // Only an optional element before a required one gains `undefined`, as another member of a union
 export function f1({ mode:: "fast" | "safe" = "safe" }) { return mode; }
->f1 : ({ mode: , "fast":  }: { fast: any; mode: any; }, : any, : any, : any) => any
->mode : any
-> : any
-> : any
-> : any
-> : any
-> : any
->mode : any
+>f1 : ({ mode }: { mode?: string | undefined; }) => string
+>mode : string
+>"safe" : "safe"
+>mode : string
 
 export function f2({ cb:: (() => void) | null = null }) { return cb; }
->f2 : ({ cb: , }: { cb: any; }) => any
->cb : any
-> : any
->(() => void) | null : number
->(() => void) : () => undefined
->() => void : () => undefined
->void : undefined
-> : any
->cb : any
+>f2 : ({ cb }: { cb?: null | undefined; }) => null
+>cb : null
+>cb : null
 
 export function f3([a: string | number = 0, b: number]) { return [a, b]; }
->f3 : ([a, string]: [any, any], : any, number: number | undefined, b: number) => any
->a : any
->string : any
-> : any
->number : number
+>f3 : ([a, b]: [number | undefined, any]) => any[]
+>a : number
 >0 : 0
->b : number
+>b : any
 >[a, b] : any[]
->a : any
+>a : number
 >b : any
 
 export function f4([a?: string | number, b: number]) { return [a, b]; }
->f4 : ([a]?: string | number, b: number) => any
+>f4 : ([a, b]: [any, any]) => any[]
 >a : any
->b : number
+>b : any
 >[a, b] : any[]
 >a : any
 >b : any
 
 export function f5({ a: { b }: { b: string } | { b: number } = { b: "" } }) { return b; }
->f5 : ({ a: { b }, }: { a: { b: any; }; }, { b: string }: { b: any; }, : any, { b: number }?: { b: string; }) => any
+>f5 : ({ a: { b } }: { a?: { b: string; } | undefined; }) => string
 >a : any
->b : any
->b : any
->string : any
-> : any
->b : any
->number : string
+>b : string
+>b : string
+>b : number
 >{ b: "" } : { b: string; }
 >b : string
 >"" : ""
->b : any
+>b : string
 
 // Other types
 export function f6({ cb:: () => void = () => {} }) { return cb; }
->f6 : ({ cb: , }: { cb: any; }) => any
->cb : any
-> : any
->() => void : () => undefined
->void : undefined
-> : any
+>f6 : ({ cb }: { cb?: (() => void) | undefined; }) => () => void
+>cb : () => void
 >() => {} : () => void
->cb : any
+>cb : () => void
 
 export function f7({ k:: keyof { a: 1 } = "a" }) { return k; }
->f7 : ({ k: , keyof }: { k: any; keyof: any; }, { a: , 1:  }?: string) => any
->k : any
-> : any
->keyof : any
->a : any
-> : any
-> : string
+>f7 : ({ k }: { k?: string | undefined; }) => string
+>k : string
+>a : 1
 >"a" : "a"
->k : any
+>k : string
 
 export function f8({ p:: ("a" | "b") = "a" }) { return p; }
->f8 : ({ p: , }: { p: any; }) => any
->p : any
-> : any
->("a" | "b") = "a" : "a"
->("a" | "b") : number
->"a" | "b" : number
+>f8 : ({ p }: { p?: string | undefined; }) => string
+>p : string
 >"a" : "a"
->"b" : "b"
->"a" : "a"
->p : any
+>p : string
 

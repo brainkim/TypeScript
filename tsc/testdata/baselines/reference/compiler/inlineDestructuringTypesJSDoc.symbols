@@ -7,31 +7,26 @@ export function f1({
 
     /** The user's name. */
     name:: string,
-> : Symbol((Missing), Decl(inlineDestructuringTypesJSDoc.ts, 1, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesJSDoc.ts, 3, 10))
+>name : Symbol(name, Decl(inlineDestructuringTypesJSDoc.ts, 1, 20))
 
     /**
      * A display name.
      * @deprecated Use `name`.
      */
     displayName:?: string,
-> : Symbol((Missing), Decl(inlineDestructuringTypesJSDoc.ts, 3, 18))
+>displayName : Symbol(displayName, Decl(inlineDestructuringTypesJSDoc.ts, 3, 18))
 
     // A line comment is not documentation.
     age:: number,
 >age : Symbol(age, Decl(inlineDestructuringTypesJSDoc.ts, 8, 26))
-> : Symbol(unknown)
->number : Symbol(number, Decl(inlineDestructuringTypesJSDoc.ts, 10, 9))
 
     /** Where they live. */
     address: {
->address : Symbol(address, Decl(inlineDestructuringTypesJSDoc.ts, 10, 17))
+>address : Symbol(address)
 
         /** The city. */
         city:: string,
 >city : Symbol(city, Decl(inlineDestructuringTypesJSDoc.ts, 12, 14))
-> : Symbol(unknown)
->string : Symbol(string, Decl(inlineDestructuringTypesJSDoc.ts, 14, 14))
 
     },
 }) {}
@@ -42,9 +37,7 @@ export function f2({
 
     /** Documented. */
     a:: string,
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesJSDoc.ts, 19, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesJSDoc.ts, 21, 7))
+>a : Symbol(a, Decl(inlineDestructuringTypesJSDoc.ts, 19, 20))
 
     b = 0,
 >b : Symbol(b, Decl(inlineDestructuringTypesJSDoc.ts, 21, 15))
@@ -57,18 +50,15 @@ export const f3 = ({
 
     /** Documented. */
     a:: string,
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesJSDoc.ts, 26, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesJSDoc.ts, 28, 7))
+>a : Symbol(a, Decl(inlineDestructuringTypesJSDoc.ts, 26, 20))
 
 }) => a;
+>a : Symbol(a, Decl(inlineDestructuringTypesJSDoc.ts, 26, 20))
 
 // As with other declarations, a comment on the line of the preceding token is not written on its own
 export function f4({ /** On the same line. */ a:: string }) {}
 >f4 : Symbol(f4, Decl(inlineDestructuringTypesJSDoc.ts, 29, 8))
->a : Symbol(a)
-> : Symbol((Missing), Decl(inlineDestructuringTypesJSDoc.ts, 32, 20))
->string : Symbol(string, Decl(inlineDestructuringTypesJSDoc.ts, 32, 49))
+>a : Symbol(a, Decl(inlineDestructuringTypesJSDoc.ts, 32, 20))
 
 // A binding with no inline type is documented as before
 export function f5({ /** Not a property. */ a }: { a: string }) {}

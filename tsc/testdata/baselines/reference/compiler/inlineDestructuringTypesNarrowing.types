@@ -10,21 +10,17 @@ type Action = { kind: "a"; payload: string } | { kind: "b"; payload: number };
 >payload : number
 
 function f({ kind, payload:: any }: Action) { payload.anything; }
->f : ({ kind, payload: , any }: Action) => void
+>f : ({ kind, payload }: Action) => void
 >kind : "a" | "b"
->payload : any
-> : string | number
->any : any
+>payload : string | number
 >payload.anything : any
->payload : any
+>payload : string | number
 >anything : any
 
 function g({ kind, payload:: unknown }: Action) {
->g : ({ kind, payload: , unknown }: Action) => void
+>g : ({ kind, payload }: Action) => void
 >kind : "a" | "b"
->payload : any
-> : string | number
->unknown : any
+>payload : string | number
 
     if (kind === "a") {
 >kind === "a" : boolean
@@ -32,34 +28,29 @@ function g({ kind, payload:: unknown }: Action) {
 >"a" : "a"
 
         payload.toUpperCase();
->payload.toUpperCase() : any
->payload.toUpperCase : any
->payload : any
->toUpperCase : any
+>payload.toUpperCase() : string
+>payload.toUpperCase : () => string
+>payload : string
+>toUpperCase : () => string
     }
 }
 function h({ kind, payload:: string | number }: Action) {
->h : ({ kind, payload: , string }: { kind: any; payload: any; string: any; }, : any, number: any, Action: any) => any
->kind : any
->payload : any
-> : any
->string : any
-> : any
->number : any
->Action : any
+>h : ({ kind, payload }: Action) => string | number | undefined
+>kind : "a" | "b"
+>payload : string | number
 
     const p: typeof payload = payload;
->p : any
->payload : any
->payload : any
+>p : string | number
+>payload : string | number
+>payload : string | number
 
     if (kind === "a") {
 >kind === "a" : boolean
->kind : any
+>kind : "a" | "b"
 >"a" : "a"
 
         return p;
->p : any
+>p : string | number
     }
 }
 
@@ -68,10 +59,8 @@ declare class C {
 >C : C
 
     private m({ a:: string, b }): void;
->m : ({ a: , string, b }: { a: any; b: any; string: any; }) => void
+>m : ({ a, b }: { a: any; b: any; }) => void
 >a : any
-> : any
->string : any
 >b : any
 }
 

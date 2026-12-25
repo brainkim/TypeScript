@@ -3956,6 +3956,22 @@ var File_0_has_a_registered_content_mapper_extension_but_does_not_match_any_cont
 
 var Content_mapper_0_must_specify_extensions_in_tsconfig_or_its_package_manifest = &Message{code: 18141, category: CategoryError, key: "Content_mapper_0_must_specify_extensions_in_tsconfig_or_its_package_manifest_18141", text: "Content mapper '{0}' must specify 'extensions' in tsconfig or its package manifest."}
 
+var Inline_type_annotations_can_only_be_used_in_a_variable_or_parameter_declaration = &Message{code: 18150, category: CategoryError, key: "Inline_type_annotations_can_only_be_used_in_a_variable_or_parameter_declaration_18150", text: "Inline type annotations can only be used in a variable or parameter declaration."}
+
+var Catch_clause_variable_cannot_use_an_inline_type_annotation = &Message{code: 18151, category: CategoryError, key: "Catch_clause_variable_cannot_use_an_inline_type_annotation_18151", text: "Catch clause variable cannot use an inline type annotation."}
+
+var Did_you_mean_0_1_can_only_follow_a_property_name_in_an_object_binding_pattern = &Message{code: 18152, category: CategoryError, key: "Did_you_mean_0_1_can_only_follow_a_property_name_in_an_object_binding_pattern_18152", text: "Did you mean '{0}'? '{1}' can only follow a property name in an object binding pattern."}
+
+var X_cannot_follow_a_property_name_in_an_object_binding_pattern_Did_you_mean_0_Colon_Colon = &Message{code: 18153, category: CategoryError, key: "cannot_follow_a_property_name_in_an_object_binding_pattern_Did_you_mean_0_Colon_Colon_18153", text: "'?' cannot follow a property name in an object binding pattern. Did you mean '{0}:?:'?"}
+
+var Inline_type_annotations_can_only_be_used_in_an_implementation_or_its_overloads = &Message{code: 18154, category: CategoryError, key: "Inline_type_annotations_can_only_be_used_in_an_implementation_or_its_overloads_18154", text: "Inline type annotations can only be used in an implementation or its overloads."}
+
+var A_rest_element_cannot_be_optional = &Message{code: 18155, category: CategoryError, key: "A_rest_element_cannot_be_optional_18155", text: "A rest element cannot be optional."}
+
+var Binding_element_cannot_have_question_mark_and_initializer = &Message{code: 18156, category: CategoryError, key: "Binding_element_cannot_have_question_mark_and_initializer_18156", text: "Binding element cannot have question mark and initializer."}
+
+var Inline_type_annotations_are_not_allowed_in_ambient_contexts = &Message{code: 18157, category: CategoryError, key: "Inline_type_annotations_are_not_allowed_in_ambient_contexts_18157", text: "Inline type annotations are not allowed in ambient contexts."}
+
 var X_nodenext_if_module_is_nodenext_node16_if_module_is_node16_or_node18_otherwise_bundler = &Message{code: 69010, category: CategoryMessage, key: "nodenext_if_module_is_nodenext_node16_if_module_is_node16_or_node18_otherwise_bundler_69010", text: "`nodenext` if `module` is `nodenext`; `node16` if `module` is `node16` or `node18`; otherwise, `bundler`."}
 
 var File_is_a_CommonJS_module_it_may_be_converted_to_an_ES_module = &Message{code: 80001, category: CategorySuggestion, key: "File_is_a_CommonJS_module_it_may_be_converted_to_an_ES_module_80001", text: "File is a CommonJS module; it may be converted to an ES module."}
@@ -6474,6 +6490,14 @@ var allMessages = [...]**Message{
 	&This_relative_import_path_is_unsafe_to_rewrite_because_it_appears_not_to_match_the_content_mapper_s_include_but_does_after_resolution_with_rootDirs_and_moduleSuffixes,
 	&File_0_has_a_registered_content_mapper_extension_but_does_not_match_any_content_mapper_s_include,
 	&Content_mapper_0_must_specify_extensions_in_tsconfig_or_its_package_manifest,
+	&Inline_type_annotations_can_only_be_used_in_a_variable_or_parameter_declaration,
+	&Catch_clause_variable_cannot_use_an_inline_type_annotation,
+	&Did_you_mean_0_1_can_only_follow_a_property_name_in_an_object_binding_pattern,
+	&X_cannot_follow_a_property_name_in_an_object_binding_pattern_Did_you_mean_0_Colon_Colon,
+	&Inline_type_annotations_can_only_be_used_in_an_implementation_or_its_overloads,
+	&A_rest_element_cannot_be_optional,
+	&Binding_element_cannot_have_question_mark_and_initializer,
+	&Inline_type_annotations_are_not_allowed_in_ambient_contexts,
 	&X_nodenext_if_module_is_nodenext_node16_if_module_is_node16_or_node18_otherwise_bundler,
 	&File_is_a_CommonJS_module_it_may_be_converted_to_an_ES_module,
 	&This_constructor_function_may_be_converted_to_a_class_declaration,

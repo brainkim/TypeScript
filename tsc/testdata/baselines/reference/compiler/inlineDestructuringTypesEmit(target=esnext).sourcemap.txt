@@ -8,19 +8,96 @@ sources: inlineDestructuringTypesEmit.ts
 emittedFile:inlineDestructuringTypesEmit.js
 sourceFile:inlineDestructuringTypesEmit.ts
 -------------------------------------------------------------------
->>>{
+>>>export function f({ a, b: c, d = 0, ...rest }, [x, y, ...zs]) {
 1 >
-2 >^
-3 > ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^->
+2 >^^^^^^
+3 >      ^^^^^^^^^^
+4 >                ^
+5 >                 ^
+6 >                  ^^
+7 >                    ^
+8 >                     ^^
+9 >                       ^
+10>                        ^^
+11>                          ^
+12>                           ^^
+13>                             ^
+14>                              ^^^
+15>                                 ^
+16>                                  ^^
+17>                                    ^^^
+18>                                       ^^^^
+19>                                           ^^
+20>                                             ^^
+21>                                               ^
+22>                                                ^
+23>                                                 ^^
+24>                                                   ^
+25>                                                    ^^
+26>                                                      ^^^
+27>                                                         ^^
+28>                                                           ^
 1 >interface R { z?: number }
   >
-  >export function f({ a:: string, b: c?: number, d:: number = 0, ...rest: R }, [x: number, y?: string, ...zs: boolean[]]) 
-2 >{
-1 >Emitted(1, 1) Source(3, 121) + SourceIndex(0)
-2 >Emitted(1, 2) Source(3, 122) + SourceIndex(0)
+  >
+2 >export
+3 >       function 
+4 >                f
+5 >                 (
+6 >                  { 
+7 >                    a:: string
+8 >                     , 
+9 >                       b
+10>                        : 
+11>                          c?: number
+12>                           , 
+13>                             d
+14>                              :: number = 
+15>                                 0
+16>                                  , 
+17>                                    ...
+18>                                       rest: R
+19>                                            }
+20>                                             , 
+21>                                               [
+22>                                                x: number
+23>                                                 , 
+24>                                                   y?: string
+25>                                                    , 
+26>                                                      ...
+27>                                                         zs: boolean[]
+28>                                                           ]
+1 >Emitted(1, 1) Source(3, 1) + SourceIndex(0)
+2 >Emitted(1, 7) Source(3, 7) + SourceIndex(0)
+3 >Emitted(1, 17) Source(3, 17) + SourceIndex(0)
+4 >Emitted(1, 18) Source(3, 18) + SourceIndex(0)
+5 >Emitted(1, 19) Source(3, 19) + SourceIndex(0)
+6 >Emitted(1, 21) Source(3, 21) + SourceIndex(0)
+7 >Emitted(1, 22) Source(3, 31) + SourceIndex(0)
+8 >Emitted(1, 24) Source(3, 33) + SourceIndex(0)
+9 >Emitted(1, 25) Source(3, 34) + SourceIndex(0)
+10>Emitted(1, 27) Source(3, 36) + SourceIndex(0)
+11>Emitted(1, 28) Source(3, 46) + SourceIndex(0)
+12>Emitted(1, 30) Source(3, 48) + SourceIndex(0)
+13>Emitted(1, 31) Source(3, 49) + SourceIndex(0)
+14>Emitted(1, 34) Source(3, 61) + SourceIndex(0)
+15>Emitted(1, 35) Source(3, 62) + SourceIndex(0)
+16>Emitted(1, 37) Source(3, 64) + SourceIndex(0)
+17>Emitted(1, 40) Source(3, 67) + SourceIndex(0)
+18>Emitted(1, 44) Source(3, 74) + SourceIndex(0)
+19>Emitted(1, 46) Source(3, 76) + SourceIndex(0)
+20>Emitted(1, 48) Source(3, 78) + SourceIndex(0)
+21>Emitted(1, 49) Source(3, 79) + SourceIndex(0)
+22>Emitted(1, 50) Source(3, 88) + SourceIndex(0)
+23>Emitted(1, 52) Source(3, 90) + SourceIndex(0)
+24>Emitted(1, 53) Source(3, 100) + SourceIndex(0)
+25>Emitted(1, 55) Source(3, 102) + SourceIndex(0)
+26>Emitted(1, 58) Source(3, 105) + SourceIndex(0)
+27>Emitted(1, 60) Source(3, 118) + SourceIndex(0)
+28>Emitted(1, 61) Source(3, 119) + SourceIndex(0)
 ---
 >>>    return [a, c, d, rest, x, y, zs];
-1->^^^^
+1 >^^^^
 2 >    ^^^^^^^
 3 >           ^
 4 >            ^
@@ -38,7 +115,7 @@ sourceFile:inlineDestructuringTypesEmit.ts
 16>                                 ^^
 17>                                   ^
 18>                                    ^
-1->
+1 >) {
   >    
 2 >    return 
 3 >           [
@@ -57,7 +134,7 @@ sourceFile:inlineDestructuringTypesEmit.ts
 16>                                 zs
 17>                                   ] as const
 18>                                    ;
-1->Emitted(2, 5) Source(4, 5) + SourceIndex(0)
+1 >Emitted(2, 5) Source(4, 5) + SourceIndex(0)
 2 >Emitted(2, 12) Source(4, 12) + SourceIndex(0)
 3 >Emitted(2, 13) Source(4, 13) + SourceIndex(0)
 4 >Emitted(2, 14) Source(4, 14) + SourceIndex(0)
@@ -79,14 +156,14 @@ sourceFile:inlineDestructuringTypesEmit.ts
 >>>}
 1 >
 2 >^
-3 > ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^->
+3 > ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^->
 1 >
   >
 2 >}
 1 >Emitted(3, 1) Source(5, 1) + SourceIndex(0)
 2 >Emitted(3, 2) Source(5, 2) + SourceIndex(0)
 ---
->>>export const g = ({ a: { b: , string } }) => b;
+>>>export const g = ({ a: { b } }) => b;
 1->
 2 >^^^^^^
 3 >      ^
@@ -101,15 +178,12 @@ sourceFile:inlineDestructuringTypesEmit.ts
 12>                         ^
 13>                          ^^
 14>                            ^^
-15>                              ^^^^^^
-16>                                    ^^
-17>                                      ^^
-18>                                        ^^
-19>                                          ^^
-20>                                            ^
-21>                                             ^
-22>                                              ^
-23>                                               ^^^^^^^^^^^^^^^^^^^->
+15>                              ^^
+16>                                ^^
+17>                                  ^
+18>                                   ^
+19>                                    ^
+20>                                     ^^^^^^^^^^^->
 1->
   >
   >
@@ -123,17 +197,14 @@ sourceFile:inlineDestructuringTypesEmit.ts
 9 >                    a
 10>                     : 
 11>                       { 
-12>                         b
-13>                          :
-14>                            : 
-15>                              string
-16>                                     }
-17>                                       }
-18>                                        ) 
-19>                                          =>
-20>                                             
-21>                                             b
-22>                                              ;
+12>                         b:: string
+13>                           }
+14>                             }
+15>                              ) 
+16>                                =>
+17>                                   
+18>                                   b
+19>                                    ;
 1->Emitted(4, 1) Source(7, 1) + SourceIndex(0)
 2 >Emitted(4, 7) Source(7, 7) + SourceIndex(0)
 3 >Emitted(4, 8) Source(7, 8) + SourceIndex(0)
@@ -145,19 +216,16 @@ sourceFile:inlineDestructuringTypesEmit.ts
 9 >Emitted(4, 22) Source(7, 22) + SourceIndex(0)
 10>Emitted(4, 24) Source(7, 24) + SourceIndex(0)
 11>Emitted(4, 26) Source(7, 26) + SourceIndex(0)
-12>Emitted(4, 27) Source(7, 27) + SourceIndex(0)
-13>Emitted(4, 29) Source(7, 28) + SourceIndex(0)
-14>Emitted(4, 31) Source(7, 30) + SourceIndex(0)
-15>Emitted(4, 37) Source(7, 36) + SourceIndex(0)
-16>Emitted(4, 39) Source(7, 38) + SourceIndex(0)
-17>Emitted(4, 41) Source(7, 40) + SourceIndex(0)
-18>Emitted(4, 43) Source(7, 42) + SourceIndex(0)
-19>Emitted(4, 45) Source(7, 44) + SourceIndex(0)
-20>Emitted(4, 46) Source(7, 45) + SourceIndex(0)
-21>Emitted(4, 47) Source(7, 46) + SourceIndex(0)
-22>Emitted(4, 48) Source(7, 47) + SourceIndex(0)
+12>Emitted(4, 27) Source(7, 36) + SourceIndex(0)
+13>Emitted(4, 29) Source(7, 38) + SourceIndex(0)
+14>Emitted(4, 31) Source(7, 40) + SourceIndex(0)
+15>Emitted(4, 33) Source(7, 42) + SourceIndex(0)
+16>Emitted(4, 35) Source(7, 44) + SourceIndex(0)
+17>Emitted(4, 36) Source(7, 45) + SourceIndex(0)
+18>Emitted(4, 37) Source(7, 46) + SourceIndex(0)
+19>Emitted(4, 38) Source(7, 47) + SourceIndex(0)
 ---
->>>export const { p: , string, q: [r, number] } = { p: "", q: [1] };
+>>>export const { p, q: [r] } = { p: "", q: [1] };
 1->
 2 >^^^^^^
 3 >      ^
@@ -165,30 +233,25 @@ sourceFile:inlineDestructuringTypesEmit.ts
 5 >             ^^
 6 >               ^
 7 >                ^^
-8 >                  ^^
-9 >                    ^^^^^^
-10>                          ^^
-11>                            ^
-12>                             ^^
-13>                               ^
-14>                                ^
-15>                                 ^^
-16>                                   ^^^^^^
-17>                                         ^
-18>                                          ^^
-19>                                            ^^^
-20>                                               ^^
-21>                                                 ^
-22>                                                  ^^
-23>                                                    ^^
-24>                                                      ^^
-25>                                                        ^
-26>                                                         ^^
-27>                                                           ^
-28>                                                            ^
-29>                                                             ^
-30>                                                              ^^
-31>                                                                ^
+8 >                  ^
+9 >                   ^^
+10>                     ^
+11>                      ^
+12>                       ^
+13>                        ^^
+14>                          ^^^
+15>                             ^^
+16>                               ^
+17>                                ^^
+18>                                  ^^
+19>                                    ^^
+20>                                      ^
+21>                                       ^^
+22>                                         ^
+23>                                          ^
+24>                                           ^
+25>                                            ^^
+26>                                              ^
 1->
   >
   >
@@ -196,63 +259,53 @@ sourceFile:inlineDestructuringTypesEmit.ts
 3 >       
 4 >       const 
 5 >             { 
-6 >               p
-7 >                :
-8 >                  : 
-9 >                    string
-10>                          , 
-11>                            q
-12>                             : 
-13>                               [
-14>                                r
-15>                                 : 
-16>                                   number
-17>                                         ]
-18>                                           }
-19>                                             = 
-20>                                               { 
-21>                                                 p
-22>                                                  : 
-23>                                                    ""
-24>                                                      , 
-25>                                                        q
-26>                                                         : 
-27>                                                           [
-28>                                                            1
-29>                                                             ] as [number]
-30>                                                               }
-31>                                                                ;
+6 >               p:: string
+7 >                , 
+8 >                  q
+9 >                   : 
+10>                     [
+11>                      r: number
+12>                       ]
+13>                         }
+14>                           = 
+15>                             { 
+16>                               p
+17>                                : 
+18>                                  ""
+19>                                    , 
+20>                                      q
+21>                                       : 
+22>                                         [
+23>                                          1
+24>                                           ] as [number]
+25>                                             }
+26>                                              ;
 1->Emitted(5, 1) Source(9, 1) + SourceIndex(0)
 2 >Emitted(5, 7) Source(9, 7) + SourceIndex(0)
 3 >Emitted(5, 8) Source(9, 8) + SourceIndex(0)
 4 >Emitted(5, 14) Source(9, 14) + SourceIndex(0)
 5 >Emitted(5, 16) Source(9, 16) + SourceIndex(0)
-6 >Emitted(5, 17) Source(9, 17) + SourceIndex(0)
-7 >Emitted(5, 19) Source(9, 18) + SourceIndex(0)
-8 >Emitted(5, 21) Source(9, 20) + SourceIndex(0)
-9 >Emitted(5, 27) Source(9, 26) + SourceIndex(0)
-10>Emitted(5, 29) Source(9, 28) + SourceIndex(0)
-11>Emitted(5, 30) Source(9, 29) + SourceIndex(0)
-12>Emitted(5, 32) Source(9, 31) + SourceIndex(0)
-13>Emitted(5, 33) Source(9, 32) + SourceIndex(0)
-14>Emitted(5, 34) Source(9, 33) + SourceIndex(0)
-15>Emitted(5, 36) Source(9, 35) + SourceIndex(0)
-16>Emitted(5, 42) Source(9, 41) + SourceIndex(0)
-17>Emitted(5, 43) Source(9, 42) + SourceIndex(0)
-18>Emitted(5, 45) Source(9, 44) + SourceIndex(0)
-19>Emitted(5, 48) Source(9, 47) + SourceIndex(0)
-20>Emitted(5, 50) Source(9, 49) + SourceIndex(0)
-21>Emitted(5, 51) Source(9, 50) + SourceIndex(0)
-22>Emitted(5, 53) Source(9, 52) + SourceIndex(0)
-23>Emitted(5, 55) Source(9, 54) + SourceIndex(0)
-24>Emitted(5, 57) Source(9, 56) + SourceIndex(0)
-25>Emitted(5, 58) Source(9, 57) + SourceIndex(0)
-26>Emitted(5, 60) Source(9, 59) + SourceIndex(0)
-27>Emitted(5, 61) Source(9, 60) + SourceIndex(0)
-28>Emitted(5, 62) Source(9, 61) + SourceIndex(0)
-29>Emitted(5, 63) Source(9, 74) + SourceIndex(0)
-30>Emitted(5, 65) Source(9, 76) + SourceIndex(0)
-31>Emitted(5, 66) Source(9, 77) + SourceIndex(0)
+6 >Emitted(5, 17) Source(9, 26) + SourceIndex(0)
+7 >Emitted(5, 19) Source(9, 28) + SourceIndex(0)
+8 >Emitted(5, 20) Source(9, 29) + SourceIndex(0)
+9 >Emitted(5, 22) Source(9, 31) + SourceIndex(0)
+10>Emitted(5, 23) Source(9, 32) + SourceIndex(0)
+11>Emitted(5, 24) Source(9, 41) + SourceIndex(0)
+12>Emitted(5, 25) Source(9, 42) + SourceIndex(0)
+13>Emitted(5, 27) Source(9, 44) + SourceIndex(0)
+14>Emitted(5, 30) Source(9, 47) + SourceIndex(0)
+15>Emitted(5, 32) Source(9, 49) + SourceIndex(0)
+16>Emitted(5, 33) Source(9, 50) + SourceIndex(0)
+17>Emitted(5, 35) Source(9, 52) + SourceIndex(0)
+18>Emitted(5, 37) Source(9, 54) + SourceIndex(0)
+19>Emitted(5, 39) Source(9, 56) + SourceIndex(0)
+20>Emitted(5, 40) Source(9, 57) + SourceIndex(0)
+21>Emitted(5, 42) Source(9, 59) + SourceIndex(0)
+22>Emitted(5, 43) Source(9, 60) + SourceIndex(0)
+23>Emitted(5, 44) Source(9, 61) + SourceIndex(0)
+24>Emitted(5, 45) Source(9, 74) + SourceIndex(0)
+25>Emitted(5, 47) Source(9, 76) + SourceIndex(0)
+26>Emitted(5, 48) Source(9, 77) + SourceIndex(0)
 ---
 >>>export class C {
 1 >
@@ -273,14 +326,14 @@ sourceFile:inlineDestructuringTypesEmit.ts
 >>>    x;
 1 >^^^^
 2 >    ^
-3 >     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^->
+3 >     ^^^^^^^^^^^^^^^^^^^^^^^->
 1 > {
   >    constructor(public 
 2 >    x
 1 >Emitted(7, 5) Source(12, 24) + SourceIndex(0)
 2 >Emitted(7, 6) Source(12, 25) + SourceIndex(0)
 ---
->>>    constructor(x, { a: , string }) {
+>>>    constructor(x, { a }) {
 1->^^^^
 2 >    ^^^^^^^^^^^^
 3 >                ^
@@ -288,29 +341,20 @@ sourceFile:inlineDestructuringTypesEmit.ts
 5 >                   ^^
 6 >                     ^
 7 >                      ^^
-8 >                        ^^
-9 >                          ^^^^^^
-10>                                ^^
 1->
 2 >    constructor(public 
 3 >                x: number
 4 >                 , 
 5 >                   { 
-6 >                     a
-7 >                      :
-8 >                        : 
-9 >                          string
-10>                                 }
+6 >                     a:: string
+7 >                       }
 1->Emitted(8, 5) Source(12, 5) + SourceIndex(0)
 2 >Emitted(8, 17) Source(12, 24) + SourceIndex(0)
 3 >Emitted(8, 18) Source(12, 33) + SourceIndex(0)
 4 >Emitted(8, 20) Source(12, 35) + SourceIndex(0)
 5 >Emitted(8, 22) Source(12, 37) + SourceIndex(0)
-6 >Emitted(8, 23) Source(12, 38) + SourceIndex(0)
-7 >Emitted(8, 25) Source(12, 39) + SourceIndex(0)
-8 >Emitted(8, 27) Source(12, 41) + SourceIndex(0)
-9 >Emitted(8, 33) Source(12, 47) + SourceIndex(0)
-10>Emitted(8, 35) Source(12, 49) + SourceIndex(0)
+6 >Emitted(8, 23) Source(12, 47) + SourceIndex(0)
+7 >Emitted(8, 25) Source(12, 49) + SourceIndex(0)
 ---
 >>>        this.x = x;
 1 >^^^^^^^^^^^^^^^^^

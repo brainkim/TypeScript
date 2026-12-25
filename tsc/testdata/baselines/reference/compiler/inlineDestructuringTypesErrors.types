@@ -22,19 +22,17 @@ let a: string;
 ({ a:: string } = obj);
 >({ a:: string } = obj) : { a: string; }
 >{ a:: string } = obj : { a: string; }
->{ a:: string } : { a: any; string: any; }
+>{ a:: string } : { a: any; }
 >a : any
 > : any
->string : any
 >obj : { a: string; }
 
 ({ a: a: string } = obj);
 >({ a: a: string } = obj) : { a: string; }
 >{ a: a: string } = obj : { a: string; }
->{ a: a: string } : { a: string; string: any; }
+>{ a: a: string } : { a: string; }
 >a : string
 >a : string
->string : any
 >obj : { a: string; }
 
 ({ a:?: string } = obj);
@@ -42,10 +40,7 @@ let a: string;
 >{ a:?: string } = obj : { a: string; }
 >{ a:?: string } : { a: any; }
 >a : any
->?: string : any
 > : any
-> : any
->string : any
 >obj : { a: string; }
 
 [a: string] = arr;
@@ -57,16 +52,13 @@ let a: string;
 
 // An array element has no rename slot
 function f6([a:: string]) {}
->f6 : ([a, string]: [any, any]) => void
+>f6 : ([a]: [any]) => void
 >a : any
->string : any
 
 // Unannotated elements of an annotated parameter pattern are implicitly 'any'
 function f8({ a:: string, b, c: { d }, e: [f], ...rest }) {}
->f8 : ({ a: , string, b, c: { d }, e: [f], ...rest }: { [x: string]: any; a: any; b: any; c: { d: any; }; e: [any]; string: any; }) => void
+>f8 : ({ a, b, c: { d }, e: [f], ...rest }: { [x: string]: any; a: any; b: any; c: { d: any; }; e: [any]; }) => void
 >a : any
-> : any
->string : any
 >b : any
 >c : any
 >d : any
@@ -75,22 +67,18 @@ function f8({ a:: string, b, c: { d }, e: [f], ...rest }) {}
 >rest : { [x: string]: any; }
 
 function f9([a: string, b, ...c]) {}
->f9 : ([a, string, b, ...c]: [any, any, any, ...any[]]) => void
+>f9 : ([a, b, ...c]: [any, any, ...any[]]) => void
 >a : any
->string : any
 >b : any
 >c : any[]
 
 function f10({ a:: string, k: { b, ...r } }, [x: number, [y, ...z]]) {}
->f10 : ({ a: , string, k: { b, ...r } }: { a: any; k: { [x: string]: any; b: any; }; string: any; }, [x, number, [y, ...z]]: [any, any, [any, ...any[]]]) => void
+>f10 : ({ a, k: { b, ...r } }: { a: any; k: { [x: string]: any; b: any; }; }, [x, [y, ...z]]: [any, [any, ...any[]]]) => void
 >a : any
-> : any
->string : any
 >k : any
 >b : any
 >r : { [x: string]: any; }
 >x : any
->number : any
 >y : any
 >z : any[]
 
@@ -98,7 +86,6 @@ function f10({ a:: string, k: { b, ...r } }, [x: number, [y, ...z]]) {}
 const { a: a3: string, b } = { a: "", b: 1 };
 >a : any
 >a3 : string
->string : any
 >b : number
 >{ a: "", b: 1 } : { a: string; b: number; }
 >a : string

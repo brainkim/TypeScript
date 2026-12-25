@@ -9023,5 +9023,37 @@
     "File '{0}' has a registered content mapper extension but does not match any content mapper's 'include'.": {
         "category": "Error",
         "code": 18140
+    },
+    "Inline type annotations can only be used in a variable or parameter declaration.": {
+        "category": "Error",
+        "code": 18150
+    },
+    "Catch clause variable cannot use an inline type annotation.": {
+        "category": "Error",
+        "code": 18151
+    },
+    "Did you mean '{0}'? '{1}' can only follow a property name in an object binding pattern.": {
+        "category": "Error",
+        "code": 18152
+    },
+    "'?' cannot follow a property name in an object binding pattern. Did you mean '{0}:?:'?": {
+        "category": "Error",
+        "code": 18153
+    },
+    "Inline type annotations can only be used in an implementation or its overloads.": {
+        "category": "Error",
+        "code": 18154
+    },
+    "A rest element cannot be optional.": {
+        "category": "Error",
+        "code": 18155
+    },
+    "Binding element cannot have question mark and initializer.": {
+        "category": "Error",
+        "code": 18156
+    },
+    "Inline type annotations are not allowed in ambient contexts.": {
+        "category": "Error",
+        "code": 18157
     }
 }

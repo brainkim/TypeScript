@@ -340,8 +340,10 @@ func (d *astDecoder) createChildrenNode(kind ast.Kind, data uint32, childIndices
 		dotDotDotToken := d.nodeAt(it.nextIf(mask, 0))
 		propertyName := d.nodeAt(it.nextIf(mask, 1))
 		name := d.nodeAt(it.nextIf(mask, 2))
-		initializer := d.nodeAt(it.nextIf(mask, 3))
-		return d.factory.NewBindingElement(dotDotDotToken, propertyName, name, initializer), nil
+		inlineQuestionToken := d.nodeAt(it.nextIf(mask, 3))
+		inlineType := d.nodeAt(it.nextIf(mask, 4))
+		initializer := d.nodeAt(it.nextIf(mask, 5))
+		return d.factory.NewBindingElement(dotDotDotToken, propertyName, name, inlineQuestionToken, inlineType, initializer), nil
 	case ast.KindMissingDeclaration:
 		var mods *ast.ModifierList
 		if len(childIndices) > 0 {
