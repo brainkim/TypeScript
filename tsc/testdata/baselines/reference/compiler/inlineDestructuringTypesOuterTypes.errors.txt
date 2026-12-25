@@ -1,0 +1,556 @@
+inlineDestructuringTypesOuterTypes.ts(5,24): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesOuterTypes.ts(5,24): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(5,24): error TS1003: Identifier expected.
+inlineDestructuringTypesOuterTypes.ts(5,26): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(5,32): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesOuterTypes.ts(5,32): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(5,33): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(5,35): error TS7006: Parameter 'number' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(5,43): error TS7006: Parameter 'b' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(5,45): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(5,46): error TS1138: Parameter declaration expected.
+inlineDestructuringTypesOuterTypes.ts(5,48): error TS7006: Parameter 'P' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(6,5): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesOuterTypes.ts(7,5): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesOuterTypes.ts(8,5): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesOuterTypes.ts(10,1): error TS2554: Expected 5 arguments, but got 1.
+inlineDestructuringTypesOuterTypes.ts(11,1): error TS2554: Expected 5 arguments, but got 1.
+inlineDestructuringTypesOuterTypes.ts(14,9): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(14,9): error TS1003: Identifier expected.
+inlineDestructuringTypesOuterTypes.ts(14,11): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(14,18): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(14,20): error TS2693: 'number' only refers to a type, but is being used as a value here.
+inlineDestructuringTypesOuterTypes.ts(14,27): error TS1128: Declaration or statement expected.
+inlineDestructuringTypesOuterTypes.ts(14,29): error TS1128: Declaration or statement expected.
+inlineDestructuringTypesOuterTypes.ts(15,1): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesOuterTypes.ts(16,1): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesOuterTypes.ts(17,1): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesOuterTypes.ts(20,24): error TS1003: Identifier expected.
+inlineDestructuringTypesOuterTypes.ts(20,26): error TS2339: Property 'number' does not exist on type 'P'.
+inlineDestructuringTypesOuterTypes.ts(21,24): error TS1003: Identifier expected.
+inlineDestructuringTypesOuterTypes.ts(21,26): error TS2339: Property 'string' does not exist on type '{ a?: string | undefined; }'.
+inlineDestructuringTypesOuterTypes.ts(22,20): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypesOuterTypes.ts(22,22): error TS2339: Property 'a' does not exist on type 'String'.
+inlineDestructuringTypesOuterTypes.ts(22,24): error TS1003: Identifier expected.
+inlineDestructuringTypesOuterTypes.ts(22,34): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(22,35): error TS1138: Parameter declaration expected.
+inlineDestructuringTypesOuterTypes.ts(22,37): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypesOuterTypes.ts(22,39): error TS2339: Property 'a' does not exist on type 'String'.
+inlineDestructuringTypesOuterTypes.ts(22,40): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(22,50): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(23,24): error TS1003: Identifier expected.
+inlineDestructuringTypesOuterTypes.ts(23,26): error TS2339: Property 'string' does not exist on type '{ a?: string | undefined; }'.
+inlineDestructuringTypesOuterTypes.ts(26,24): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesOuterTypes.ts(26,24): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(26,24): error TS1003: Identifier expected.
+inlineDestructuringTypesOuterTypes.ts(26,26): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(26,32): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesOuterTypes.ts(26,32): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(26,33): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(26,46): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(26,47): error TS1138: Parameter declaration expected.
+inlineDestructuringTypesOuterTypes.ts(26,49): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypesOuterTypes.ts(26,51): error TS2339: Property 'a' does not exist on type 'String'.
+inlineDestructuringTypesOuterTypes.ts(26,52): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(26,62): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(31,17): error TS7010: 'f7', which lacks return-type annotation, implicitly has an 'any' return type.
+inlineDestructuringTypesOuterTypes.ts(31,21): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(31,22): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(31,24): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(31,30): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(31,31): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(31,33): error TS7006: Parameter 'number' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(31,39): error TS1005: ')' expected.
+inlineDestructuringTypesOuterTypes.ts(31,40): error TS1128: Declaration or statement expected.
+inlineDestructuringTypesOuterTypes.ts(31,49): error TS1011: An element access expression should take an argument.
+inlineDestructuringTypesOuterTypes.ts(31,50): error TS1005: ';' expected.
+inlineDestructuringTypesOuterTypes.ts(31,54): error TS2304: Cannot find name 'x'.
+inlineDestructuringTypesOuterTypes.ts(32,29): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesOuterTypes.ts(32,29): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(32,29): error TS1003: Identifier expected.
+inlineDestructuringTypesOuterTypes.ts(32,31): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(32,37): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesOuterTypes.ts(32,37): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(32,38): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(32,40): error TS7006: Parameter 'number' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(32,47): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(32,49): error TS1138: Parameter declaration expected.
+inlineDestructuringTypesOuterTypes.ts(32,50): error TS1138: Parameter declaration expected.
+inlineDestructuringTypesOuterTypes.ts(32,57): error TS7031: Binding element 'P' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(32,64): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesOuterTypes.ts(36,7): error TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
+inlineDestructuringTypesOuterTypes.ts(36,11): error TS1109: Expression expected.
+inlineDestructuringTypesOuterTypes.ts(36,20): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(36,22): error TS2693: 'number' only refers to a type, but is being used as a value here.
+inlineDestructuringTypesOuterTypes.ts(36,29): error TS1005: ')' expected.
+inlineDestructuringTypesOuterTypes.ts(36,30): error TS1135: Argument expression expected.
+inlineDestructuringTypesOuterTypes.ts(36,32): error TS2554: Expected 1 arguments, but got 2.
+inlineDestructuringTypesOuterTypes.ts(36,32): error TS2693: 'P' only refers to a type, but is being used as a value here.
+inlineDestructuringTypesOuterTypes.ts(36,35): error TS1005: ';' expected.
+inlineDestructuringTypesOuterTypes.ts(36,40): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesOuterTypes.ts(36,51): error TS1128: Declaration or statement expected.
+inlineDestructuringTypesOuterTypes.ts(39,24): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesOuterTypes.ts(39,24): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(39,24): error TS1003: Identifier expected.
+inlineDestructuringTypesOuterTypes.ts(39,26): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(39,32): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesOuterTypes.ts(39,32): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(39,33): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(39,35): error TS7006: Parameter 'number' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(39,42): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(39,43): error TS1138: Parameter declaration expected.
+inlineDestructuringTypesOuterTypes.ts(39,45): error TS7006: Parameter 'P' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(40,5): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesOuterTypes.ts(41,18): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesOuterTypes.ts(45,25): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesOuterTypes.ts(45,25): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(45,25): error TS1003: Identifier expected.
+inlineDestructuringTypesOuterTypes.ts(45,27): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(45,33): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesOuterTypes.ts(45,33): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(45,34): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(45,36): error TS7006: Parameter 'number' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(45,43): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(45,45): error TS1138: Parameter declaration expected.
+inlineDestructuringTypesOuterTypes.ts(45,51): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesOuterTypes.ts(45,51): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(45,52): error TS1003: Identifier expected.
+inlineDestructuringTypesOuterTypes.ts(45,53): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesOuterTypes.ts(45,53): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(45,54): error TS1005: ':' expected.
+inlineDestructuringTypesOuterTypes.ts(46,5): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesOuterTypes.ts(48,1): error TS2554: Expected 4 arguments, but got 1.
+inlineDestructuringTypesOuterTypes.ts(51,25): error TS1003: Identifier expected.
+inlineDestructuringTypesOuterTypes.ts(51,27): error TS2339: Property 'unknown' does not exist on type 'P'.
+inlineDestructuringTypesOuterTypes.ts(52,5): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesOuterTypes.ts(56,25): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesOuterTypes.ts(56,25): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(56,25): error TS1003: Identifier expected.
+inlineDestructuringTypesOuterTypes.ts(56,27): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(56,33): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesOuterTypes.ts(56,33): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(56,34): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(56,36): error TS7006: Parameter 'number' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(56,43): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(56,44): error TS1138: Parameter declaration expected.
+inlineDestructuringTypesOuterTypes.ts(56,46): error TS7006: Parameter 'P' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(57,21): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesOuterTypes.ts(58,5): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesOuterTypes.ts(63,30): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesOuterTypes.ts(63,30): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(63,30): error TS1003: Identifier expected.
+inlineDestructuringTypesOuterTypes.ts(63,32): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(63,38): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesOuterTypes.ts(63,38): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(63,39): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(63,41): error TS7006: Parameter 'number' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(63,48): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(63,49): error TS1138: Parameter declaration expected.
+inlineDestructuringTypesOuterTypes.ts(63,51): error TS7006: Parameter 'P' implicitly has an 'any' type.
+inlineDestructuringTypesOuterTypes.ts(63,53): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(63,58): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesOuterTypes.ts(66,21): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypesOuterTypes.ts(66,23): error TS2339: Property 'a' does not exist on type 'string | number'.
+inlineDestructuringTypesOuterTypes.ts(66,25): error TS1003: Identifier expected.
+inlineDestructuringTypesOuterTypes.ts(66,44): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(66,45): error TS1138: Parameter declaration expected.
+inlineDestructuringTypesOuterTypes.ts(66,47): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypesOuterTypes.ts(66,49): error TS2339: Property 'a' does not exist on type 'String'.
+inlineDestructuringTypesOuterTypes.ts(66,50): error TS1005: ',' expected.
+inlineDestructuringTypesOuterTypes.ts(66,60): error TS1005: ',' expected.
+
+
+==== inlineDestructuringTypesOuterTypes.ts (160 errors) ====
+    interface P { a: string; b: string }
+    declare const p: P;
+    
+    // Callers see the annotation. The variable has its inline type, narrowed to what it is given.
+    export function f1({ a:: string | number, b }: P) {
+                           
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                           
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                           ~
+!!! error TS1003: Identifier expected.
+                             ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                   
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                   
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                    ~
+!!! error TS1005: ',' expected.
+                                      ~~~~~~
+!!! error TS7006: Parameter 'number' implicitly has an 'any' type.
+                                              ~
+!!! error TS7006: Parameter 'b' implicitly has an 'any' type.
+                                                ~
+!!! error TS1005: ',' expected.
+                                                 ~
+!!! error TS1138: Parameter declaration expected.
+                                                   ~
+!!! error TS7006: Parameter 'P' implicitly has an 'any' type.
+        a.length;
+        ~
+!!! error TS2304: Cannot find name 'a'.
+        a = 1;
+        ~
+!!! error TS2304: Cannot find name 'a'.
+        a.toFixed();
+        ~
+!!! error TS2304: Cannot find name 'a'.
+    }
+    f1(p);
+    ~~
+!!! error TS2554: Expected 5 arguments, but got 1.
+!!! related TS6210 inlineDestructuringTypesOuterTypes.ts:5:32: An argument for '' was not provided.
+    f1({ a: 1, b: "" }); // error
+    ~~
+!!! error TS2554: Expected 5 arguments, but got 1.
+!!! related TS6210 inlineDestructuringTypesOuterTypes.ts:5:32: An argument for '' was not provided.
+    
+    // As in a variable declaration
+    let { a:: string | number } = p;
+            
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+            ~
+!!! error TS1003: Identifier expected.
+              ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                     ~
+!!! error TS1005: ',' expected.
+                       ~~~~~~
+!!! error TS2693: 'number' only refers to a type, but is being used as a value here.
+                              ~
+!!! error TS1128: Declaration or statement expected.
+                                ~
+!!! error TS1128: Declaration or statement expected.
+    a.length;
+    ~
+!!! error TS2304: Cannot find name 'a'.
+    a = 1;
+    ~
+!!! error TS2304: Cannot find name 'a'.
+    a.toFixed();
+    ~
+!!! error TS2304: Cannot find name 'a'.
+    
+    // The annotation has to fit the inline type
+    export function f2({ a:: number }: P) {} // error
+                           ~
+!!! error TS1003: Identifier expected.
+                             ~~~~~~
+!!! error TS2339: Property 'number' does not exist on type 'P'.
+    export function f3({ a:: string }: { a?: string }) {} // error
+                           ~
+!!! error TS1003: Identifier expected.
+                             ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type '{ a?: string | undefined; }'.
+    export function f4({ a:?: string }: { a?: string }) {}
+                       ~~~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+                         ~
+!!! error TS2339: Property 'a' does not exist on type 'String'.
+                           ~
+!!! error TS1003: Identifier expected.
+                                     ~
+!!! error TS1005: ',' expected.
+                                      ~
+!!! error TS1138: Parameter declaration expected.
+                                        ~~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+                                          ~
+!!! error TS2339: Property 'a' does not exist on type 'String'.
+                                           ~
+!!! error TS1005: ',' expected.
+                                                     ~
+!!! error TS1005: ',' expected.
+    export function f5({ a:: string = "" }: { a?: string }) {}
+                           ~
+!!! error TS1003: Identifier expected.
+                             ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type '{ a?: string | undefined; }'.
+    
+    // A default is assigned too
+    export function f6({ a:: string | number = 1 }: { a?: string }) {
+                           
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                           
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                           ~
+!!! error TS1003: Identifier expected.
+                             ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                   
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                   
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                    ~
+!!! error TS1005: ',' expected.
+                                                 ~
+!!! error TS1005: ',' expected.
+                                                  ~
+!!! error TS1138: Parameter declaration expected.
+                                                    ~~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+                                                      ~
+!!! error TS2339: Property 'a' does not exist on type 'String'.
+                                                       ~
+!!! error TS1005: ',' expected.
+                                                                 ~
+!!! error TS1005: ',' expected.
+        a.length; // error
+    }
+    
+    // Array and nested patterns
+    export function f7([x: string | number]: string[]) { x.length; }
+                    ~~
+!!! error TS7010: 'f7', which lacks return-type annotation, implicitly has an 'any' return type.
+                        ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                         ~
+!!! error TS1005: ',' expected.
+                           ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                 
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                  ~
+!!! error TS1005: ',' expected.
+                                    ~~~~~~
+!!! error TS7006: Parameter 'number' implicitly has an 'any' type.
+                                          ~
+!!! error TS1005: ')' expected.
+                                           ~
+!!! error TS1128: Declaration or statement expected.
+                                                    
+!!! error TS1011: An element access expression should take an argument.
+                                                     ~
+!!! error TS1005: ';' expected.
+                                                         ~
+!!! error TS2304: Cannot find name 'x'.
+    export function f8({ p: { a:: string | number } }: { p: P }) { a.length; }
+                                
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                ~
+!!! error TS1003: Identifier expected.
+                                  ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                        
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                        
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                         ~
+!!! error TS1005: ',' expected.
+                                           ~~~~~~
+!!! error TS7006: Parameter 'number' implicitly has an 'any' type.
+                                                  ~
+!!! error TS1005: ',' expected.
+                                                    ~
+!!! error TS1138: Parameter declaration expected.
+                                                     ~
+!!! error TS1138: Parameter declaration expected.
+                                                            ~
+!!! error TS7031: Binding element 'P' implicitly has an 'any' type.
+                                                                   ~
+!!! error TS2304: Cannot find name 'a'.
+    
+    // A callback with an annotation
+    declare function call(cb: (x: P) => void): void;
+    call(({ a:: string | number }: P) => { a.length; });
+          ~~~~~~~~~~~~
+!!! error TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
+              ~
+!!! error TS1109: Expression expected.
+                       ~
+!!! error TS1005: ',' expected.
+                         ~~~~~~
+!!! error TS2693: 'number' only refers to a type, but is being used as a value here.
+                                ~
+!!! error TS1005: ')' expected.
+                                 ~
+!!! error TS1135: Argument expression expected.
+                                   ~
+!!! error TS2554: Expected 1 arguments, but got 2.
+                                   ~
+!!! error TS2693: 'P' only refers to a type, but is being used as a value here.
+                                      ~~
+!!! error TS1005: ';' expected.
+                                           ~
+!!! error TS2304: Cannot find name 'a'.
+                                                      ~
+!!! error TS1128: Declaration or statement expected.
+    
+    // A function created after the last assignment sees the type that was assigned
+    export function f9({ a:: string | number }: P) {
+                           
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                           
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                           ~
+!!! error TS1003: Identifier expected.
+                             ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                   
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                   
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                    ~
+!!! error TS1005: ',' expected.
+                                      ~~~~~~
+!!! error TS7006: Parameter 'number' implicitly has an 'any' type.
+                                             ~
+!!! error TS1005: ',' expected.
+                                              ~
+!!! error TS1138: Parameter declaration expected.
+                                                ~
+!!! error TS7006: Parameter 'P' implicitly has an 'any' type.
+        a = 1;
+        ~
+!!! error TS2304: Cannot find name 'a'.
+        return () => a.length; // error
+                     ~
+!!! error TS2304: Cannot find name 'a'.
+    }
+    
+    // The initializer of a parameter is not the type that callers see
+    export function f10({ a:: string | number } = { a: 1 }) {
+                            
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                            
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                            ~
+!!! error TS1003: Identifier expected.
+                              ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                    
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                    
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                     ~
+!!! error TS1005: ',' expected.
+                                       ~~~~~~
+!!! error TS7006: Parameter 'number' implicitly has an 'any' type.
+                                              ~
+!!! error TS1005: ',' expected.
+                                                ~
+!!! error TS1138: Parameter declaration expected.
+                                                      
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                                      
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                                       ~
+!!! error TS1003: Identifier expected.
+                                                        
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                                        
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                                         ~
+!!! error TS1005: ':' expected.
+        a.toFixed(); // error
+        ~
+!!! error TS2304: Cannot find name 'a'.
+    }
+    f10({ a: "" });
+    ~~~
+!!! error TS2554: Expected 4 arguments, but got 1.
+!!! related TS6210 inlineDestructuringTypesOuterTypes.ts:45:33: An argument for '' was not provided.
+    
+    // Only a union type is narrowed
+    export function f11({ a:: unknown }: P) {
+                            ~
+!!! error TS1003: Identifier expected.
+                              ~~~~~~~
+!!! error TS2339: Property 'unknown' does not exist on type 'P'.
+        a.length; // error
+        ~
+!!! error TS2304: Cannot find name 'a'.
+    }
+    
+    // A function that may run after a later assignment sees the inline type
+    export function f12({ a:: string | number }: P) {
+                            
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                            
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                            ~
+!!! error TS1003: Identifier expected.
+                              ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                    
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                    
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                     ~
+!!! error TS1005: ',' expected.
+                                       ~~~~~~
+!!! error TS7006: Parameter 'number' implicitly has an 'any' type.
+                                              ~
+!!! error TS1005: ',' expected.
+                                               ~
+!!! error TS1138: Parameter declaration expected.
+                                                 ~
+!!! error TS7006: Parameter 'P' implicitly has an 'any' type.
+        const g = () => a.length; // error
+                        ~
+!!! error TS2304: Cannot find name 'a'.
+        a = 1;
+        ~
+!!! error TS2304: Cannot find name 'a'.
+        return g;
+    }
+    
+    // A nested pattern with a type of its own
+    export function f13({ p: { a:: string | number }: P }) { a.length; }
+                                 
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                 
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                 ~
+!!! error TS1003: Identifier expected.
+                                   ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                         
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                         
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                          ~
+!!! error TS1005: ',' expected.
+                                            ~~~~~~
+!!! error TS7006: Parameter 'number' implicitly has an 'any' type.
+                                                   ~
+!!! error TS1005: ',' expected.
+                                                    ~
+!!! error TS1138: Parameter declaration expected.
+                                                      ~
+!!! error TS7006: Parameter 'P' implicitly has an 'any' type.
+                                                        ~
+!!! error TS1005: ',' expected.
+                                                             ~
+!!! error TS2304: Cannot find name 'a'.
+    
+    // A binding that may be missing
+    export function f14({ a:?: string | number }: { a?: string }) {
+                        ~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+                          ~
+!!! error TS2339: Property 'a' does not exist on type 'string | number'.
+                            ~
+!!! error TS1003: Identifier expected.
+                                               ~
+!!! error TS1005: ',' expected.
+                                                ~
+!!! error TS1138: Parameter declaration expected.
+                                                  ~~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+                                                    ~
+!!! error TS2339: Property 'a' does not exist on type 'String'.
+                                                     ~
+!!! error TS1005: ',' expected.
+                                                               ~
+!!! error TS1005: ',' expected.
+        a.length; // error
+        a?.length;
+    }
+    

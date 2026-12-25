@@ -1,0 +1,194 @@
+//// [tests/cases/compiler/inlineDestructuringTypesDefaults.ts] ////
+
+=== inlineDestructuringTypesDefaults.ts ===
+// A binding with a default declares an optional property, as with the type written outside of the pattern. With
+// exactOptionalPropertyTypes, `undefined` cannot be passed for it explicitly.
+export function inline({ a:: number = 1, b:: string }) { return a; }
+>inline : Symbol(inline, Decl(inlineDestructuringTypesDefaults.ts, 0, 0))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaults.ts, 2, 24))
+>number : Symbol(number, Decl(inlineDestructuringTypesDefaults.ts, 2, 28))
+>b : Symbol(b)
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaults.ts, 2, 40))
+>string : Symbol(string, Decl(inlineDestructuringTypesDefaults.ts, 2, 44))
+
+export function written({ a = 1, b }: { a?: number; b: string }) { return a; }
+>written : Symbol(written, Decl(inlineDestructuringTypesDefaults.ts, 2, 68))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 3, 25))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 3, 32))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 3, 39))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 3, 51))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 3, 25))
+
+export function renamed({ a: x: number = 1 }) { return x; }
+>renamed : Symbol(renamed, Decl(inlineDestructuringTypesDefaults.ts, 3, 78))
+>a : Symbol(a)
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 4, 25))
+>number : Symbol(number, Decl(inlineDestructuringTypesDefaults.ts, 4, 31))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 4, 25))
+
+export function renamedWritten({ a: x = 1 }: { a?: number }) { return x; }
+>renamedWritten : Symbol(renamedWritten, Decl(inlineDestructuringTypesDefaults.ts, 4, 59))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 5, 46))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 5, 32))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 5, 46))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 5, 32))
+
+export function nested({ a: { b:: string = "" } = {} }) { return b; }
+>nested : Symbol(nested, Decl(inlineDestructuringTypesDefaults.ts, 5, 74))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaults.ts, 6, 29))
+>string : Symbol(string, Decl(inlineDestructuringTypesDefaults.ts, 6, 33))
+
+export function nestedWritten({ a: { b = "" } = {} }: { a?: { b?: string } }) { return b; }
+>nestedWritten : Symbol(nestedWritten, Decl(inlineDestructuringTypesDefaults.ts, 6, 69))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 7, 55))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 7, 36))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 7, 55))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 7, 61))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 7, 36))
+
+export function partial({ a = 1, b:: string }) { return a; }
+>partial : Symbol(partial, Decl(inlineDestructuringTypesDefaults.ts, 7, 91))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 8, 25))
+>b : Symbol(b)
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaults.ts, 8, 32))
+>string : Symbol(string, Decl(inlineDestructuringTypesDefaults.ts, 8, 36))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 8, 25))
+
+inline({ a: undefined, b: "" });
+>inline : Symbol(inline, Decl(inlineDestructuringTypesDefaults.ts, 0, 0))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 10, 8))
+>undefined : Symbol(undefined)
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 10, 22))
+
+written({ a: undefined, b: "" });
+>written : Symbol(written, Decl(inlineDestructuringTypesDefaults.ts, 2, 68))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 11, 9))
+>undefined : Symbol(undefined)
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 11, 23))
+
+renamed({ a: undefined });
+>renamed : Symbol(renamed, Decl(inlineDestructuringTypesDefaults.ts, 3, 78))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 12, 9))
+>undefined : Symbol(undefined)
+
+renamedWritten({ a: undefined });
+>renamedWritten : Symbol(renamedWritten, Decl(inlineDestructuringTypesDefaults.ts, 4, 59))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 13, 16))
+>undefined : Symbol(undefined)
+
+nested({ a: { b: undefined } });
+>nested : Symbol(nested, Decl(inlineDestructuringTypesDefaults.ts, 5, 74))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 14, 8))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 14, 13))
+>undefined : Symbol(undefined)
+
+nestedWritten({ a: { b: undefined } });
+>nestedWritten : Symbol(nestedWritten, Decl(inlineDestructuringTypesDefaults.ts, 6, 69))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 15, 15))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 15, 20))
+>undefined : Symbol(undefined)
+
+nested({ a: undefined });
+>nested : Symbol(nested, Decl(inlineDestructuringTypesDefaults.ts, 5, 74))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 16, 8))
+>undefined : Symbol(undefined)
+
+nestedWritten({ a: undefined });
+>nestedWritten : Symbol(nestedWritten, Decl(inlineDestructuringTypesDefaults.ts, 6, 69))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 17, 15))
+>undefined : Symbol(undefined)
+
+partial({ a: undefined, b: "" });
+>partial : Symbol(partial, Decl(inlineDestructuringTypesDefaults.ts, 7, 91))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 18, 9))
+>undefined : Symbol(undefined)
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 18, 23))
+
+// The binding itself never includes `undefined`.
+export const n: number = inline({ b: "" });
+>n : Symbol(n, Decl(inlineDestructuringTypesDefaults.ts, 21, 12))
+>inline : Symbol(inline, Decl(inlineDestructuringTypesDefaults.ts, 0, 0))
+>b : Symbol(b, Decl(inlineDestructuringTypesDefaults.ts, 21, 33))
+
+// An optional element without a default is like an optional property: with exactOptionalPropertyTypes,
+// `undefined` cannot be passed explicitly.
+export function optional({ a:?: number }) { return a; }
+>optional : Symbol(optional, Decl(inlineDestructuringTypesDefaults.ts, 21, 43))
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaults.ts, 25, 26))
+
+optional({});
+>optional : Symbol(optional, Decl(inlineDestructuringTypesDefaults.ts, 21, 43))
+
+optional({ a: undefined });
+>optional : Symbol(optional, Decl(inlineDestructuringTypesDefaults.ts, 21, 43))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 27, 10))
+>undefined : Symbol(undefined)
+
+// An explicit annotation on the whole pattern decides the type of the parameter.
+export function annotated({ a:: number = 1 }: { a?: number }) { return a; }
+>annotated : Symbol(annotated, Decl(inlineDestructuringTypesDefaults.ts, 27, 27))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 30, 47))
+> : Symbol((Missing), Decl(inlineDestructuringTypesDefaults.ts, 30, 27))
+>number : Symbol(number, Decl(inlineDestructuringTypesDefaults.ts, 30, 31))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 30, 47))
+
+annotated({ a: undefined });
+>annotated : Symbol(annotated, Decl(inlineDestructuringTypesDefaults.ts, 27, 27))
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaults.ts, 31, 11))
+>undefined : Symbol(undefined)
+
+// Array elements
+export function tuple([x: number = 1, y: string]) { return [x, y] as const; }
+>tuple : Symbol(tuple, Decl(inlineDestructuringTypesDefaults.ts, 31, 28))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 34, 23))
+>number : Symbol(number, Decl(inlineDestructuringTypesDefaults.ts, 34, 25))
+>y : Symbol(y, Decl(inlineDestructuringTypesDefaults.ts, 34, 37))
+>string : Symbol(string, Decl(inlineDestructuringTypesDefaults.ts, 34, 40))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 34, 23))
+>y : Symbol(y, Decl(inlineDestructuringTypesDefaults.ts, 34, 37))
+>const : Symbol(const)
+
+export function tupleWritten([x = 1, y]: [number | undefined, string]) { return [x, y] as const; }
+>tupleWritten : Symbol(tupleWritten, Decl(inlineDestructuringTypesDefaults.ts, 34, 77))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 35, 30))
+>y : Symbol(y, Decl(inlineDestructuringTypesDefaults.ts, 35, 36))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 35, 30))
+>y : Symbol(y, Decl(inlineDestructuringTypesDefaults.ts, 35, 36))
+>const : Symbol(const)
+
+export function trailing([x: string, y: number = 1]) { return [x, y] as const; }
+>trailing : Symbol(trailing, Decl(inlineDestructuringTypesDefaults.ts, 35, 98))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 36, 26))
+>string : Symbol(string, Decl(inlineDestructuringTypesDefaults.ts, 36, 28))
+>y : Symbol(y, Decl(inlineDestructuringTypesDefaults.ts, 36, 36))
+>number : Symbol(number, Decl(inlineDestructuringTypesDefaults.ts, 36, 39))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 36, 26))
+>y : Symbol(y, Decl(inlineDestructuringTypesDefaults.ts, 36, 36))
+>const : Symbol(const)
+
+export function trailingWritten([x, y = 1]: [string, number?]) { return [x, y] as const; }
+>trailingWritten : Symbol(trailingWritten, Decl(inlineDestructuringTypesDefaults.ts, 36, 80))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 37, 33))
+>y : Symbol(y, Decl(inlineDestructuringTypesDefaults.ts, 37, 35))
+>x : Symbol(x, Decl(inlineDestructuringTypesDefaults.ts, 37, 33))
+>y : Symbol(y, Decl(inlineDestructuringTypesDefaults.ts, 37, 35))
+>const : Symbol(const)
+
+tuple([undefined, ""]);
+>tuple : Symbol(tuple, Decl(inlineDestructuringTypesDefaults.ts, 31, 28))
+>undefined : Symbol(undefined)
+
+tupleWritten([undefined, ""]);
+>tupleWritten : Symbol(tupleWritten, Decl(inlineDestructuringTypesDefaults.ts, 34, 77))
+>undefined : Symbol(undefined)
+
+trailing(["", undefined]);
+>trailing : Symbol(trailing, Decl(inlineDestructuringTypesDefaults.ts, 35, 98))
+>undefined : Symbol(undefined)
+
+trailingWritten(["", undefined]);
+>trailingWritten : Symbol(trailingWritten, Decl(inlineDestructuringTypesDefaults.ts, 36, 80))
+>undefined : Symbol(undefined)
+

@@ -1,0 +1,115 @@
+//// [tests/cases/compiler/inlineDestructuringTypesRepeatedColon.ts] ////
+
+=== inlineDestructuringTypesRepeatedColon.ts ===
+// `::` and `:?:` follow only a property name in an object binding pattern, as in `{ a:: T }` and `{ a:?: T }`.
+// Anywhere else, the type annotation of a binding has a single colon.
+
+// Array binding elements
+export function a1([a:: string]) {}
+>a1 : ([a, string]: [any, any]) => void
+>a : any
+>string : any
+
+export function a2([a:?: string]) {}
+>a2 : ([a,]?: string) => any
+>a : string
+
+export function a3([a?:: string]) {}
+>a3 : ([a]?: any, string: any) => any
+>a : any
+>string : any
+
+export function a4([a:: string, b: number]) { return [a, b]; }
+>a4 : ([a, string, b, number]: [any, any, any, any]) => any[]
+>a : any
+>string : any
+>b : any
+>number : any
+>[a, b] : any[]
+>a : any
+>b : any
+
+export function a5([...rest:: string[]]) {}
+>a5 : ([...rest, string, []]: [any, any, Iterable<any, void, undefined>]) => void
+>rest : [any, any, Iterable<any, void, undefined>]
+>string : any
+
+export function a6([...rest:?: string[]]) {}
+>a6 : ([...rest,]?: string[]) => any
+>rest : string[]
+
+// Object binding elements with a binding name or a pattern after the property name
+export function o1({ a: b:: string }) {}
+>o1 : ({ a: b, string }: { a: any; string: any; }) => void
+>a : any
+>b : any
+>string : any
+
+export function o2({ a: b:?: string }) {}
+>o2 : ({ a: b, }?: string) => void
+>a : any
+>b : any
+
+export function o3({ a: { b }:: { b: string } }) {}
+>o3 : ({ a: { b }, }: { a: { b: any; }; }, { b: string }: { b: any; }) => void
+>a : any
+>b : any
+>b : any
+>string : any
+
+export function o4({ ...rest:: object }) {}
+>o4 : ({ ...rest: , object }: { [x: string]: any; object: any; }) => void
+>rest : any
+> : { [x: string]: any; }
+>object : any
+
+export function o5({ ...rest:?: object }) {}
+>o5 : ({ ...rest:  }?: object) => void
+>rest : any
+> : {}
+
+// A '?' before the first colon of an object binding element
+export function q1({ a?:: string }) {}
+>q1 : ({ a }?: any, string: any) => void
+>a : any
+>string : any
+
+// Parameters
+export function p1(a:: string) {}
+>p1 : (a: any, string: any) => void
+>a : any
+>string : any
+
+export function p2(a:?: string) {}
+>p2 : (a: any | null, string: any) => void
+>a : any
+>string : any
+
+export function p3(a?:: string) {}
+>p3 : (a?: any, string: any) => void
+>a : any
+>string : any
+
+export function p4(...a:: string[]) {}
+>p4 : (...a: any, string: any, []: Iterable<any, void, undefined>) => void
+>a : any
+>string : any
+
+export const p5 = (a:: string) => a;
+>p5 : (a: any, string: any) => any
+>(a:: string) => a : (a: any, string: any) => any
+>a : any
+>string : any
+>a : any
+
+// Variables
+export let v1:: string = "";
+>v1 : any
+>string : string
+>"" : ""
+
+export let v2:?: string = "";
+>v2 : any
+>string : string
+>"" : ""
+

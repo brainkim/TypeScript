@@ -1,0 +1,217 @@
+inlineDestructuringTypesDefaults.ts(3,28): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesDefaults.ts(3,28): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesDefaults.ts(3,28): error TS1003: Identifier expected.
+inlineDestructuringTypesDefaults.ts(3,44): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesDefaults.ts(3,44): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesDefaults.ts(3,44): error TS1003: Identifier expected.
+inlineDestructuringTypesDefaults.ts(3,46): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDefaults.ts(3,65): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesDefaults.ts(5,30): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesDefaults.ts(5,31): error TS1005: ',' expected.
+inlineDestructuringTypesDefaults.ts(7,31): error TS2339: Property 'b' does not exist on type '{ string?: string | undefined; }'.
+inlineDestructuringTypesDefaults.ts(7,33): error TS1003: Identifier expected.
+inlineDestructuringTypesDefaults.ts(7,66): error TS2304: Cannot find name 'b'.
+inlineDestructuringTypesDefaults.ts(9,36): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesDefaults.ts(9,36): error TS1003: Identifier expected.
+inlineDestructuringTypesDefaults.ts(9,38): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDefaults.ts(11,8): error TS2741: Property 'string' is missing in type '{ a: undefined; b: string; }' but required in type '{ a: any; b: any; number?: number | undefined; string: any; }'.
+inlineDestructuringTypesDefaults.ts(12,9): error TS2379: Argument of type '{ a: undefined; b: string; }' is not assignable to parameter of type '{ a?: number; b: string; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'a' are incompatible.
+    Type 'undefined' is not assignable to type 'number'.
+inlineDestructuringTypesDefaults.ts(14,16): error TS2379: Argument of type '{ a: undefined; }' is not assignable to parameter of type '{ a?: number; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'a' are incompatible.
+    Type 'undefined' is not assignable to type 'number'.
+inlineDestructuringTypesDefaults.ts(15,15): error TS2353: Object literal may only specify known properties, and 'b' does not exist in type '{ string?: string | undefined; }'.
+inlineDestructuringTypesDefaults.ts(16,17): error TS2375: Type '{ b: undefined; }' is not assignable to type '{ b?: string; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'b' are incompatible.
+    Type 'undefined' is not assignable to type 'string'.
+inlineDestructuringTypesDefaults.ts(18,15): error TS2379: Argument of type '{ a: undefined; }' is not assignable to parameter of type '{ a?: { b?: string; }; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'a' are incompatible.
+    Type 'undefined' is not assignable to type '{ b?: string; }'.
+inlineDestructuringTypesDefaults.ts(19,9): error TS2741: Property 'string' is missing in type '{ a: undefined; b: string; }' but required in type '{ a?: number | undefined; b: any; string: any; }'.
+inlineDestructuringTypesDefaults.ts(22,33): error TS2739: Type '{ b: string; }' is missing the following properties from type '{ a: any; b: any; number?: number | undefined; string: any; }': a, string
+inlineDestructuringTypesDefaults.ts(26,26): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypesDefaults.ts(26,28): error TS2339: Property 'a' does not exist on type 'Number'.
+inlineDestructuringTypesDefaults.ts(26,30): error TS1003: Identifier expected.
+inlineDestructuringTypesDefaults.ts(26,40): error TS1005: ',' expected.
+inlineDestructuringTypesDefaults.ts(26,52): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesDefaults.ts(27,10): error TS2345: Argument of type '{}' is not assignable to parameter of type 'number'.
+inlineDestructuringTypesDefaults.ts(28,10): error TS2345: Argument of type '{ a: undefined; }' is not assignable to parameter of type 'number'.
+inlineDestructuringTypesDefaults.ts(31,31): error TS1003: Identifier expected.
+inlineDestructuringTypesDefaults.ts(31,33): error TS2339: Property 'number' does not exist on type '{ a?: number; }'.
+inlineDestructuringTypesDefaults.ts(31,72): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesDefaults.ts(32,11): error TS2379: Argument of type '{ a: undefined; }' is not assignable to parameter of type '{ a?: number; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'a' are incompatible.
+    Type 'undefined' is not assignable to type 'number'.
+inlineDestructuringTypesDefaults.ts(35,24): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesDefaults.ts(35,25): error TS1005: ',' expected.
+inlineDestructuringTypesDefaults.ts(35,39): error TS7031: Binding element 'y' implicitly has an 'any' type.
+inlineDestructuringTypesDefaults.ts(35,40): error TS1005: ',' expected.
+inlineDestructuringTypesDefaults.ts(35,42): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDefaults.ts(37,27): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesDefaults.ts(37,28): error TS1005: ',' expected.
+inlineDestructuringTypesDefaults.ts(37,30): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesDefaults.ts(37,38): error TS7031: Binding element 'y' implicitly has an 'any' type.
+inlineDestructuringTypesDefaults.ts(37,39): error TS1005: ',' expected.
+inlineDestructuringTypesDefaults.ts(39,19): error TS2322: Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesDefaults.ts(41,10): error TS2345: Argument of type '[string, undefined]' is not assignable to parameter of type '[any, any, any, (number | undefined)?]'.
+  Source has 2 element(s) but target requires 3.
+inlineDestructuringTypesDefaults.ts(42,17): error TS2345: Argument of type '[string, undefined]' is not assignable to parameter of type '[string, number?]'.
+  Type at position 1 in source is not compatible with type at position 1 in target.
+    Type 'undefined' is not assignable to type 'number'.
+
+
+==== inlineDestructuringTypesDefaults.ts (48 errors) ====
+    // A binding with a default declares an optional property, as with the type written outside of the pattern. With
+    // exactOptionalPropertyTypes, `undefined` cannot be passed for it explicitly.
+    export function inline({ a:: number = 1, b:: string }) { return a; }
+                               
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                               
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                               ~
+!!! error TS1003: Identifier expected.
+                                               
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                               
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                               ~
+!!! error TS1003: Identifier expected.
+                                                 ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                                                    ~
+!!! error TS2304: Cannot find name 'a'.
+    export function written({ a = 1, b }: { a?: number; b: string }) { return a; }
+    export function renamed({ a: x: number = 1 }) { return x; }
+                                 ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                                  ~
+!!! error TS1005: ',' expected.
+    export function renamedWritten({ a: x = 1 }: { a?: number }) { return x; }
+    export function nested({ a: { b:: string = "" } = {} }) { return b; }
+                                  ~
+!!! error TS2339: Property 'b' does not exist on type '{ string?: string | undefined; }'.
+                                    ~
+!!! error TS1003: Identifier expected.
+                                                                     ~
+!!! error TS2304: Cannot find name 'b'.
+    export function nestedWritten({ a: { b = "" } = {} }: { a?: { b?: string } }) { return b; }
+    export function partial({ a = 1, b:: string }) { return a; }
+                                       
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                       ~
+!!! error TS1003: Identifier expected.
+                                         ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    
+    inline({ a: undefined, b: "" });
+           ~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2741: Property 'string' is missing in type '{ a: undefined; b: string; }' but required in type '{ a: any; b: any; number?: number | undefined; string: any; }'.
+    written({ a: undefined, b: "" });
+            ~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2379: Argument of type '{ a: undefined; b: string; }' is not assignable to parameter of type '{ a?: number; b: string; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+!!! error TS2379:   Types of property 'a' are incompatible.
+!!! error TS2379:     Type 'undefined' is not assignable to type 'number'.
+    renamed({ a: undefined });
+    renamedWritten({ a: undefined });
+                   ~~~~~~~~~~~~~~~~
+!!! error TS2379: Argument of type '{ a: undefined; }' is not assignable to parameter of type '{ a?: number; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+!!! error TS2379:   Types of property 'a' are incompatible.
+!!! error TS2379:     Type 'undefined' is not assignable to type 'number'.
+    nested({ a: { b: undefined } });
+                  ~
+!!! error TS2353: Object literal may only specify known properties, and 'b' does not exist in type '{ string?: string | undefined; }'.
+    nestedWritten({ a: { b: undefined } });
+                    ~
+!!! error TS2375: Type '{ b: undefined; }' is not assignable to type '{ b?: string; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+!!! error TS2375:   Types of property 'b' are incompatible.
+!!! error TS2375:     Type 'undefined' is not assignable to type 'string'.
+!!! related TS6500 inlineDestructuringTypesDefaults.ts:8:57: The expected type comes from property 'a' which is declared here on type '{ a?: { b?: string; }; }'
+    nested({ a: undefined });
+    nestedWritten({ a: undefined });
+                  ~~~~~~~~~~~~~~~~
+!!! error TS2379: Argument of type '{ a: undefined; }' is not assignable to parameter of type '{ a?: { b?: string; }; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+!!! error TS2379:   Types of property 'a' are incompatible.
+!!! error TS2379:     Type 'undefined' is not assignable to type '{ b?: string; }'.
+    partial({ a: undefined, b: "" });
+            ~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2741: Property 'string' is missing in type '{ a: undefined; b: string; }' but required in type '{ a?: number | undefined; b: any; string: any; }'.
+    
+    // The binding itself never includes `undefined`.
+    export const n: number = inline({ b: "" });
+                                    ~~~~~~~~~
+!!! error TS2739: Type '{ b: string; }' is missing the following properties from type '{ a: any; b: any; number?: number | undefined; string: any; }': a, string
+    
+    // An optional element without a default is like an optional property: with exactOptionalPropertyTypes,
+    // `undefined` cannot be passed explicitly.
+    export function optional({ a:?: number }) { return a; }
+                             ~~~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+                               ~
+!!! error TS2339: Property 'a' does not exist on type 'Number'.
+                                 ~
+!!! error TS1003: Identifier expected.
+                                           ~
+!!! error TS1005: ',' expected.
+                                                       ~
+!!! error TS2304: Cannot find name 'a'.
+    optional({});
+             ~~
+!!! error TS2345: Argument of type '{}' is not assignable to parameter of type 'number'.
+    optional({ a: undefined });
+             ~~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type '{ a: undefined; }' is not assignable to parameter of type 'number'.
+    
+    // An explicit annotation on the whole pattern decides the type of the parameter.
+    export function annotated({ a:: number = 1 }: { a?: number }) { return a; }
+                                  ~
+!!! error TS1003: Identifier expected.
+                                    ~~~~~~
+!!! error TS2339: Property 'number' does not exist on type '{ a?: number; }'.
+                                                                           ~
+!!! error TS2304: Cannot find name 'a'.
+    annotated({ a: undefined });
+              ~~~~~~~~~~~~~~~~
+!!! error TS2379: Argument of type '{ a: undefined; }' is not assignable to parameter of type '{ a?: number; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+!!! error TS2379:   Types of property 'a' are incompatible.
+!!! error TS2379:     Type 'undefined' is not assignable to type 'number'.
+    
+    // Array elements
+    export function tuple([x: number = 1, y: string]) { return [x, y] as const; }
+                           ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                            ~
+!!! error TS1005: ',' expected.
+                                          ~
+!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
+                                           ~
+!!! error TS1005: ',' expected.
+                                             ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    export function tupleWritten([x = 1, y]: [number | undefined, string]) { return [x, y] as const; }
+    export function trailing([x: string, y: number = 1]) { return [x, y] as const; }
+                              ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                               ~
+!!! error TS1005: ',' expected.
+                                 ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                         ~
+!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
+                                          ~
+!!! error TS1005: ',' expected.
+    export function trailingWritten([x, y = 1]: [string, number?]) { return [x, y] as const; }
+    tuple([undefined, ""]);
+                      ~~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
+    tupleWritten([undefined, ""]);
+    trailing(["", undefined]);
+             ~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type '[string, undefined]' is not assignable to parameter of type '[any, any, any, (number | undefined)?]'.
+!!! error TS2345:   Source has 2 element(s) but target requires 3.
+    trailingWritten(["", undefined]);
+                    ~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type '[string, undefined]' is not assignable to parameter of type '[string, number?]'.
+!!! error TS2345:   Type at position 1 in source is not compatible with type at position 1 in target.
+!!! error TS2345:     Type 'undefined' is not assignable to type 'number'.
+    

@@ -1,0 +1,144 @@
+//// [tests/cases/compiler/inlineDestructuringTypesExistingSyntax.ts] ////
+
+=== inlineDestructuringTypesExistingSyntax.ts ===
+// Code that reaches the parts of the parser that inline types change, and that parses as it did before them
+
+declare const cond: boolean;
+>cond : boolean
+
+declare const a: number, b: number, c: number, d: number;
+>a : number
+>b : number
+>c : number
+>d : number
+
+// Arrow function speculation tries a binding pattern after `([` and `({`
+const e1 = cond ? ({ a: b }) : c;
+>e1 : number | { a: number; }
+>cond ? ({ a: b }) : c : number | { a: number; }
+>cond : boolean
+>({ a: b }) : { a: number; }
+>{ a: b } : { a: number; }
+>a : number
+>b : number
+>c : number
+
+const e2 = cond ? ([a]) : c;
+>e2 : number | number[]
+>cond ? ([a]) : c : number | number[]
+>cond : boolean
+>([a]) : number[]
+>[a] : number[]
+>a : number
+>c : number
+
+const e3 = cond ? ({ a }) : (x: number) => x;
+>e3 : { a: number; } | ((x: number) => number)
+>cond ? ({ a }) : (x: number) => x : { a: number; } | ((x: number) => number)
+>cond : boolean
+>({ a }) : { a: number; }
+>{ a } : { a: number; }
+>a : number
+>(x: number) => x : (x: number) => number
+>x : number
+>x : number
+
+const e4 = cond ? ({ a: { b: c } }) : d;
+>e4 : number | { a: { b: number; }; }
+>cond ? ({ a: { b: c } }) : d : number | { a: { b: number; }; }
+>cond : boolean
+>({ a: { b: c } }) : { a: { b: number; }; }
+>{ a: { b: c } } : { a: { b: number; }; }
+>a : { b: number; }
+>{ b: c } : { b: number; }
+>b : number
+>c : number
+>d : number
+
+const e5 = ([a, b]);
+>e5 : number[]
+>([a, b]) : number[]
+>[a, b] : number[]
+>a : number
+>b : number
+
+const e6 = ({ a: b, c });
+>e6 : { a: number; c: number; }
+>({ a: b, c }) : { a: number; c: number; }
+>{ a: b, c } : { a: number; c: number; }
+>a : number
+>b : number
+>c : number
+
+// Object literals skip an inline type only where a property value cannot end
+const o1 = { a: cond ? b : c };
+>o1 : { a: number; }
+>{ a: cond ? b : c } : { a: number; }
+>a : number
+>cond ? b : c : number
+>cond : boolean
+>b : number
+>c : number
+
+const o2 = { a: cond ? b : c, d };
+>o2 : { a: number; d: number; }
+>{ a: cond ? b : c, d } : { a: number; d: number; }
+>a : number
+>cond ? b : c : number
+>cond : boolean
+>b : number
+>c : number
+>d : number
+
+const o3 = { a: b ? c : d ? a : b };
+>o3 : { a: number; }
+>{ a: b ? c : d ? a : b } : { a: number; }
+>a : number
+>b ? c : d ? a : b : number
+>b : number
+>c : number
+>d ? a : b : number
+>d : number
+>a : number
+>b : number
+
+const o4 = cond ? { a: b } : { a: c };
+>o4 : { a: number; }
+>cond ? { a: b } : { a: c } : { a: number; }
+>cond : boolean
+>{ a: b } : { a: number; }
+>a : number
+>b : number
+>{ a: c } : { a: number; }
+>a : number
+>c : number
+
+// Labelled statements in blocks are not binding patterns
+l1: { l2: { break l1; } }
+>l1 : any
+>l2 : any
+>l1 : any
+
+// A parenthesized tuple type that is not followed by `=>` is still a type
+let t1: ([x: number]) | null = null;
+>t1 : [x: number] | null
+
+let t2: ([x: number])[] = [];
+>t2 : [x: number][]
+>[] : never[]
+
+let t3: ({ a: [x: number] }) = { a: [1] };
+>t3 : { a: [x: number]; }
+>a : [x: number]
+>{ a: [1] } : { a: [number]; }
+>a : [number]
+>[1] : [number]
+>1 : 1
+
+type T4 = ([x: number, y?: string]);
+>T4 : T4
+
+type T5 = (p: [x: number]) => void;
+>T5 : T5
+>p : [x: number]
+

@@ -1,0 +1,262 @@
+//// [tests/cases/compiler/inlineDestructuringTypesDefaults.ts] ////
+
+=== inlineDestructuringTypesDefaults.ts ===
+// A binding with a default declares an optional property, as with the type written outside of the pattern. With
+// exactOptionalPropertyTypes, `undefined` cannot be passed for it explicitly.
+export function inline({ a:: number = 1, b:: string }) { return a; }
+>inline : ({ a: , number, b: , string }: { a: any; b: any; number?: number | undefined; string: any; }) => any
+>a : any
+> : any
+>number : number
+>1 : 1
+>b : any
+> : any
+>string : any
+>a : any
+
+export function written({ a = 1, b }: { a?: number; b: string }) { return a; }
+>written : ({ a, b }: { a?: number; b: string; }) => number
+>a : number
+>1 : 1
+>b : string
+>a : number | undefined
+>b : string
+>a : number
+
+export function renamed({ a: x: number = 1 }) { return x; }
+>renamed : ({ a: x, number }: { a: any; number?: number | undefined; }) => any
+>a : any
+>x : any
+>number : number
+>1 : 1
+>x : any
+
+export function renamedWritten({ a: x = 1 }: { a?: number }) { return x; }
+>renamedWritten : ({ a: x }: { a?: number; }) => number
+>a : any
+>x : number
+>1 : 1
+>a : number | undefined
+>x : number
+
+export function nested({ a: { b:: string = "" } = {} }) { return b; }
+>nested : ({ a: { b: , string } }: { a?: { string?: string | undefined; } | undefined; }) => any
+>a : any
+>b : any
+> : any
+>string : string
+>"" : ""
+>{} : {}
+>b : any
+
+export function nestedWritten({ a: { b = "" } = {} }: { a?: { b?: string } }) { return b; }
+>nestedWritten : ({ a: { b } }: { a?: { b?: string; }; }) => string
+>a : any
+>b : string
+>"" : ""
+>{} : {}
+>a : { b?: string; } | undefined
+>b : string | undefined
+>b : string
+
+export function partial({ a = 1, b:: string }) { return a; }
+>partial : ({ a, b: , string }: { a?: number | undefined; b: any; string: any; }) => number
+>a : number
+>1 : 1
+>b : any
+> : any
+>string : any
+>a : number
+
+inline({ a: undefined, b: "" });
+>inline({ a: undefined, b: "" }) : any
+>inline : ({ a: , number, b: , string }: { a: any; b: any; number?: number | undefined; string: any; }) => any
+>{ a: undefined, b: "" } : { a: undefined; b: string; }
+>a : undefined
+>undefined : undefined
+>b : string
+>"" : ""
+
+written({ a: undefined, b: "" });
+>written({ a: undefined, b: "" }) : number
+>written : ({ a, b }: { a?: number; b: string; }) => number
+>{ a: undefined, b: "" } : { a: undefined; b: string; }
+>a : undefined
+>undefined : undefined
+>b : string
+>"" : ""
+
+renamed({ a: undefined });
+>renamed({ a: undefined }) : any
+>renamed : ({ a: x, number }: { a: any; number?: number | undefined; }) => any
+>{ a: undefined } : { a: undefined; }
+>a : undefined
+>undefined : undefined
+
+renamedWritten({ a: undefined });
+>renamedWritten({ a: undefined }) : number
+>renamedWritten : ({ a: x }: { a?: number; }) => number
+>{ a: undefined } : { a: undefined; }
+>a : undefined
+>undefined : undefined
+
+nested({ a: { b: undefined } });
+>nested({ a: { b: undefined } }) : any
+>nested : ({ a: { b: , string } }: { a?: { string?: string | undefined; } | undefined; }) => any
+>{ a: { b: undefined } } : { a: { b: undefined; }; }
+>a : { b: undefined; }
+>{ b: undefined } : { b: undefined; }
+>b : undefined
+>undefined : undefined
+
+nestedWritten({ a: { b: undefined } });
+>nestedWritten({ a: { b: undefined } }) : string
+>nestedWritten : ({ a: { b } }: { a?: { b?: string; }; }) => string
+>{ a: { b: undefined } } : { a: { b: undefined; }; }
+>a : { b: undefined; }
+>{ b: undefined } : { b: undefined; }
+>b : undefined
+>undefined : undefined
+
+nested({ a: undefined });
+>nested({ a: undefined }) : any
+>nested : ({ a: { b: , string } }: { a?: { string?: string | undefined; } | undefined; }) => any
+>{ a: undefined } : { a: undefined; }
+>a : undefined
+>undefined : undefined
+
+nestedWritten({ a: undefined });
+>nestedWritten({ a: undefined }) : string
+>nestedWritten : ({ a: { b } }: { a?: { b?: string; }; }) => string
+>{ a: undefined } : { a: undefined; }
+>a : undefined
+>undefined : undefined
+
+partial({ a: undefined, b: "" });
+>partial({ a: undefined, b: "" }) : number
+>partial : ({ a, b: , string }: { a?: number | undefined; b: any; string: any; }) => number
+>{ a: undefined, b: "" } : { a: undefined; b: string; }
+>a : undefined
+>undefined : undefined
+>b : string
+>"" : ""
+
+// The binding itself never includes `undefined`.
+export const n: number = inline({ b: "" });
+>n : number
+>inline({ b: "" }) : any
+>inline : ({ a: , number, b: , string }: { a: any; b: any; number?: number | undefined; string: any; }) => any
+>{ b: "" } : { b: string; }
+>b : string
+>"" : ""
+
+// An optional element without a default is like an optional property: with exactOptionalPropertyTypes,
+// `undefined` cannot be passed explicitly.
+export function optional({ a:?: number }) { return a; }
+>optional : ({ a:  }?: number) => any
+>a : any
+> : any
+>a : any
+
+optional({});
+>optional({}) : any
+>optional : ({ a:  }?: number) => any
+>{} : {}
+
+optional({ a: undefined });
+>optional({ a: undefined }) : any
+>optional : ({ a:  }?: number) => any
+>{ a: undefined } : { a: undefined; }
+>a : undefined
+>undefined : undefined
+
+// An explicit annotation on the whole pattern decides the type of the parameter.
+export function annotated({ a:: number = 1 }: { a?: number }) { return a; }
+>annotated : ({ a: , number }: { a?: number; }) => any
+>a : any
+> : number | undefined
+>number : any
+>1 : 1
+>a : number | undefined
+>a : any
+
+annotated({ a: undefined });
+>annotated({ a: undefined }) : any
+>annotated : ({ a: , number }: { a?: number; }) => any
+>{ a: undefined } : { a: undefined; }
+>a : undefined
+>undefined : undefined
+
+// Array elements
+export function tuple([x: number = 1, y: string]) { return [x, y] as const; }
+>tuple : ([x, number, y, string]: [any, number | undefined, any, any]) => readonly [any, any]
+>x : any
+>number : number
+>1 : 1
+>y : any
+>string : any
+>[x, y] as const : readonly [any, any]
+>[x, y] : readonly [any, any]
+>x : any
+>y : any
+
+export function tupleWritten([x = 1, y]: [number | undefined, string]) { return [x, y] as const; }
+>tupleWritten : ([x, y]: [number | undefined, string]) => readonly [number, string]
+>x : number
+>1 : 1
+>y : string
+>[x, y] as const : readonly [number, string]
+>[x, y] : readonly [number, string]
+>x : number
+>y : string
+
+export function trailing([x: string, y: number = 1]) { return [x, y] as const; }
+>trailing : ([x, string, y, number]: [any, any, any, (number | undefined)?]) => readonly [any, any]
+>x : any
+>string : any
+>y : any
+>number : number
+>1 : 1
+>[x, y] as const : readonly [any, any]
+>[x, y] : readonly [any, any]
+>x : any
+>y : any
+
+export function trailingWritten([x, y = 1]: [string, number?]) { return [x, y] as const; }
+>trailingWritten : ([x, y]: [string, number?]) => readonly [string, number]
+>x : string
+>y : number
+>1 : 1
+>[x, y] as const : readonly [string, number]
+>[x, y] : readonly [string, number]
+>x : string
+>y : number
+
+tuple([undefined, ""]);
+>tuple([undefined, ""]) : readonly [any, any]
+>tuple : ([x, number, y, string]: [any, number | undefined, any, any]) => readonly [any, any]
+>[undefined, ""] : [undefined, string]
+>undefined : undefined
+>"" : ""
+
+tupleWritten([undefined, ""]);
+>tupleWritten([undefined, ""]) : readonly [number, string]
+>tupleWritten : ([x, y]: [number | undefined, string]) => readonly [number, string]
+>[undefined, ""] : [undefined, string]
+>undefined : undefined
+>"" : ""
+
+trailing(["", undefined]);
+>trailing(["", undefined]) : readonly [any, any]
+>trailing : ([x, string, y, number]: [any, any, any, (number | undefined)?]) => readonly [any, any]
+>["", undefined] : [string, undefined]
+>"" : ""
+>undefined : undefined
+
+trailingWritten(["", undefined]);
+>trailingWritten(["", undefined]) : readonly [string, number]
+>trailingWritten : ([x, y]: [string, number?]) => readonly [string, number]
+>["", undefined] : [string, undefined]
+>"" : ""
+>undefined : undefined
+

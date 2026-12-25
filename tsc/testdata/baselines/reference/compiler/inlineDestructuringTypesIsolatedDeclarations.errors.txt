@@ -1,0 +1,222 @@
+inlineDestructuringTypesIsolatedDeclarations.ts(4,14): error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
+inlineDestructuringTypesIsolatedDeclarations.ts(4,19): error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+inlineDestructuringTypesIsolatedDeclarations.ts(4,19): error TS1003: Identifier expected.
+inlineDestructuringTypesIsolatedDeclarations.ts(4,21): error TS2451: Cannot redeclare block-scoped variable 'Id'.
+inlineDestructuringTypesIsolatedDeclarations.ts(5,20): error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
+inlineDestructuringTypesIsolatedDeclarations.ts(5,24): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesIsolatedDeclarations.ts(5,24): error TS1003: Identifier expected.
+inlineDestructuringTypesIsolatedDeclarations.ts(5,26): error TS7031: Binding element 'Id' implicitly has an 'any' type.
+inlineDestructuringTypesIsolatedDeclarations.ts(6,20): error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
+inlineDestructuringTypesIsolatedDeclarations.ts(6,24): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesIsolatedDeclarations.ts(6,24): error TS1003: Identifier expected.
+inlineDestructuringTypesIsolatedDeclarations.ts(6,26): error TS7031: Binding element 'Id' implicitly has an 'any' type.
+inlineDestructuringTypesIsolatedDeclarations.ts(9,15): error TS1003: Identifier expected.
+inlineDestructuringTypesIsolatedDeclarations.ts(9,17): error TS2339: Property 'Id' does not exist on type '{ a: string; }'.
+inlineDestructuringTypesIsolatedDeclarations.ts(13,14): error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
+inlineDestructuringTypesIsolatedDeclarations.ts(13,18): error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+inlineDestructuringTypesIsolatedDeclarations.ts(13,18): error TS1003: Identifier expected.
+inlineDestructuringTypesIsolatedDeclarations.ts(13,19): error TS1180: Property destructuring pattern expected.
+inlineDestructuringTypesIsolatedDeclarations.ts(13,21): error TS2451: Cannot redeclare block-scoped variable 'Id'.
+inlineDestructuringTypesIsolatedDeclarations.ts(14,20): error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
+inlineDestructuringTypesIsolatedDeclarations.ts(14,25): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesIsolatedDeclarations.ts(14,26): error TS1005: ',' expected.
+inlineDestructuringTypesIsolatedDeclarations.ts(14,28): error TS2300: Duplicate identifier 'Id'.
+inlineDestructuringTypesIsolatedDeclarations.ts(14,28): error TS7031: Binding element 'Id' implicitly has an 'any' type.
+inlineDestructuringTypesIsolatedDeclarations.ts(14,35): error TS7031: Binding element 'y' implicitly has an 'any' type.
+inlineDestructuringTypesIsolatedDeclarations.ts(14,36): error TS1005: ',' expected.
+inlineDestructuringTypesIsolatedDeclarations.ts(14,38): error TS2300: Duplicate identifier 'Id'.
+inlineDestructuringTypesIsolatedDeclarations.ts(14,38): error TS7031: Binding element 'Id' implicitly has an 'any' type.
+inlineDestructuringTypesIsolatedDeclarations.ts(18,20): error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
+inlineDestructuringTypesIsolatedDeclarations.ts(18,34): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesIsolatedDeclarations.ts(18,35): error TS1005: ',' expected.
+inlineDestructuringTypesIsolatedDeclarations.ts(18,37): error TS7031: Binding element 'number' implicitly has an 'any' type.
+inlineDestructuringTypesIsolatedDeclarations.ts(19,20): error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
+inlineDestructuringTypesIsolatedDeclarations.ts(19,39): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesIsolatedDeclarations.ts(19,40): error TS1005: ',' expected.
+inlineDestructuringTypesIsolatedDeclarations.ts(19,42): error TS7031: Binding element 'number' implicitly has an 'any' type.
+inlineDestructuringTypesIsolatedDeclarations.ts(20,20): error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
+inlineDestructuringTypesIsolatedDeclarations.ts(20,29): error TS7031: Binding element 'x' implicitly has an 'any' type.
+inlineDestructuringTypesIsolatedDeclarations.ts(20,30): error TS1005: ',' expected.
+inlineDestructuringTypesIsolatedDeclarations.ts(20,32): error TS7031: Binding element 'number' implicitly has an 'any' type.
+inlineDestructuringTypesIsolatedDeclarations.ts(25,14): error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
+inlineDestructuringTypesIsolatedDeclarations.ts(25,21): error TS1005: ',' expected.
+inlineDestructuringTypesIsolatedDeclarations.ts(25,23): error TS2339: Property 'string' does not exist on type 'Props'.
+inlineDestructuringTypesIsolatedDeclarations.ts(25,23): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesIsolatedDeclarations.ts(25,38): error TS2451: Cannot redeclare block-scoped variable 'Props'.
+inlineDestructuringTypesIsolatedDeclarations.ts(27,19): error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
+inlineDestructuringTypesIsolatedDeclarations.ts(27,21): error TS1005: ',' expected.
+inlineDestructuringTypesIsolatedDeclarations.ts(27,23): error TS2339: Property 'string' does not exist on type 'Props'.
+inlineDestructuringTypesIsolatedDeclarations.ts(27,23): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesIsolatedDeclarations.ts(27,23): error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
+inlineDestructuringTypesIsolatedDeclarations.ts(27,43): error TS2451: Cannot redeclare block-scoped variable 'Props'.
+inlineDestructuringTypesIsolatedDeclarations.ts(27,43): error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
+inlineDestructuringTypesIsolatedDeclarations.ts(31,19): error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+inlineDestructuringTypesIsolatedDeclarations.ts(31,19): error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
+inlineDestructuringTypesIsolatedDeclarations.ts(31,19): error TS1003: Identifier expected.
+inlineDestructuringTypesIsolatedDeclarations.ts(31,21): error TS2339: Property 'string' does not exist on type '{ d1?: string | undefined; }'.
+inlineDestructuringTypesIsolatedDeclarations.ts(31,21): error TS2451: Cannot redeclare block-scoped variable 'string'.
+inlineDestructuringTypesIsolatedDeclarations.ts(31,21): error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
+inlineDestructuringTypesIsolatedDeclarations.ts(32,16): error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
+
+
+==== inlineDestructuringTypesIsolatedDeclarations.ts (59 errors) ====
+    declare const anyObj: any;
+    type Id = string;
+    
+    export const { id:: Id } = anyObj;
+                 ~~~~~~~~~~~
+!!! error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
+!!! related TS9027 inlineDestructuringTypesIsolatedDeclarations.ts:4:14: Add a type annotation to the variable { id:: Id }.
+                      
+!!! error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+                      ~
+!!! error TS1003: Identifier expected.
+                        ~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'Id'.
+    export const g1 = ({ a:: Id }): void => {};
+                       ~~~~~~~~~~
+!!! error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
+!!! related TS9028 inlineDestructuringTypesIsolatedDeclarations.ts:5:20: Add a type annotation to the parameter { a:: Id }.
+                           
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                           ~
+!!! error TS1003: Identifier expected.
+                             ~~
+!!! error TS7031: Binding element 'Id' implicitly has an 'any' type.
+    export function g2({ a:: Id }): void {}
+                       ~~~~~~~~~~
+!!! error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
+!!! related TS9028 inlineDestructuringTypesIsolatedDeclarations.ts:6:20: Add a type annotation to the parameter { a:: Id }.
+                           
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                           ~
+!!! error TS1003: Identifier expected.
+                             ~~
+!!! error TS7031: Binding element 'Id' implicitly has an 'any' type.
+    export class C {
+        get x(): { a: Id } { return anyObj; }
+        set x({ a:: Id }) {}
+                  ~
+!!! error TS1003: Identifier expected.
+                    ~~
+!!! error TS2339: Property 'Id' does not exist on type '{ a: string; }'.
+    }
+    
+    // Optional bindings and repeated properties can be written from their syntax
+    export const { b:?: Id } = anyObj;
+                 ~~~~~~~~~~~
+!!! error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
+!!! related TS9027 inlineDestructuringTypesIsolatedDeclarations.ts:13:14: Add a type annotation to the variable { b:?: Id }.
+                     
+!!! error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+                     ~
+!!! error TS1003: Identifier expected.
+                      ~
+!!! error TS1180: Property destructuring pattern expected.
+                        ~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'Id'.
+    export function g3({ a: x: Id, a: y: Id }): void {}
+                       ~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
+!!! related TS9028 inlineDestructuringTypesIsolatedDeclarations.ts:14:20: Add a type annotation to the parameter { a: x: Id, a: y: Id }.
+                            ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                             ~
+!!! error TS1005: ',' expected.
+                               ~~
+!!! error TS2300: Duplicate identifier 'Id'.
+                               ~~
+!!! error TS7031: Binding element 'Id' implicitly has an 'any' type.
+                                      ~
+!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
+                                       ~
+!!! error TS1005: ',' expected.
+                                         ~~
+!!! error TS2300: Duplicate identifier 'Id'.
+                                         ~~
+!!! error TS7031: Binding element 'Id' implicitly has an 'any' type.
+    
+    // The property that a computed name declares is not known without its type
+    declare function getKey(): "k";
+    export function g4({ [getKey()]: x: number }): void {} // error
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
+!!! related TS9028 inlineDestructuringTypesIsolatedDeclarations.ts:18:20: Add a type annotation to the parameter { [getKey()]: x: number }.
+                                     ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                                      ~
+!!! error TS1005: ',' expected.
+                                        ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+    export function g5({ p: { [getKey()]: x: number } }): void {} // error
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
+!!! related TS9028 inlineDestructuringTypesIsolatedDeclarations.ts:19:20: Add a type annotation to the parameter { p: { [getKey()]: x: number } }.
+                                          ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                                           ~
+!!! error TS1005: ',' expected.
+                                             ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+    export function g6({ ["k"]: x: number }): void {}
+                       ~~~~~~~~~~~~~~~~~~~~
+!!! error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
+!!! related TS9028 inlineDestructuringTypesIsolatedDeclarations.ts:20:20: Add a type annotation to the parameter { ["k"]: x: number }.
+                                ~
+!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
+                                 ~
+!!! error TS1005: ',' expected.
+                                   ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+    
+    // A variable is declared like one with the type written out
+    interface Props { a: string; b: number }
+    declare const p: Props;
+    export const { a: v1: string, ...v2: Props } = p;
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
+!!! related TS9027 inlineDestructuringTypesIsolatedDeclarations.ts:25:14: Add a type annotation to the variable { a: v1: string, ...v2: Props }.
+                        ~
+!!! error TS1005: ',' expected.
+                          ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type 'Props'.
+                          ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+                                         ~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'Props'.
+    export const { a: w1, ...w2 }: { a: string } & Props = p;
+    export const { a: v3: string = "", ...v4: Props } = p; // error, the type of 'v4' is computed
+                      ~~
+!!! error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
+                        ~
+!!! error TS1005: ',' expected.
+                          ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type 'Props'.
+                          ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+                          ~~~~~~
+!!! error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
+                                              ~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'Props'.
+                                              ~~~~~
+!!! error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
+    
+    // The type of a binding with a default depends on its default, as it does with the type written outside of the pattern
+    declare const maybe: string | undefined;
+    export const { d1:: string = maybe } = {} as { d1?: string }; // error
+                      
+!!! error TS2451: Cannot redeclare block-scoped variable '(Missing)'.
+                      
+!!! error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
+                      ~
+!!! error TS1003: Identifier expected.
+                        ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type '{ d1?: string | undefined; }'.
+                        ~~~~~~
+!!! error TS2451: Cannot redeclare block-scoped variable 'string'.
+                        ~~~~~~
+!!! error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
+    export const { d2 = maybe }: { d2?: string } = {}; // error
+                   ~~
+!!! error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
+    

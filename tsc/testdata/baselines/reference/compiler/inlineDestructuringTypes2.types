@@ -1,0 +1,431 @@
+//// [tests/cases/compiler/inlineDestructuringTypes2.ts] ////
+
+=== inlineDestructuringTypes2.ts ===
+// array elements
+function f1([a: string, b: number]) {
+>f1 : ([a, string, b, number]: [any, any, any, any]) => readonly [any, any]
+>a : any
+>string : any
+>b : any
+>number : any
+
+    return [a, b] as const;
+>[a, b] as const : readonly [any, any]
+>[a, b] : readonly [any, any]
+>a : any
+>b : any
+}
+
+// optional array element
+function f2([a: string, b?: number]) {
+>f2 : ([a, string, b]?: number) => any
+>a : any
+>string : any
+>b : any
+
+    return [a, b] as const;
+>[a, b] as const : readonly [string | undefined, undefined]
+>[a, b] : readonly [string | undefined, undefined]
+>a : string | undefined
+>b : undefined
+}
+
+// array rest
+function f3([a: string, ...xs: number[]]) {
+>f3 : ([a, string, ...xs, number, []]: [any, any, any, any, Iterable<any, void, undefined>]) => readonly [any, [any, any, Iterable<any, void, undefined>]]
+>a : any
+>string : any
+>xs : [any, any, Iterable<any, void, undefined>]
+>number : any
+
+    return [a, xs] as const;
+>[a, xs] as const : readonly [any, [any, any, Iterable<any, void, undefined>]]
+>[a, xs] : readonly [any, [any, any, Iterable<any, void, undefined>]]
+>a : any
+>xs : [any, any, Iterable<any, void, undefined>]
+}
+
+// object pattern inside an array
+function f4([x: number, { a:: string }]) {
+>f4 : ([x, number, { a: , string }]: [any, any, { a: any; string: any; }]) => readonly [any, string | undefined]
+>x : any
+>number : any
+>a : any
+> : any
+>string : any
+
+    return [x, a] as const;
+>[x, a] as const : readonly [any, string | undefined]
+>[x, a] : readonly [any, string | undefined]
+>x : any
+>a : string | undefined
+}
+
+// array pattern as the rename target
+function f5({ k: [x: number, y: number] }) {
+>f5 : ({ k: [x, number, y, number] }: { k: [any, any, any, any]; }) => any
+>k : any
+>x : any
+>number : any
+>y : any
+>number : any
+
+    return x + y;
+>x + y : any
+>x : any
+>y : any
+}
+
+// default before a required element
+function f6([a: string = "x", b: number]) {
+>f6 : ([a, string, b, number]: [any, string | undefined, any, any]) => readonly [any, any]
+>a : any
+>string : string
+>"x" : "x"
+>b : any
+>number : any
+
+    return [a, b] as const;
+>[a, b] as const : readonly [any, any]
+>[a, b] : readonly [any, any]
+>a : any
+>b : any
+}
+
+// optional before a required element
+function f7([a?: string, b: number]) {
+>f7 : ([a]?: string, b: number) => any
+>a : string
+>b : number
+
+    return [a, b] as const;
+>[a, b] as const : readonly [string | undefined, undefined]
+>[a, b] : readonly [string | undefined, undefined]
+>a : string | undefined
+>b : undefined
+}
+
+// trailing default
+function f8([a: string, b: number = 1]) {
+>f8 : ([a, string, b, number]: [any, any, any, (number | undefined)?]) => readonly [any, any]
+>a : any
+>string : any
+>b : any
+>number : number
+>1 : 1
+
+    return [a, b] as const;
+>[a, b] as const : readonly [any, any]
+>[a, b] : readonly [any, any]
+>a : any
+>b : any
+}
+
+// holes
+function f9([, b: number]) {
+>f9 : ([, b, number]: [any, any, any]) => any
+>b : any
+>number : any
+
+    return b;
+>b : any
+}
+
+// nested array patterns and nested rest patterns
+function f10([[a: string], ...[b: number, c: boolean]]) {
+>f10 : ([[a, string], ...[b, number, c, boolean]]: [[any, any], ...[any, any, any, any][]]) => readonly [any, [any, any, any, any], [any, any, any, any]]
+>a : any
+>string : any
+>b : [any, any, any, any]
+>number : [any, any, any, any]
+>c : [any, any, any, any]
+>boolean : [any, any, any, any]
+
+    return [a, b, c] as const;
+>[a, b, c] as const : readonly [any, [any, any, any, any], [any, any, any, any]]
+>[a, b, c] : readonly [any, [any, any, any, any], [any, any, any, any]]
+>a : any
+>b : [any, any, any, any]
+>c : [any, any, any, any]
+}
+
+// untyped rest
+function f11([a: string, ...xs]) {
+>f11 : ([a, string, ...xs]: [any, any, ...any[]]) => any[]
+>a : any
+>string : any
+>xs : any[]
+
+    return xs;
+>xs : any[]
+}
+
+// optional function types
+function f12([f?: () => void, g: (() => void) | null = null, h: number]) {
+>f12 : ([f]?: () => void, g: (() => void) | null | undefined, h: number) => any
+>f : any
+>g : (() => void) | null
+>h : number
+
+    return [f, g, h] as const;
+>[f, g, h] as const : readonly [any, any, any]
+>[f, g, h] : readonly [any, any, any]
+>f : any
+>g : any
+>h : any
+}
+
+function first([{ id:: number, label:?: string }, ...others: string[]]) {
+>first : ([{ id: , number, label:  }]?: string, ...others: string[]) => any
+>id : any
+> : any
+>number : any
+>label : any
+> : any
+>others : string[]
+
+    return [id, label, others] as const;
+>[id, label, others] as const : readonly [any, any, any]
+>[id, label, others] : readonly [any, any, any]
+>id : any
+>label : any
+>others : any
+}
+
+// rest parameter holding a pattern
+const r1 = (...[a: string, b: number]) => a + b;
+>r1 : (a: any, string: any, b: any, number: any) => any
+>(...[a: string, b: number]) => a + b : (a: any, string: any, b: any, number: any) => any
+>a : any
+>string : any
+>b : any
+>number : any
+>a + b : any
+>a : any
+>b : any
+
+const r2 = (...{ length:: number }) => length;
+>r2 : (...{ length: , number }: { length: any; number: any; }) => number
+>(...{ length:: number }) => length : (...{ length: , number }: { length: any; number: any; }) => number
+>length : any
+> : any
+>number : any
+>length : number
+
+f1(["", 1]);
+>f1(["", 1]) : readonly [any, any]
+>f1 : ([a, string, b, number]: [any, any, any, any]) => readonly [any, any]
+>["", 1] : [string, number]
+>"" : ""
+>1 : 1
+
+f2([""]);
+>f2([""]) : any
+>f2 : ([a, string, b]?: number) => any
+>[""] : string[]
+>"" : ""
+
+f3(["", 1, 2, 3]);
+>f3(["", 1, 2, 3]) : readonly [any, [any, any, Iterable<any, void, undefined>]]
+>f3 : ([a, string, ...xs, number, []]: [any, any, any, any, Iterable<any, void, undefined>]) => readonly [any, [any, any, Iterable<any, void, undefined>]]
+>["", 1, 2, 3] : [string, number, number, number]
+>"" : ""
+>1 : 1
+>2 : 2
+>3 : 3
+
+f4([1, { a: "" }]);
+>f4([1, { a: "" }]) : readonly [any, string | undefined]
+>f4 : ([x, number, { a: , string }]: [any, any, { a: any; string: any; }]) => readonly [any, string | undefined]
+>[1, { a: "" }] : [number, { a: string; }]
+>1 : 1
+>{ a: "" } : { a: string; }
+>a : string
+>"" : ""
+
+f5({ k: [1, 2] });
+>f5({ k: [1, 2] }) : any
+>f5 : ({ k: [x, number, y, number] }: { k: [any, any, any, any]; }) => any
+>{ k: [1, 2] } : { k: [number, number]; }
+>k : [number, number]
+>[1, 2] : [number, number]
+>1 : 1
+>2 : 2
+
+f6([undefined, 1]);
+>f6([undefined, 1]) : readonly [any, any]
+>f6 : ([a, string, b, number]: [any, string | undefined, any, any]) => readonly [any, any]
+>[undefined, 1] : [undefined, number]
+>undefined : undefined
+>1 : 1
+
+f7([undefined, 1]);
+>f7([undefined, 1]) : any
+>f7 : ([a]?: string, b: number) => any
+>[undefined, 1] : (number | undefined)[]
+>undefined : undefined
+>1 : 1
+
+f8([""]);
+>f8([""]) : readonly [any, any]
+>f8 : ([a, string, b, number]: [any, any, any, (number | undefined)?]) => readonly [any, any]
+>[""] : [string]
+>"" : ""
+
+f9([null, 1]);
+>f9([null, 1]) : any
+>f9 : ([, b, number]: [any, any, any]) => any
+>[null, 1] : [null, number]
+>1 : 1
+
+f10([[""], 1, true]);
+>f10([[""], 1, true]) : readonly [any, [any, any, any, any], [any, any, any, any]]
+>f10 : ([[a, string], ...[b, number, c, boolean]]: [[any, any], ...[any, any, any, any][]]) => readonly [any, [any, any, any, any], [any, any, any, any]]
+>[[""], 1, true] : [[string], number, boolean]
+>[""] : [string]
+>"" : ""
+>1 : 1
+>true : true
+
+f11(["", 1, true]);
+>f11(["", 1, true]) : any[]
+>f11 : ([a, string, ...xs]: [any, any, ...any[]]) => any[]
+>["", 1, true] : [string, number, boolean]
+>"" : ""
+>1 : 1
+>true : true
+
+f12([undefined, undefined, 1]);
+>f12([undefined, undefined, 1]) : any
+>f12 : ([f]?: () => void, g: (() => void) | null | undefined, h: number) => any
+>[undefined, undefined, 1] : (number | undefined)[]
+>undefined : undefined
+>undefined : undefined
+>1 : 1
+
+first([{ id: 1 }, "a", "b"]);
+>first([{ id: 1 }, "a", "b"]) : any
+>first : ([{ id: , number, label:  }]?: string, ...others: string[]) => any
+>[{ id: 1 }, "a", "b"] : (string | { id: number; })[]
+>{ id: 1 } : { id: number; }
+>id : number
+>1 : 1
+>"a" : "a"
+>"b" : "b"
+
+r1("", 1);
+>r1("", 1) : any
+>r1 : (a: any, string: any, b: any, number: any) => any
+>"" : ""
+>1 : 1
+
+r2();
+>r2() : number
+>r2 : (...{ length: , number }: { length: any; number: any; }) => number
+
+// Errors
+f1([1, ""]);
+>f1([1, ""]) : readonly [any, any]
+>f1 : ([a, string, b, number]: [any, any, any, any]) => readonly [any, any]
+>[1, ""] : [number, string]
+>1 : 1
+>"" : ""
+
+f2(["", ""]);
+>f2(["", ""]) : any
+>f2 : ([a, string, b]?: number) => any
+>["", ""] : string[]
+>"" : ""
+>"" : ""
+
+f3(["", ""]);
+>f3(["", ""]) : readonly [any, [any, any, Iterable<any, void, undefined>]]
+>f3 : ([a, string, ...xs, number, []]: [any, any, any, any, Iterable<any, void, undefined>]) => readonly [any, [any, any, Iterable<any, void, undefined>]]
+>["", ""] : [string, string]
+>"" : ""
+>"" : ""
+
+f4([1, { a: 1 }]);
+>f4([1, { a: 1 }]) : readonly [any, string | undefined]
+>f4 : ([x, number, { a: , string }]: [any, any, { a: any; string: any; }]) => readonly [any, string | undefined]
+>[1, { a: 1 }] : [number, { a: number; }]
+>1 : 1
+>{ a: 1 } : { a: number; }
+>a : number
+>1 : 1
+
+f6([1]);
+>f6([1]) : readonly [any, any]
+>f6 : ([a, string, b, number]: [any, string | undefined, any, any]) => readonly [any, any]
+>[1] : [number]
+>1 : 1
+
+first([{ label: "" }]);
+>first([{ label: "" }]) : any
+>first : ([{ id: , number, label:  }]?: string, ...others: string[]) => any
+>[{ label: "" }] : { label: string; }[]
+>{ label: "" } : { label: string; }
+>label : string
+>"" : ""
+
+r1(1, "");
+>r1(1, "") : any
+>r1 : (a: any, string: any, b: any, number: any) => any
+>1 : 1
+>"" : ""
+
+// Variable declarations
+declare const pair: [string | undefined, number];
+>pair : [string | undefined, number]
+
+declare const pt: [number, number];
+>pt : [number, number]
+
+const [a: string = "x", b: number] = pair;
+>a : string | undefined
+>string : number | "x"
+>"x" : "x"
+>b : undefined
+>number : undefined
+>pair : [string | undefined, number]
+
+const [x: number, y: number] = pt;
+>x : number
+>number : number
+>y : undefined
+>number : undefined
+>pt : [number, number]
+
+let [s: string, ...ns: number[]] = ["", 1, 2];
+>s : string
+>string : number
+>ns : [number]
+>number : undefined
+>["", 1, 2] : [string, number, number]
+>"" : ""
+>1 : 1
+>2 : 2
+
+export { a, b, x, y, s, ns, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, first, r1, r2 };
+>a : string | undefined
+>b : undefined
+>x : number
+>y : undefined
+>s : string
+>ns : [number]
+>f1 : ([a, string, b, number]: [any, any, any, any]) => readonly [any, any]
+>f2 : ([a, string, b]?: number) => any
+>f3 : ([a, string, ...xs, number, []]: [any, any, any, any, Iterable<any, void, undefined>]) => readonly [any, [any, any, Iterable<any, void, undefined>]]
+>f4 : ([x, number, { a: , string }]: [any, any, { a: any; string: any; }]) => readonly [any, string | undefined]
+>f5 : ({ k: [x, number, y, number] }: { k: [any, any, any, any]; }) => any
+>f6 : ([a, string, b, number]: [any, string | undefined, any, any]) => readonly [any, any]
+>f7 : ([a]?: string, b: number) => any
+>f8 : ([a, string, b, number]: [any, any, any, (number | undefined)?]) => readonly [any, any]
+>f9 : ([, b, number]: [any, any, any]) => any
+>f10 : ([[a, string], ...[b, number, c, boolean]]: [[any, any], ...[any, any, any, any][]]) => readonly [any, [any, any, any, any], [any, any, any, any]]
+>f11 : ([a, string, ...xs]: [any, any, ...any[]]) => any[]
+>f12 : ([f]?: () => void, g: (() => void) | null | undefined, h: number) => any
+>first : ([{ id: , number, label:  }]?: string, ...others: string[]) => any
+>r1 : (a: any, string: any, b: any, number: any) => any
+>r2 : (...{ length: , number }: { length: any; number: any; }) => number
+

@@ -1,0 +1,99 @@
+//// [tests/cases/compiler/inlineDestructuringTypesUncheckedIndexedAccess.ts] ////
+
+=== inlineDestructuringTypesUncheckedIndexedAccess.ts ===
+declare const xs: string[];
+>xs : string[]
+
+declare const record: Record<string, string>;
+>record : Record<string, string>
+
+declare const pair: [string, string];
+>pair : [string, string]
+
+// Errors with noUncheckedIndexedAccess, like 'const a: string = xs[0]'
+const [a1: string, u1] = xs;
+>a1 : string | undefined
+>string : string | undefined
+>u1 : string | undefined
+>xs : string[]
+
+const { a2:: string, u2 } = record;
+>a2 : any
+> : string | undefined
+>string : string | undefined
+>u2 : string | undefined
+>record : Record<string, string>
+
+function f1([a: string]: string[]) {}
+>f1 : ([a, string]: string[]) => void
+>a : string | undefined
+>string : string | undefined
+
+function f2({ a:: string }: Record<string, string>) {}
+>f2 : ({ a: , string }: Record<string, string>) => void
+>a : any
+> : string | undefined
+>string : string | undefined
+
+// An optional binding, a default, a rest element or 'undefined' accepts what may be missing
+const [b1?: string, u3] = xs;
+>b1 : string | undefined
+>string : string | undefined
+>u3 : string | undefined
+>xs : string[]
+
+const { b2:?: string } = record;
+>b2 : any
+> : string | undefined
+>string : string | undefined
+>record : Record<string, string>
+
+const [b3: string = "", u4] = xs;
+>b3 : string | undefined
+>string : string
+>"" : ""
+>u4 : string | undefined
+>xs : string[]
+
+const [...b4: string[]] = xs;
+>b4 : string[]
+>string : string | undefined
+>xs : string[]
+
+const [b5: string | undefined, u5] = xs;
+>b5 : any
+>string : any
+>| undefined, u5 : any
+>| undefined : number
+> : any
+>undefined : undefined
+>u5 : any
+>xs : string[]
+
+function f3([a?: string]: string[]) {}
+>f3 : ([a]?: string) => any
+>a : string | undefined
+>string[] : string | undefined
+>string : string | undefined
+> : any
+
+// The elements of a tuple are not missing
+const [c1: string, c2: string] = pair;
+>c1 : string
+>string : string
+>c2 : undefined
+>string : undefined
+>pair : [string, string]
+
+function f4([a: string, b: string]) {}
+>f4 : ([a, string, b, string]: [any, any, any, any]) => void
+>a : any
+>string : any
+>b : any
+>string : any
+
+f4(pair);
+>f4(pair) : void
+>f4 : ([a, string, b, string]: [any, any, any, any]) => void
+>pair : [string, string]
+

@@ -1,0 +1,122 @@
+//// [tests/cases/compiler/inlineDestructuringTypesDuplicateProperties.ts] ////
+
+=== inlineDestructuringTypesDuplicateProperties.ts ===
+// The same property may be bound more than once
+function d1({ a: x: string, a: y: number }) {}
+>d1 : ({ a: x, string, a: y, number }: { a: any; number: any; string: any; }) => void
+>a : any
+>x : any
+>string : any
+>a : any
+>y : any
+>number : any
+
+d1({ a: 123 });
+>d1({ a: 123 }) : void
+>d1 : ({ a: x, string, a: y, number }: { a: any; number: any; string: any; }) => void
+>{ a: 123 } : { a: number; }
+>a : number
+>123 : 123
+
+function d2({ a: x: string, a: y: string }) {}
+>d2 : ({ a: x, string, a: y, string }: { a: any; string: any; }) => void
+>a : any
+>x : any
+>string : any
+>a : any
+>y : any
+>string : any
+
+d2({ a: "" });
+>d2({ a: "" }) : void
+>d2 : ({ a: x, string, a: y, string }: { a: any; string: any; }) => void
+>{ a: "" } : { a: string; }
+>a : string
+>"" : ""
+
+// An element with no type has that of the property, whichever element declares it
+function d3({ a: x: string, a: y }) { return y.length; }
+>d3 : ({ a: x, string, a: y }: { a: any; string: any; }) => any
+>a : any
+>x : any
+>string : any
+>a : any
+>y : any
+>y.length : any
+>y : any
+>length : any
+
+function d4({ a: { x:: string }, a: y }) { return y.x.length; }
+>d4 : ({ a: { x: , string }, a: y }: { a: any; }) => any
+>a : any
+>x : any
+> : any
+>string : any
+>a : any
+>y : any
+>y.x.length : any
+>y.x : any
+>y : any
+>x : any
+>length : any
+
+function d5({ a: x, a: y: string }) {} // error, for 'x'
+>d5 : ({ a: x, a: y, string }: { a: any; string: any; }) => void
+>a : any
+>x : any
+>a : any
+>y : any
+>string : any
+
+function d7({ a: { b = 1 }, a: y, z:: number }) { return y.b?.toFixed(); }
+>d7 : ({ a: { b }, a: y, z: , number }: { a: any; number: any; z: any; }) => any
+>a : any
+>b : any
+>1 : 1
+>a : any
+>y : any
+>z : any
+> : any
+>number : any
+>y.b?.toFixed() : any
+>y.b?.toFixed : any
+>y.b : any
+>y : any
+>b : any
+>toFixed : any
+
+export function d6({ a: x: string, a: y: string }) {}
+>d6 : ({ a: x, string, a: y, string }: { a: any; string: any; }) => void
+>a : any
+>x : any
+>string : any
+>a : any
+>y : any
+>string : any
+
+
+// A computed name of a property that another binding declares
+const k = "a";
+>k : "a"
+>"a" : "a"
+
+function computed({ a: x: string, [k]: y: number }) { return y; } // error
+>computed : ({ a: x, string, [k]: y, number }: { a: any; number: any; string: any; }) => any
+>a : any
+>x : any
+>string : any
+>k : "a"
+>y : any
+>number : any
+>y : any
+
+function computed2({ a: x: string, [k]: y: string }) { return y; }
+>computed2 : ({ a: x, string, [k]: y, string }: { a: any; string: any; }) => any
+>a : any
+>x : any
+>string : any
+>k : "a"
+>y : any
+>string : any
+>y : any
+

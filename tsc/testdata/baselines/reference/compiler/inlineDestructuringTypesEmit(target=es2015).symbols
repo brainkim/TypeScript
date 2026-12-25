@@ -1,0 +1,53 @@
+//// [tests/cases/compiler/inlineDestructuringTypesEmit.ts] ////
+
+=== inlineDestructuringTypesEmit.ts ===
+interface R { z?: number }
+>R : Symbol(R, Decl(inlineDestructuringTypesEmit.ts, 0, 0))
+>z : Symbol(R.z, Decl(inlineDestructuringTypesEmit.ts, 0, 13))
+
+export function f({ a:: string, b: c?: number, d:: number = 0, ...rest: R }, [x: number, y?: string, ...zs: boolean[]]) {
+>f : Symbol(f, Decl(inlineDestructuringTypesEmit.ts, 0, 26))
+> : Symbol((Missing), Decl(inlineDestructuringTypesEmit.ts, 2, 19))
+>string : Symbol(string, Decl(inlineDestructuringTypesEmit.ts, 2, 23))
+>c : Symbol(c, Decl(inlineDestructuringTypesEmit.ts, 2, 31))
+>d : Symbol(d, Decl(inlineDestructuringTypesEmit.ts, 2, 46))
+> : Symbol(unknown)
+>number : Symbol(number, Decl(inlineDestructuringTypesEmit.ts, 2, 50))
+>rest : Symbol(rest, Decl(inlineDestructuringTypesEmit.ts, 2, 62))
+>R : Symbol(R, Decl(inlineDestructuringTypesEmit.ts, 0, 0))
+>x : Symbol(x, Decl(inlineDestructuringTypesEmit.ts, 2, 78))
+>number : Symbol(number, Decl(inlineDestructuringTypesEmit.ts, 2, 80))
+>y : Symbol(y, Decl(inlineDestructuringTypesEmit.ts, 2, 88))
+>zs : Symbol(zs, Decl(inlineDestructuringTypesEmit.ts, 2, 100))
+
+    return [a, c, d, rest, x, y, zs] as const;
+>const : Symbol(const)
+}
+
+export const g = ({ a: { b:: string } }) => b;
+>g : Symbol(g, Decl(inlineDestructuringTypesEmit.ts, 6, 12))
+>a : Symbol(a)
+>b : Symbol(b)
+> : Symbol((Missing), Decl(inlineDestructuringTypesEmit.ts, 6, 24))
+>string : Symbol(string, Decl(inlineDestructuringTypesEmit.ts, 6, 28))
+
+export const { p:: string, q: [r: number] } = { p: "", q: [1] as [number] };
+>p : Symbol(p, Decl(inlineDestructuringTypesEmit.ts, 8, 47))
+> : Symbol((Missing), Decl(inlineDestructuringTypesEmit.ts, 8, 14))
+>string : Symbol(string, Decl(inlineDestructuringTypesEmit.ts, 8, 18))
+>q : Symbol(q, Decl(inlineDestructuringTypesEmit.ts, 8, 54))
+>r : Symbol(r, Decl(inlineDestructuringTypesEmit.ts, 8, 31))
+>number : Symbol(number, Decl(inlineDestructuringTypesEmit.ts, 8, 33))
+>p : Symbol(p, Decl(inlineDestructuringTypesEmit.ts, 8, 47))
+>q : Symbol(q, Decl(inlineDestructuringTypesEmit.ts, 8, 54))
+
+export class C {
+>C : Symbol(C, Decl(inlineDestructuringTypesEmit.ts, 8, 76))
+
+    constructor(public x: number, { a:: string }) {}
+>x : Symbol(C.x, Decl(inlineDestructuringTypesEmit.ts, 11, 16))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesEmit.ts, 11, 35))
+>string : Symbol(string, Decl(inlineDestructuringTypesEmit.ts, 11, 39))
+}
+

@@ -1,0 +1,145 @@
+//// [tests/cases/compiler/inlineDestructuringTypesRest.ts] ////
+
+=== inlineDestructuringTypesRest.ts ===
+// A rest element destructured by a pattern with inline types
+export function r1([a: string, ...[b: number, c?: string]]) { return [a, b, c]; }
+>r1 : ([a, string, ...[b, number, c]]?: string) => any
+>a : string
+>string : string
+>b : string
+>number : string
+>c : string
+>[a, b, c] : any[]
+>a : any
+>b : any
+>c : any
+
+r1(["", 1]);
+>r1(["", 1]) : any
+>r1 : ([a, string, ...[b, number, c]]?: string) => any
+>["", 1] : (string | number)[]
+>"" : ""
+>1 : 1
+
+r1(["", 1, ""]);
+>r1(["", 1, ""]) : any
+>r1 : ([a, string, ...[b, number, c]]?: string) => any
+>["", 1, ""] : (string | number)[]
+>"" : ""
+>1 : 1
+>"" : ""
+
+r1(["", ""]);
+>r1(["", ""]) : any
+>r1 : ([a, string, ...[b, number, c]]?: string) => any
+>["", ""] : string[]
+>"" : ""
+>"" : ""
+
+export function r2([a: string, ...[b: number, ...cs: boolean[]]]) { return [a, b, cs]; }
+>r2 : ([a, string, ...[b, number, ...cs, boolean, []]]: [any, any, ...[any, any, any, any, Iterable<any, void, undefined>][]]) => any[]
+>a : any
+>string : any
+>b : [any, any, any, any, Iterable<any, void, undefined>]
+>number : [any, any, any, any, Iterable<any, void, undefined>]
+>cs : [any, any, any, any, Iterable<any, void, undefined>][]
+>boolean : [any, any, any, any, Iterable<any, void, undefined>]
+>[a, b, cs] : any[]
+>a : any
+>b : [any, any, any, any, Iterable<any, void, undefined>]
+>cs : [any, any, any, any, Iterable<any, void, undefined>][]
+
+r2(["", 1, true, false]);
+>r2(["", 1, true, false]) : any[]
+>r2 : ([a, string, ...[b, number, ...cs, boolean, []]]: [any, any, ...[any, any, any, any, Iterable<any, void, undefined>][]]) => any[]
+>["", 1, true, false] : [string, number, boolean, boolean]
+>"" : ""
+>1 : 1
+>true : true
+>false : false
+
+export const [x1: string, ...[y1: number]] = ["", 1] as [string, number];
+>x1 : string
+>string : number
+>y1 : undefined
+>number : undefined
+>["", 1] as [string, number] : [string, number]
+>["", 1] : [string, number]
+>"" : ""
+>1 : 1
+
+// A rest element with both a nested pattern and a type of its own
+export function r3([...[x: string]: [string]]) { return x; }
+>r3 : ([...[x, string], [string]]: [[any, any], [any]]) => [any, any]
+>x : [any, any]
+>string : [any]
+>string : any
+>x : [any, any]
+
+export function r4([...[x: number]: string[]]) { return x; }
+>r4 : ([...[x, number], string, []]: [[any, any], any, Iterable<any, void, undefined>]) => [any, any]
+>x : [any, any]
+>number : any
+>string : any
+>x : [any, any]
+
+// A rest parameter destructured by a pattern with inline types
+export function p1(...[a: string, b?: number]) { return [a, b]; }
+>p1 : (...[a, string, b]?: number) => any
+>a : any
+>string : any
+>b : any
+>[a, b] : any[]
+>a : any
+>b : any
+
+p1("");
+>p1("") : any
+>p1 : (...[a, string, b]?: number) => any
+>"" : ""
+
+p1("", 1);
+>p1("", 1) : any
+>p1 : (...[a, string, b]?: number) => any
+>"" : ""
+>1 : 1
+
+p1(1);
+>p1(1) : any
+>p1 : (...[a, string, b]?: number) => any
+>1 : 1
+
+export const p2 = (...[a: string, ...bs: number[]]) => [a, bs];
+>p2 : (a: any, string: any, bs_2: any, number: any, arg_4: Iterable<any, void, undefined>) => any[]
+>(...[a: string, ...bs: number[]]) => [a, bs] : (a: any, string: any, bs_2: any, number: any, arg_4: Iterable<any, void, undefined>) => any[]
+>a : any
+>string : any
+>bs : [any, any, Iterable<any, void, undefined>]
+>number : any
+>[a, bs] : any[]
+>a : any
+>bs : [any, any, Iterable<any, void, undefined>]
+
+p2("", 1, 2);
+>p2("", 1, 2) : any[]
+>p2 : (a: any, string: any, bs_2: any, number: any, arg_4: Iterable<any, void, undefined>) => any[]
+>"" : ""
+>1 : 1
+>2 : 2
+
+export function p3(...{ length:: number }) { return length; }
+>p3 : (...{ length: , number }: { length: any; number: any; }) => number
+>length : any
+> : any
+>number : any
+>length : number
+
+export function p4(...[a: string, b]) { return [a, b]; }
+>p4 : (a: any, string: any, b: any) => any[]
+>a : any
+>string : any
+>b : any
+>[a, b] : any[]
+>a : any
+>b : any
+

@@ -1,0 +1,420 @@
+inlineDestructuringTypesObjectRest.ts(4,33): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(4,33): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(4,35): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(4,66): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypesObjectRest.ts(6,48): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesObjectRest.ts(6,48): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(6,48): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(6,50): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(6,68): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesObjectRest.ts(6,68): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(6,69): error TS1005: ',' expected.
+inlineDestructuringTypesObjectRest.ts(6,79): error TS7031: Binding element 'number' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(6,88): error TS1005: ',' expected.
+inlineDestructuringTypesObjectRest.ts(6,100): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypesObjectRest.ts(7,17): error TS7010: 'f3', which lacks return-type annotation, implicitly has an 'any' return type.
+inlineDestructuringTypesObjectRest.ts(7,33): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesObjectRest.ts(7,33): error TS2842: '(Missing)' is an unused renaming of 'variant'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesObjectRest.ts(7,33): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(7,33): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(7,35): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(7,52): error TS2842: 'Omit' is an unused renaming of 'rest'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesObjectRest.ts(7,56): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesObjectRest.ts(7,56): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(7,56): error TS1005: ',' expected.
+inlineDestructuringTypesObjectRest.ts(7,57): error TS7006: Parameter 'T' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(7,59): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesObjectRest.ts(7,59): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(7,60): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(7,69): error TS1138: Parameter declaration expected.
+inlineDestructuringTypesObjectRest.ts(7,71): error TS1109: Expression expected.
+inlineDestructuringTypesObjectRest.ts(7,72): error TS1128: Declaration or statement expected.
+inlineDestructuringTypesObjectRest.ts(7,83): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypesObjectRest.ts(8,17): error TS7010: 'f4', which lacks return-type annotation, implicitly has an 'any' return type.
+inlineDestructuringTypesObjectRest.ts(8,50): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesObjectRest.ts(8,50): error TS2842: '(Missing)' is an unused renaming of 'size'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesObjectRest.ts(8,50): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(8,50): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(8,52): error TS7031: Binding element 'number' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(8,69): error TS2842: 'Pick' is an unused renaming of 'rest'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesObjectRest.ts(8,73): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesObjectRest.ts(8,73): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(8,73): error TS1005: ',' expected.
+inlineDestructuringTypesObjectRest.ts(8,74): error TS7006: Parameter 'Props' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(8,81): error TS7006: Parameter 'K' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(8,82): error TS1005: ',' expected.
+inlineDestructuringTypesObjectRest.ts(8,84): error TS1109: Expression expected.
+inlineDestructuringTypesObjectRest.ts(8,85): error TS1128: Declaration or statement expected.
+inlineDestructuringTypesObjectRest.ts(8,96): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypesObjectRest.ts(9,48): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypesObjectRest.ts(10,17): error TS7010: 'f6', which lacks return-type annotation, implicitly has an 'any' return type.
+inlineDestructuringTypesObjectRest.ts(10,33): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesObjectRest.ts(10,33): error TS2842: '(Missing)' is an unused renaming of 'variant'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesObjectRest.ts(10,33): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(10,33): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(10,35): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(10,52): error TS2842: 'Readonly' is an unused renaming of 'rest'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesObjectRest.ts(10,60): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesObjectRest.ts(10,60): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(10,60): error TS1005: ',' expected.
+inlineDestructuringTypesObjectRest.ts(10,61): error TS7006: Parameter 'T' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(10,62): error TS1005: ',' expected.
+inlineDestructuringTypesObjectRest.ts(10,64): error TS1109: Expression expected.
+inlineDestructuringTypesObjectRest.ts(10,65): error TS1128: Declaration or statement expected.
+inlineDestructuringTypesObjectRest.ts(10,76): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypesObjectRest.ts(11,33): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(11,33): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(11,35): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(11,79): error TS2552: Cannot find name 'variant'. Did you mean 'variant2'?
+inlineDestructuringTypesObjectRest.ts(11,88): error TS18004: No value exists in scope for the shorthand property 'rest'. Either declare one or provide an initializer.
+inlineDestructuringTypesObjectRest.ts(12,4): error TS2741: Property 'string' is missing in type '{ variant: string; size: number; }' but required in type '{ [x: string]: any; string: any; variant: any; }'.
+inlineDestructuringTypesObjectRest.ts(14,4): error TS2741: Property 'string' is missing in type '{ variant: string; size: number; }' but required in type '{ [x: string]: any; string: any; variant: any; }'.
+inlineDestructuringTypesObjectRest.ts(15,30): error TS2339: Property 'variant' does not exist on type 'Omit<{ variant: string; } & { variant: string; size: number; }, "variant">'.
+inlineDestructuringTypesObjectRest.ts(16,25): error TS2741: Property 'string' is missing in type '{ variant: string; }' but required in type '{ [x: string]: any; string: any; variant: any; }'.
+inlineDestructuringTypesObjectRest.ts(17,27): error TS2322: Type 'string' is not assignable to type 'never'.
+inlineDestructuringTypesObjectRest.ts(21,30): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(21,30): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(21,32): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(21,67): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypesObjectRest.ts(22,30): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(22,30): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(22,32): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(22,67): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypesObjectRest.ts(23,30): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(23,30): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(23,32): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(23,67): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypesObjectRest.ts(25,4): error TS2741: Property 'string' is missing in type '{ variant: string; size: number; }' but required in type '{ [x: string]: any; string: any; variant: any; }'.
+inlineDestructuringTypesObjectRest.ts(26,4): error TS2741: Property 'string' is missing in type '{ variant: string; }' but required in type '{ [x: string]: any; string: any; variant: any; }'.
+inlineDestructuringTypesObjectRest.ts(27,4): error TS2741: Property 'string' is missing in type '{ variant: string; size: string; }' but required in type '{ [x: string]: any; string: any; variant: any; }'.
+inlineDestructuringTypesObjectRest.ts(28,4): error TS2741: Property 'string' is missing in type '{ variant: string; size: number; }' but required in type '{ [x: string]: any; string: any; variant: any; }'.
+inlineDestructuringTypesObjectRest.ts(29,6): error TS2322: Type 'string' is not assignable to type 'never'.
+inlineDestructuringTypesObjectRest.ts(30,35): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(30,35): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(30,37): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(30,74): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypesObjectRest.ts(31,30): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(31,32): error TS2339: Property 'string' does not exist on type '{ variant: string; size: number; }'.
+inlineDestructuringTypesObjectRest.ts(31,94): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypesObjectRest.ts(32,30): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(32,30): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(32,32): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesObjectRest.ts(32,64): error TS2552: Cannot find name 'variant'. Did you mean 'variant2'?
+inlineDestructuringTypesObjectRest.ts(32,73): error TS18004: No value exists in scope for the shorthand property 'rest'. Either declare one or provide an initializer.
+inlineDestructuringTypesObjectRest.ts(36,17): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(36,19): error TS2339: Property 'string' does not exist on type '{ variant: string; size: string; }'.
+inlineDestructuringTypesObjectRest.ts(38,30): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(38,32): error TS2339: Property 'string' does not exist on type '{ variant: string; size: string; }'.
+inlineDestructuringTypesObjectRest.ts(40,17): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(40,19): error TS2339: Property 'string' does not exist on type '{ variant: string; size: string; }'.
+inlineDestructuringTypesObjectRest.ts(42,17): error TS1003: Identifier expected.
+inlineDestructuringTypesObjectRest.ts(42,19): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesObjectRest.ts(42,19): error TS2339: Property 'string' does not exist on type '{ variant: string; size: string; }'.
+inlineDestructuringTypesObjectRest.ts(42,44): error TS2300: Duplicate identifier 'string'.
+inlineDestructuringTypesObjectRest.ts(42,61): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypesObjectRest.ts(45,103): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypesObjectRest.ts(46,97): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypesObjectRest.ts(47,64): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypesObjectRest.ts(48,58): error TS2304: Cannot find name 'rest'.
+inlineDestructuringTypesObjectRest.ts(49,67): error TS2304: Cannot find name 'rest'.
+
+
+==== inlineDestructuringTypesObjectRest.ts (119 errors) ====
+    interface Props { variant: string; size: number }
+    
+    // The type of an object rest is part of the type of the parameter, and the rest is what the other elements leave of it
+    export function f1<T>({ variant:: string, ...rest: T }) { return rest; }
+                                    
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                    ~
+!!! error TS1003: Identifier expected.
+                                      ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                                                     ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    export function w1<T>({ variant, ...rest }: { variant: string } & T) { return rest; }
+    export function f2<T extends object>({ variant:: string, ...rest: T & { size: number } }) { return rest; }
+                                                   
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                                   
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                                   ~
+!!! error TS1003: Identifier expected.
+                                                     ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                                                       
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                                                       
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                                                        ~
+!!! error TS1005: ',' expected.
+                                                                                  ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+                                                                                           ~
+!!! error TS1005: ',' expected.
+                                                                                                       ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    export function f3<T>({ variant:: string, ...rest: Omit<T, "variant"> }) { return rest; }
+                    ~~
+!!! error TS7010: 'f3', which lacks return-type annotation, implicitly has an 'any' return type.
+                                    
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                    
+!!! error TS2842: '(Missing)' is an unused renaming of 'variant'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesObjectRest.ts:7:56: We can only write a type for 'variant' by adding a type for the entire parameter here.
+                                    
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                    ~
+!!! error TS1003: Identifier expected.
+                                      ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                                       ~~~~
+!!! error TS2842: 'Omit' is an unused renaming of 'rest'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesObjectRest.ts:7:56: We can only write a type for 'rest' by adding a type for the entire parameter here.
+                                                           
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                                           
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                                           ~
+!!! error TS1005: ',' expected.
+                                                            ~
+!!! error TS7006: Parameter 'T' implicitly has an 'any' type.
+                                                              
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                                              
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                                               ~~~~~~~~~
+!!! error TS1003: Identifier expected.
+                                                                        ~
+!!! error TS1138: Parameter declaration expected.
+                                                                          ~
+!!! error TS1109: Expression expected.
+                                                                           ~
+!!! error TS1128: Declaration or statement expected.
+                                                                                      ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    export function f4<K extends keyof Props>({ size:: number, ...rest: Pick<Props, K> }) { return rest; }
+                    ~~
+!!! error TS7010: 'f4', which lacks return-type annotation, implicitly has an 'any' return type.
+                                                     
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                                     
+!!! error TS2842: '(Missing)' is an unused renaming of 'size'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesObjectRest.ts:8:73: We can only write a type for 'size' by adding a type for the entire parameter here.
+                                                     
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                                     ~
+!!! error TS1003: Identifier expected.
+                                                       ~~~~~~
+!!! error TS7031: Binding element 'number' implicitly has an 'any' type.
+                                                                        ~~~~
+!!! error TS2842: 'Pick' is an unused renaming of 'rest'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesObjectRest.ts:8:73: We can only write a type for 'rest' by adding a type for the entire parameter here.
+                                                                            
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                                                            
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                                                            ~
+!!! error TS1005: ',' expected.
+                                                                             ~~~~~
+!!! error TS7006: Parameter 'Props' implicitly has an 'any' type.
+                                                                                    ~
+!!! error TS7006: Parameter 'K' implicitly has an 'any' type.
+                                                                                     ~
+!!! error TS1005: ',' expected.
+                                                                                       ~
+!!! error TS1109: Expression expected.
+                                                                                        ~
+!!! error TS1128: Declaration or statement expected.
+                                                                                                   ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    export function f5<T>({ ...rest: T }) { return rest; }
+                                                   ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    export function f6<T>({ variant:: string, ...rest: Readonly<T> }) { return rest; }
+                    ~~
+!!! error TS7010: 'f6', which lacks return-type annotation, implicitly has an 'any' return type.
+                                    
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                    
+!!! error TS2842: '(Missing)' is an unused renaming of 'variant'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesObjectRest.ts:10:60: We can only write a type for 'variant' by adding a type for the entire parameter here.
+                                    
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                    ~
+!!! error TS1003: Identifier expected.
+                                      ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                                       ~~~~~~~~
+!!! error TS2842: 'Readonly' is an unused renaming of 'rest'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesObjectRest.ts:10:60: We can only write a type for 'rest' by adding a type for the entire parameter here.
+                                                               
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                                               
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                                               ~
+!!! error TS1005: ',' expected.
+                                                                ~
+!!! error TS7006: Parameter 'T' implicitly has an 'any' type.
+                                                                 ~
+!!! error TS1005: ',' expected.
+                                                                   ~
+!!! error TS1109: Expression expected.
+                                                                    ~
+!!! error TS1128: Declaration or statement expected.
+                                                                               ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    export function f7<T>({ variant:: string, ...rest: { value: T } }) { return { variant, rest }; }
+                                    
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                    ~
+!!! error TS1003: Identifier expected.
+                                      ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                                                                  ~~~~~~~
+!!! error TS2552: Cannot find name 'variant'. Did you mean 'variant2'?
+!!! related TS2728 inlineDestructuringTypesObjectRest.ts:37:18: 'variant2' is declared here.
+                                                                                           ~~~~
+!!! error TS18004: No value exists in scope for the shorthand property 'rest'. Either declare one or provide an initializer.
+    f1({ variant: "", size: 1 }).size;
+       ~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2741: Property 'string' is missing in type '{ variant: string; size: number; }' but required in type '{ [x: string]: any; string: any; variant: any; }'.
+    w1({ variant: "", size: 1 }).size;
+    f1({ variant: "", size: 1 }).variant; // error
+       ~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2741: Property 'string' is missing in type '{ variant: string; size: number; }' but required in type '{ [x: string]: any; string: any; variant: any; }'.
+    w1({ variant: "", size: 1 }).variant; // error
+                                 ~~~~~~~
+!!! error TS2339: Property 'variant' does not exist on type 'Omit<{ variant: string; } & { variant: string; size: number; }, "variant">'.
+    f1<{ variant: number }>({ variant: "" }); // error
+                            ~~~~~~~~~~~~~~~
+!!! error TS2741: Property 'string' is missing in type '{ variant: string; }' but required in type '{ [x: string]: any; string: any; variant: any; }'.
+    w1<{ variant: number }>({ variant: "" }); // error
+                              ~~~~~~~
+!!! error TS2322: Type 'string' is not assignable to type 'never'.
+!!! related TS6500 inlineDestructuringTypesObjectRest.ts:5:47: The expected type comes from property 'variant' which is declared here on type '{ variant: string; } & { variant: number; }'
+    
+    // The same with types that are not generic
+    interface Clash { variant: number; size: number }
+    export function g1({ variant:: string, ...rest: Props }) { return rest.size; }
+                                 
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                 ~
+!!! error TS1003: Identifier expected.
+                                   ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                                                      ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    export function g2({ variant:: string, ...rest: Props }) { return rest.variant; } // error
+                                 
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                 ~
+!!! error TS1003: Identifier expected.
+                                   ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                                                      ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    export function g3({ variant:: string, ...rest: Clash }) { return rest.size; }
+                                 
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                 ~
+!!! error TS1003: Identifier expected.
+                                   ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                                                      ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    export function v3({ variant, ...rest }: { variant: string } & Clash) { return rest.size; }
+    g1({ variant: "", size: 1 });
+       ~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2741: Property 'string' is missing in type '{ variant: string; size: number; }' but required in type '{ [x: string]: any; string: any; variant: any; }'.
+    g1({ variant: "" }); // error
+       ~~~~~~~~~~~~~~~
+!!! error TS2741: Property 'string' is missing in type '{ variant: string; }' but required in type '{ [x: string]: any; string: any; variant: any; }'.
+    g1({ variant: "", size: "" }); // error
+       ~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2741: Property 'string' is missing in type '{ variant: string; size: string; }' but required in type '{ [x: string]: any; string: any; variant: any; }'.
+    g3({ variant: "", size: 1 }); // error
+       ~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2741: Property 'string' is missing in type '{ variant: string; size: number; }' but required in type '{ [x: string]: any; string: any; variant: any; }'.
+    v3({ variant: "", size: 1 }); // error
+         ~~~~~~~
+!!! error TS2322: Type 'string' is not assignable to type 'never'.
+!!! related TS6500 inlineDestructuringTypesObjectRest.ts:24:44: The expected type comes from property 'variant' which is declared here on type '{ variant: string; } & Clash'
+    export function g4({ p: { variant:: string, ...rest: Props } }) { return rest; }
+                                      
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                      ~
+!!! error TS1003: Identifier expected.
+                                        ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                                                             ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    export function g5({ variant:: string, ...rest: Props } = { variant: "", size: 1 }) { return rest; }
+                                 ~
+!!! error TS1003: Identifier expected.
+                                   ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type '{ variant: string; size: number; }'.
+                                                                                                 ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    export const g6 = ({ variant:: string, ...rest: Props }) => ({ variant, rest });
+                                 
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                 ~
+!!! error TS1003: Identifier expected.
+                                   ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                                                   ~~~~~~~
+!!! error TS2552: Cannot find name 'variant'. Did you mean 'variant2'?
+!!! related TS2728 inlineDestructuringTypesObjectRest.ts:37:18: 'variant2' is declared here.
+                                                                            ~~~~
+!!! error TS18004: No value exists in scope for the shorthand property 'rest'. Either declare one or provide an initializer.
+    
+    // Where the value has a type of its own, the rest is checked against it
+    declare const props: { variant: string; size: string };
+    const { variant:: string, ...rest1: { size: number } } = props; // error
+                    ~
+!!! error TS1003: Identifier expected.
+                      ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type '{ variant: string; size: string; }'.
+    const { variant: variant2, ...rest2: Props } = { variant: "", size: 1 }; // error
+    export function h1({ variant:: string, ...rest: { size: number } }: { variant: string; size: string }) {} // error
+                                 ~
+!!! error TS1003: Identifier expected.
+                                   ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type '{ variant: string; size: string; }'.
+    declare function call(cb: (x: { variant: string; size: string }) => void): void;
+    call(({ variant:: string, ...rest: { size: number } }) => {}); // error
+                    ~
+!!! error TS1003: Identifier expected.
+                      ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type '{ variant: string; size: string; }'.
+    call(({ variant, ...rest: { size: number } }) => {}); // error
+    call(({ variant:: string, ...rest: { size: string } }) => { rest.size.length; });
+                    ~
+!!! error TS1003: Identifier expected.
+                      ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                      ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type '{ variant: string; size: string; }'.
+                                               ~~~~~~
+!!! error TS2300: Duplicate identifier 'string'.
+                                                                ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    
+    // A parameter with an untyped binding takes its type from its default value or its context, and otherwise from its pattern
+    export function i1({ variant = "a", ...rest: { size: string } } = { variant: "b", size: 1 }) { return rest; } // error
+                                                                                                          ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    export const i2 = ({ variant = "a", ...rest: { size: string } } = { variant: "b", size: 1 }) => rest; // error
+                                                                                                    ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    export function i3({ variant = "a", ...rest: Props }) { return rest; }
+                                                                   ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    export const i4 = ({ variant = "a", ...rest: Props }) => rest;
+                                                             ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    export const i5 = { m({ variant = "a", ...rest: Props }) { return rest; } };
+                                                                      ~~~~
+!!! error TS2304: Cannot find name 'rest'.
+    

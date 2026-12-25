@@ -1,0 +1,37 @@
+// @target: esnext
+// @strict: true
+// @declaration: true
+// @isolatedDeclarations: true
+
+declare const anyObj: any;
+type Id = string;
+
+export const { id:: Id } = anyObj;
+export const g1 = ({ a:: Id }): void => {};
+export function g2({ a:: Id }): void {}
+export class C {
+    get x(): { a: Id } { return anyObj; }
+    set x({ a:: Id }) {}
+}
+
+// Optional bindings and repeated properties can be written from their syntax
+export const { b:?: Id } = anyObj;
+export function g3({ a: x: Id, a: y: Id }): void {}
+
+// The property that a computed name declares is not known without its type
+declare function getKey(): "k";
+export function g4({ [getKey()]: x: number }): void {} // error
+export function g5({ p: { [getKey()]: x: number } }): void {} // error
+export function g6({ ["k"]: x: number }): void {}
+
+// A variable is declared like one with the type written out
+interface Props { a: string; b: number }
+declare const p: Props;
+export const { a: v1: string, ...v2: Props } = p;
+export const { a: w1, ...w2 }: { a: string } & Props = p;
+export const { a: v3: string = "", ...v4: Props } = p; // error, the type of 'v4' is computed
+
+// The type of a binding with a default depends on its default, as it does with the type written outside of the pattern
+declare const maybe: string | undefined;
+export const { d1:: string = maybe } = {} as { d1?: string }; // error
+export const { d2 = maybe }: { d2?: string } = {}; // error

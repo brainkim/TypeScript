@@ -1,0 +1,486 @@
+//// [tests/cases/compiler/inlineDestructuringTypesWrittenOut.ts] ////
+
+=== inlineDestructuringTypesWrittenOut.ts ===
+// Each pair of functions is the same function, first with inline types and then with the types written outside of the
+// pattern. Both have the same errors and the same types.
+
+declare const u: string | undefined;
+>u : string | undefined
+
+declare function v(): void;
+>v : () => void
+
+declare let key: string;
+>key : string
+
+declare let index: number;
+>index : number
+
+// A default that may be undefined
+function a1({ a:: string = u }) { return a; }
+>a1 : ({ a: , string }: { a: any; string?: string | undefined; }) => any
+>a : any
+> : any
+>string : string | undefined
+>u : string | undefined
+>a : any
+
+function a2({ a = u }: { a?: string }) { return a; }
+>a2 : ({ a }: { a?: string; }) => string | undefined
+>a : string | undefined
+>u : string | undefined
+>a : string | undefined
+>a : string | undefined
+
+function a3([a: string = u]) { return a; }
+>a3 : ([a, string]: [any, (string | undefined)?]) => any
+>a : any
+>string : string | undefined
+>u : string | undefined
+>a : any
+
+function a4([a = u]: [string?]) { return a; }
+>a4 : ([a]: [string?]) => string | undefined
+>a : string | undefined
+>u : string | undefined
+>a : string | undefined
+
+function a5({ o: { a:: string = u } }) { return a; }
+>a5 : ({ o: { a: , string } }: { o: { a: any; string?: string | undefined; }; }) => any
+>o : any
+>a : any
+> : any
+>string : string | undefined
+>u : string | undefined
+>a : any
+
+function a6({ o: { a = u } }: { o: { a?: string } }) { return a; }
+>a6 : ({ o: { a } }: { o: { a?: string; }; }) => string | undefined
+>o : any
+>a : string | undefined
+>u : string | undefined
+>o : { a?: string; }
+>a : string | undefined
+>a : string | undefined
+
+// A default of the wrong type
+function b1({ a:: string = 1 }) { return a; } // error
+>b1 : ({ a: , string }: { a: any; string?: number | undefined; }) => any
+>a : any
+> : any
+>string : number
+>1 : 1
+>a : any
+
+function b2({ a = 1 }: { a?: string }) { return a; } // error
+>b2 : ({ a }: { a?: string; }) => string
+>a : string
+>1 : 1
+>a : string | undefined
+>a : string
+
+// A void default
+function c1({ a:: void = v() }) { return a; } // error
+>c1 : ({ a: , void:  }: { a: any; void?: void | undefined; }) => any
+>a : any
+> : any
+>void : any
+> : void
+>v() : void
+>v : () => void
+>a : any
+
+function c2({ a = v() }: { a?: void }) { return a; } // error
+>c2 : ({ a }: { a?: void; }) => never
+>a : never
+>v() : void
+>v : () => void
+>a : void | undefined
+>a : never
+
+function c3({ a:: string | void = v() }) { return a; } // error
+>c3 : ({ a: , string }: { a: any; string: any; }, : any, : any, v: any) => any
+>a : any
+> : any
+>string : any
+> : any
+> : any
+>v : any
+>() : any
+> : any
+>a : any
+
+function c4({ a = v() }: { a?: string | void }) { return a; } // error
+>c4 : ({ a }: { a?: string | void; }) => string
+>a : string
+>v() : void
+>v : () => void
+>a : void | string | undefined
+>a : string
+
+// A default that refers to its own binding
+function d1({ a:: () => any = () => a }) {} // error
+>d1 : ({ a: , }: { a: any; }) => any
+>a : any
+> : any
+>() => any = () => a : () => () => any
+>any = () => a : () => any
+>any : any
+>() => a : () => any
+>a : any
+
+function d2({ a = () => a }: { a?: () => any }) {} // error
+>d2 : ({ a }: { a?: () => any; }) => void
+>a : any
+>() => a : () => any
+>a : any
+>a : (() => any) | undefined
+
+const { d3:: number = d3 } = {} as { d3?: number }; // error
+>d3 : any
+> : number | undefined
+>number : any
+>d3 : any
+>{} as { d3?: number } : { d3?: number; }
+>{} : {}
+>d3 : number | undefined
+
+const { d4 = d4 }: { d4?: number } = {}; // error
+>d4 : any
+>d4 : any
+>d4 : number | undefined
+>{} : {}
+
+// A computed name that is not known
+function e1({ [key]: x: number }) { return x; }
+>e1 : ({ [key]: x, number }: { number: any; }) => any
+>key : string
+>x : any
+>number : any
+>x : any
+
+function e2({ [key]: x }: { [key]: number }) { return x; }
+>e2 : ({ [key]: x }: {}) => number | undefined
+>key : string
+>x : number | undefined
+>[key] : number
+>key : string
+>x : number | undefined
+
+e1({ a: 1 });
+>e1({ a: 1 }) : any
+>e1 : ({ [key]: x, number }: { number: any; }) => any
+>{ a: 1 } : { a: number; }
+>a : number
+>1 : 1
+
+e2({ a: 1 });
+>e2({ a: 1 }) : number | undefined
+>e2 : ({ [key]: x }: {}) => number | undefined
+>{ a: 1 } : { a: number; }
+>a : number
+>1 : 1
+
+e1({ a: "" }); // error
+>e1({ a: "" }) : any
+>e1 : ({ [key]: x, number }: { number: any; }) => any
+>{ a: "" } : { a: string; }
+>a : string
+>"" : ""
+
+e2({ a: "" }); // error
+>e2({ a: "" }) : number | undefined
+>e2 : ({ [key]: x }: {}) => number | undefined
+>{ a: "" } : { a: string; }
+>a : string
+>"" : ""
+
+// A computed name that is not known, beside other properties
+function f1({ [key]: x: number, id:: string }) { return x; }
+>f1 : ({ [key]: x, number, id: , string }: { id: any; number: any; string: any; }) => any
+>key : string
+>x : any
+>number : any
+>id : any
+> : any
+>string : any
+>x : any
+
+function f2({ [key]: x, id }: { [key]: number; id: string }) { return x; }
+>f2 : ({ [key]: x, id }: { id: string; }) => string | number | undefined
+>key : string
+>x : string | number | undefined
+>id : string
+>[key] : number
+>key : string
+>id : string
+>x : string | number | undefined
+
+f1({ id: "", a: 1 });
+>f1({ id: "", a: 1 }) : any
+>f1 : ({ [key]: x, number, id: , string }: { id: any; number: any; string: any; }) => any
+>{ id: "", a: 1 } : { id: string; a: number; }
+>id : string
+>"" : ""
+>a : number
+>1 : 1
+
+f2({ id: "", a: 1 });
+>f2({ id: "", a: 1 }) : string | number | undefined
+>f2 : ({ [key]: x, id }: { id: string; }) => string | number | undefined
+>{ id: "", a: 1 } : { id: string; a: number; }
+>id : string
+>"" : ""
+>a : number
+>1 : 1
+
+f1({ id: "", a: true }); // error
+>f1({ id: "", a: true }) : any
+>f1 : ({ [key]: x, number, id: , string }: { id: any; number: any; string: any; }) => any
+>{ id: "", a: true } : { id: string; a: boolean; }
+>id : string
+>"" : ""
+>a : boolean
+>true : true
+
+f2({ id: "", a: true }); // error
+>f2({ id: "", a: true }) : string | number | undefined
+>f2 : ({ [key]: x, id }: { id: string; }) => string | number | undefined
+>{ id: "", a: true } : { id: string; a: boolean; }
+>id : string
+>"" : ""
+>a : boolean
+>true : true
+
+function f3({ [index]: x: number, id:: string, 0: y: boolean }) { return x; }
+>f3 : ({ [index]: x, number, id: , string, 0: y, boolean }: { 0: any; boolean: any; id: any; number: any; string: any; }) => any
+>index : number
+>x : any
+>number : any
+>id : any
+> : any
+>string : any
+>y : any
+>boolean : any
+>x : any
+
+function f4({ [index]: x, id, 0: y }: { [index]: number; id: string; 0: boolean }) { return x; }
+>f4 : ({ [index]: x, id, 0: y }: { id: string; 0: boolean; }) => number | boolean | undefined
+>index : number
+>x : number | boolean | undefined
+>id : string
+>y : boolean
+>[index] : number
+>index : number
+>id : string
+>0 : boolean
+>x : number | boolean | undefined
+
+f3({ id: "", 0: true, 1: 1 });
+>f3({ id: "", 0: true, 1: 1 }) : any
+>f3 : ({ [index]: x, number, id: , string, 0: y, boolean }: { 0: any; boolean: any; id: any; number: any; string: any; }) => any
+>{ id: "", 0: true, 1: 1 } : { id: string; 0: boolean; 1: number; }
+>id : string
+>"" : ""
+>0 : boolean
+>true : true
+>1 : number
+>1 : 1
+
+f4({ id: "", 0: true, 1: 1 });
+>f4({ id: "", 0: true, 1: 1 }) : number | boolean | undefined
+>f4 : ({ [index]: x, id, 0: y }: { id: string; 0: boolean; }) => number | boolean | undefined
+>{ id: "", 0: true, 1: 1 } : { id: string; 0: true; 1: number; }
+>id : string
+>"" : ""
+>0 : true
+>true : true
+>1 : number
+>1 : 1
+
+// Variables
+const { g1:: string = u, [key]: g2: string } = {} as { g1?: string, [key: string]: string | undefined }; // error
+>g1 : any
+> : string | undefined
+>string : string | undefined
+>u : string | undefined
+>key : string
+>g2 : string | undefined
+>string : string | undefined
+>{} as { g1?: string, [key: string]: string | undefined } : { [key: string]: string | undefined; g1?: string; }
+>{} : {}
+>g1 : string | undefined
+>key : string
+
+const { g3 = u, [key]: g4 }: { g3?: string, [key]: string } = {} as { g3?: string, [key: string]: string | undefined }; // error
+>g3 : string | undefined
+>u : string | undefined
+>key : string
+>g4 : string | undefined
+>g3 : string | undefined
+>[key] : string
+>key : string
+>{} as { g3?: string, [key: string]: string | undefined } : { [key: string]: string | undefined; g3?: string; }
+>{} : {}
+>g3 : string | undefined
+>key : string
+
+export const { h1:: string = u } = {} as { h1?: string };
+>h1 : any
+> : string | undefined
+>string : any
+>u : string | undefined
+>{} as { h1?: string } : { h1?: string; }
+>{} : {}
+>h1 : string | undefined
+
+export const { h2 = u }: { h2?: string } = {};
+>h2 : string | undefined
+>u : string | undefined
+>h2 : string | undefined
+>{} : {}
+
+// A type that is a union because of its rest
+type Shape = { kind: "a"; v: string } | { kind: "b"; v: number };
+>Shape : Shape
+>kind : "a"
+>v : string
+>kind : "b"
+>v : number
+
+function i1({ kind:: "a" | "b", v:: string | number, ...rest: Shape }) { if (kind === "a") return v.length; return 0; }
+>i1 : ({ kind: , "a":  }: { a: any; kind: any; }, : any, : any, v: any, string: any, : any, number: any, ...rest: Shape) => any
+>kind : any
+> : any
+> : any
+> : any
+> : any
+>v : any
+>string : any
+> : any
+>number : any
+>rest : Shape
+>kind === "a" : boolean
+>kind : any
+>"a" : "a"
+>v.length : any
+>v : any
+>length : any
+>0 : 0
+
+function i2({ kind, v, ...rest }: { kind: "a" | "b"; v: string | number } & Shape) { if (kind === "a") return v.length; return 0; }
+>i2 : ({ kind, v, ...rest }: { kind: "a" | "b"; v: string | number; } & Shape) => number
+>kind : "a" | "b"
+>v : string | number
+>rest : {} | {}
+>kind : "a" | "b"
+>v : string | number
+>kind === "a" : boolean
+>kind : "a" | "b"
+>"a" : "a"
+>v.length : number
+>v : string
+>length : number
+>0 : 0
+
+// A binding that may be missing
+function j1({ a:?: string, b:: { c: string } | undefined }) { return a.length + b.c.length; } // error
+>j1 : ({ a:  }?: string, b: any, { c: string }: { c: any; }, : any, undefined: any) => any
+>a : any
+> : any
+>b : any
+>c : any
+>string : any
+> : any
+>undefined : any
+>a.length + b.c.length : any
+>a.length : any
+>a : any
+>length : any
+>b.c.length : any
+>b.c : any
+>b : any
+>c : any
+>length : any
+
+function j2({ a, b }: { a?: string; b: { c: string } | undefined }) { return a.length + b.c.length; } // error
+>j2 : ({ a, b }: { a?: string; b: { c: string; } | undefined; }) => number
+>a : string | undefined
+>b : { c: string; } | undefined
+>a : string | undefined
+>b : { c: string; } | undefined
+>c : string
+>a.length + b.c.length : number
+>a.length : number
+>a : string | undefined
+>length : number
+>b.c.length : number
+>b.c : string
+>b : { c: string; } | undefined
+>c : string
+>length : number
+
+// Types that refer to the bindings beside them
+function k1({ a:: string, b:: typeof a }) { return b; }
+>k1 : ({ a: , string, b: , typeof: a }: { a: any; b: any; string: any; typeof: any; }) => any
+>a : any
+> : any
+>string : any
+>b : any
+> : any
+>typeof : any
+>a : any
+>b : any
+
+function k2({ a, b }: { a: string; b: typeof a }) { return b; }
+>k2 : ({ a, b }: { a: string; b: typeof a; }) => string
+>a : string
+>b : string
+>a : string
+>b : string
+>a : string
+>b : string
+
+function k3([a: string, b: typeof a]) { return b; } // error
+>k3 : ([a, string, b,]: [any, any, any], : any, a: any) => any
+>a : any
+>string : any
+>b : any
+> : any
+>a : any
+>b : any
+
+function k4([a, b]: [string, typeof a]) { return b; } // error
+>k4 : ([a, b]: [string, typeof a]) => any
+>a : any
+>b : any
+>a : any
+>b : any
+
+// Exported functions
+export function l1({ a:: string = u, [key]: x: number }) { return { a, x }; }
+>l1 : ({ a: , string, [key]: x, number }: { a: any; number: any; string?: string | undefined; }) => { a: any; x: any; }
+>a : any
+> : any
+>string : string | undefined
+>u : string | undefined
+>key : string
+>x : any
+>number : any
+>{ a, x } : { a: any; x: any; }
+>a : any
+>x : any
+
+export function l2({ a = u, [key]: x }: { a?: string; [key]: number }) { return { a, x }; }
+>l2 : ({ a, [key]: x }: { a?: string; }) => { a: string | undefined; x: string | number | undefined; }
+>a : string | undefined
+>u : string | undefined
+>key : string
+>x : string | number | undefined
+>a : string | undefined
+>[key] : number
+>key : string
+>{ a, x } : { a: string | undefined; x: string | number | undefined; }
+>a : string | undefined
+>x : string | number | undefined
+

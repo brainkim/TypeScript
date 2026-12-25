@@ -1,0 +1,90 @@
+inlineDestructuringTypesNarrowing.ts(3,28): error TS1003: Identifier expected.
+inlineDestructuringTypesNarrowing.ts(3,30): error TS2339: Property 'any' does not exist on type 'Action'.
+inlineDestructuringTypesNarrowing.ts(3,47): error TS2304: Cannot find name 'payload'.
+inlineDestructuringTypesNarrowing.ts(4,28): error TS1003: Identifier expected.
+inlineDestructuringTypesNarrowing.ts(4,30): error TS2339: Property 'unknown' does not exist on type 'Action'.
+inlineDestructuringTypesNarrowing.ts(6,9): error TS2304: Cannot find name 'payload'.
+inlineDestructuringTypesNarrowing.ts(9,14): error TS7031: Binding element 'kind' implicitly has an 'any' type.
+inlineDestructuringTypesNarrowing.ts(9,28): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesNarrowing.ts(9,28): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesNarrowing.ts(9,28): error TS1003: Identifier expected.
+inlineDestructuringTypesNarrowing.ts(9,30): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesNarrowing.ts(9,36): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesNarrowing.ts(9,36): error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesNarrowing.ts(9,37): error TS1005: ',' expected.
+inlineDestructuringTypesNarrowing.ts(9,39): error TS7006: Parameter 'number' implicitly has an 'any' type.
+inlineDestructuringTypesNarrowing.ts(9,46): error TS1005: ',' expected.
+inlineDestructuringTypesNarrowing.ts(9,47): error TS1138: Parameter declaration expected.
+inlineDestructuringTypesNarrowing.ts(9,49): error TS7006: Parameter 'Action' implicitly has an 'any' type.
+inlineDestructuringTypesNarrowing.ts(10,21): error TS2304: Cannot find name 'payload'.
+inlineDestructuringTypesNarrowing.ts(10,31): error TS2304: Cannot find name 'payload'.
+inlineDestructuringTypesNarrowing.ts(18,19): error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+inlineDestructuringTypesNarrowing.ts(18,19): error TS1003: Identifier expected.
+
+
+==== inlineDestructuringTypesNarrowing.ts (22 errors) ====
+    // A binding with an inline type keeps it when the value it is read from has a union type
+    type Action = { kind: "a"; payload: string } | { kind: "b"; payload: number };
+    function f({ kind, payload:: any }: Action) { payload.anything; }
+                               ~
+!!! error TS1003: Identifier expected.
+                                 ~~~
+!!! error TS2339: Property 'any' does not exist on type 'Action'.
+                                                  ~~~~~~~
+!!! error TS2304: Cannot find name 'payload'.
+    function g({ kind, payload:: unknown }: Action) {
+                               ~
+!!! error TS1003: Identifier expected.
+                                 ~~~~~~~
+!!! error TS2339: Property 'unknown' does not exist on type 'Action'.
+        if (kind === "a") {
+            payload.toUpperCase();
+            ~~~~~~~
+!!! error TS2304: Cannot find name 'payload'.
+        }
+    }
+    function h({ kind, payload:: string | number }: Action) {
+                 ~~~~
+!!! error TS7031: Binding element 'kind' implicitly has an 'any' type.
+                               
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                               
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                               ~
+!!! error TS1003: Identifier expected.
+                                 ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+                                       
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                                       
+!!! error TS7006: Parameter '(Missing)' implicitly has an 'any' type.
+                                        ~
+!!! error TS1005: ',' expected.
+                                          ~~~~~~
+!!! error TS7006: Parameter 'number' implicitly has an 'any' type.
+                                                 ~
+!!! error TS1005: ',' expected.
+                                                  ~
+!!! error TS1138: Parameter declaration expected.
+                                                    ~~~~~~
+!!! error TS7006: Parameter 'Action' implicitly has an 'any' type.
+        const p: typeof payload = payload;
+                        ~~~~~~~
+!!! error TS2304: Cannot find name 'payload'.
+                                  ~~~~~~~
+!!! error TS2304: Cannot find name 'payload'.
+        if (kind === "a") {
+            return p;
+        }
+    }
+    
+    // A private member of an ambient class has no implicit 'any'
+    declare class C {
+        private m({ a:: string, b }): void;
+                      
+!!! error TS2842: '(Missing)' is an unused renaming of 'a'. Did you intend to use it as a type annotation?
+!!! related TS2843 inlineDestructuringTypesNarrowing.ts:18:32: We can only write a type for 'a' by adding a type for the entire parameter here.
+                      ~
+!!! error TS1003: Identifier expected.
+    }
+    

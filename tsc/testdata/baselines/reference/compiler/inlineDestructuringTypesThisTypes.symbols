@@ -1,0 +1,91 @@
+//// [tests/cases/compiler/inlineDestructuringTypesThisTypes.ts] ////
+
+=== inlineDestructuringTypesThisTypes.ts ===
+// As in 'm({ a }: { a: this })', an object type cannot refer to the 'this' type of a class
+export class C {
+>C : Symbol(C, Decl(inlineDestructuringTypesThisTypes.ts, 0, 0))
+
+    x = 1;
+>x : Symbol(C.x, Decl(inlineDestructuringTypesThisTypes.ts, 1, 16))
+
+    m({ a:: this }) { return a; } // error
+>m : Symbol(C.m, Decl(inlineDestructuringTypesThisTypes.ts, 2, 10))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesThisTypes.ts, 3, 7))
+>this : Symbol(this)
+> : Symbol((Missing), Decl(inlineDestructuringTypesThisTypes.ts, 3, 11))
+
+    n([a: this]) { return a; }
+>n : Symbol(C.n, Decl(inlineDestructuringTypesThisTypes.ts, 3, 33))
+>a : Symbol(a, Decl(inlineDestructuringTypesThisTypes.ts, 4, 7))
+>this : Symbol(this, Decl(inlineDestructuringTypesThisTypes.ts, 4, 9))
+
+    // The context types the parameter, so 'this' is only the type of a variable
+    o(call: (cb: (p: { a: C; b: number }) => void) => void) {
+>cb : Symbol(cb, Decl(inlineDestructuringTypesThisTypes.ts, 6, 13))
+>p : Symbol(p, Decl(inlineDestructuringTypesThisTypes.ts, 6, 18))
+>a : Symbol(a, Decl(inlineDestructuringTypesThisTypes.ts, 6, 22))
+>C : Symbol(C, Decl(inlineDestructuringTypesThisTypes.ts, 0, 0))
+>b : Symbol(b, Decl(inlineDestructuringTypesThisTypes.ts, 6, 28))
+
+        call(({ a:: C, b }) => a.x + b);
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesThisTypes.ts, 7, 15))
+>C : Symbol(C, Decl(inlineDestructuringTypesThisTypes.ts, 7, 19))
+>b : Symbol(b, Decl(inlineDestructuringTypesThisTypes.ts, 7, 22))
+>b : Symbol(b, Decl(inlineDestructuringTypesThisTypes.ts, 7, 22))
+    }
+    p(self: this, call: <T>(value: T, cb: (p: { a: T; b: number }) => void) => void) {
+>self : Symbol(self, Decl(lib.dom.d.ts, --, --))
+>T : Symbol(T, Decl(inlineDestructuringTypesThisTypes.ts, 9, 25))
+>value : Symbol(value, Decl(inlineDestructuringTypesThisTypes.ts, 9, 28))
+>T : Symbol(T, Decl(inlineDestructuringTypesThisTypes.ts, 9, 25))
+>cb : Symbol(cb, Decl(inlineDestructuringTypesThisTypes.ts, 9, 37))
+>p : Symbol(p, Decl(inlineDestructuringTypesThisTypes.ts, 9, 43))
+>a : Symbol(a, Decl(inlineDestructuringTypesThisTypes.ts, 9, 47))
+>T : Symbol(T, Decl(inlineDestructuringTypesThisTypes.ts, 9, 25))
+>b : Symbol(b, Decl(inlineDestructuringTypesThisTypes.ts, 9, 53))
+
+        call(self, ({ a:: this, b }) => a.x + b);
+>self : Symbol(self, Decl(lib.dom.d.ts, --, --))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesThisTypes.ts, 10, 21))
+>this : Symbol(this)
+> : Symbol((Missing), Decl(inlineDestructuringTypesThisTypes.ts, 10, 25))
+>b : Symbol(b, Decl(inlineDestructuringTypesThisTypes.ts, 10, 31))
+>b : Symbol(b, Decl(inlineDestructuringTypesThisTypes.ts, 10, 31))
+
+        call(self, ({ a:: this, b:: number }) => a.x + b); // error
+>self : Symbol(self, Decl(lib.dom.d.ts, --, --))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesThisTypes.ts, 11, 21))
+>this : Symbol(this)
+> : Symbol((Missing), Decl(inlineDestructuringTypesThisTypes.ts, 11, 25))
+>b : Symbol(b)
+> : Symbol((Missing), Decl(inlineDestructuringTypesThisTypes.ts, 11, 31))
+>number : Symbol(number, Decl(inlineDestructuringTypesThisTypes.ts, 11, 35))
+    }
+    q({ a:: this, b = 1 }) { return a; } // error
+>a : Symbol(a, Decl(inlineDestructuringTypesThisTypes.ts, 13, 7))
+>this : Symbol(this, Decl(inlineDestructuringTypesThisTypes.ts, 13, 11))
+>b : Symbol(b, Decl(inlineDestructuringTypesThisTypes.ts, 13, 17))
+}
+export class D extends C {
+>D : Symbol(D, Decl(inlineDestructuringTypesThisTypes.ts, 14, 1))
+>C : Symbol(C, Decl(inlineDestructuringTypesThisTypes.ts, 0, 0))
+
+    y = 1;
+>y : Symbol(D.y, Decl(inlineDestructuringTypesThisTypes.ts, 15, 26))
+}
+new D().n([new D()]).y;
+>new D().n : Symbol(C.n, Decl(inlineDestructuringTypesThisTypes.ts, 3, 33))
+>D : Symbol(D, Decl(inlineDestructuringTypesThisTypes.ts, 14, 1))
+>n : Symbol(C.n, Decl(inlineDestructuringTypesThisTypes.ts, 3, 33))
+>D : Symbol(D, Decl(inlineDestructuringTypesThisTypes.ts, 14, 1))
+
+new D().n([new C()]); // error
+>new D().n : Symbol(C.n, Decl(inlineDestructuringTypesThisTypes.ts, 3, 33))
+>D : Symbol(D, Decl(inlineDestructuringTypesThisTypes.ts, 14, 1))
+>n : Symbol(C.n, Decl(inlineDestructuringTypesThisTypes.ts, 3, 33))
+>C : Symbol(C, Decl(inlineDestructuringTypesThisTypes.ts, 0, 0))
+

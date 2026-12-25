@@ -1,0 +1,17 @@
+//// [tests/cases/compiler/inlineDestructuringTypesJs.ts] ////
+
+=== a.js ===
+function f({ a:: string }, [b: number]) {}
+>f : Symbol(f, Decl(a.js, 0, 0))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(a.js, 0, 12))
+>string : Symbol(string, Decl(a.js, 0, 16))
+>b : Symbol(b, Decl(a.js, 0, 28))
+>number : Symbol(number, Decl(a.js, 0, 30))
+
+const { c: d: string } = { c: "" };
+>c : Symbol(c, Decl(a.js, 1, 26))
+>d : Symbol(d, Decl(a.js, 1, 7))
+>string : Symbol(string, Decl(a.js, 1, 13))
+>c : Symbol(c, Decl(a.js, 1, 26))
+

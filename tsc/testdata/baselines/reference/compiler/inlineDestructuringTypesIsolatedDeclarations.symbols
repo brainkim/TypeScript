@@ -1,0 +1,128 @@
+//// [tests/cases/compiler/inlineDestructuringTypesIsolatedDeclarations.ts] ////
+
+=== inlineDestructuringTypesIsolatedDeclarations.ts ===
+declare const anyObj: any;
+>anyObj : Symbol(anyObj, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 13))
+
+type Id = string;
+>Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 26), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 3, 19), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 12, 19))
+
+export const { id:: Id } = anyObj;
+> : Symbol((Missing), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 3, 14))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 3, 19))
+>anyObj : Symbol(anyObj, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 13))
+
+export const g1 = ({ a:: Id }): void => {};
+>g1 : Symbol(g1, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 4, 12))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 4, 20))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 4, 24))
+
+export function g2({ a:: Id }): void {}
+>g2 : Symbol(g2, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 4, 43))
+>a : Symbol(a)
+> : Symbol((Missing), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 5, 20))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 5, 24))
+
+export class C {
+>C : Symbol(C, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 5, 39))
+
+    get x(): { a: Id } { return anyObj; }
+>x : Symbol(C.x, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 6, 16), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 7, 41))
+>a : Symbol(a, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 7, 14))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 26), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 3, 19), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 12, 19))
+>anyObj : Symbol(anyObj, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 13))
+
+    set x({ a:: Id }) {}
+>x : Symbol(C.x, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 6, 16), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 7, 41))
+>a : Symbol(a, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 7, 14))
+> : Symbol((Missing), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 8, 11))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 8, 15))
+}
+
+// Optional bindings and repeated properties can be written from their syntax
+export const { b:?: Id } = anyObj;
+> : Symbol((Missing), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 12, 14))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 12, 19))
+>anyObj : Symbol(anyObj, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 0, 13))
+
+export function g3({ a: x: Id, a: y: Id }): void {}
+>g3 : Symbol(g3, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 12, 34))
+>a : Symbol(a)
+>x : Symbol(x, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 13, 20))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 13, 26))
+>a : Symbol(a)
+>y : Symbol(y, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 13, 30))
+>Id : Symbol(Id, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 13, 36))
+
+// The property that a computed name declares is not known without its type
+declare function getKey(): "k";
+>getKey : Symbol(getKey, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 13, 51))
+
+export function g4({ [getKey()]: x: number }): void {} // error
+>g4 : Symbol(g4, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 16, 31))
+>getKey : Symbol(getKey, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 13, 51))
+>x : Symbol(x, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 17, 20))
+>number : Symbol(number, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 17, 35))
+
+export function g5({ p: { [getKey()]: x: number } }): void {} // error
+>g5 : Symbol(g5, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 17, 54))
+>p : Symbol(p)
+>getKey : Symbol(getKey, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 13, 51))
+>x : Symbol(x, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 18, 25))
+>number : Symbol(number, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 18, 40))
+
+export function g6({ ["k"]: x: number }): void {}
+>g6 : Symbol(g6, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 18, 61))
+>"k" : Symbol(x, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 19, 20))
+>x : Symbol(x, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 19, 20))
+>number : Symbol(number, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 19, 30))
+
+// A variable is declared like one with the type written out
+interface Props { a: string; b: number }
+>Props : Symbol(Props, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 19, 49), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 24, 29), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 26, 34))
+>a : Symbol(Props.a, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 22, 17))
+>b : Symbol(Props.b, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 22, 28))
+
+declare const p: Props;
+>p : Symbol(p, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 23, 13))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 19, 49), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 24, 29), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 26, 34))
+
+export const { a: v1: string, ...v2: Props } = p;
+>a : Symbol(Props.a, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 22, 17))
+>v1 : Symbol(v1, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 24, 14))
+>string : Symbol(string, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 24, 21))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 24, 29))
+>p : Symbol(p, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 23, 13))
+
+export const { a: w1, ...w2 }: { a: string } & Props = p;
+>a : Symbol(a, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 25, 32), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 22, 17))
+>w1 : Symbol(w1, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 25, 14))
+>w2 : Symbol(w2, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 25, 21))
+>a : Symbol(a, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 25, 32))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 19, 49), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 24, 29), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 26, 34))
+>p : Symbol(p, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 23, 13))
+
+export const { a: v3: string = "", ...v4: Props } = p; // error, the type of 'v4' is computed
+>a : Symbol(Props.a, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 22, 17))
+>v3 : Symbol(v3, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 26, 14))
+>string : Symbol(string, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 26, 21))
+>Props : Symbol(Props, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 26, 34))
+>p : Symbol(p, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 23, 13))
+
+// The type of a binding with a default depends on its default, as it does with the type written outside of the pattern
+declare const maybe: string | undefined;
+>maybe : Symbol(maybe, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 29, 13))
+
+export const { d1:: string = maybe } = {} as { d1?: string }; // error
+>d1 : Symbol(d1, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 30, 46))
+> : Symbol((Missing), Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 30, 14))
+>string : Symbol(string, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 30, 19))
+>maybe : Symbol(maybe, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 29, 13))
+>d1 : Symbol(d1, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 30, 46))
+
+export const { d2 = maybe }: { d2?: string } = {}; // error
+>d2 : Symbol(d2, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 31, 14))
+>maybe : Symbol(maybe, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 29, 13))
+>d2 : Symbol(d2, Decl(inlineDestructuringTypesIsolatedDeclarations.ts, 31, 30))
+

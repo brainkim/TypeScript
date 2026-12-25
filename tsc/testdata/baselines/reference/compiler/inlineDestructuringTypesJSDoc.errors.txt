@@ -1,0 +1,116 @@
+inlineDestructuringTypesJSDoc.ts(2,20): error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+inlineDestructuringTypesJSDoc.ts(4,5): error TS2339: Property 'name' does not exist on type 'String'.
+inlineDestructuringTypesJSDoc.ts(4,10): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesJSDoc.ts(4,10): error TS1003: Identifier expected.
+inlineDestructuringTypesJSDoc.ts(4,12): error TS2339: Property 'string' does not exist on type 'String'.
+inlineDestructuringTypesJSDoc.ts(9,5): error TS2339: Property 'displayName' does not exist on type 'String'.
+inlineDestructuringTypesJSDoc.ts(9,17): error TS2300: Duplicate identifier '(Missing)'.
+inlineDestructuringTypesJSDoc.ts(9,17): error TS1003: Identifier expected.
+inlineDestructuringTypesJSDoc.ts(11,9): error TS1110: Type expected.
+inlineDestructuringTypesJSDoc.ts(11,11): error TS7006: Parameter 'number' implicitly has an 'any' type.
+inlineDestructuringTypesJSDoc.ts(15,14): error TS1110: Type expected.
+inlineDestructuringTypesJSDoc.ts(15,16): error TS7008: Member 'string' implicitly has an 'any' type.
+inlineDestructuringTypesJSDoc.ts(17,1): error TS1138: Parameter declaration expected.
+inlineDestructuringTypesJSDoc.ts(22,7): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesJSDoc.ts(22,7): error TS1003: Identifier expected.
+inlineDestructuringTypesJSDoc.ts(22,9): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesJSDoc.ts(29,7): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesJSDoc.ts(29,7): error TS1003: Identifier expected.
+inlineDestructuringTypesJSDoc.ts(29,9): error TS7031: Binding element 'string' implicitly has an 'any' type.
+inlineDestructuringTypesJSDoc.ts(30,7): error TS2304: Cannot find name 'a'.
+inlineDestructuringTypesJSDoc.ts(33,49): error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+inlineDestructuringTypesJSDoc.ts(33,49): error TS1003: Identifier expected.
+inlineDestructuringTypesJSDoc.ts(33,51): error TS7031: Binding element 'string' implicitly has an 'any' type.
+
+
+==== inlineDestructuringTypesJSDoc.ts (23 errors) ====
+    // The documentation of a binding documents the property it declares
+    export function f1({
+                       ~
+        /** The user's name. */
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        name:: string,
+    ~~~~~~~~~~~~~~~~~~
+        ~~~~
+!!! error TS2339: Property 'name' does not exist on type 'String'.
+             
+!!! error TS2300: Duplicate identifier '(Missing)'.
+             ~
+!!! error TS1003: Identifier expected.
+               ~~~~~~
+!!! error TS2339: Property 'string' does not exist on type 'String'.
+        /**
+    ~~~~~~~
+         * A display name.
+    ~~~~~~~~~~~~~~~~~~~~~~
+         * @deprecated Use `name`.
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         */
+    ~~~~~~~
+        displayName:?: string,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2463: A binding pattern parameter cannot be optional in an implementation signature.
+        ~~~~~~~~~~~
+!!! error TS2339: Property 'displayName' does not exist on type 'String'.
+                    
+!!! error TS2300: Duplicate identifier '(Missing)'.
+                    ~
+!!! error TS1003: Identifier expected.
+        // A line comment is not documentation.
+        age:: number,
+            ~
+!!! error TS1110: Type expected.
+              ~~~~~~
+!!! error TS7006: Parameter 'number' implicitly has an 'any' type.
+        /** Where they live. */
+        address: {
+            /** The city. */
+            city:: string,
+                 ~
+!!! error TS1110: Type expected.
+                   ~~~~~~
+!!! error TS7008: Member 'string' implicitly has an 'any' type.
+        },
+    }) {}
+    ~
+!!! error TS1138: Parameter declaration expected.
+    
+    // including in a pattern whose type is left to the checker,
+    export function f2({
+        /** Documented. */
+        a:: string,
+          
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+          ~
+!!! error TS1003: Identifier expected.
+            ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+        b = 0,
+    }) {}
+    
+    // and in a function expression.
+    export const f3 = ({
+        /** Documented. */
+        a:: string,
+          
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+          ~
+!!! error TS1003: Identifier expected.
+            ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    }) => a;
+          ~
+!!! error TS2304: Cannot find name 'a'.
+    
+    // As with other declarations, a comment on the line of the preceding token is not written on its own
+    export function f4({ /** On the same line. */ a:: string }) {}
+                                                    
+!!! error TS7031: Binding element '(Missing)' implicitly has an 'any' type.
+                                                    ~
+!!! error TS1003: Identifier expected.
+                                                      ~~~~~~
+!!! error TS7031: Binding element 'string' implicitly has an 'any' type.
+    
+    // A binding with no inline type is documented as before
+    export function f5({ /** Not a property. */ a }: { a: string }) {}
+    
