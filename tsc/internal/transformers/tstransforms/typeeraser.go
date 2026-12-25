@@ -196,6 +196,11 @@ func (tx *TypeEraserTransformer) visit(node *ast.Node) *ast.Node {
 		}
 		return tx.Factory().UpdateSetAccessorDeclaration(n, tx.Visitor().VisitModifiers(n.Modifiers()), tx.Visitor().VisitNode(n.Name()), nil, tx.Visitor().VisitNodes(n.Parameters), nil, nil, body)
 
+	case ast.KindBindingElement:
+		// Inline type annotations of binding elements are elided
+		n := node.AsBindingElement()
+		return tx.Factory().UpdateBindingElement(n, n.DotDotDotToken, tx.Visitor().VisitNode(n.PropertyName), tx.Visitor().VisitNode(n.Name()), nil, nil, tx.Visitor().VisitNode(n.Initializer))
+
 	case ast.KindVariableDeclaration:
 		n := node.AsVariableDeclaration()
 		updated := tx.Factory().UpdateVariableDeclaration(n, tx.Visitor().VisitNode(n.Name()), nil, nil, tx.Visitor().VisitNode(n.Initializer))

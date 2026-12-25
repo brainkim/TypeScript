@@ -64,20 +64,20 @@ export function t6([...xs]) { return xs; }
 
 
 //// [inlineDestructuringTypesRest.d.ts]
-export declare function r1([a, ...[b, c]]: [string, number, (string | undefined)?]): (string | number | undefined)[];
-export declare function r2([a, ...[b, ...cs]]: [string, number, ...boolean[]]): (string | number | boolean[])[];
-export declare const [x1, ...[y1]]: [string, number];
-export declare function r3([...[x]]: [string]): string;
-export declare function r4([...[x]]: string[]): number;
-export declare function p1(...[a, b]: [string, (number | undefined)?]): (string | number | undefined)[];
+export declare function r1([a, ...[b, c]]: [string, ...[number, string?]]): (string | number | undefined)[];
+export declare function r2([a, ...[b, ...cs]]: [string, ...[number, ...boolean[]]]): (string | number | boolean[])[];
+export declare const [x1, ...[y1]]: [string, ...[number]];
+export declare function r3([...[x]]: [...[string]]): string;
+export declare function r4([...[x]]: [...string[]]): number;
+export declare function p1(...[a, b]: [string, number?]): (string | number | undefined)[];
 export declare const p2: (...[a, ...bs]: [string, ...number[]]) => (string | number[])[];
 export declare function p3(...{ length }: {
     length: number;
 }): number;
 export declare function p4(...[a, b]: [string, any]): any[];
-export declare function t1([...xs]: any[]): any[];
+export declare function t1([...xs]: [...Iterable<string>]): any[];
 export declare function t2([...xs]: [...Iterable<string>]): any[];
-export declare function t3([a, ...xs]: [string, ...any[]]): (string | any[])[];
-export declare function t4([...xs]: string[]): string[];
-export declare function t5([a, ...xs]: [string, number, boolean]): (string | [number, boolean])[];
+export declare function t3([a, ...xs]: [string, ...Set<string>]): (string | any[])[];
+export declare function t4([...xs]: [...readonly string[]]): string[];
+export declare function t5([a, ...xs]: [string, ...[number, boolean]]): (string | [number, boolean])[];
 export declare function t6<T extends unknown[]>([...xs]: [...T]): [...T];

@@ -2418,6 +2418,9 @@ func (p *Printer) emitArrayBindingPattern(node *ast.BindingPattern) {
 func (p *Printer) emitBindingElement(node *ast.BindingElement) {
 	state := p.enterNode(node.AsNode())
 	p.emitTokenNode(node.DotDotDotToken)
+	// An element of an object binding pattern with an inline type is written in one of the forms
+	// `k: b: T`, `a:: T` or `...rest: T`, the second being the first with its rename slot elided.
+	isTypedProperty := node.InlineType != nil && node.DotDotDotToken == nil && node.Parent != nil && ast.IsObjectBindingPattern(node.Parent)
 	if node.PropertyName != nil {
 		p.emitPropertyName(node.PropertyName)
 		p.writePunctuation(":")
@@ -2426,7 +2429,14 @@ func (p *Printer) emitBindingElement(node *ast.BindingElement) {
 	// Old parser used `OmittedExpression` as a substitute for `Elision`. New parser uses a `BindingElement` with nil members
 	if name := node.Name(); name != nil {
 		p.emitBindingName(name)
-		p.emitInitializer(node.Initializer, node.Name().End(), node.AsNode())
+		if node.InlineType != nil {
+			if isTypedProperty && node.PropertyName == nil {
+				p.writePunctuation(":")
+			}
+			p.emitTokenNode(node.InlineQuestionToken)
+			p.emitTypeAnnotation(node.InlineType)
+		}
+		p.emitInitializer(node.Initializer, greatestEnd(node.Name().End(), node.InlineType), node.AsNode())
 	}
 	p.exitNode(node.AsNode(), state)
 }

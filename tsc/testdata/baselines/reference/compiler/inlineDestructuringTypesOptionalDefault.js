@@ -26,15 +26,15 @@ export function j({ a = 1, b = undefined, c = 1 }) { }
 //// [inlineDestructuringTypesOptionalDefault.d.ts]
 export declare function f(a?: number): void;
 export declare function g({ a }: {
-    a?: number | undefined;
+    a?: number;
 }): void;
 export declare function h({ a: b }: {
-    a?: number | undefined;
+    a?: number;
 }): void;
-export declare function i([a]: [(number | undefined)?]): void;
+export declare function i([a]: [number?]): void;
 export declare const c: number;
 export declare function j({ a, b, c }: {
     a?: number | undefined;
     b?: undefined;
-    c?: string | number | undefined;
+    c?: string | number;
 }): void;

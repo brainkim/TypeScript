@@ -233,7 +233,6 @@ declare const lit = "q";
 export declare const h1: string | undefined;
 export declare const h2: string | undefined;
 export declare function l1({ a, [key]: x }: {
-    [x: string]: string | number | undefined;
     a?: string | undefined;
 }): {
     a: string | undefined;
@@ -246,9 +245,9 @@ export declare function l2({ a, [key]: x }: {
     x: string | number | undefined;
 };
 export declare function l3({ [lit]: x, [sym]: y, ["z"]: z }: {
-    q: number;
+    [lit]: number;
     [sym]: string;
-    z: boolean;
+    ["z"]: boolean;
 }): {
     x: number;
     y: string;
@@ -264,10 +263,7 @@ export declare function l4({ [lit]: x, [sym]: y, ["z"]: z }: {
     z: boolean;
 };
 export declare function l5({ [index]: x, a: { [key]: y } }: {
-    [x: number]: number;
-    a: {
-        [x: string]: string;
-    };
+    a: {};
 }): {
     x: number | undefined;
     y: string | undefined;
@@ -278,13 +274,9 @@ export declare function l6({ [index]: x, a: { [key]: y } }: {
     x: number | undefined;
     y: string | undefined;
 };
-export declare const { [key]: l7 }: {
-    [x: string]: string;
-};
+export declare const { [key]: l7 }: {};
 export declare const { [key]: l8 }: {};
-export declare function l9({ [key]: x, ...r }: {
-    [x: string]: string;
-} & {
+export declare function l9({ [key]: x, ...r }: {} & {
     a: string;
 }): {
     x: string | undefined;

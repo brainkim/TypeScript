@@ -1,26 +1,19 @@
-inlineDestructuringTypesIsolatedDeclarations.ts(4,14): error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
-inlineDestructuringTypesIsolatedDeclarations.ts(13,14): error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
-inlineDestructuringTypesIsolatedDeclarations.ts(18,20): error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
-inlineDestructuringTypesIsolatedDeclarations.ts(19,20): error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
-inlineDestructuringTypesIsolatedDeclarations.ts(22,20): error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
+inlineDestructuringTypesIsolatedDeclarations.ts(18,22): error TS9014: Computed properties must be number or string literals, variables or dotted expressions with --isolatedDeclarations.
+inlineDestructuringTypesIsolatedDeclarations.ts(19,27): error TS9014: Computed properties must be number or string literals, variables or dotted expressions with --isolatedDeclarations.
 inlineDestructuringTypesIsolatedDeclarations.ts(24,23): error TS2339: Property 'k' does not exist on type '{}'.
 inlineDestructuringTypesIsolatedDeclarations.ts(24,41): error TS1170: A computed property name in a type literal must refer to an expression whose type is a literal type or a 'unique symbol' type.
 inlineDestructuringTypesIsolatedDeclarations.ts(24,41): error TS9014: Computed properties must be number or string literals, variables or dotted expressions with --isolatedDeclarations.
-inlineDestructuringTypesIsolatedDeclarations.ts(29,14): error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
 inlineDestructuringTypesIsolatedDeclarations.ts(31,19): error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
 inlineDestructuringTypesIsolatedDeclarations.ts(31,39): error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
 inlineDestructuringTypesIsolatedDeclarations.ts(35,16): error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
 inlineDestructuringTypesIsolatedDeclarations.ts(36,16): error TS9019: Binding elements with initializers can't be exported directly with --isolatedDeclarations.
 
 
-==== inlineDestructuringTypesIsolatedDeclarations.ts (13 errors) ====
+==== inlineDestructuringTypesIsolatedDeclarations.ts (9 errors) ====
     declare const anyObj: any;
     type Id = string;
     
     export const { id:: Id } = anyObj;
-                 ~~~~~~~~~~~
-!!! error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
-!!! related TS9027 inlineDestructuringTypesIsolatedDeclarations.ts:4:14: Add a type annotation to the variable { id:: Id }.
     export const g1 = ({ a:: Id }): void => {};
     export function g2({ a:: Id }): void {}
     export class C {
@@ -30,27 +23,19 @@ inlineDestructuringTypesIsolatedDeclarations.ts(36,16): error TS9019: Binding el
     
     // Optional bindings and repeated properties can be written from their syntax
     export const { b:?: Id } = anyObj;
-                 ~~~~~~~~~~~
-!!! error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
-!!! related TS9027 inlineDestructuringTypesIsolatedDeclarations.ts:13:14: Add a type annotation to the variable { b:?: Id }.
     export function g3({ a: x: Id, a: y: Id }): void {}
     
     // A computed name must be a literal or an entity name, as in a type literal
     declare function getKey(): "k";
     export function g4({ [getKey()]: x: number }): void {} // error
-                       ~~~~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
-!!! related TS9028 inlineDestructuringTypesIsolatedDeclarations.ts:18:20: Add a type annotation to the parameter { [getKey()]: x: number }.
+                         ~~~~~~~~~~
+!!! error TS9014: Computed properties must be number or string literals, variables or dotted expressions with --isolatedDeclarations.
     export function g5({ p: { [getKey()]: x: number } }): void {} // error
-                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
-!!! related TS9028 inlineDestructuringTypesIsolatedDeclarations.ts:19:20: Add a type annotation to the parameter { p: { [getKey()]: x: number } }.
+                              ~~~~~~~~~~
+!!! error TS9014: Computed properties must be number or string literals, variables or dotted expressions with --isolatedDeclarations.
     export function g6({ ["k"]: x: number }): void {}
     declare const k: "k";
     export function g7({ [k]: x: number }): void {}
-                       ~~~~~~~~~~~~~~~~~~
-!!! error TS9011: Parameter must have an explicit type annotation with --isolatedDeclarations.
-!!! related TS9028 inlineDestructuringTypesIsolatedDeclarations.ts:22:20: Add a type annotation to the parameter { [k]: x: number }.
     export function g8({ [k]: x }: { [k]: number }): void {}
     export function g9({ [getKey()]: x }: { [getKey()]: number }): void {} // error
                           ~~~~~~~~
@@ -64,9 +49,6 @@ inlineDestructuringTypesIsolatedDeclarations.ts(36,16): error TS9019: Binding el
     interface Props { a: string; b: number }
     declare const p: Props;
     export const { a: v1: string, ...v2: Props } = p;
-                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
-!!! related TS9027 inlineDestructuringTypesIsolatedDeclarations.ts:29:14: Add a type annotation to the variable { a: v1: string, ...v2: Props }.
     export const { a: w1, ...w2 }: { a: string } & Props = p;
     export const { a: v3: string = "", ...v4: Props } = p; // error, the type of 'v4' is computed
                       ~~

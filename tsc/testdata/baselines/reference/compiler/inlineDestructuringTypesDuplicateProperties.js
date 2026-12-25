@@ -77,10 +77,10 @@ export declare function narrower({ a: x, a: y }: {
     a: string | number;
 }): string;
 export declare function optional({ a: x, a: y }: {
-    a?: string | undefined;
+    a?: string;
 }): string;
 export declare function optional2({ a: x, a: y }: {
-    a?: string | undefined;
+    a?: string;
 }): string | undefined;
 export declare function anyProperty({ a: x, a: y }: {
     a: any;

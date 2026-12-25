@@ -231,13 +231,13 @@ declare function f2({ a: b }: {
     a: string;
 }): string;
 declare function f3({ a }: {
-    a?: string | undefined;
+    a?: string;
 }): string | undefined;
 declare function f4({ a: b }: {
-    a?: string | undefined;
+    a?: string;
 }): string | undefined;
 declare function f5({ a }: {
-    a?: number | undefined;
+    a?: number;
 }): number;
 declare function f6({ a, ...rest }: {
     a: string;
@@ -257,24 +257,24 @@ declare function f9({ a: { b } }: {
 declare function f10({ a, b, c }: {
     a: string;
     b: number;
-    c?: boolean | undefined;
+    c?: boolean;
 }): readonly [string, number, boolean | undefined];
 declare const key = "k";
 declare function f11({ "x y": xy, 0: zero, [key]: k }: {
     "x y": string;
     0: number;
-    k: boolean;
+    [key]: boolean;
 }): readonly [string, number, boolean];
 declare function f12({ a: { b } }: {
     a?: {
         b: string;
-    } | undefined;
+    };
 }): string;
 declare function connect({ host, port, user: username, password, ...options }: {
     host: string;
-    port?: number | undefined;
+    port?: number;
     user: string;
-    password?: string | undefined;
+    password?: string;
 } & ConnectOptions): {
     host: string;
     port: number;

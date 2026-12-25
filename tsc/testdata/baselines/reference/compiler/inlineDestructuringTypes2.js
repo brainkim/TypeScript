@@ -190,7 +190,7 @@ export { a, b, x, y, s, ns, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f
 
 //// [inlineDestructuringTypes2.d.ts]
 declare function f1([a, b]: [string, number]): readonly [string, number];
-declare function f2([a, b]: [string, (number | undefined)?]): readonly [string, number | undefined];
+declare function f2([a, b]: [string, number?]): readonly [string, number | undefined];
 declare function f3([a, ...xs]: [string, ...number[]]): readonly [string, number[]];
 declare function f4([x, { a }]: [number, {
     a: string;
@@ -200,14 +200,14 @@ declare function f5({ k: [x, y] }: {
 }): number;
 declare function f6([a, b]: [string | undefined, number]): readonly [string, number];
 declare function f7([a, b]: [string | undefined, number]): readonly [string | undefined, number];
-declare function f8([a, b]: [string, (number | undefined)?]): readonly [string, number];
+declare function f8([a, b]: [string, number?]): readonly [string, number];
 declare function f9([, b]: [unknown, number]): number;
-declare function f10([[a], ...[b, c]]: [[string], number, boolean]): readonly [string, number, boolean];
+declare function f10([[a], ...[b, c]]: [[string], ...[number, boolean]]): readonly [string, number, boolean];
 declare function f11([a, ...xs]: [string, ...any[]]): any[];
 declare function f12([f, g, h]: [(() => void) | undefined, (() => void) | null | undefined, number]): readonly [(() => void) | undefined, (() => void) | null, number];
 declare function first([{ id, label }, ...others]: [{
     id: number;
-    label?: string | undefined;
+    label?: string;
 }, ...string[]]): readonly [number, string | undefined, string[]];
 declare const r1: (...[a, b]: [string, number]) => string;
 declare const r2: (...{ length }: {

@@ -84,24 +84,21 @@ export declare function button4<T>({ variant, ...rest }: {
     variant: string;
 } & Omit<T, "variant">, "variant">;
 declare let key: string;
-export declare function k1({ [key]: x }: {
-    [x: string]: number;
-}): number;
+export declare function k1({ [key]: x }: {}): number;
 declare const n: number;
 export declare function k2({ [n]: x, a }: {
-    [x: number]: string;
     a: boolean;
 }): string;
 export declare function n1({ a: { b } }: {
     a?: {
         b: string | number;
-    } | undefined;
+    };
 }): void;
-export declare function n2([[x]]: [([string | number] | undefined)?]): void;
+export declare function n2([[x]]: [[string | number]?]): void;
 export declare function n3({ a: { b } }: {
     a?: {
         b: number;
-    } | undefined;
+    };
 }): void;
 export declare function n4({ a: { b, c } }: {
     a?: {

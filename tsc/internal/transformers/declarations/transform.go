@@ -854,7 +854,8 @@ func (tx *DeclarationTransformer) transformVariableDeclaration(input *ast.Variab
 			return !isCjsRequireImportableBinding(elem)
 		}))
 	}
-	if ast.IsBindingPattern(input.Name()) && hasAnyBindingInitializers(input.Name().AsBindingPattern()) {
+	if ast.IsBindingPattern(input.Name()) && (hasAnyBindingInitializers(input.Name().AsBindingPattern()) || ast.HasInlineTypes(input.Name()) && !ast.HasPatternAnnotation(input.AsNode())) {
+		// In a partly typed pattern, each binding is declared with its own type.
 		return tx.recreateBindingPattern(input.Name().AsBindingPattern())
 	}
 	// Variable declaration types also suppress new diagnostic contexts, provided the contexts wouldn't be made for binding pattern types
@@ -899,7 +900,7 @@ func canTransformCjsRequireToImport(decl *ast.Node) bool {
 
 func isCjsRequireImportableBinding(elem *ast.Node) bool {
 	propertyName := elem.PropertyName()
-	return ast.IsIdentifier(elem.Name()) && elem.AsBindingElement().DotDotDotToken == nil && (propertyName == nil || !ast.IsDynamicName(propertyName))
+	return ast.IsIdentifier(elem.Name()) && elem.AsBindingElement().DotDotDotToken == nil && elem.AsBindingElement().InlineType == nil && (propertyName == nil || !ast.IsDynamicName(propertyName))
 }
 
 func (tx *DeclarationTransformer) transformCjsRequireVariableDeclaration(input *ast.VariableDeclaration) *ast.Node {
@@ -1722,6 +1723,11 @@ func (tx *DeclarationTransformer) ensureType(node *ast.Node, ignorePrivate bool)
 		return nil
 	}
 
+	// Write `{ a:: string }` as `{ a }: { a: string }`.
+	if ast.HasPatternAnnotation(node) && (!ast.IsParameterDeclaration(node) || !tx.resolver.RequiresAddingImplicitUndefined(node, nil, tx.enclosingDeclaration)) {
+		return tx.createTypeFromInlineTypes(node.Name())
+	}
+
 	// Should be removed createTypeOfDeclaration will actually now reuse the existing annotation so there is no real need to duplicate type walking
 	// Left in for now to minimize diff during syntactic type node builder refactor
 	if !ast.IsExportAssignment(node) && !ast.IsBindingElement(node) && node.Type() != nil && (!ast.IsParameterDeclaration(node) || !tx.resolver.RequiresAddingImplicitUndefined(node, nil, tx.enclosingDeclaration)) {
@@ -1773,6 +1779,159 @@ func (tx *DeclarationTransformer) ensureType(node *ast.Node, ignorePrivate bool)
 		return tx.Factory().NewKeywordTypeNode(ast.KindAnyKeyword)
 	}
 	return typeNode
+}
+
+// Creates the type literal or tuple type that a fully typed binding pattern stands for.
+func (tx *DeclarationTransformer) createTypeFromInlineTypes(pattern *ast.Node) *ast.Node {
+	f := tx.Factory()
+	elements := pattern.AsBindingPattern().Elements.Nodes
+	if ast.IsArrayBindingPattern(pattern) {
+		// An optional element before a required one is written as `T | undefined`, since `T?` is not allowed there.
+		lastRequired := core.FindLastIndex(elements, func(e *ast.Node) bool {
+			return e.AsBindingElement().DotDotDotToken == nil && !isOptionalBindingElement(e)
+		})
+		types := make([]*ast.Node, 0, len(elements))
+		for i, e := range elements {
+			var t *ast.Node
+			switch {
+			case e.Name() == nil:
+				// A hole, as in `[, b: string]`
+				t = f.NewKeywordTypeNode(ast.KindUnknownKeyword)
+			case e.AsBindingElement().DotDotDotToken != nil:
+				t = tx.createElementTypeFromInlineTypes(e)
+				if t == nil {
+					t = f.NewArrayTypeNode(f.NewKeywordTypeNode(ast.KindAnyKeyword))
+				}
+				t = f.NewRestTypeNode(t)
+			default:
+				t = tx.createElementTypeFromInlineTypes(e)
+				if t == nil {
+					t = f.NewKeywordTypeNode(ast.KindAnyKeyword)
+				}
+				if isOptionalBindingElement(e) {
+					if i < lastRequired {
+						t = tx.addUndefinedType(t)
+					} else {
+						t = f.NewOptionalTypeNode(tx.parenthesizeTupleElementType(t, true /*isOptionalTypeOperand*/))
+					}
+				}
+			}
+			types = append(types, t)
+		}
+		result := f.NewTupleTypeNode(f.NewNodeList(types))
+		tx.EmitContext().AddEmitFlags(result, printer.EFSingleLine)
+		return result
+	}
+	var members []*ast.Node
+	var restType *ast.Node
+	seen := make(map[string]struct{}, len(elements))
+	for _, e := range elements {
+		element := e.AsBindingElement()
+		if element.DotDotDotToken != nil {
+			// An untyped rest declares nothing.
+			if element.InlineType != nil {
+				restType = tx.Visitor().Visit(element.InlineType)
+			}
+			continue
+		}
+		name := e.PropertyNameOrName()
+		if name == nil || ast.IsBindingPattern(name) {
+			continue
+		}
+		propertyName, hasKnownName := tx.resolver.GetPropertyNameOfBindingElement(tx.EmitContext().ParseNode(e))
+		if ast.IsDynamicName(name) {
+			// As in a type literal, a computed property is only written if its name is known.
+			isEntityName := ast.IsEntityNameExpression(name.Expression())
+			if tx.state.isolatedDeclarations {
+				if !isEntityName && !tx.resolver.IsDefinitelyReferenceToGlobalSymbolObject(name.Expression()) {
+					tx.state.addDiagnostic(createDiagnosticForNode(name, diagnostics.Computed_properties_must_be_number_or_string_literals_variables_or_dotted_expressions_with_isolatedDeclarations))
+					continue
+				}
+			} else if !hasKnownName || !isEntityName {
+				continue
+			}
+		}
+		if hasKnownName {
+			if _, ok := seen[propertyName]; ok {
+				// The first binding of a property declares it.
+				continue
+			}
+			seen[propertyName] = struct{}{}
+		}
+		var questionToken *ast.Node
+		if isOptionalBindingElement(e) {
+			questionToken = f.NewToken(ast.KindQuestionToken)
+		}
+		t := tx.createElementTypeFromInlineTypes(e)
+		if t == nil {
+			t = f.NewKeywordTypeNode(ast.KindAnyKeyword)
+		}
+		member := f.NewPropertySignatureDeclaration(nil /*modifiers*/, f.DeepCloneNode(name), questionToken, t, nil /*initializer*/)
+		// Documentation on a binding belongs to the property it declares.
+		tx.EmitContext().AssignCommentRange(member, e)
+		members = append(members, member)
+	}
+	if restType != nil && len(elements) == 1 {
+		return restType
+	}
+	result := f.NewTypeLiteralNode(f.NewNodeList(members))
+	if restType != nil {
+		return f.NewIntersectionTypeNode(f.NewNodeList([]*ast.Node{result, restType}))
+	}
+	return result
+}
+
+func (tx *DeclarationTransformer) createElementTypeFromInlineTypes(element *ast.Node) *ast.Node {
+	if typeNode := element.AsBindingElement().InlineType; typeNode != nil {
+		return tx.Visitor().Visit(typeNode)
+	}
+	if name := element.Name(); name != nil && ast.IsBindingPattern(name) && ast.HasInlineTypes(name) {
+		return tx.createTypeFromInlineTypes(name)
+	}
+	return nil
+}
+
+// Indicates whether a binding element has an inline type or a nested pattern with inline types.
+func declaresPropertyWithInlineTypes(element *ast.Node) bool {
+	if element.AsBindingElement().InlineType != nil {
+		return true
+	}
+	name := element.Name()
+	return name != nil && ast.IsBindingPattern(name) && ast.HasInlineTypes(name)
+}
+
+// Creates `T | undefined`, adding to an existing union rather than nesting it.
+func (tx *DeclarationTransformer) addUndefinedType(t *ast.Node) *ast.Node {
+	if t.Kind == ast.KindUndefinedKeyword {
+		return t
+	}
+	f := tx.Factory()
+	undefinedType := f.NewKeywordTypeNode(ast.KindUndefinedKeyword)
+	if ast.IsUnionTypeNode(t) {
+		if core.Some(t.AsUnionTypeNode().Types.Nodes, func(n *ast.Node) bool { return n.Kind == ast.KindUndefinedKeyword }) {
+			return t
+		}
+		return f.NewUnionTypeNode(f.NewNodeList(append(slices.Clone(t.AsUnionTypeNode().Types.Nodes), undefinedType)))
+	}
+	return f.NewUnionTypeNode(f.NewNodeList([]*ast.Node{tx.parenthesizeTupleElementType(t, false /*isOptionalTypeOperand*/), undefinedType}))
+}
+
+// Adds parentheses to a type if `T?` or `T | undefined` needs them.
+func (tx *DeclarationTransformer) parenthesizeTupleElementType(t *ast.Node, isOptionalTypeOperand bool) *ast.Node {
+	switch t.Kind {
+	case ast.KindUnionType, ast.KindIntersectionType, ast.KindTypeOperator:
+		if !isOptionalTypeOperand {
+			return t
+		}
+		fallthrough
+	case ast.KindFunctionType, ast.KindConstructorType, ast.KindConditionalType, ast.KindInferType:
+		return tx.Factory().NewParenthesizedTypeNode(t)
+	}
+	return t
+}
+
+func isOptionalBindingElement(element *ast.Node) bool {
+	return element.AsBindingElement().InlineQuestionToken != nil || element.Initializer() != nil
 }
 
 func (tx *DeclarationTransformer) shouldPrintWithInitializer(node *ast.Node) bool {
@@ -2549,7 +2708,12 @@ func (tx *DeclarationTransformer) visitBindingName(node *ast.Node) *ast.Node {
 		if node.PropertyName() != nil && ast.IsComputedPropertyName(node.PropertyName()) && ast.IsEntityNameExpression(node.PropertyName().Expression()) {
 			tx.checkEntityNameVisibility(node.PropertyName().Expression(), tx.enclosingDeclaration)
 		}
-		return tx.Factory().UpdateBindingElement(node.AsBindingElement(), node.AsBindingElement().DotDotDotToken, node.PropertyName(), tx.bindingNameVisitor.VisitNode(node.Name()), nil /*inlineQuestionToken*/, nil /*inlineType*/, nil /*initializer*/)
+		updated := tx.Factory().UpdateBindingElement(node.AsBindingElement(), node.AsBindingElement().DotDotDotToken, node.PropertyName(), tx.bindingNameVisitor.VisitNode(node.Name()), nil /*inlineQuestionToken*/, nil /*inlineType*/, nil /*initializer*/)
+		if declaresPropertyWithInlineTypes(node) {
+			// Its documentation is written on the property instead.
+			tx.removeAllComments(updated)
+		}
+		return updated
 	default:
 		return node
 	}

@@ -111,9 +111,9 @@ export declare function w1<T>({ variant, ...rest }: {
 } & T, "variant">;
 export declare function f2<T extends object>({ variant, ...rest }: {
     variant: string;
-} & T & {
+} & (T & {
     size: number;
-}): Omit<{
+})): Omit<{
     variant: string;
 } & T & {
     size: number;

@@ -109,6 +109,7 @@ type EmitResolver interface {
 	IsImplementationOfOverload(node *ast.SignatureDeclaration) bool
 	GetEnumMemberValue(node *ast.Node) evaluator.Result
 	IsLateBound(node *ast.Node) bool
+	GetPropertyNameOfBindingElement(element *ast.Node) (name string, ok bool)
 	IsOptionalParameter(node *ast.Node) bool
 	IsThisPropertyAssignmentDeclarationRedundant(node *ast.Node) bool
 
