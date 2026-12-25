@@ -83,10 +83,12 @@ export class D extends C {
 >y : Symbol(D.y, Decl(inlineDestructuringTypesThisTypes.ts, 15, 26))
 }
 new D().n([new D()]).y;
+>new D().n([new D()]).y : Symbol(D.y, Decl(inlineDestructuringTypesThisTypes.ts, 15, 26))
 >new D().n : Symbol(C.n, Decl(inlineDestructuringTypesThisTypes.ts, 3, 33))
 >D : Symbol(D, Decl(inlineDestructuringTypesThisTypes.ts, 14, 1))
 >n : Symbol(C.n, Decl(inlineDestructuringTypesThisTypes.ts, 3, 33))
 >D : Symbol(D, Decl(inlineDestructuringTypesThisTypes.ts, 14, 1))
+>y : Symbol(D.y, Decl(inlineDestructuringTypesThisTypes.ts, 15, 26))
 
 new D().n([new C()]); // error
 >new D().n : Symbol(C.n, Decl(inlineDestructuringTypesThisTypes.ts, 3, 33))

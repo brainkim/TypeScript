@@ -1,34 +1,6 @@
-main.ts(3,15): error TS6196: 'Other' is declared but never used.
-main.ts(5,21): error TS7031: Binding element 'o' implicitly has an 'any' type.
-main.ts(5,31): error TS7031: Binding element 'p' implicitly has an 'any' type.
-main.ts(5,63): error TS7031: Binding element 'r' implicitly has an 'any' type.
-main.ts(5,76): error TS7031: Binding element 'id' implicitly has an 'any' type.
-main.ts(10,22): error TS6196: 'K' is declared but never used.
-main.ts(10,43): error TS7031: Binding element 'obj' implicitly has an 'any' type.
-main.ts(10,52): error TS7031: Binding element 'keys' implicitly has an 'any' type.
-main.ts(10,67): error TS7031: Binding element 'first' implicitly has an 'any' type.
-main.ts(10,80): error TS7031: Binding element 'others' implicitly has an 'any' type.
-main.ts(19,5): error TS7031: Binding element 'fn' implicitly has an 'any' type.
-main.ts(20,5): error TS7031: Binding element 'lit' implicitly has an 'any' type.
-main.ts(21,5): error TS7031: Binding element 'cond' implicitly has an 'any' type.
-main.ts(22,5): error TS7031: Binding element 'q' implicitly has an 'any' type.
-main.ts(29,21): error TS7031: Binding element 'a' implicitly has an 'any' type.
-main.ts(30,21): error TS7031: Binding element 'a' implicitly has an 'any' type.
-main.ts(31,39): error TS7031: Binding element 'x' implicitly has an 'any' type.
-main.ts(31,50): error TS7031: Binding element 'y' implicitly has an 'any' type.
-main.ts(35,40): error TS7031: Binding element 'a' implicitly has an 'any' type.
-main.ts(39,21): error TS7031: Binding element 'b' implicitly has an 'any' type.
-main.ts(39,37): error TS7031: Binding element 'c' implicitly has an 'any' type.
-main.ts(39,48): error TS7031: Binding element 'd' implicitly has an 'any' type.
+main.ts(30,9): error TS2322: Type 'number' is not assignable to type 'string'.
 main.ts(43,24): error TS6198: All destructured elements are unused.
-main.ts(43,26): error TS7031: Binding element 'a' implicitly has an 'any' type.
-main.ts(43,41): error TS7031: Binding element 'c' implicitly has an 'any' type.
 main.ts(43,55): error TS6133: 'd' is declared but its value is never read.
-main.ts(43,55): error TS7031: Binding element 'd' implicitly has an 'any' type.
-main.ts(46,28): error TS7031: Binding element 'a' implicitly has an 'any' type.
-main.ts(46,42): error TS7031: Binding element 'b' implicitly has an 'any' type.
-main.ts(49,28): error TS7031: Binding element 'next' implicitly has an 'any' type.
-main.ts(49,68): error TS7031: Binding element 'v' implicitly has an 'any' type.
 
 
 ==== types.ts (0 errors) ====
@@ -36,37 +8,17 @@ main.ts(49,68): error TS7031: Binding element 'v' implicitly has an 'any' type.
     export interface Other { y: string }
     export type Id = string;
     
-==== main.ts (31 errors) ====
+==== main.ts (3 errors) ====
     // Imports that are only used in inline types are used, and are elided from the output
     import { Opts, Id } from "./types";
     import type { Other } from "./types";
-                  ~~~~~
-!!! error TS6196: 'Other' is declared but never used.
     
     export function f({ o:: Opts, p:: import("./types").Other, q: r: Other }, [id: Id]) {
-                        ~
-!!! error TS7031: Binding element 'o' implicitly has an 'any' type.
-                                  ~
-!!! error TS7031: Binding element 'p' implicitly has an 'any' type.
-                                                                  ~
-!!! error TS7031: Binding element 'r' implicitly has an 'any' type.
-                                                                               ~~
-!!! error TS7031: Binding element 'id' implicitly has an 'any' type.
         return [o.x, p.y, r.y, id] as const;
     }
     
     // Type parameters
     export function g<T, K extends keyof T>({ obj:: T, keys:: K[] }, [first: K, ...others: K[]]) {
-                         ~~~~~~~~~~~~~~~~~
-!!! error TS6196: 'K' is declared but never used.
-                                              ~~~
-!!! error TS7031: Binding element 'obj' implicitly has an 'any' type.
-                                                       ~~~~
-!!! error TS7031: Binding element 'keys' implicitly has an 'any' type.
-                                                                      ~~~~~
-!!! error TS7031: Binding element 'first' implicitly has an 'any' type.
-                                                                                   ~~~~~~
-!!! error TS7031: Binding element 'others' implicitly has an 'any' type.
         return [obj[first], keys, others] as const;
     }
     
@@ -76,17 +28,9 @@ main.ts(49,68): error TS7031: Binding element 'v' implicitly has an 'any' type.
     // Types that declare their own names
     export function h({
         fn:: <U>(value: U) => U,
-        ~~
-!!! error TS7031: Binding element 'fn' implicitly has an 'any' type.
         lit:: { readonly [key: string]: number },
-        ~~~
-!!! error TS7031: Binding element 'lit' implicitly has an 'any' type.
         cond:: Opts extends infer V ? V : never,
-        ~~~~
-!!! error TS7031: Binding element 'cond' implicitly has an 'any' type.
         q:: typeof picked,
-        ~
-!!! error TS7031: Binding element 'q' implicitly has an 'any' type.
     }) {
         return [fn(1), lit.x, cond.x, q] as const;
     }
@@ -94,60 +38,33 @@ main.ts(49,68): error TS7031: Binding element 'v' implicitly has an 'any' type.
     // Contextually typed callbacks and overload resolution
     declare function each<T>(items: T[], cb: (item: T) => void): void;
     each([{ a: 1 }], ({ a:: number }) => a.toFixed());
-                        ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
     each([{ a: 1 }], ({ a:: string }) => a);
-                        ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+            ~
+!!! error TS2322: Type 'number' is not assignable to type 'string'.
+!!! related TS6500 main.ts:30:21: The expected type comes from property 'a' which is declared here on type '{ a: string; }'
     each([[1, ""] as [number, string]], ([x: number, y: string]) => x.toFixed() + y);
-                                          ~
-!!! error TS7031: Binding element 'x' implicitly has an 'any' type.
-                                                     ~
-!!! error TS7031: Binding element 'y' implicitly has an 'any' type.
     
     // Class members and parameter properties
     export class C {
         constructor(readonly opts: Opts, { a:: Id }) {
-                                           ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
             this.a = a;
         }
         a: Id;
         static s({ a: { b:: Id } }, ...[c: number, d?: Id]) { return [b, c, d] as const; }
-                        ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
-                                        ~
-!!! error TS7031: Binding element 'c' implicitly has an 'any' type.
-                                                   ~
-!!! error TS7031: Binding element 'd' implicitly has an 'any' type.
     }
     
     // Unused bindings in annotated patterns are still reported
     export function unused({ a:: string, b: c: number }, [d: boolean]) {}
                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 !!! error TS6198: All destructured elements are unused.
-                             ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                                            ~
-!!! error TS7031: Binding element 'c' implicitly has an 'any' type.
                                                           ~
 !!! error TS6133: 'd' is declared but its value is never read.
-                                                          ~
-!!! error TS7031: Binding element 'd' implicitly has an 'any' type.
     
     // The type of an element may refer to the declaration it is part of
     export function selfRef1({ a:: typeof b, b:: number }) {
-                               ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                                             ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
         return a + b;
     }
     export function selfRef2({ next:?: Parameters<typeof selfRef2>[0], v:: string }): string {
-                               ~~~~
-!!! error TS7031: Binding element 'next' implicitly has an 'any' type.
-                                                                       ~
-!!! error TS7031: Binding element 'v' implicitly has an 'any' type.
         return v + (next?.v ?? "");
     }
     

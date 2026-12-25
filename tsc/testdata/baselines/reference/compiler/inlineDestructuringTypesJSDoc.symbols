@@ -22,7 +22,7 @@ export function f1({
 
     /** Where they live. */
     address: {
->address : Symbol(address)
+>address : Symbol(address, Decl(inlineDestructuringTypesJSDoc.ts, 10, 17))
 
         /** The city. */
         city:: string,

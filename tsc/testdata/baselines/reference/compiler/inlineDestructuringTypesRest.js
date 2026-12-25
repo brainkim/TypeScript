@@ -64,20 +64,20 @@ export function t6([...xs]) { return xs; }
 
 
 //// [inlineDestructuringTypesRest.d.ts]
-export declare function r1([a, ...[b, c]]: [any, ...[any, any][]]): any[];
-export declare function r2([a, ...[b, ...cs]]: [any, ...[any, ...any[]][]]): any[];
+export declare function r1([a, ...[b, c]]: [string, number, (string | undefined)?]): (string | number | undefined)[];
+export declare function r2([a, ...[b, ...cs]]: [string, number, ...boolean[]]): (string | number | boolean[])[];
 export declare const [x1, ...[y1]]: [string, number];
-export declare function r3([...[x]]: Iterable<any, void, undefined>): any;
-export declare function r4([...[x]]: Iterable<any, void, undefined>): any;
-export declare function p1(...[a, b]: [any, any]): any[];
-export declare const p2: (a: any, ...bs: any[]) => any[];
+export declare function r3([...[x]]: [string]): string;
+export declare function r4([...[x]]: string[]): number;
+export declare function p1(...[a, b]: [string, (number | undefined)?]): (string | number | undefined)[];
+export declare const p2: (...[a, ...bs]: [string, ...number[]]) => (string | number[])[];
 export declare function p3(...{ length }: {
-    length: any;
-}): any;
-export declare function p4(...[a, b]: [any, any]): any[];
-export declare function t1([...xs]: Iterable<any, void, undefined>): any[];
+    length: number;
+}): number;
+export declare function p4(...[a, b]: [string, any]): any[];
+export declare function t1([...xs]: any[]): any[];
 export declare function t2([...xs]: [...Iterable<string>]): any[];
-export declare function t3([a, ...xs]: [any, ...any[]]): any[];
-export declare function t4([...xs]: Iterable<any, void, undefined>): any[];
-export declare function t5([a, ...xs]: [any, ...any[]]): any[];
-export declare function t6<T extends unknown[]>([...xs]: Iterable<any, void, undefined>): any[];
+export declare function t3([a, ...xs]: [string, ...any[]]): (string | any[])[];
+export declare function t4([...xs]: string[]): string[];
+export declare function t5([a, ...xs]: [string, number, boolean]): (string | [number, boolean])[];
+export declare function t6<T extends unknown[]>([...xs]: [...T]): [...T];

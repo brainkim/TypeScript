@@ -64,24 +64,24 @@ export function anyProperty({ a: x, a: y }) { return y; } // error
 
 //// [inlineDestructuringTypesDuplicateProperties.d.ts]
 export declare function d6({ a: x, a: y }: {
-    a: any;
+    a: string;
 }): void;
 declare const p = "a";
 export declare function sameName({ a: x, [p]: y }: {
-    a: any;
-}): any;
+    a: string;
+}): string;
 export declare function wider({ a: x, a: y }: {
-    a: any;
-}): any;
+    a: string;
+}): string | number;
 export declare function narrower({ a: x, a: y }: {
-    a: any;
-}): any;
+    a: string | number;
+}): string;
 export declare function optional({ a: x, a: y }: {
-    a: any;
-}): any;
+    a?: string | undefined;
+}): string;
 export declare function optional2({ a: x, a: y }: {
-    a: any;
-}): any;
+    a?: string | undefined;
+}): string | undefined;
 export declare function anyProperty({ a: x, a: y }: {
     a: any;
 }): any;

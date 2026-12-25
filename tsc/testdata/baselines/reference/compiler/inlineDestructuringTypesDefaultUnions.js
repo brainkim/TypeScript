@@ -29,24 +29,26 @@ export function f8({ p = "a" }) { return p; }
 
 //// [inlineDestructuringTypesDefaultUnions.d.ts]
 export declare function f1({ mode }: {
-    mode?: string | undefined;
-}): string;
+    mode?: "fast" | "safe" | undefined;
+}): "fast" | "safe";
 export declare function f2({ cb }: {
-    cb?: null | undefined;
-}): null;
-export declare function f3([a, b]: [number | undefined, any]): any[];
-export declare function f4([a, b]: [any, any]): any[];
+    cb?: (() => void) | null | undefined;
+}): (() => void) | null;
+export declare function f3([a, b]: [string | number | undefined, number]): (string | number)[];
+export declare function f4([a, b]: [string | number | undefined, number]): (string | number | undefined)[];
 export declare function f5({ a: { b } }: {
     a?: {
         b: string;
+    } | {
+        b: number;
     } | undefined;
-}): string;
+}): string | number;
 export declare function f6({ cb }: {
     cb?: (() => void) | undefined;
 }): () => void;
 export declare function f7({ k }: {
-    k?: string | undefined;
-}): string;
+    k?: "a" | undefined;
+}): "a";
 export declare function f8({ p }: {
-    p?: string | undefined;
-}): string;
+    p?: "a" | "b" | undefined;
+}): "a" | "b";

@@ -27,16 +27,22 @@ export function f({ o:: Opts, p:: import("./types").Other, q: r: Other }, [id: I
 >Opts : Symbol(Opts, Decl(main.ts, 1, 8))
 >p : Symbol(p, Decl(main.ts, 4, 29))
 >Other : Symbol(Other, Decl(types.ts, 0, 35))
->q : Symbol(q)
+>q : Symbol(q, Decl(main.ts, 4, 58))
 >r : Symbol(r, Decl(main.ts, 4, 58))
 >Other : Symbol(Other, Decl(main.ts, 2, 13))
 >id : Symbol(id, Decl(main.ts, 4, 75))
 >Id : Symbol(Id, Decl(main.ts, 1, 14))
 
     return [o.x, p.y, r.y, id] as const;
+>o.x : Symbol(Opts.x, Decl(types.ts, 0, 23))
 >o : Symbol(o, Decl(main.ts, 4, 19))
+>x : Symbol(Opts.x, Decl(types.ts, 0, 23))
+>p.y : Symbol(Other.y, Decl(types.ts, 1, 24))
 >p : Symbol(p, Decl(main.ts, 4, 29))
+>y : Symbol(Other.y, Decl(types.ts, 1, 24))
+>r.y : Symbol(Other.y, Decl(types.ts, 1, 24))
 >r : Symbol(r, Decl(main.ts, 4, 58))
+>y : Symbol(Other.y, Decl(types.ts, 1, 24))
 >id : Symbol(id, Decl(main.ts, 4, 75))
 >const : Symbol(const)
 }
@@ -105,8 +111,12 @@ export function h({
 }) {
     return [fn(1), lit.x, cond.x, q] as const;
 >fn : Symbol(fn, Decl(main.ts, 17, 19))
+>lit.x : Symbol(__index, Decl(main.ts, 19, 11))
 >lit : Symbol(lit, Decl(main.ts, 18, 28))
+>x : Symbol(__index, Decl(main.ts, 19, 11))
+>cond.x : Symbol(Opts.x, Decl(types.ts, 0, 23))
 >cond : Symbol(cond, Decl(main.ts, 19, 45))
+>x : Symbol(Opts.x, Decl(types.ts, 0, 23))
 >q : Symbol(q, Decl(main.ts, 20, 44))
 >const : Symbol(const)
 }
@@ -125,7 +135,9 @@ each([{ a: 1 }], ({ a:: number }) => a.toFixed());
 >each : Symbol(each, Decl(main.ts, 24, 1))
 >a : Symbol(a, Decl(main.ts, 28, 7))
 >a : Symbol(a, Decl(main.ts, 28, 19))
+>a.toFixed : Symbol(Number.toFixed, Decl(lib.es5.d.ts, --, --))
 >a : Symbol(a, Decl(main.ts, 28, 19))
+>toFixed : Symbol(Number.toFixed, Decl(lib.es5.d.ts, --, --))
 
 each([{ a: 1 }], ({ a:: string }) => a);
 >each : Symbol(each, Decl(main.ts, 24, 1))
@@ -137,7 +149,9 @@ each([[1, ""] as [number, string]], ([x: number, y: string]) => x.toFixed() + y)
 >each : Symbol(each, Decl(main.ts, 24, 1))
 >x : Symbol(x, Decl(main.ts, 30, 38))
 >y : Symbol(y, Decl(main.ts, 30, 48))
+>x.toFixed : Symbol(Number.toFixed, Decl(lib.es5.d.ts, --, --))
 >x : Symbol(x, Decl(main.ts, 30, 38))
+>toFixed : Symbol(Number.toFixed, Decl(lib.es5.d.ts, --, --))
 >y : Symbol(y, Decl(main.ts, 30, 48))
 
 // Class members and parameter properties
@@ -162,7 +176,7 @@ export class C {
 
     static s({ a: { b:: Id } }, ...[c: number, d?: Id]) { return [b, c, d] as const; }
 >s : Symbol(C.s, Decl(main.ts, 37, 10))
->a : Symbol(a)
+>a : Symbol(a, Decl(main.ts, 38, 14))
 >b : Symbol(b, Decl(main.ts, 38, 19))
 >Id : Symbol(Id, Decl(main.ts, 1, 14))
 >c : Symbol(c, Decl(main.ts, 38, 36))
@@ -178,7 +192,7 @@ export class C {
 export function unused({ a:: string, b: c: number }, [d: boolean]) {}
 >unused : Symbol(unused, Decl(main.ts, 39, 1))
 >a : Symbol(a, Decl(main.ts, 42, 24))
->b : Symbol(b)
+>b : Symbol(b, Decl(main.ts, 42, 36))
 >c : Symbol(c, Decl(main.ts, 42, 36))
 >d : Symbol(d, Decl(main.ts, 42, 54))
 
@@ -202,6 +216,8 @@ export function selfRef2({ next:?: Parameters<typeof selfRef2>[0], v:: string })
 
     return v + (next?.v ?? "");
 >v : Symbol(v, Decl(main.ts, 48, 66))
+>next?.v : Symbol(v, Decl(main.ts, 48, 66))
 >next : Symbol(next, Decl(main.ts, 48, 26))
+>v : Symbol(v, Decl(main.ts, 48, 66))
 }
 

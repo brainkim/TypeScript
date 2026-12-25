@@ -8,7 +8,7 @@ type F1 = ({ a:: string }) => void;
 
 type F2 = new ({ a: b: string }) => object;
 >F2 : Symbol(F2, Decl(inlineDestructuringTypesImplementations.ts, 1, 35))
->a : Symbol(a)
+>a : Symbol(a, Decl(inlineDestructuringTypesImplementations.ts, 2, 16))
 >b : Symbol(b, Decl(inlineDestructuringTypesImplementations.ts, 2, 16))
 
 let g: ({ ...rest: { a: string } }) => void;

@@ -108,26 +108,28 @@ export declare function f1({ a, b }: T): readonly [string, number];
 export declare function f2({ a, c }: T): readonly [string, boolean | undefined];
 export declare function f3({ c }: T, [x, y]: [number, boolean]): readonly [boolean, number, boolean];
 export declare function f4({ k: { a, b } }: {
-    k: {
-        a: any;
-        b: any;
-    };
-}): readonly [any, any];
+    k: T;
+}): readonly [string, number];
 export declare const { a, b }: T;
-export declare const x: string, y: number, z: boolean;
+export declare const x: "p" | "q", y: number, z: boolean;
 export declare const [t0, t1]: [string, number];
-export declare let { m, n: { o } }: any;
+export declare let { m, n: { o } }: {
+    m: number;
+    n: {
+        o: string[];
+    };
+};
 export declare const inferred: {
-    a: any;
+    a: string;
     b: {
-        c: any;
+        c: number;
     };
 };
 export declare function f5({ a, b, c: [d] }: {
-    a: any;
+    a: string;
     b?: number | undefined;
     c?: [(string | undefined)?] | undefined;
-}): readonly [any, number, string];
+}): readonly [string, number, string];
 export declare function f6({ a, b }?: {
     a: string;
     b: number;

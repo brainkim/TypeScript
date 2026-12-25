@@ -1,160 +1,142 @@
-inlineDestructuringTypesAmbient.ts(3,24): error TS7031: Binding element 'a1' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(3,37): error TS7031: Binding element 'b1' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(5,23): error TS7031: Binding element 'c1' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(5,35): error TS7031: Binding element 'd1' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(7,24): error TS7031: Binding element 'e1' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(7,37): error TS7031: Binding element 'e2' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(9,13): error TS7031: Binding element 'm1' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(12,11): error TS7031: Binding element 'globalVariable' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(17,14): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(18,18): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(19,27): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(20,17): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(20,42): error TS7032: Property 'p' implicitly has type 'any', because its set accessor lacks a parameter type annotation.
-inlineDestructuringTypesAmbient.ts(20,46): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(21,22): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(21,49): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(22,27): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(23,44): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(25,9): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(26,8): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(27,12): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(28,11): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(29,9): error TS7032: Property 'q' implicitly has type 'any', because its set accessor lacks a parameter type annotation.
-inlineDestructuringTypesAmbient.ts(29,13): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(30,8): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(33,18): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(34,18): error TS7032: Property 'p' implicitly has type 'any', because its set accessor lacks a parameter type annotation.
-inlineDestructuringTypesAmbient.ts(34,22): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(35,12): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(38,19): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(39,8): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(42,18): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(45,31): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(47,15): error TS7031: Binding element 'cb' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(48,20): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesAmbient.ts(48,47): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesAmbient.ts(3,22): error TS18157: Inline type annotations are not allowed in ambient contexts.
+inlineDestructuringTypesAmbient.ts(5,22): error TS18157: Inline type annotations are not allowed in ambient contexts.
+inlineDestructuringTypesAmbient.ts(7,22): error TS18157: Inline type annotations are not allowed in ambient contexts.
+inlineDestructuringTypesAmbient.ts(9,11): error TS18157: Inline type annotations are not allowed in ambient contexts.
+inlineDestructuringTypesAmbient.ts(12,9): error TS18157: Inline type annotations are not allowed in ambient contexts.
+inlineDestructuringTypesAmbient.ts(17,12): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(18,16): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(19,25): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(20,15): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(20,44): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(21,20): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(21,47): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(22,25): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(23,42): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(25,7): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(26,6): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(27,10): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(28,9): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(29,11): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(30,7): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(33,16): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(34,20): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(35,10): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(38,17): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(39,7): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(42,16): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(45,29): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(47,21): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(48,18): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+inlineDestructuringTypesAmbient.ts(48,45): error TS18154: Inline type annotations can only be used in an implementation or its overloads.
 
 
-==== inlineDestructuringTypesAmbient.ts (36 errors) ====
+==== inlineDestructuringTypesAmbient.ts (30 errors) ====
     // An ambient variable is written with its types outside of its pattern, as it is in declaration files
     
     export declare const { a1:: string, b1:: number }; // error
-                           ~~
-!!! error TS7031: Binding element 'a1' implicitly has an 'any' type.
-                                        ~~
-!!! error TS7031: Binding element 'b1' implicitly has an 'any' type.
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS18157: Inline type annotations are not allowed in ambient contexts.
     export declare const { a2, b2 }: { a2: string; b2: number };
     export declare const [c1: string, d1: number]; // error
-                          ~~
-!!! error TS7031: Binding element 'c1' implicitly has an 'any' type.
-                                      ~~
-!!! error TS7031: Binding element 'd1' implicitly has an 'any' type.
+                         ~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS18157: Inline type annotations are not allowed in ambient contexts.
     export declare const [c2, d2]: [string, number];
     export declare const { e1:: string, e2 }; // error
-                           ~~
-!!! error TS7031: Binding element 'e1' implicitly has an 'any' type.
-                                        ~~
-!!! error TS7031: Binding element 'e2' implicitly has an 'any' type.
+                         ~~~~~~~~~~~~~~~~~~~
+!!! error TS18157: Inline type annotations are not allowed in ambient contexts.
     declare namespace M {
         const { m1:: string }; // error
-                ~~
-!!! error TS7031: Binding element 'm1' implicitly has an 'any' type.
+              ~~~~~~~~~~~~~~~
+!!! error TS18157: Inline type annotations are not allowed in ambient contexts.
     }
     declare global {
         var { globalVariable:: string }; // error
-              ~~~~~~~~~~~~~~
-!!! error TS7031: Binding element 'globalVariable' implicitly has an 'any' type.
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS18157: Inline type annotations are not allowed in ambient contexts.
     }
     
     // A function with no body binds nothing, so its patterns may not
     
     type T1 = ({ a:: string }) => void; // error
-                 ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+               ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     type T2 = new ({ a:: string }) => object; // error
-                     ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                   ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     type T3 = abstract new ({ a:: string }) => object; // error
-                              ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                            ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     type T4 = { m({ a:: string }): void; set p({ a:: string }) }; // error
-                    ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                                             ~
-!!! error TS7032: Property 'p' implicitly has type 'any', because its set accessor lacks a parameter type annotation.
-                                                 ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                  ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+                                               ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     type T5<F extends ({ a:: string }) => void = ({ a:: string }) => void> = F; // error
-                         ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                                                    ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                       ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+                                                  ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     type T6<F> = F extends ({ a:: string }) => infer R ? R : never; // error
-                              ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                            ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     type T7<K extends string> = { [X in K]: ({ a:: string }) => void }; // error
-                                               ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                                             ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     interface I1 {
         m({ a:: string }): void; // error
-            ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+          ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
         ({ a:: string }): void; // error
-           ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+         ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
         new ({ a:: string }): I1; // error
-               ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+             ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
         p: ({ a:: string }) => void; // error
-              ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+            ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
         set q({ a:: string }); // error
-            ~
-!!! error TS7032: Property 'q' implicitly has type 'any', because its set accessor lacks a parameter type annotation.
-                ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+              ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
         n([a: string]): void; // error
-           ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+          ~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     }
     abstract class C1 {
         abstract m({ a:: string }): void; // error
-                     ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                   ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
         abstract set p({ a:: string }); // error
-                     ~
-!!! error TS7032: Property 'p' implicitly has type 'any', because its set accessor lacks a parameter type annotation.
-                         ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                       ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
         q?: ({ a:: string }) => void; // error
-               ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+             ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     }
     declare class C2 {
         constructor({ a:: string }); // error
-                      ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                    ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
         m([a: string]): void; // error
-           ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+          ~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     }
     declare namespace N {
         function f({ a:: string }): void; // error
-                     ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                   ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     }
     declare global {
         function globalFunction({ a:: string }): void; // error
-                                  ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                                ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     }
     function h1({ cb:: ({ a:: string }) => void }) {} // error
-                  ~~
-!!! error TS7031: Binding element 'cb' implicitly has an 'any' type.
+                        ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     function h2(cb: ({ a:: string }) => void): ({ a:: string }) => void { return cb; } // error
-                       ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                                                  ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                     ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
+                                                ~~~~~~~~~~~~~~
+!!! error TS18154: Inline type annotations can only be used in an implementation or its overloads.
     

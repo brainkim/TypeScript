@@ -58,7 +58,7 @@ function f3({ a:: string }: { a?: string }) {}
 // An inline type must be consistent with the type of a nested pattern
 function f4({ k: { a:: number }: T }) {}
 >f4 : Symbol(f4, Decl(inlineDestructuringTypesErrors2.ts, 18, 46))
->k : Symbol(k)
+>k : Symbol(k, Decl(inlineDestructuringTypesErrors2.ts, 21, 13))
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors2.ts, 21, 18))
 >T : Symbol(T, Decl(inlineDestructuringTypesErrors2.ts, 2, 28))
 

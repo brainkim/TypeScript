@@ -11,7 +11,7 @@ declare const p: P;
 // Callers see the annotation. The variable has its inline type, narrowed to what it is given.
 export function f1({ a:: string | number, b }: P) {
 >f1 : ({ a, b }: P) => void
->a : string
+>a : string | number
 >b : string
 
     a.length;
@@ -21,14 +21,14 @@ export function f1({ a:: string | number, b }: P) {
 
     a = 1;
 >a = 1 : 1
->a : string
+>a : string | number
 >1 : 1
 
     a.toFixed();
->a.toFixed() : any
->a.toFixed : any
->a : string
->toFixed : any
+>a.toFixed() : string
+>a.toFixed : (fractionDigits?: number) => string
+>a : number
+>toFixed : (fractionDigits?: number) => string
 }
 f1(p);
 >f1(p) : void
@@ -46,7 +46,7 @@ f1({ a: 1, b: "" }); // error
 
 // As in a variable declaration
 let { a:: string | number } = p;
->a : string
+>a : string | number
 >p : P
 
 a.length;
@@ -56,23 +56,23 @@ a.length;
 
 a = 1;
 >a = 1 : 1
->a : string
+>a : string | number
 >1 : 1
 
 a.toFixed();
->a.toFixed() : any
->a.toFixed : any
->a : string
->toFixed : any
+>a.toFixed() : string
+>a.toFixed : (fractionDigits?: number) => string
+>a : number
+>toFixed : (fractionDigits?: number) => string
 
 // The annotation has to fit the inline type
 export function f2({ a:: number }: P) {} // error
 >f2 : ({ a }: P) => void
->a : string
+>a : number
 
 export function f3({ a:: string }: { a?: string }) {} // error
 >f3 : ({ a }: { a?: string; }) => void
->a : string | undefined
+>a : string
 >a : string | undefined
 
 export function f4({ a:?: string }: { a?: string }) {}
@@ -89,20 +89,20 @@ export function f5({ a:: string = "" }: { a?: string }) {}
 // A default is assigned too
 export function f6({ a:: string | number = 1 }: { a?: string }) {
 >f6 : ({ a }: { a?: string; }) => void
->a : string
+>a : string | number
 >1 : 1
 >a : string | undefined
 
     a.length; // error
->a.length : number
->a : string
->length : number
+>a.length : any
+>a : string | number
+>length : any
 }
 
 // Array and nested patterns
 export function f7([x: string | number]: string[]) { x.length; }
 >f7 : ([x]: string[]) => void
->x : string
+>x : string | number
 >x.length : number
 >x : string
 >length : number
@@ -110,7 +110,7 @@ export function f7([x: string | number]: string[]) { x.length; }
 export function f8({ p: { a:: string | number } }: { p: P }) { a.length; }
 >f8 : ({ p: { a } }: { p: P; }) => void
 >p : any
->a : string
+>a : string | number
 >p : P
 >a.length : number
 >a : string
@@ -126,45 +126,45 @@ call(({ a:: string | number }: P) => { a.length; });
 >call(({ a:: string | number }: P) => { a.length; }) : void
 >call : (cb: (x: P) => void) => void
 >({ a:: string | number }: P) => { a.length; } : ({ a }: P) => void
->a : string
+>a : string | number
 >a.length : number
 >a : string
 >length : number
 
 // A function created after the last assignment sees the type that was assigned
 export function f9({ a:: string | number }: P) {
->f9 : ({ a }: P) => () => number
->a : string
+>f9 : ({ a }: P) => () => any
+>a : string | number
 
     a = 1;
 >a = 1 : 1
->a : string
+>a : string | number
 >1 : 1
 
     return () => a.length; // error
->() => a.length : () => number
->a.length : number
->a : string
->length : number
+>() => a.length : () => any
+>a.length : any
+>a : number
+>length : any
 }
 
 // The initializer of a parameter is not the type that callers see
 export function f10({ a:: string | number } = { a: 1 }) {
->f10 : ({ a }?: { a: number; }) => void
->a : number
+>f10 : ({ a }?: { a: string | number; }) => void
+>a : string | number
 >{ a: 1 } : { a: number; }
 >a : number
 >1 : 1
 
     a.toFixed(); // error
->a.toFixed() : string
->a.toFixed : (fractionDigits?: number) => string
->a : number
->toFixed : (fractionDigits?: number) => string
+>a.toFixed() : any
+>a.toFixed : any
+>a : string | number
+>toFixed : any
 }
 f10({ a: "" });
 >f10({ a: "" }) : void
->f10 : ({ a }?: { a: number; }) => void
+>f10 : ({ a }?: { a: string | number; }) => void
 >{ a: "" } : { a: string; }
 >a : string
 >"" : ""
@@ -172,48 +172,48 @@ f10({ a: "" });
 // Only a union type is narrowed
 export function f11({ a:: unknown }: P) {
 >f11 : ({ a }: P) => void
->a : string
+>a : unknown
 
     a.length; // error
->a.length : number
->a : string
->length : number
+>a.length : any
+>a : unknown
+>length : any
 }
 
 // A function that may run after a later assignment sees the inline type
 export function f12({ a:: string | number }: P) {
->f12 : ({ a }: P) => () => number
->a : string
+>f12 : ({ a }: P) => () => any
+>a : string | number
 
     const g = () => a.length; // error
->g : () => number
->() => a.length : () => number
->a.length : number
->a : string
->length : number
+>g : () => any
+>() => a.length : () => any
+>a.length : any
+>a : string | number
+>length : any
 
     a = 1;
 >a = 1 : 1
->a : string
+>a : string | number
 >1 : 1
 
     return g;
->g : () => number
+>g : () => any
 }
 
 // A nested pattern with a type of its own
 export function f13({ p: { a:: string | number }: P }) { a.length; }
->f13 : ({ p: { a } }: { p: { a: any; }; }) => void
+>f13 : ({ p: { a } }: { p: P; }) => void
 >p : any
->a : any
->a.length : any
->a : any
->length : any
+>a : string | number
+>a.length : number
+>a : string
+>length : number
 
 // A binding that may be missing
 export function f14({ a:?: string | number }: { a?: string }) {
 >f14 : ({ a }: { a?: string; }) => void
->a : string | undefined
+>a : string | number | undefined
 >a : string | undefined
 
     a.length; // error

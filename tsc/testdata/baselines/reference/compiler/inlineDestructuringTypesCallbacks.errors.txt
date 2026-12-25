@@ -1,52 +1,45 @@
-inlineDestructuringTypesCallbacks.ts(5,9): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(5,30): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(14,19): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(14,40): error TS7031: Binding element 'b' implicitly has an 'any' type.
+inlineDestructuringTypesCallbacks.ts(6,7): error TS2339: Property 'length' does not exist on type 'string | number'.
+  Property 'length' does not exist on type 'number'.
+inlineDestructuringTypesCallbacks.ts(9,7): error TS2339: Property 'length' does not exist on type 'string | number'.
+  Property 'length' does not exist on type 'number'.
 inlineDestructuringTypesCallbacks.ts(18,9): error TS2322: Type 'number' is not assignable to type 'string'.
-inlineDestructuringTypesCallbacks.ts(23,6): error TS2345: Argument of type '({ a, c }: { a: any; c: any; }) => void' is not assignable to parameter of type '(x: P) => void'.
+inlineDestructuringTypesCallbacks.ts(22,9): error TS2322: Type 'string' is not assignable to type 'number'.
+inlineDestructuringTypesCallbacks.ts(23,6): error TS2345: Argument of type '({ a, c }: { a: string; c: number; }) => void' is not assignable to parameter of type '(x: P) => void'.
   Types of parameters '__0' and 'x' are incompatible.
-    Property 'c' is missing in type 'P' but required in type '{ a: any; c: any; }'.
-inlineDestructuringTypesCallbacks.ts(23,9): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(23,21): error TS7031: Binding element 'c' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(24,6): error TS2345: Argument of type '({ a, c }: { a: any; c: any; }) => void' is not assignable to parameter of type '(x: P) => void'.
-  Types of parameters '__0' and 'x' are incompatible.
-    Property 'c' is missing in type 'P' but required in type '{ a: any; c: any; }'.
-inlineDestructuringTypesCallbacks.ts(24,9): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(24,21): error TS7031: Binding element 'c' implicitly has an 'any' type.
+    Property 'c' is missing in type 'P' but required in type '{ a: string; c: number; }'.
 inlineDestructuringTypesCallbacks.ts(29,5): error TS18048: 'b' is possibly 'undefined'.
 inlineDestructuringTypesCallbacks.ts(36,10): error TS2339: Property 'a' does not exist on type '{ b: string; }'.
 inlineDestructuringTypesCallbacks.ts(38,21): error TS2339: Property 'z' does not exist on type 'P'.
-inlineDestructuringTypesCallbacks.ts(67,43): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(72,14): error TS2322: Type '"string"' is not assignable to type '"number"'.
-inlineDestructuringTypesCallbacks.ts(72,35): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesCallbacks.ts(72,47): error TS7031: Binding element 'b' implicitly has an 'any' type.
+inlineDestructuringTypesCallbacks.ts(43,7): error TS2339: Property 'length' does not exist on type 'string | number'.
+  Property 'length' does not exist on type 'number'.
+inlineDestructuringTypesCallbacks.ts(58,11): error TS2339: Property 'length' does not exist on type 'string | number'.
+  Property 'length' does not exist on type 'number'.
 inlineDestructuringTypesCallbacks.ts(73,14): error TS2322: Type '"string"' is not assignable to type '"number"'.
+inlineDestructuringTypesCallbacks.ts(73,35): error TS2322: Type 'string' is not assignable to type 'number'.
 inlineDestructuringTypesCallbacks.ts(73,59): error TS2551: Property 'toFixed' does not exist on type 'string'. Did you mean 'fixed'?
 
 
-==== inlineDestructuringTypesCallbacks.ts (20 errors) ====
+==== inlineDestructuringTypesCallbacks.ts (13 errors) ====
     interface P { a: string; b: string }
     declare function call(cb: (x: P) => void): void;
     
     // A binding has its inline type, whether or not the other bindings have types
     call(({ a:: string | number, b:: string }) => {
-            ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                                 ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
         a.length; // error
+          ~~~~~~
+!!! error TS2339: Property 'length' does not exist on type 'string | number'.
+!!! error TS2339:   Property 'length' does not exist on type 'number'.
     });
     call(({ a:: string | number, b }) => {
         a.length; // error
+          ~~~~~~
+!!! error TS2339: Property 'length' does not exist on type 'string | number'.
+!!! error TS2339:   Property 'length' does not exist on type 'number'.
         b.length;
     });
     
     // The pattern is the type of the parameter if every binding has a type. Otherwise the context is.
     call(function f({ a:: string | number, b:: string }) {
-                      ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                                           ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
         f({ a: 1, b: "" });
     });
     call(function f({ a:: string | number, b }) {
@@ -58,24 +51,15 @@ inlineDestructuringTypesCallbacks.ts(73,59): error TS2551: Property 'toFixed' do
     
     // The context has to fit the inline type
     call(({ a:: number, b }) => {}); // error
+            ~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
     call(({ a:: string, c:: number }) => {}); // error
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2345: Argument of type '({ a, c }: { a: any; c: any; }) => void' is not assignable to parameter of type '(x: P) => void'.
+!!! error TS2345: Argument of type '({ a, c }: { a: string; c: number; }) => void' is not assignable to parameter of type '(x: P) => void'.
 !!! error TS2345:   Types of parameters '__0' and 'x' are incompatible.
-!!! error TS2345:     Property 'c' is missing in type 'P' but required in type '{ a: any; c: any; }'.
-            ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                        ~
-!!! error TS7031: Binding element 'c' implicitly has an 'any' type.
+!!! error TS2345:     Property 'c' is missing in type 'P' but required in type '{ a: string; c: number; }'.
+!!! related TS2728 inlineDestructuringTypesCallbacks.ts:23:21: 'c' is declared here.
     call(({ a:: string, c:?: number }) => {});
-         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS2345: Argument of type '({ a, c }: { a: any; c: any; }) => void' is not assignable to parameter of type '(x: P) => void'.
-!!! error TS2345:   Types of parameters '__0' and 'x' are incompatible.
-!!! error TS2345:     Property 'c' is missing in type 'P' but required in type '{ a: any; c: any; }'.
-            ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                        ~
-!!! error TS7031: Binding element 'c' implicitly has an 'any' type.
     
     // The context types a binding with no inline type, including whether it is optional
     declare function callOptional(cb: (x: { a: string; b?: number }) => void): void;
@@ -101,6 +85,9 @@ inlineDestructuringTypesCallbacks.ts(73,59): error TS2551: Property 'toFixed' do
     declare function callNested(cb: (x: { p: P; q: number }) => void): void;
     callNested(({ p: { a:: string | number, b }, q }) => {
         a.length; // error
+          ~~~~~~
+!!! error TS2339: Property 'length' does not exist on type 'string | number'.
+!!! error TS2339:   Property 'length' does not exist on type 'number'.
         b.length;
         q.toFixed();
     });
@@ -116,6 +103,9 @@ inlineDestructuringTypesCallbacks.ts(73,59): error TS2551: Property 'toFixed' do
     callUnion(({ kind, v:: string | number }) => {
         if (kind === "a") {
             v.length; // error
+              ~~~~~~
+!!! error TS2339: Property 'length' does not exist on type 'string | number'.
+!!! error TS2339:   Property 'length' does not exist on type 'number'.
         }
     });
     
@@ -125,22 +115,16 @@ inlineDestructuringTypesCallbacks.ts(73,59): error TS2551: Property 'toFixed' do
     export const m1: number[] = map([{ a: "", b: 1 }], ({ a:: string, b }) => b);
     export const m2: (string | number)[] = map([{ a: "", b: 1 }], ({ a:: string | number, b }) => a);
     export const i1: { a: string } = infer(({ a:: string }) => {});
-                                              ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
     
     // Overloads
     declare function on(cb: (x: { a: string; b: string }) => void): "string";
     declare function on(cb: (x: { a: number; b: number }) => void): "number";
     export const o1: "number" = on(({ a:: number, b:: number }) => {});
-                 ~~
-!!! error TS2322: Type '"string"' is not assignable to type '"number"'.
-                                      ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                                                  ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
     export const o2: "number" = on(({ a:: number, b }) => { b.toFixed(); }); // error
                  ~~
 !!! error TS2322: Type '"string"' is not assignable to type '"number"'.
+                                      ~
+!!! error TS2322: Type 'string' is not assignable to type 'number'.
                                                               ~~~~~~~
 !!! error TS2551: Property 'toFixed' does not exist on type 'string'. Did you mean 'fixed'?
 !!! related TS2728 lib.es2015.core.d.ts:--:--: 'fixed' is declared here.

@@ -64,7 +64,7 @@ f1({ a: "", b: 1, c: true });
 // A nested pattern may have a type of its own
 export function f4({ k: { a:: string | undefined, b }: T }) {
 >f4 : Symbol(f4, Decl(inlineDestructuringTypes4.ts, 16, 29))
->k : Symbol(k)
+>k : Symbol(k, Decl(inlineDestructuringTypes4.ts, 19, 20))
 >a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 19, 25))
 >b : Symbol(b, Decl(inlineDestructuringTypes4.ts, 19, 49))
 >T : Symbol(T, Decl(inlineDestructuringTypes4.ts, 0, 0))
@@ -98,6 +98,7 @@ export const [t0: unknown, t1] = ["", 1];
 
 export let { m:: number, n: { o:: string[] } } = load();
 >m : Symbol(m, Decl(inlineDestructuringTypes4.ts, 28, 12))
+>n : Symbol(n, Decl(inlineDestructuringTypes4.ts, 28, 24))
 >o : Symbol(o, Decl(inlineDestructuringTypes4.ts, 28, 29))
 >load : Symbol(load, Decl(inlineDestructuringTypes4.ts, 1, 21))
 
@@ -147,7 +148,7 @@ export const inferred = infer(({ a:: string, b: { c:: number } }) => {});
 >inferred : Symbol(inferred, Decl(inlineDestructuringTypes4.ts, 40, 12))
 >infer : Symbol(infer, Decl(inlineDestructuringTypes4.ts, 36, 3))
 >a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 40, 32))
->b : Symbol(b)
+>b : Symbol(b, Decl(inlineDestructuringTypes4.ts, 40, 44))
 >c : Symbol(c, Decl(inlineDestructuringTypes4.ts, 40, 49))
 
 // With nothing else to go by, a binding with a default has the type of the default
@@ -155,7 +156,7 @@ export function f5({ a:: string, b = 1, c: [d = ""] = [] }) {
 >f5 : Symbol(f5, Decl(inlineDestructuringTypes4.ts, 40, 73))
 >a : Symbol(a, Decl(inlineDestructuringTypes4.ts, 43, 20))
 >b : Symbol(b, Decl(inlineDestructuringTypes4.ts, 43, 32))
->c : Symbol(c)
+>c : Symbol(c, Decl(inlineDestructuringTypes4.ts, 43, 39))
 >d : Symbol(d, Decl(inlineDestructuringTypes4.ts, 43, 44))
 
     return [a, b, d] as const;

@@ -14,13 +14,13 @@ declare function call(cb: (x: P) => void): void;
 call(({ a:: string | number, b:: string }) => {
 >call(({ a:: string | number, b:: string }) => {    a.length; // error}) : void
 >call : (cb: (x: P) => void) => void
->({ a:: string | number, b:: string }) => {    a.length; // error} : ({ a, b }: { a: any; b: any; }) => void
->a : any
->b : any
+>({ a:: string | number, b:: string }) => {    a.length; // error} : ({ a, b }: { a: string | number; b: string; }) => void
+>a : string | number
+>b : string
 
     a.length; // error
 >a.length : any
->a : any
+>a : string | number
 >length : any
 
 });
@@ -28,13 +28,13 @@ call(({ a:: string | number, b }) => {
 >call(({ a:: string | number, b }) => {    a.length; // error    b.length;}) : void
 >call : (cb: (x: P) => void) => void
 >({ a:: string | number, b }) => {    a.length; // error    b.length;} : ({ a, b }: P) => void
->a : string
+>a : string | number
 >b : string
 
     a.length; // error
->a.length : number
->a : string
->length : number
+>a.length : any
+>a : string | number
+>length : any
 
     b.length;
 >b.length : number
@@ -47,14 +47,14 @@ call(({ a:: string | number, b }) => {
 call(function f({ a:: string | number, b:: string }) {
 >call(function f({ a:: string | number, b:: string }) {    f({ a: 1, b: "" });}) : void
 >call : (cb: (x: P) => void) => void
->function f({ a:: string | number, b:: string }) {    f({ a: 1, b: "" });} : ({ a, b }: { a: any; b: any; }) => void
->f : ({ a, b }: { a: any; b: any; }) => void
->a : any
->b : any
+>function f({ a:: string | number, b:: string }) {    f({ a: 1, b: "" });} : ({ a, b }: { a: string | number; b: string; }) => void
+>f : ({ a, b }: { a: string | number; b: string; }) => void
+>a : string | number
+>b : string
 
     f({ a: 1, b: "" });
 >f({ a: 1, b: "" }) : void
->f : ({ a, b }: { a: any; b: any; }) => void
+>f : ({ a, b }: { a: string | number; b: string; }) => void
 >{ a: 1, b: "" } : { a: number; b: string; }
 >a : number
 >1 : 1
@@ -67,7 +67,7 @@ call(function f({ a:: string | number, b }) {
 >call : (cb: (x: P) => void) => void
 >function f({ a:: string | number, b }) {    f({ a: 1, b: "" }); // error} : ({ a, b }: P) => void
 >f : ({ a, b }: P) => void
->a : string
+>a : string | number
 >b : string
 
     f({ a: 1, b: "" }); // error
@@ -86,22 +86,22 @@ call(({ a:: number, b }) => {}); // error
 >call(({ a:: number, b }) => {}) : void
 >call : (cb: (x: P) => void) => void
 >({ a:: number, b }) => {} : ({ a, b }: P) => void
->a : string
+>a : number
 >b : string
 
 call(({ a:: string, c:: number }) => {}); // error
 >call(({ a:: string, c:: number }) => {}) : void
 >call : (cb: (x: P) => void) => void
->({ a:: string, c:: number }) => {} : ({ a, c }: { a: any; c: any; }) => void
->a : any
->c : any
+>({ a:: string, c:: number }) => {} : ({ a, c }: { a: string; c: number; }) => void
+>a : string
+>c : number
 
 call(({ a:: string, c:?: number }) => {});
 >call(({ a:: string, c:?: number }) => {}) : void
 >call : (cb: (x: P) => void) => void
->({ a:: string, c:?: number }) => {} : ({ a, c }: { a: any; c: any; }) => void
->a : any
->c : any
+>({ a:: string, c:?: number }) => {} : ({ a, c }: { a: string; c?: number | undefined; }) => void
+>a : string
+>c : number | undefined
 
 // The context types a binding with no inline type, including whether it is optional
 declare function callOptional(cb: (x: { a: string; b?: number }) => void): void;
@@ -180,14 +180,14 @@ callNested(({ p: { a:: string | number, b }, q }) => {
 >callNested : (cb: (x: { p: P; q: number; }) => void) => void
 >({ p: { a:: string | number, b }, q }) => {    a.length; // error    b.length;    q.toFixed();} : ({ p: { a, b }, q }: { p: P; q: number; }) => void
 >p : any
->a : string
+>a : string | number
 >b : string
 >q : number
 
     a.length; // error
->a.length : number
->a : string
->length : number
+>a.length : any
+>a : string | number
+>length : any
 
     b.length;
 >b.length : number
@@ -249,9 +249,9 @@ callUnion(({ kind, v:: string | number }) => {
 >"a" : "a"
 
         v.length; // error
->v.length : number
->v : string
->length : number
+>v.length : any
+>v : string | number
+>length : any
     }
 });
 
@@ -284,7 +284,7 @@ export const m1: number[] = map([{ a: "", b: 1 }], ({ a:: string, b }) => b);
 
 export const m2: (string | number)[] = map([{ a: "", b: 1 }], ({ a:: string | number, b }) => a);
 >m2 : (string | number)[]
->map([{ a: "", b: 1 }], ({ a:: string | number, b }) => a) : string[]
+>map([{ a: "", b: 1 }], ({ a:: string | number, b }) => a) : (string | number)[]
 >map : <T, U>(xs: T[], cb: (x: T) => U) => U[]
 >[{ a: "", b: 1 }] : { a: string; b: number; }[]
 >{ a: "", b: 1 } : { a: string; b: number; }
@@ -292,18 +292,18 @@ export const m2: (string | number)[] = map([{ a: "", b: 1 }], ({ a:: string | nu
 >"" : ""
 >b : number
 >1 : 1
->({ a:: string | number, b }) => a : ({ a, b }: { a: string; b: number; }) => string
->a : string
+>({ a:: string | number, b }) => a : ({ a, b }: { a: string; b: number; }) => string | number
+>a : string | number
 >b : number
->a : string
+>a : string | number
 
 export const i1: { a: string } = infer(({ a:: string }) => {});
 >i1 : { a: string; }
 >a : string
->infer(({ a:: string }) => {}) : { a: any; }
+>infer(({ a:: string }) => {}) : { a: string; }
 >infer : <T>(cb: (x: T) => void) => T
->({ a:: string }) => {} : ({ a }: { a: any; }) => void
->a : any
+>({ a:: string }) => {} : ({ a }: { a: string; }) => void
+>a : string
 
 // Overloads
 declare function on(cb: (x: { a: string; b: string }) => void): "string";
@@ -322,18 +322,18 @@ declare function on(cb: (x: { a: number; b: number }) => void): "number";
 
 export const o1: "number" = on(({ a:: number, b:: number }) => {});
 >o1 : "number"
->on(({ a:: number, b:: number }) => {}) : "string"
+>on(({ a:: number, b:: number }) => {}) : "number"
 >on : { (cb: (x: { a: string; b: string; }) => void): "string"; (cb: (x: { a: number; b: number; }) => void): "number"; }
->({ a:: number, b:: number }) => {} : ({ a, b }: { a: any; b: any; }) => void
->a : any
->b : any
+>({ a:: number, b:: number }) => {} : ({ a, b }: { a: number; b: number; }) => void
+>a : number
+>b : number
 
 export const o2: "number" = on(({ a:: number, b }) => { b.toFixed(); }); // error
 >o2 : "number"
 >on(({ a:: number, b }) => { b.toFixed(); }) : "string"
 >on : { (cb: (x: { a: string; b: string; }) => void): "string"; (cb: (x: { a: number; b: number; }) => void): "number"; }
 >({ a:: number, b }) => { b.toFixed(); } : ({ a, b }: { a: string; b: string; }) => void
->a : string
+>a : number
 >b : string
 >b.toFixed() : any
 >b.toFixed : any

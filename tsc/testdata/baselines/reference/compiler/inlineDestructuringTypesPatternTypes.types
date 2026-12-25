@@ -7,18 +7,18 @@ interface Props { variant: string; size: number }
 >size : number
 
 export function button({ variant:: string, ...rest: Props }) {
->button : ({ variant, ...rest }: { [x: string]: any; variant: any; }) => any
->variant : any
->rest : { [x: string]: any; }
+>button : ({ variant, ...rest }: { variant: string; } & Props) => any
+>variant : string
+>rest : { size: number; }
 
     return rest.variant;
 >rest.variant : any
->rest : { [x: string]: any; }
+>rest : { size: number; }
 >variant : any
 }
 button({ variant: "a", size: 1 });
 >button({ variant: "a", size: 1 }) : any
->button : ({ variant, ...rest }: { [x: string]: any; variant: any; }) => any
+>button : ({ variant, ...rest }: { variant: string; } & Props) => any
 >{ variant: "a", size: 1 } : { variant: string; size: number; }
 >variant : string
 >"a" : "a"
@@ -26,27 +26,27 @@ button({ variant: "a", size: 1 });
 >1 : 1
 
 export function button2({ variant:: string, ...rest: { size: number } }) {
->button2 : ({ variant, ...rest }: { [x: string]: any; variant: any; }) => any
->variant : any
->rest : { [x: string]: any; }
+>button2 : ({ variant, ...rest }: { variant: string; } & { size: number; }) => number
+>variant : string
+>rest : { size: number; }
 >size : number
 
     return rest.size;
->rest.size : any
->rest : { [x: string]: any; }
->size : any
+>rest.size : number
+>rest : { size: number; }
+>size : number
 }
 export function button3<T>({ variant:: string, ...rest: T }) { return rest; }
->button3 : <T>({ variant, ...rest }: { [x: string]: any; variant: any; }) => { [x: string]: any; }
->variant : any
->rest : { [x: string]: any; }
->rest : { [x: string]: any; }
+>button3 : <T>({ variant, ...rest }: { variant: string; } & T) => Omit<{ variant: string; } & T, "variant">
+>variant : string
+>rest : Omit<{ variant: string; } & T, "variant">
+>rest : Omit<{ variant: string; } & T, "variant">
 
 export function button4<T>({ variant:: string, ...rest: Omit<T, "variant"> }) { return rest; }
->button4 : <T>({ variant, ...rest }: { [x: string]: any; variant: any; }) => { [x: string]: any; }
->variant : any
->rest : { [x: string]: any; }
->rest : { [x: string]: any; }
+>button4 : <T>({ variant, ...rest }: { variant: string; } & Omit<T, "variant">) => Omit<{ variant: string; } & Omit<T, "variant">, "variant">
+>variant : string
+>rest : Omit<{ variant: string; } & Omit<T, "variant">, "variant">
+>rest : Omit<{ variant: string; } & Omit<T, "variant">, "variant">
 
 // A computed property name that is not a literal does not declare a property
 let key = "k";
@@ -54,19 +54,19 @@ let key = "k";
 >"k" : "k"
 
 export function k1({ [key]: x: number }) { return x; }
->k1 : ({ [key]: x }: {}) => any
+>k1 : ({ [key]: x }: { [x: string]: number; }) => number
 >key : string
->x : any
->x : any
+>x : number
+>x : number
 
 k1({});
->k1({}) : any
->k1 : ({ [key]: x }: {}) => any
+>k1({}) : number
+>k1 : ({ [key]: x }: { [x: string]: number; }) => number
 >{} : {}
 
 k1({ k: "" });
->k1({ k: "" }) : any
->k1 : ({ [key]: x }: {}) => any
+>k1({ k: "" }) : number
+>k1 : ({ [key]: x }: { [x: string]: number; }) => number
 >{ k: "" } : { k: string; }
 >k : string
 >"" : ""
@@ -75,11 +75,11 @@ declare const n: number;
 >n : number
 
 export function k2({ [n]: x: string, a:: boolean }) { return x; }
->k2 : ({ [n]: x, a }: { a: any; }) => any
+>k2 : ({ [n]: x, a }: { [x: number]: string; a: boolean; }) => string
 >n : number
->x : any
->a : any
->x : any
+>x : string
+>a : boolean
+>x : string
 
 declare const k: string;
 >k : string
@@ -107,16 +107,16 @@ const { a: a2, [k]: v2 } = { a: "", other: 1 };
 
 // A nested pattern with inline types and a default has the type of its pattern
 export function n1({ a: { b:: string | number } = { b: "" } }) {}
->n1 : ({ a: { b } }: { a?: { b: string; } | undefined; }) => void
+>n1 : ({ a: { b } }: { a?: { b: string | number; } | undefined; }) => void
 >a : any
->b : string
+>b : string | number
 >{ b: "" } : { b: string; }
 >b : string
 >"" : ""
 
 n1({ a: { b: 1 } });
 >n1({ a: { b: 1 } }) : void
->n1 : ({ a: { b } }: { a?: { b: string; } | undefined; }) => void
+>n1 : ({ a: { b } }: { a?: { b: string | number; } | undefined; }) => void
 >{ a: { b: 1 } } : { a: { b: number; }; }
 >a : { b: number; }
 >{ b: 1 } : { b: number; }
@@ -124,22 +124,22 @@ n1({ a: { b: 1 } });
 >1 : 1
 
 export function n2([[x: string | number] = [""]]) {}
->n2 : ([[x]]: [([string] | undefined)?]) => void
->x : string
+>n2 : ([[x]]: [([string | number] | undefined)?]) => void
+>x : string | number
 >[""] : [string]
 >"" : ""
 
 n2([[1]]);
 >n2([[1]]) : void
->n2 : ([[x]]: [([string] | undefined)?]) => void
+>n2 : ([[x]]: [([string | number] | undefined)?]) => void
 >[[1]] : [[number]]
 >[1] : [number]
 >1 : 1
 
 export function n3({ a: { b:: number } = { b: "" } }) {}
->n3 : ({ a: { b } }: { a?: { b: string; } | undefined; }) => void
+>n3 : ({ a: { b } }: { a?: { b: number; } | undefined; }) => void
 >a : any
->b : string
+>b : number
 >{ b: "" } : { b: string; }
 >b : string
 >"" : ""

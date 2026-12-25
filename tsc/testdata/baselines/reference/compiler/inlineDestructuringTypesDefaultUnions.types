@@ -3,43 +3,43 @@
 === inlineDestructuringTypesDefaultUnions.ts ===
 // Only an optional element before a required one gains `undefined`, as another member of a union
 export function f1({ mode:: "fast" | "safe" = "safe" }) { return mode; }
->f1 : ({ mode }: { mode?: string | undefined; }) => string
->mode : string
+>f1 : ({ mode }: { mode?: "fast" | "safe" | undefined; }) => "fast" | "safe"
+>mode : "fast" | "safe"
 >"safe" : "safe"
->mode : string
+>mode : "fast" | "safe"
 
 export function f2({ cb:: (() => void) | null = null }) { return cb; }
->f2 : ({ cb }: { cb?: null | undefined; }) => null
->cb : null
->cb : null
+>f2 : ({ cb }: { cb?: (() => void) | null | undefined; }) => (() => void) | null
+>cb : (() => void) | null
+>cb : (() => void) | null
 
 export function f3([a: string | number = 0, b: number]) { return [a, b]; }
->f3 : ([a, b]: [number | undefined, any]) => any[]
->a : number
+>f3 : ([a, b]: [string | number | undefined, number]) => (string | number)[]
+>a : string | number
 >0 : 0
->b : any
->[a, b] : any[]
->a : number
->b : any
+>b : number
+>[a, b] : (string | number)[]
+>a : string | number
+>b : number
 
 export function f4([a?: string | number, b: number]) { return [a, b]; }
->f4 : ([a, b]: [any, any]) => any[]
->a : any
->b : any
->[a, b] : any[]
->a : any
->b : any
+>f4 : ([a, b]: [string | number | undefined, number]) => (string | number | undefined)[]
+>a : string | number | undefined
+>b : number
+>[a, b] : (string | number | undefined)[]
+>a : string | number | undefined
+>b : number
 
 export function f5({ a: { b }: { b: string } | { b: number } = { b: "" } }) { return b; }
->f5 : ({ a: { b } }: { a?: { b: string; } | undefined; }) => string
+>f5 : ({ a: { b } }: { a?: { b: string; } | { b: number; } | undefined; }) => string | number
 >a : any
->b : string
+>b : string | number
 >b : string
 >b : number
 >{ b: "" } : { b: string; }
 >b : string
 >"" : ""
->b : string
+>b : string | number
 
 // Other types
 export function f6({ cb:: () => void = () => {} }) { return cb; }
@@ -49,15 +49,15 @@ export function f6({ cb:: () => void = () => {} }) { return cb; }
 >cb : () => void
 
 export function f7({ k:: keyof { a: 1 } = "a" }) { return k; }
->f7 : ({ k }: { k?: string | undefined; }) => string
->k : string
+>f7 : ({ k }: { k?: "a" | undefined; }) => "a"
+>k : "a"
 >a : 1
 >"a" : "a"
->k : string
+>k : "a"
 
 export function f8({ p:: ("a" | "b") = "a" }) { return p; }
->f8 : ({ p }: { p?: string | undefined; }) => string
->p : string
+>f8 : ({ p }: { p?: "a" | "b" | undefined; }) => "a" | "b"
+>p : "a" | "b"
 >"a" : "a"
->p : string
+>p : "a" | "b"
 

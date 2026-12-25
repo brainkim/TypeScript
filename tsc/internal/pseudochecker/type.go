@@ -39,6 +39,7 @@ const (
 	PseudoTypeKindStringLiteral
 	PseudoTypeKindNumericLiteral
 	PseudoTypeKindBigIntLiteral
+	PseudoTypeKindInlineTypes
 )
 
 type PseudoType struct {
@@ -90,6 +91,21 @@ func NewPseudoTypeDirect(typeNode *ast.Node) *PseudoType {
 }
 
 func (t *PseudoType) AsPseudoTypeDirect() *PseudoTypeDirect { return t.data.(*PseudoTypeDirect) }
+
+// PseudoTypeInlineTypes encodes the type that a parameter's binding pattern declares with its inline type annotations,
+// as in `({ a:: string }) => {}`. Such a parameter is annotated by its pattern.
+type PseudoTypeInlineTypes struct {
+	PseudoTypeBase
+	Pattern *ast.Node
+}
+
+func NewPseudoTypeInlineTypes(pattern *ast.Node) *PseudoType {
+	return newPseudoType(PseudoTypeKindInlineTypes, &PseudoTypeInlineTypes{Pattern: pattern})
+}
+
+func (t *PseudoType) AsPseudoTypeInlineTypes() *PseudoTypeInlineTypes {
+	return t.data.(*PseudoTypeInlineTypes)
+}
 
 // PseudoTypeInferred directly encodes the type referred to by a given Expression
 // These represent cases where the expression was too complex for the pseudochecker.

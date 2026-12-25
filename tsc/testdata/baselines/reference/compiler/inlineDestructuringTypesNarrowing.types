@@ -12,15 +12,15 @@ type Action = { kind: "a"; payload: string } | { kind: "b"; payload: number };
 function f({ kind, payload:: any }: Action) { payload.anything; }
 >f : ({ kind, payload }: Action) => void
 >kind : "a" | "b"
->payload : string | number
+>payload : any
 >payload.anything : any
->payload : string | number
+>payload : any
 >anything : any
 
 function g({ kind, payload:: unknown }: Action) {
 >g : ({ kind, payload }: Action) => void
 >kind : "a" | "b"
->payload : string | number
+>payload : unknown
 
     if (kind === "a") {
 >kind === "a" : boolean
@@ -28,10 +28,10 @@ function g({ kind, payload:: unknown }: Action) {
 >"a" : "a"
 
         payload.toUpperCase();
->payload.toUpperCase() : string
->payload.toUpperCase : () => string
->payload : string
->toUpperCase : () => string
+>payload.toUpperCase() : any
+>payload.toUpperCase : any
+>payload : unknown
+>toUpperCase : any
     }
 }
 function h({ kind, payload:: string | number }: Action) {
@@ -59,8 +59,8 @@ declare class C {
 >C : C
 
     private m({ a:: string, b }): void;
->m : ({ a, b }: { a: any; b: any; }) => void
->a : any
+>m : ({ a, b }: { a: string; b: any; }) => void
+>a : string
 >b : any
 }
 

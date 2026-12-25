@@ -2,6 +2,6 @@
 
 === objectBindingPattern_restElementWithPropertyName.ts ===
 const { ...a: b } = {};
->a : {}
+>a : b
 >{} : {}
 

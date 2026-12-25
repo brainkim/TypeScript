@@ -3,84 +3,84 @@
 === inlineDestructuringTypesDuplicateProperties.ts ===
 // The same property may be bound more than once
 function d1({ a: x: string, a: y: number }) {}
->d1 : ({ a: x, a: y }: { a: any; }) => void
+>d1 : ({ a: x, a: y }: { a: string; }) => void
 >a : any
->x : any
+>x : string
 >a : any
->y : any
+>y : number
 
 d1({ a: 123 });
 >d1({ a: 123 }) : void
->d1 : ({ a: x, a: y }: { a: any; }) => void
+>d1 : ({ a: x, a: y }: { a: string; }) => void
 >{ a: 123 } : { a: number; }
 >a : number
 >123 : 123
 
 function d2({ a: x: string, a: y: string }) {}
->d2 : ({ a: x, a: y }: { a: any; }) => void
+>d2 : ({ a: x, a: y }: { a: string; }) => void
 >a : any
->x : any
+>x : string
 >a : any
->y : any
+>y : string
 
 d2({ a: "" });
 >d2({ a: "" }) : void
->d2 : ({ a: x, a: y }: { a: any; }) => void
+>d2 : ({ a: x, a: y }: { a: string; }) => void
 >{ a: "" } : { a: string; }
 >a : string
 >"" : ""
 
 // An element with no type has that of the property, whichever element declares it
 function d3({ a: x: string, a: y }) { return y.length; }
->d3 : ({ a: x, a: y }: { a: any; }) => any
+>d3 : ({ a: x, a: y }: { a: string; }) => number
 >a : any
->x : any
+>x : string
 >a : any
->y : any
->y.length : any
->y : any
->length : any
+>y : string
+>y.length : number
+>y : string
+>length : number
 
 function d4({ a: { x:: string }, a: y }) { return y.x.length; }
->d4 : ({ a: { x }, a: y }: { a: any; }) => any
+>d4 : ({ a: { x }, a: y }: { a: { x: string; }; }) => number
 >a : any
->x : any
+>x : string
 >a : any
->y : any
->y.x.length : any
->y.x : any
->y : any
->x : any
->length : any
+>y : { x: string; }
+>y.x.length : number
+>y.x : string
+>y : { x: string; }
+>x : string
+>length : number
 
 function d5({ a: x, a: y: string }) {} // error, for 'x'
 >d5 : ({ a: x, a: y }: { a: any; }) => void
 >a : any
 >x : any
 >a : any
->y : any
+>y : string
 
 function d7({ a: { b = 1 }, a: y, z:: number }) { return y.b?.toFixed(); }
->d7 : ({ a: { b }, a: y, z }: { a: any; z: any; }) => any
+>d7 : ({ a: { b }, a: y, z }: { a: { b?: number | undefined; }; z: number; }) => string | undefined
 >a : any
->b : any
+>b : number
 >1 : 1
 >a : any
->y : any
->z : any
->y.b?.toFixed() : any
->y.b?.toFixed : any
->y.b : any
->y : any
->b : any
->toFixed : any
+>y : { b?: number | undefined; }
+>z : number
+>y.b?.toFixed() : string | undefined
+>y.b?.toFixed : ((fractionDigits?: number) => string) | undefined
+>y.b : number | undefined
+>y : { b?: number | undefined; }
+>b : number | undefined
+>toFixed : ((fractionDigits?: number) => string) | undefined
 
 export function d6({ a: x: string, a: y: string }) {}
->d6 : ({ a: x, a: y }: { a: any; }) => void
+>d6 : ({ a: x, a: y }: { a: string; }) => void
 >a : any
->x : any
+>x : string
 >a : any
->y : any
+>y : string
 
 
 // A computed name of a property that another binding declares
@@ -89,20 +89,20 @@ const k = "a";
 >"a" : "a"
 
 function computed({ a: x: string, [k]: y: number }) { return y; } // error
->computed : ({ a: x, [k]: y }: { a: any; }) => any
+>computed : ({ a: x, [k]: y }: { a: string; }) => string
 >a : any
->x : any
+>x : string
 >k : "a"
->y : any
->y : any
+>y : string
+>y : string
 
 function computed2({ a: x: string, [k]: y: string }) { return y; }
->computed2 : ({ a: x, [k]: y }: { a: any; }) => any
+>computed2 : ({ a: x, [k]: y }: { a: string; }) => string
 >a : any
->x : any
+>x : string
 >k : "a"
->y : any
->y : any
+>y : string
+>y : string
 
 // The first binding declares the property when the names are only known to be the same from their types
 const p = "a";
@@ -110,47 +110,47 @@ const p = "a";
 >"a" : "a"
 
 export function sameName({ a: x: string, [p]: y: string }) { return x + y; }
->sameName : ({ a: x, [p]: y }: { a: any; }) => any
+>sameName : ({ a: x, [p]: y }: { a: string; }) => string
 >a : any
->x : any
+>x : string
 >p : "a"
->y : any
->x + y : any
->x : any
->y : any
+>y : string
+>x + y : string
+>x : string
+>y : string
 
 // Each inline type is checked against the property, so another binding of it may have a wider type but not a narrower one
 export function wider({ a: x: string, a: y: string | number }) { return y; }
->wider : ({ a: x, a: y }: { a: any; }) => any
+>wider : ({ a: x, a: y }: { a: string; }) => string | number
 >a : any
->x : any
+>x : string
 >a : any
->y : any
->y : any
+>y : string | number
+>y : string | number
 
 export function narrower({ a: x: string | number, a: y: string }) { return y; } // error
->narrower : ({ a: x, a: y }: { a: any; }) => any
+>narrower : ({ a: x, a: y }: { a: string | number; }) => string
 >a : any
->x : any
+>x : string | number
 >a : any
->y : any
->y : any
+>y : string
+>y : string
 
 export function optional({ a: x?: string, a: y: string }) { return y; } // error
->optional : ({ a: x, a: y }: { a: any; }) => any
+>optional : ({ a: x, a: y }: { a?: string | undefined; }) => string
 >a : any
->x : any
+>x : string | undefined
 >a : any
->y : any
->y : any
+>y : string
+>y : string
 
 export function optional2({ a: x?: string, a: y?: string }) { return y; }
->optional2 : ({ a: x, a: y }: { a: any; }) => any
+>optional2 : ({ a: x, a: y }: { a?: string | undefined; }) => string | undefined
 >a : any
->x : any
+>x : string | undefined
 >a : any
->y : any
->y : any
+>y : string | undefined
+>y : string | undefined
 
 // A binding with no type of its own is reported if the property is 'any'
 export function anyProperty({ a: x: any, a: y }) { return y; } // error

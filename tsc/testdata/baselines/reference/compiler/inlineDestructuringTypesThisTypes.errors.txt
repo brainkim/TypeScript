@@ -1,20 +1,17 @@
-inlineDestructuringTypesThisTypes.ts(4,9): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(5,8): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(12,23): error TS7031: Binding element 'a' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(12,33): error TS7031: Binding element 'b' implicitly has an 'any' type.
-inlineDestructuringTypesThisTypes.ts(14,9): error TS7031: Binding element 'a' implicitly has an 'any' type.
+inlineDestructuringTypesThisTypes.ts(4,13): error TS2526: A 'this' type is available only in a non-static member of a class or interface.
+inlineDestructuringTypesThisTypes.ts(12,27): error TS2526: A 'this' type is available only in a non-static member of a class or interface.
+inlineDestructuringTypesThisTypes.ts(14,13): error TS2526: A 'this' type is available only in a non-static member of a class or interface.
+inlineDestructuringTypesThisTypes.ts(20,12): error TS2741: Property 'y' is missing in type 'C' but required in type 'D'.
 
 
-==== inlineDestructuringTypesThisTypes.ts (5 errors) ====
+==== inlineDestructuringTypesThisTypes.ts (4 errors) ====
     // As in 'm({ a }: { a: this })', an object type cannot refer to the 'this' type of a class
     export class C {
         x = 1;
         m({ a:: this }) { return a; } // error
-            ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                ~~~~
+!!! error TS2526: A 'this' type is available only in a non-static member of a class or interface.
         n([a: this]) { return a; }
-           ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
         // The context types the parameter, so 'this' is only the type of a variable
         o(call: (cb: (p: { a: C; b: number }) => void) => void) {
             call(({ a:: C, b }) => a.x + b);
@@ -22,18 +19,19 @@ inlineDestructuringTypesThisTypes.ts(14,9): error TS7031: Binding element 'a' im
         p(self: this, call: <T>(value: T, cb: (p: { a: T; b: number }) => void) => void) {
             call(self, ({ a:: this, b }) => a.x + b);
             call(self, ({ a:: this, b:: number }) => a.x + b); // error
-                          ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
-                                    ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
+                              ~~~~
+!!! error TS2526: A 'this' type is available only in a non-static member of a class or interface.
         }
         q({ a:: this, b = 1 }) { return a; } // error
-            ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
+                ~~~~
+!!! error TS2526: A 'this' type is available only in a non-static member of a class or interface.
     }
     export class D extends C {
         y = 1;
     }
     new D().n([new D()]).y;
     new D().n([new C()]); // error
+               ~~~~~~~
+!!! error TS2741: Property 'y' is missing in type 'C' but required in type 'D'.
+!!! related TS2728 inlineDestructuringTypesThisTypes.ts:17:5: 'y' is declared here.
     

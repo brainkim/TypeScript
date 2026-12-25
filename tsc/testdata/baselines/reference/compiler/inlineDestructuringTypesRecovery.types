@@ -9,22 +9,22 @@ type T = string;
 
 // The `?` of an optional binding with an elided name follows the first colon
 function t1({ a?: string }) {}
->t1 : ({ a }: { a: any; }) => void
->a : any
+>t1 : ({ a }: { a?: string | undefined; }) => void
+>a : string | undefined
 
 // An extra colon
 function t2({ ...rest:: T }) {}
->t2 : ({ ...rest }: { [x: string]: any; }) => void
->rest : { [x: string]: any; }
+>t2 : ({ ...rest }: string) => void
+>rest : any
 
 function t3({ a: b:: T }) {}
->t3 : ({ a: b }: { a: any; }) => void
+>t3 : ({ a: b }: { a: T; }) => void
 >a : any
->b : any
+>b : string
 
 function t4({ a::: T }) {}
->t4 : ({ a }: { a: any; }) => void
->a : any
+>t4 : ({ a }: { a: T; }) => void
+>a : string
 
 // An array assignment pattern
 let a: string;

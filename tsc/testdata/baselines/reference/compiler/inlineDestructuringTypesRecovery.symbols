@@ -20,7 +20,7 @@ function t2({ ...rest:: T }) {}
 
 function t3({ a: b:: T }) {}
 >t3 : Symbol(t3, Decl(inlineDestructuringTypesRecovery.ts, 7, 31))
->a : Symbol(a)
+>a : Symbol(a, Decl(inlineDestructuringTypesRecovery.ts, 8, 13))
 >b : Symbol(b, Decl(inlineDestructuringTypesRecovery.ts, 8, 13))
 >T : Symbol(T, Decl(inlineDestructuringTypesRecovery.ts, 0, 28))
 

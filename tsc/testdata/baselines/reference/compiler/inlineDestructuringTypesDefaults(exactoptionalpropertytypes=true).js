@@ -115,23 +115,23 @@ export function d10({ p: { a } = o }) { return a; } // error
 
 //// [inlineDestructuringTypesDefaults.d.ts]
 export declare function inline({ a, b }: {
-    a?: number | undefined;
-    b: any;
+    a?: number;
+    b: string;
 }): number;
 export declare function written({ a, b }: {
     a?: number;
     b: string;
 }): number;
 export declare function renamed({ a: x }: {
-    a?: number | undefined;
+    a?: number;
 }): number;
 export declare function renamedWritten({ a: x }: {
     a?: number;
 }): number;
 export declare function nested({ a: { b } }: {
     a?: {
-        b?: string | undefined;
-    } | undefined;
+        b?: string;
+    };
 }): string;
 export declare function nestedWritten({ a: { b } }: {
     a?: {
@@ -140,52 +140,54 @@ export declare function nestedWritten({ a: { b } }: {
 }): string;
 export declare function partial({ a, b }: {
     a?: number | undefined;
-    b: any;
+    b: string;
 }): number;
 export declare const n: number;
 export declare function optional({ a }: {
-    a: any;
-}): any;
+    a?: number;
+}): number | undefined;
 export declare function annotated({ a }: {
     a?: number;
 }): number;
-export declare function tuple([x, y]: [number | undefined, any]): readonly [number, any];
+export declare function tuple([x, y]: [number | undefined, string]): readonly [number, string];
 export declare function tupleWritten([x, y]: [number | undefined, string]): readonly [number, string];
-export declare function trailing([x, y]: [any, (number | undefined)?]): readonly [any, number];
+export declare function trailing([x, y]: [string, number?]): readonly [string, number];
 export declare function trailingWritten([x, y]: [string, number?]): readonly [string, number];
 export declare const plain: string;
 export declare function d1({ a }: {
-    a?: string | undefined;
+    a?: string;
 }): string | undefined;
-export declare function d2([a]: [(string | undefined)?]): string | undefined;
+export declare function d2([a]: [string?]): string | undefined;
 export declare function d3({ a, b }: {
-    a?: string | undefined;
+    a?: string;
     b?: number | undefined;
-}): string | undefined;
+}): string;
 export declare function d4({ o: { a: x } }: {
     o: {
-        a?: string | undefined;
+        a?: string;
     };
 }): string | undefined;
 export declare function d5({ a }: {
     a?: string | undefined;
 }): string | undefined;
 export declare function d6({ a }: {
-    a?: number | undefined;
-}): number;
+    a?: string;
+}): string;
 export declare const v1: string | undefined;
 export declare function d7({ p: { a } }: {
-    p?: {} | undefined;
-}): any;
+    p?: {
+        a: string;
+    };
+}): string;
 export declare function d8({ p: { a } }: {
     p?: {
         a: string;
-    } | undefined;
+    };
 }): any;
 export declare function d9({ p: { a } }: {
     p?: {
         a: string;
-    } | undefined;
+    };
 }): any;
 export declare function d10({ p: { a } }: {
     p?: {

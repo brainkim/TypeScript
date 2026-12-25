@@ -100,52 +100,48 @@ interface Props {
     size: number;
 }
 export declare function f1<T>({ variant, ...rest }: {
-    [x: string]: any;
-    variant: any;
-}): {
-    [x: string]: any;
-};
+    variant: string;
+} & T): Omit<{
+    variant: string;
+} & T, "variant">;
 export declare function w1<T>({ variant, ...rest }: {
     variant: string;
 } & T): Omit<{
     variant: string;
 } & T, "variant">;
 export declare function f2<T extends object>({ variant, ...rest }: {
-    [x: string]: any;
-    variant: any;
-}): {
-    [x: string]: any;
-};
+    variant: string;
+} & T & {
+    size: number;
+}): Omit<{
+    variant: string;
+} & T & {
+    size: number;
+}, "variant">;
 export declare function f3<T>({ variant, ...rest }: {
-    [x: string]: any;
-    variant: any;
-}): {
-    [x: string]: any;
-};
+    variant: string;
+} & Omit<T, "variant">): Omit<{
+    variant: string;
+} & Omit<T, "variant">, "variant">;
 export declare function f4<K extends keyof Props>({ size, ...rest }: {
-    [x: string]: any;
-    size: any;
-}): {
-    [x: string]: any;
-};
-export declare function f5<T>({ ...rest }: {
-    [x: string]: any;
-}): {
-    [x: string]: any;
-};
+    size: number;
+} & Pick<Props, K>): Omit<{
+    size: number;
+} & Pick<Props, K>, "size">;
+export declare function f5<T>({ ...rest }: T): T;
 export declare function f6<T>({ variant, ...rest }: {
-    [x: string]: any;
-    variant: any;
-}): {
-    [x: string]: any;
-};
+    variant: string;
+} & Readonly<T>): Omit<{
+    variant: string;
+} & Readonly<T>, "variant">;
 export declare function f7<T>({ variant, ...rest }: {
-    [x: string]: any;
-    variant: any;
+    variant: string;
+} & {
+    value: T;
 }): {
-    variant: any;
+    variant: string;
     rest: {
-        [x: string]: any;
+        value: T;
     };
 };
 interface Clash {
@@ -153,41 +149,35 @@ interface Clash {
     size: number;
 }
 export declare function g1({ variant, ...rest }: {
-    [x: string]: any;
-    variant: any;
-}): any;
+    variant: string;
+} & Props): number;
 export declare function g2({ variant, ...rest }: {
-    [x: string]: any;
-    variant: any;
-}): any;
+    variant: string;
+} & Props): any;
 export declare function g3({ variant, ...rest }: {
-    [x: string]: any;
-    variant: any;
-}): any;
+    variant: string;
+} & Clash): number;
 export declare function v3({ variant, ...rest }: {
     variant: string;
 } & Clash): number;
 export declare function g4({ p: { variant, ...rest } }: {
     p: {
-        [x: string]: any;
-        variant: any;
-    };
+        variant: string;
+    } & Props;
 }): {
-    [x: string]: any;
+    size: number;
 };
 export declare function g5({ variant, ...rest }?: {
     variant: string;
-    size: number;
-}): {
+} & Props): {
     size: number;
 };
 export declare const g6: ({ variant, ...rest }: {
-    [x: string]: any;
-    variant: any;
-}) => {
-    variant: any;
+    variant: string;
+} & Props) => {
+    variant: string;
     rest: {
-        [x: string]: any;
+        size: number;
     };
 };
 export declare function h1({ variant, ...rest }: {
@@ -195,35 +185,32 @@ export declare function h1({ variant, ...rest }: {
     size: string;
 }): void;
 export declare function i1({ variant, ...rest }?: {
-    variant?: string;
+    variant: string;
     size: number;
 }): {
-    size: number;
+    size: string;
 };
 export declare const i2: ({ variant, ...rest }?: {
-    variant?: string;
+    variant: string;
     size: number;
 }) => {
-    size: number;
+    size: string;
 };
 export declare function i3({ variant, ...rest }: {
-    [x: string]: any;
     variant?: string | undefined;
-}): {
-    [x: string]: any;
+} & Props): {
+    size: number;
 };
 export declare const i4: ({ variant, ...rest }: {
-    [x: string]: any;
     variant?: string | undefined;
-}) => {
-    [x: string]: any;
+} & Props) => {
+    size: number;
 };
 export declare const i5: {
     m({ variant, ...rest }: {
-        [x: string]: any;
         variant?: string | undefined;
-    }): {
-        [x: string]: any;
+    } & Props): {
+        size: number;
     };
 };
 export {};

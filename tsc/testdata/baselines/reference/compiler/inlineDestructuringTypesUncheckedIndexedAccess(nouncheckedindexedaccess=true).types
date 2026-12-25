@@ -12,22 +12,22 @@ declare const pair: [string, string];
 
 // Errors with noUncheckedIndexedAccess, like 'const a: string = xs[0]'
 const [a1: string, u1] = xs;
->a1 : string | undefined
+>a1 : string
 >u1 : string | undefined
 >xs : string[]
 
 const { a2:: string, u2 } = record;
->a2 : string | undefined
+>a2 : string
 >u2 : string | undefined
 >record : Record<string, string>
 
 function f1([a: string]: string[]) {}
 >f1 : ([a]: string[]) => void
->a : string | undefined
+>a : string
 
 function f2({ a:: string }: Record<string, string>) {}
 >f2 : ({ a }: Record<string, string>) => void
->a : string | undefined
+>a : string
 
 // An optional binding, a default, a rest element or 'undefined' accepts what may be missing
 const [b1?: string, u3] = xs;
@@ -65,12 +65,12 @@ const [c1: string, c2: string] = pair;
 >pair : [string, string]
 
 function f4([a: string, b: string]) {}
->f4 : ([a, b]: [any, any]) => void
->a : any
->b : any
+>f4 : ([a, b]: [string, string]) => void
+>a : string
+>b : string
 
 f4(pair);
 >f4(pair) : void
->f4 : ([a, b]: [any, any]) => void
+>f4 : ([a, b]: [string, string]) => void
 >pair : [string, string]
 

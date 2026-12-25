@@ -7,7 +7,7 @@ function f({ a:: string }, [b: number]) {}
 >b : Symbol(b, Decl(a.js, 0, 28))
 
 const { c: d: string } = { c: "" };
->c : Symbol(c, Decl(a.js, 1, 26))
+>c : Symbol(c, Decl(a.js, 1, 7))
 >d : Symbol(d, Decl(a.js, 1, 7))
 >c : Symbol(c, Decl(a.js, 1, 26))
 

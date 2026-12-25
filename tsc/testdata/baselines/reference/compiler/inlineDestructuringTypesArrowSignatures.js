@@ -32,26 +32,26 @@ export const p2 = (...[a, b]) => a + b;
 
 
 //// [inlineDestructuringTypesArrowSignatures.d.ts]
-export declare const a1: (a: any, b: any) => any;
+export declare const a1: (...[a, b]: [string, number]) => string;
 export declare const a2: ({ a }: {
-    a: any;
-}, b: any) => any;
-export declare const a3: ([a, ...[b]]: [any, ...[any][]]) => any;
+    a: string;
+}, ...[b]: [number]) => string;
+export declare const a3: ([a, ...[b]]: [string, number]) => string;
 export declare const a4: ({ a }: {
     a: string;
-} | undefined, [b]: [any]) => string;
+} | undefined, [b]: [number]) => string;
 export declare const a5: ({ a, b: c }: {
-    a: any;
-    b: any;
-}) => any;
+    a: string;
+    b?: number | undefined;
+}) => number | undefined;
 export declare const o: {
     m: ({ a }: {
-        a: any;
-    }) => any;
+        a: string;
+    }) => string;
 };
 export declare const w1: (...[a, b]: [string, number]) => string;
 export declare const p1: ({ a, b }: {
-    a: any;
+    a: string;
     b?: number | undefined;
-}) => any;
-export declare const p2: (a: any, b: any) => any;
+}) => string;
+export declare const p2: (a: string, b: any) => string;

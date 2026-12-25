@@ -28,9 +28,7 @@ call(({ a:: string | number, b }) => {
 >b : Symbol(b, Decl(inlineDestructuringTypesCallbacks.ts, 7, 28))
 
     a.length; // error
->a.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 >a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 7, 7))
->length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 
     b.length;
 >b.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
@@ -149,9 +147,7 @@ callNested(({ p: { a:: string | number, b }, q }) => {
 >q : Symbol(q, Decl(inlineDestructuringTypesCallbacks.ts, 41, 44))
 
     a.length; // error
->a.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 >a : Symbol(a, Decl(inlineDestructuringTypesCallbacks.ts, 41, 18))
->length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 
     b.length;
 >b.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
@@ -205,9 +201,7 @@ callUnion(({ kind, v:: string | number }) => {
 >kind : Symbol(kind, Decl(inlineDestructuringTypesCallbacks.ts, 55, 12))
 
         v.length; // error
->v.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 >v : Symbol(v, Decl(inlineDestructuringTypesCallbacks.ts, 55, 18))
->length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
     }
 });
 

@@ -10,14 +10,14 @@ export class C {
 >1 : 1
 
     m({ a:: this }) { return a; } // error
->m : ({ a }: { a: any; }) => any
+>m : ({ a }: { a: this; }) => any
 >a : any
 >a : any
 
     n([a: this]) { return a; }
->n : ([a]: [any]) => any
->a : any
->a : any
+>n : ([a]: [this]) => this
+>a : this
+>a : this
 
     // The context types the parameter, so 'this' is only the type of a variable
     o(call: (cb: (p: { a: C; b: number }) => void) => void) {
@@ -67,17 +67,17 @@ export class C {
 >call(self, ({ a:: this, b:: number }) => a.x + b) : void
 >call : <T>(value: T, cb: (p: { a: T; b: number; }) => void) => void
 >self : this
->({ a:: this, b:: number }) => a.x + b : ({ a, b }: { a: any; b: any; }) => any
+>({ a:: this, b:: number }) => a.x + b : ({ a, b }: { a: this; b: number; }) => any
 >a : any
->b : any
+>b : number
 >a.x + b : any
 >a.x : any
 >a : any
 >x : any
->b : any
+>b : number
     }
     q({ a:: this, b = 1 }) { return a; } // error
->q : ({ a, b }: { a: any; b?: number | undefined; }) => any
+>q : ({ a, b }: { a: this; b?: number | undefined; }) => any
 >a : any
 >b : number
 >1 : 1
@@ -92,23 +92,23 @@ export class D extends C {
 >1 : 1
 }
 new D().n([new D()]).y;
->new D().n([new D()]).y : any
->new D().n([new D()]) : any
->new D().n : ([a]: [any]) => any
+>new D().n([new D()]).y : number
+>new D().n([new D()]) : D
+>new D().n : ([a]: [D]) => D
 >new D() : D
 >D : typeof D
->n : ([a]: [any]) => any
+>n : ([a]: [D]) => D
 >[new D()] : [D]
 >new D() : D
 >D : typeof D
->y : any
+>y : number
 
 new D().n([new C()]); // error
->new D().n([new C()]) : any
->new D().n : ([a]: [any]) => any
+>new D().n([new C()]) : D
+>new D().n : ([a]: [D]) => D
 >new D() : D
 >D : typeof D
->n : ([a]: [any]) => any
+>n : ([a]: [D]) => D
 >[new C()] : [C]
 >new C() : C
 >C : typeof C

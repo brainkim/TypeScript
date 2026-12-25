@@ -307,11 +307,10 @@ func (c *Checker) requiresAddingImplicitUndefinedWorker(parameter *ast.Node, enc
 
 func (c *Checker) declaredParameterTypeContainsUndefined(parameter *ast.Node) bool {
 	// typeNode := getNonlocalEffectiveTypeAnnotationNode(parameter); // !!! JSDoc Support
-	typeNode := parameter.Type()
-	if typeNode == nil {
+	t := c.tryGetTypeFromTypeNode(parameter)
+	if t == nil {
 		return false
 	}
-	t := c.getTypeFromTypeNode(typeNode)
 	// allow error type here to avoid confusing errors that the annotation has to contain undefined when it does in cases like this:
 	//
 	// export function fn(x?: Unresolved | undefined): void {}

@@ -1276,14 +1276,17 @@ func (c *Checker) checkGrammarForInOrForOfStatement(forInOrOfStatement *ast.ForI
 				}
 				return c.grammarErrorOnNode(firstVariableDeclaration.Name(), diagnostic)
 			}
+			var typeAnnotationDiagnostic *diagnostics.Message
+			if forInOrOfStatement.Kind == ast.KindForInStatement {
+				typeAnnotationDiagnostic = diagnostics.The_left_hand_side_of_a_for_in_statement_cannot_use_a_type_annotation
+			} else {
+				typeAnnotationDiagnostic = diagnostics.The_left_hand_side_of_a_for_of_statement_cannot_use_a_type_annotation
+			}
+			if c.checkGrammarForDisallowedInlineTypes(firstVariableDeclaration.Name(), typeAnnotationDiagnostic) {
+				return true
+			}
 			if firstVariableDeclaration.Type != nil {
-				var diagnostic *diagnostics.Message
-				if forInOrOfStatement.Kind == ast.KindForInStatement {
-					diagnostic = diagnostics.The_left_hand_side_of_a_for_in_statement_cannot_use_a_type_annotation
-				} else {
-					diagnostic = diagnostics.The_left_hand_side_of_a_for_of_statement_cannot_use_a_type_annotation
-				}
-				return c.grammarErrorOnNode(firstVariableDeclaration.AsNode(), diagnostic)
+				return c.grammarErrorOnNode(firstVariableDeclaration.AsNode(), typeAnnotationDiagnostic)
 			}
 		}
 	}
@@ -1531,6 +1534,10 @@ func (c *Checker) checkGrammarBindingElement(node *ast.BindingElement) bool {
 		if node.PropertyName != nil {
 			return c.grammarErrorOnNode(node.Name(), diagnostics.A_rest_element_cannot_have_a_property_name)
 		}
+
+		if node.InlineQuestionToken != nil {
+			return c.grammarErrorOnNode(node.InlineQuestionToken, diagnostics.A_rest_element_cannot_be_optional)
+		}
 	}
 
 	if node.DotDotDotToken != nil && node.Initializer != nil {
@@ -1538,6 +1545,17 @@ func (c *Checker) checkGrammarBindingElement(node *ast.BindingElement) bool {
 		return c.grammarErrorAtPos(node.AsNode(), node.Initializer.Pos()-1, 1, diagnostics.A_rest_element_cannot_have_an_initializer)
 	}
 
+	if node.InlineQuestionToken != nil && node.Initializer != nil {
+		return c.grammarErrorOnNode(node.Name(), diagnostics.Binding_element_cannot_have_question_mark_and_initializer)
+	}
+
+	return false
+}
+
+func (c *Checker) checkGrammarForDisallowedInlineTypes(name *ast.Node, message *diagnostics.Message) bool {
+	if name != nil && ast.IsBindingPattern(name) && ast.HasInlineTypes(name) {
+		return c.grammarErrorOnNode(name, message)
+	}
 	return false
 }
 
@@ -1555,6 +1573,9 @@ func (c *Checker) checkGrammarVariableDeclaration(node *ast.VariableDeclaration)
 
 	if node.Parent.Parent.Kind != ast.KindForInStatement && node.Parent.Parent.Kind != ast.KindForOfStatement {
 		if nodeFlags&ast.NodeFlagsAmbient != 0 {
+			if c.checkGrammarForDisallowedInlineTypes(node.Name(), diagnostics.Inline_type_annotations_are_not_allowed_in_ambient_contexts) {
+				return true
+			}
 			c.checkAmbientInitializer(node.AsNode())
 		} else if node.Initializer == nil {
 			if ast.IsBindingPattern(node.Name()) && !ast.IsBindingPattern(node.Parent) {

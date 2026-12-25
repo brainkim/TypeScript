@@ -27,7 +27,7 @@ export function f1({ a:: string, b }: T) {
 }
 export function f2({ a:: string | number, c:?: boolean }: T) {
 >f2 : ({ a, c }: T) => readonly [string, boolean | undefined]
->a : string
+>a : string | number
 >c : boolean | undefined
 
     return [a, c] as const;
@@ -40,7 +40,7 @@ export function f3({ c:: boolean = true }: T, [x: number | string, y]: [number, 
 >f3 : ({ c }: T, [x, y]: [number, boolean]) => readonly [boolean, number, boolean]
 >c : boolean
 >true : true
->x : number
+>x : string | number
 >y : boolean
 
     return [c, x, y] as const;
@@ -68,67 +68,67 @@ f1({ a: "", b: 1, c: true });
 
 // A nested pattern may have a type of its own
 export function f4({ k: { a:: string | undefined, b }: T }) {
->f4 : ({ k: { a, b } }: { k: { a: any; b: any; }; }) => readonly [any, any]
+>f4 : ({ k: { a, b } }: { k: T; }) => readonly [string, number]
 >k : any
->a : any
->b : any
+>a : string | undefined
+>b : number
 
     return [a, b] as const;
->[a, b] as const : readonly [any, any]
->[a, b] : readonly [any, any]
->a : any
->b : any
+>[a, b] as const : readonly [string, number]
+>[a, b] : readonly [string, number]
+>a : string
+>b : number
 }
 f4({ k: obj });
->f4({ k: obj }) : readonly [any, any]
->f4 : ({ k: { a, b } }: { k: { a: any; b: any; }; }) => readonly [any, any]
+>f4({ k: obj }) : readonly [string, number]
+>f4 : ({ k: { a, b } }: { k: T; }) => readonly [string, number]
 >{ k: obj } : { k: T; }
 >k : T
 >obj : T
 
 // In a variable declaration the initializer gives the bindings with no inline type their types
 export const { a:: string | undefined, b } = obj;
->a : string
+>a : string | undefined
 >b : number
 >obj : T
 
 export const { x:: "p" | "q", y, z = true } = { x: "p", y: 1 };
->x : string
+>x : "p" | "q"
 >y : number
 >z : true
 >true : true
->{ x: "p", y: 1 } : { x: string; y: number; }
->x : string
+>{ x: "p", y: 1 } : { x: "p"; y: number; }
+>x : "p"
 >"p" : "p"
 >y : number
 >1 : 1
 
 export const [t0: unknown, t1] = ["", 1];
->t0 : string
+>t0 : unknown
 >t1 : number
 >["", 1] : [string, number]
 >"" : ""
 >1 : 1
 
 export let { m:: number, n: { o:: string[] } } = load();
->m : any
+>m : number
 >n : any
->o : any
+>o : string[]
 >load() : any
 >load : () => any
 
 m = 1;
 >m = 1 : 1
->m : any
+>m : number
 >1 : 1
 
 o = [a ?? x];
 >o = [a ?? x] : string[]
->o : any
+>o : string[]
 >[a ?? x] : string[]
 >a ?? x : string
 >a : string
->x : string
+>x : "p"
 
 // In a function expression the context gives the bindings with no inline type their types
 declare function call(cb: (o: { a: string; b: number }, t: [string, number]) => void): void;
@@ -145,15 +145,15 @@ call(({ a:: string, b }, [s: unknown, n]) => {
 >({ a:: string, b }, [s: unknown, n]) => {    const r: [string, number, unknown, number] = [a, b, s, n];} : ({ a, b }: { a: string; b: number; }, [s, n]: [string, number]) => void
 >a : string
 >b : number
->s : string
+>s : unknown
 >n : number
 
     const r: [string, number, unknown, number] = [a, b, s, n];
 >r : [string, number, unknown, number]
->[a, b, s, n] : [string, number, string, number]
+>[a, b, s, n] : [string, number, unknown, number]
 >a : string
 >b : number
->s : string
+>s : unknown
 >n : number
 
 });
@@ -165,18 +165,18 @@ declare function infer<U>(cb: (o: U) => void): U;
 >o : U
 
 export const inferred = infer(({ a:: string, b: { c:: number } }) => {});
->inferred : { a: any; b: { c: any; }; }
->infer(({ a:: string, b: { c:: number } }) => {}) : { a: any; b: { c: any; }; }
+>inferred : { a: string; b: { c: number; }; }
+>infer(({ a:: string, b: { c:: number } }) => {}) : { a: string; b: { c: number; }; }
 >infer : <U>(cb: (o: U) => void) => U
->({ a:: string, b: { c:: number } }) => {} : ({ a, b: { c } }: { a: any; b: { c: any; }; }) => void
->a : any
+>({ a:: string, b: { c:: number } }) => {} : ({ a, b: { c } }: { a: string; b: { c: number; }; }) => void
+>a : string
 >b : any
->c : any
+>c : number
 
 // With nothing else to go by, a binding with a default has the type of the default
 export function f5({ a:: string, b = 1, c: [d = ""] = [] }) {
->f5 : ({ a, b, c: [d] }: { a: any; b?: number | undefined; c?: [(string | undefined)?] | undefined; }) => readonly [any, number, string]
->a : any
+>f5 : ({ a, b, c: [d] }: { a: string; b?: number | undefined; c?: [(string | undefined)?] | undefined; }) => readonly [string, number, string]
+>a : string
 >b : number
 >1 : 1
 >c : any
@@ -185,22 +185,22 @@ export function f5({ a:: string, b = 1, c: [d = ""] = [] }) {
 >[] : []
 
     return [a, b, d] as const;
->[a, b, d] as const : readonly [any, number, string]
->[a, b, d] : readonly [any, number, string]
->a : any
+>[a, b, d] as const : readonly [string, number, string]
+>[a, b, d] : readonly [string, number, string]
+>a : string
 >b : number
 >d : string
 }
 f5({ a: "" });
->f5({ a: "" }) : readonly [any, number, string]
->f5 : ({ a, b, c: [d] }: { a: any; b?: number | undefined; c?: [(string | undefined)?] | undefined; }) => readonly [any, number, string]
+>f5({ a: "" }) : readonly [string, number, string]
+>f5 : ({ a, b, c: [d] }: { a: string; b?: number | undefined; c?: [(string | undefined)?] | undefined; }) => readonly [string, number, string]
 >{ a: "" } : { a: string; }
 >a : string
 >"" : ""
 
 f5({ a: "", b: 2, c: ["x"] });
->f5({ a: "", b: 2, c: ["x"] }) : readonly [any, number, string]
->f5 : ({ a, b, c: [d] }: { a: any; b?: number | undefined; c?: [(string | undefined)?] | undefined; }) => readonly [any, number, string]
+>f5({ a: "", b: 2, c: ["x"] }) : readonly [string, number, string]
+>f5 : ({ a, b, c: [d] }: { a: string; b?: number | undefined; c?: [(string | undefined)?] | undefined; }) => readonly [string, number, string]
 >{ a: "", b: 2, c: ["x"] } : { a: string; b: number; c: [string]; }
 >a : string
 >"" : ""

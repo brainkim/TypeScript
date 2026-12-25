@@ -649,6 +649,12 @@ func getExistingNodeTreeVisitor(b *NodeBuilderImpl, bound *recoveryBoundary) *as
 				visitor.VisitNodes(node.AsImportTypeNode().TypeArguments),
 			)
 		}
+		if ast.IsBindingPattern(node) && ast.HasInlineTypes(node) {
+			// A signature whose parameters are typed by the inline types of their binding patterns is not written with
+			// those patterns as they are, so it is built from the types of its parameters instead.
+			bound.markError(nil)
+			return node
+		}
 		if node.Name() != nil && node.Name().Kind == ast.KindComputedPropertyName && !b.ch.hasLateBindableName(node) {
 			if !ast.HasDynamicName(node) {
 				// !!! TODO: This matches strada, but rather than recursing, this should probably fall down to later cases.

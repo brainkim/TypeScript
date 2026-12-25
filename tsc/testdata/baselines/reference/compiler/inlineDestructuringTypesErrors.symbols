@@ -47,9 +47,9 @@ function f8({ a:: string, b, c: { d }, e: [f], ...rest }) {}
 >f8 : Symbol(f8, Decl(inlineDestructuringTypesErrors.ts, 14, 28))
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors.ts, 17, 13))
 >b : Symbol(b, Decl(inlineDestructuringTypesErrors.ts, 17, 25))
->c : Symbol(c)
+>c : Symbol(c, Decl(inlineDestructuringTypesErrors.ts, 17, 28))
 >d : Symbol(d, Decl(inlineDestructuringTypesErrors.ts, 17, 33))
->e : Symbol(e)
+>e : Symbol(e, Decl(inlineDestructuringTypesErrors.ts, 17, 38))
 >f : Symbol(f, Decl(inlineDestructuringTypesErrors.ts, 17, 43))
 >rest : Symbol(rest, Decl(inlineDestructuringTypesErrors.ts, 17, 46))
 
@@ -62,7 +62,7 @@ function f9([a: string, b, ...c]) {}
 function f10({ a:: string, k: { b, ...r } }, [x: number, [y, ...z]]) {}
 >f10 : Symbol(f10, Decl(inlineDestructuringTypesErrors.ts, 18, 36))
 >a : Symbol(a, Decl(inlineDestructuringTypesErrors.ts, 19, 14))
->k : Symbol(k)
+>k : Symbol(k, Decl(inlineDestructuringTypesErrors.ts, 19, 26))
 >b : Symbol(b, Decl(inlineDestructuringTypesErrors.ts, 19, 31))
 >r : Symbol(r, Decl(inlineDestructuringTypesErrors.ts, 19, 34))
 >x : Symbol(x, Decl(inlineDestructuringTypesErrors.ts, 19, 46))

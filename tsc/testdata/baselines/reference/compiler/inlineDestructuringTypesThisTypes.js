@@ -50,9 +50,9 @@ new D().n([new C()]); // error
 export declare class C {
     x: number;
     m({ a }: {
-        a: any;
+        a: this;
     }): any;
-    n([a]: [any]): any;
+    n([a]: [this]): this;
     o(call: (cb: (p: {
         a: C;
         b: number;
@@ -62,7 +62,7 @@ export declare class C {
         b: number;
     }) => void) => void): void;
     q({ a, b }: {
-        a: any;
+        a: this;
         b?: number | undefined;
     }): any;
 }

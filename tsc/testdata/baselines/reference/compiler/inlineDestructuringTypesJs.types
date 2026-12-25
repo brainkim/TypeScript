@@ -2,9 +2,9 @@
 
 === a.js ===
 function f({ a:: string }, [b: number]) {}
->f : ({ a }: { a: any; }, [b]: [any]) => void
->a : any
->b : any
+>f : ({ a }: { a: string; }, [b]: [number]) => void
+>a : string
+>b : number
 
 const { c: d: string } = { c: "" };
 >c : any

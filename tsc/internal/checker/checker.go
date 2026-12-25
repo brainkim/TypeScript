@@ -4312,6 +4312,7 @@ func (c *Checker) checkCatchClause(node *ast.Node) {
 	declaration := node.AsCatchClause().VariableDeclaration
 	if declaration != nil {
 		c.checkVariableLikeDeclaration(declaration)
+		c.checkGrammarForDisallowedInlineTypes(declaration.Name(), diagnostics.Catch_clause_variable_cannot_use_an_inline_type_annotation)
 		typeNode := declaration.Type()
 		if typeNode != nil {
 			t := c.getTypeFromTypeNode(typeNode)
@@ -4337,6 +4338,77 @@ func (c *Checker) checkCatchClause(node *ast.Node) {
 func (c *Checker) checkBindingElement(node *ast.Node) {
 	c.checkGrammarBindingElement(node.AsBindingElement())
 	c.checkVariableLikeDeclaration(node)
+	if typeNode := node.AsBindingElement().InlineType; typeNode != nil {
+		c.checkSourceElement(typeNode)
+		if hasDotDotDotToken(node) && ast.IsArrayBindingPattern(node.Parent) && !c.isArrayLikeType(c.getTypeFromTypeNode(typeNode)) {
+			c.error(typeNode, diagnostics.The_type_of_a_rest_element_in_an_array_binding_pattern_must_be_an_array_type)
+		}
+	}
+	c.checkInlineTypeOfBindingElement(node)
+	if c.noImplicitAny {
+		c.checkImplicitAnyOfBindingElement(node)
+	}
+}
+
+// Checks what a binding element is given against its inline type.
+func (c *Checker) checkInlineTypeOfBindingElement(node *ast.Node) {
+	if !hasInlineType(node) {
+		return
+	}
+	parentCheckMode := core.IfElse(hasDotDotDotToken(node), CheckModeRestBindingElement, CheckModeNormal)
+	parentType := c.getTypeForBindingElementParent(node.Parent.Parent, parentCheckMode)
+	if parentType == nil {
+		return
+	}
+	declaredType := c.getDeclaredTypeOfBindingElement(node)
+	if declaredType == nil || parentType == c.typeNodeLinks.Get(node.Parent).resolvedType && !isObjectRestElement(node) {
+		// The pattern declares this type, so only a property bound twice, as in `{ a: x: string, a: y: number }`, can disagree with it.
+		if !ast.IsObjectBindingPattern(node.Parent) || hasDotDotDotToken(node) || !isTypeUsableAsPropertyName(c.getLiteralTypeFromPropertyName(node.PropertyNameOrName())) {
+			return
+		}
+		declaredType = c.getTypeFromTypeNode(node.AsBindingElement().InlineType)
+		if isOptionalBindingElement(node) && node.Initializer() == nil {
+			declaredType = c.addOptionalityEx(declaredType, false /*isProperty*/, true /*isOptional*/)
+		}
+	}
+	sourceType := c.getBindingElementTypeFromParentType(node, parentType, false /*noTupleBoundsCheck*/)
+	c.checkTypeAssignableTo(sourceType, declaredType, node, nil)
+}
+
+func isObjectRestElement(node *ast.Node) bool {
+	return hasDotDotDotToken(node) && ast.IsObjectBindingPattern(node.Parent)
+}
+
+// Reports an untyped binding next to typed ones, such as the `b` of `function f({ a:: string, b }) {}`, as an implicit any.
+func (c *Checker) checkImplicitAnyOfBindingElement(node *ast.Node) {
+	if node.Name() == nil || !ast.IsIdentifier(node.Name()) || c.declarationBelongsToPrivateAmbientMember(node) {
+		return
+	}
+	if !hasDotDotDotToken(node) && c.getTypeOfSymbol(c.getSymbolOfDeclaration(node)).flags&TypeFlagsAny == 0 {
+		return
+	}
+	element := node
+	for {
+		if element.AsBindingElement().InlineType != nil || element.Initializer() != nil {
+			return
+		}
+		pattern := element.Parent
+		host := pattern.Parent
+		if ast.IsBindingElement(host) {
+			element = host
+			continue
+		}
+		if !ast.IsParameterDeclaration(host) || host.Type() != nil || !ast.HasInlineTypes(pattern) {
+			return
+		}
+		if c.getTypeOfSymbol(c.getSymbolOfDeclaration(host)) != c.typeNodeLinks.Get(pattern).resolvedType {
+			// The parameter is typed by its initializer or by the context of its function.
+			return
+		}
+		break
+	}
+	typeName := core.IfElse(node.AsBindingElement().DotDotDotToken != nil && ast.IsArrayBindingPattern(node.Parent), "any[]", "any")
+	c.error(node, diagnostics.Binding_element_0_implicitly_has_an_1_type, scanner.DeclarationNameToString(node.Name()), typeName)
 }
 
 func (c *Checker) checkClassDeclaration(node *ast.Node) {
@@ -6016,7 +6088,7 @@ func (c *Checker) checkVariableLikeDeclaration(node *ast.Node) {
 			c.grammarErrorOnNode(propName, diagnostics.Private_identifiers_cannot_be_used_in_destructuring_patterns)
 		}
 
-		if propName != nil && ast.IsIdentifier(node.Name()) && ast.IsPartOfParameterDeclaration(node) && ast.NodeIsMissing(ast.GetContainingFunction(node).Body()) {
+		if propName != nil && ast.IsIdentifier(node.Name()) && node.AsBindingElement().InlineType == nil && ast.IsPartOfParameterDeclaration(node) && ast.NodeIsMissing(ast.GetContainingFunction(node).Body()) {
 			// type F = ({a: string}) => void;
 			//               ^^^^^^
 			// variable renaming in function type notation is confusing,
@@ -6055,6 +6127,12 @@ func (c *Checker) checkVariableLikeDeclaration(node *ast.Node) {
 	// For a binding pattern, check contained binding elements
 	if ast.IsBindingPattern(name) {
 		c.checkSourceElements(name.Elements())
+	}
+	// Inline types are only allowed on functions with a body and their overloads.
+	if ast.IsParameterDeclaration(node) && ast.IsBindingPattern(name) && ast.HasInlineTypes(name) {
+		if fn := ast.GetContainingFunction(node); ast.NodeIsMissing(fn.Body()) && !isOverloadOfImplementation(fn) {
+			c.grammarErrorOnNode(name, diagnostics.Inline_type_annotations_can_only_be_used_in_an_implementation_or_its_overloads)
+		}
 	}
 	// For a parameter declaration with an initializer, error and exit if the containing function doesn't have a body
 	if initializer != nil && ast.IsPartOfParameterDeclaration(node) && ast.NodeIsMissing(ast.GetContainingFunction(node).Body()) {
@@ -6105,7 +6183,10 @@ func (c *Checker) checkVariableLikeDeclaration(node *ast.Node) {
 		// Don't validate for-in initializer as it is already an error
 		if initializer != nil && !ast.IsForInStatement(node.Parent.Parent) {
 			initializerType := c.checkExpressionCached(initializer)
-			c.checkTypeAssignableToAndOptionallyElaborate(initializerType, t, node, initializer, nil /*headMessage*/, nil)
+			// The default in `{ a:: string = x }` is first checked as in `const a: string = x`.
+			if !hasInlineType(node) || c.checkTypeAssignableToAndOptionallyElaborate(initializerType, c.getTypeFromTypeNode(node.AsBindingElement().InlineType), node, initializer, nil /*headMessage*/, nil) {
+				c.checkTypeAssignableToAndOptionallyElaborate(initializerType, t, node, initializer, nil /*headMessage*/, nil)
+			}
 			blockScopeKind := c.getCombinedNodeFlagsCached(node) & ast.NodeFlagsBlockScoped
 			if blockScopeKind == ast.NodeFlagsAwaitUsing {
 				globalAsyncDisposableType := c.getGlobalAsyncDisposableType()
@@ -6162,6 +6243,12 @@ func (c *Checker) checkVariableLikeDeclaration(node *ast.Node) {
 		}
 		c.checkCollisionsForDeclarationName(node, node.Name())
 	}
+}
+
+// Indicates whether a function without a body is an overload signature of an implementation.
+func isOverloadOfImplementation(fn *ast.Node) bool {
+	return (ast.IsFunctionDeclaration(fn) || ast.IsMethodDeclaration(fn) || ast.IsConstructorDeclaration(fn)) &&
+		fn.Flags&ast.NodeFlagsAmbient == 0 && !ast.HasAbstractModifier(fn)
 }
 
 func (c *Checker) errorNextVariableOrPropertyDeclarationMustHaveSameType(firstDeclaration *ast.Declaration, firstType *Type, nextDeclaration *ast.Declaration, nextType *Type) {
@@ -10503,9 +10590,8 @@ func (c *Checker) inferFromAnnotatedParametersAndReturn(sig *Signature, context 
 	length := len(sig.parameters) - core.IfElse(signatureHasRestParameter(sig), 1, 0)
 	for i := range length {
 		declaration := sig.parameters[i].ValueDeclaration()
-		typeNode := declaration.Type()
-		if typeNode != nil {
-			source := c.addOptionalityEx(c.getTypeFromTypeNode(typeNode), false /*isProperty*/, isOptionalDeclaration(declaration))
+		if declaredType := c.tryGetTypeFromTypeNode(declaration); declaredType != nil {
+			source := c.addOptionalityEx(declaredType, false /*isProperty*/, isOptionalDeclaration(declaration))
 			target := c.getTypeAtPosition(context, i)
 			c.inferTypes(inferenceContext.inferences, source, target, InferencePriorityNone, false)
 		}
@@ -10630,7 +10716,7 @@ func (c *Checker) assignContextualParameterTypes(sig *Signature, context *Signat
 	for i := range length {
 		parameter := sig.parameters[i]
 		declaration := parameter.ValueDeclaration()
-		if declaration.Type() == nil {
+		if !hasTypeOrPatternAnnotation(declaration) {
 			t := c.tryGetTypeAtPosition(context, i)
 			if t != nil && declaration.Initializer() != nil {
 				initializerType := c.checkDeclarationInitializer(declaration, CheckModeNormal, nil)
@@ -10647,7 +10733,7 @@ func (c *Checker) assignContextualParameterTypes(sig *Signature, context *Signat
 	if signatureHasRestParameter(sig) {
 		// parameter might be a transient symbol generated by use of `arguments` in the function body.
 		parameter := core.LastOrNil(sig.parameters)
-		if parameter.ValueDeclaration() != nil && parameter.ValueDeclaration().Type() == nil ||
+		if parameter.ValueDeclaration() != nil && !hasTypeOrPatternAnnotation(parameter.ValueDeclaration()) ||
 			parameter.ValueDeclaration() == nil && parameter.CheckFlags()&ast.CheckFlagsDeferredType != 0 {
 			contextualParameterType := c.getRestTypeAtPosition(context, length, false)
 			c.assignParameterType(parameter, contextualParameterType)
@@ -10694,7 +10780,10 @@ func (c *Checker) assignBindingElementTypes(pattern *ast.Node, parentType *Type)
 	for _, element := range pattern.Elements() {
 		name := element.Name()
 		if name != nil {
-			t := c.getBindingElementTypeFromParentType(element, parentType, false /*noTupleBoundsCheck*/)
+			t := c.getDeclaredTypeOfBindingElement(element)
+			if t == nil {
+				t = c.getBindingElementTypeFromParentType(element, parentType, false /*noTupleBoundsCheck*/)
+			}
 			if ast.IsIdentifier(name) {
 				c.valueSymbolLinks.Get(c.getSymbolOfDeclaration(element)).resolvedType = t
 			} else {
@@ -11431,6 +11520,14 @@ func (c *Checker) checkIdentifier(node *ast.Node, checkMode CheckMode) *Type {
 		initialType = c.undefinedType
 	case assumeInitialized && isParameter:
 		initialType = c.removeOptionalityFromDeclaredType(t, declaration)
+		if !isOuterVariable && t.flags&TypeFlagsUnion != 0 && isInlineTypeWithinAnnotation(declaration) {
+			// As in `const a: string | number = p.a`, the binding starts out with the type of its value.
+			parentType := c.getTypeForBindingElementParent(declaration.Parent.Parent, core.IfElse(hasDotDotDotToken(declaration), CheckModeRestBindingElement, CheckModeNormal))
+			if parentType != nil {
+				assignedType := c.getBindingElementTypeFromParentType(declaration, parentType, true /*noTupleBoundsCheck*/)
+				initialType = c.getAssignmentReducedType(t, c.getTypeWithDefault(assignedType, declaration.Initializer()))
+			}
+		}
 	case assumeInitialized:
 		initialType = t
 	case typeIsAutomatic:
@@ -11465,6 +11562,15 @@ func (c *Checker) checkIdentifier(node *ast.Node, checkMode CheckMode) *Type {
 		return c.getBaseTypeOfLiteralType(flowType)
 	}
 	return flowType
+}
+
+// Indicates whether a binding has an inline type and its declaration an outer one, as in `({ a:: string | number }: P) => {}`.
+func isInlineTypeWithinAnnotation(declaration *ast.Node) bool {
+	if !hasInlineType(declaration) {
+		return false
+	}
+	host := getDeclarationOutsideInlineTypes(declaration)
+	return host == nil || host.Type() != nil
 }
 
 func (c *Checker) isSameScopedBindingElement(node *ast.Node, declaration *ast.Node) bool {
@@ -14056,7 +14162,7 @@ func (c *Checker) getNarrowedTypeOfSymbol(symbol *ast.Symbol, location *ast.Node
 		// the binding pattern AST instance for '{ kind, payload }' as a pseudo-reference and narrow this reference
 		// as if it occurred in the specified location. We then recompute the narrowed binding element type by
 		// destructuring from the narrowed parent type.
-		case ast.IsBindingElement(declaration) && declaration.Initializer() == nil && !hasDotDotDotToken(declaration) && len(declaration.Parent.Elements()) >= 2:
+		case ast.IsBindingElement(declaration) && declaration.Initializer() == nil && !hasDotDotDotToken(declaration) && (!hasInlineType(declaration) || isTypedByPatternAnnotation(declaration)) && len(declaration.Parent.Elements()) >= 2:
 			rootDeclaration := ast.GetRootDeclaration(declaration)
 			rootInitializer := rootDeclaration.Initializer()
 			// Avoid declaration circularity without blocking binding defaults or nested callbacks.
@@ -17055,6 +17161,9 @@ func (c *Checker) getWriteTypeOfInstantiatedSymbol(symbol *ast.Symbol) *Type {
 func (c *Checker) getTypeOfVariableOrParameterOrProperty(symbol *ast.Symbol) *Type {
 	links := c.valueSymbolLinks.Get(symbol)
 	if links.resolvedType == nil {
+		if element := ast.GetBindingElementDeclarationOfProperty(symbol); element != nil {
+			return c.getTypeOfPropertyOfInlineTypes(symbol, element)
+		}
 		t := c.getTypeOfVariableOrParameterOrPropertyWorker(symbol)
 		if t == nil {
 			panic("Unexpected nil type")
@@ -17084,6 +17193,21 @@ func (c *Checker) isParameterOfContextSensitiveSignature(symbol *ast.Symbol) boo
 		return c.isContextSensitiveFunctionOrObjectLiteralMethod(decl.Parent)
 	}
 	return false
+}
+
+// Returns the type of a property declared by a binding element with an inline type.
+func (c *Checker) getTypeOfPropertyOfInlineTypes(symbol *ast.Symbol, element *ast.Node) *Type {
+	if !c.pushTypeResolution(symbol, TypeSystemPropertyNameType) {
+		return c.errorType
+	}
+	t := core.OrElse(c.getElementTypeFromInlineTypes(element), c.anyType)
+	t = c.addOptionalityEx(t, true /*isProperty*/, isOptionalBindingElement(element))
+	if !c.popTypeResolution() {
+		c.error(element, diagnostics.X_0_is_referenced_directly_or_indirectly_in_its_own_type_annotation, c.symbolToString(symbol))
+		t = c.errorType
+	}
+	c.valueSymbolLinks.Get(symbol).resolvedType = t
+	return t
 }
 
 func (c *Checker) getTypeOfVariableOrParameterOrPropertyWorker(symbol *ast.Symbol) *Type {
@@ -18214,6 +18338,9 @@ func (c *Checker) checkRightHandSideOfForOf(statement *ast.Node) *Type {
 
 // Return the inferred type for a binding element
 func (c *Checker) getTypeForBindingElement(declaration *ast.Node) *Type {
+	if t := c.getDeclaredTypeOfBindingElement(declaration); t != nil {
+		return t
+	}
 	checkMode := core.IfElse(hasDotDotDotToken(declaration), CheckModeRestBindingElement, CheckModeNormal)
 	parentType := c.getTypeForBindingElementParent(declaration.Parent.Parent, checkMode)
 	if parentType != nil {
@@ -18310,7 +18437,7 @@ func (c *Checker) getBindingElementTypeFromParentType(declaration *ast.Node, par
 	if declaration.Initializer() == nil {
 		return t
 	}
-	if ast.WalkUpBindingElementsAndPatterns(declaration).Type() != nil {
+	if hasTypeOrPatternAnnotation(ast.WalkUpBindingElementsAndPatterns(declaration)) {
 		// In strict null checking mode, if a default value of a non-undefined type is specified, remove
 		// undefined from the final type.
 		if c.strictNullChecks && !c.hasTypeFacts(c.checkDeclarationInitializer(declaration, CheckModeNormal, nil), TypeFactsIsUndefined) {
@@ -18437,6 +18564,16 @@ func (c *Checker) getTypeFromBindingPattern(pattern *ast.Node, includePatternInT
 	if includePatternInType {
 		c.contextualBindingPatterns = append(c.contextualBindingPatterns, pattern)
 	}
+	// The outer pattern's annotation already includes these inline types, so only the implied type is left to add.
+	isPartOfAnnotation := includePatternInType && ast.IsBindingElement(pattern.Parent) && isTypedByPatternAnnotation(pattern.Parent)
+	if ast.HasInlineTypes(pattern) && !isPartOfAnnotation {
+		result := c.getTypeFromInlineTypes(pattern)
+		if includePatternInType {
+			result = c.getContextualTypeFromInlineTypes(pattern, result)
+			c.contextualBindingPatterns = c.contextualBindingPatterns[:len(c.contextualBindingPatterns)-1]
+		}
+		return result
+	}
 	var result *Type
 	if ast.IsObjectBindingPattern(pattern) {
 		result = c.getTypeFromObjectBindingPattern(pattern, includePatternInType, reportErrors)
@@ -18560,6 +18697,274 @@ func (c *Checker) getTypeFromBindingElement(element *ast.Node, includePatternInT
 		return c.nonInferrableAnyType
 	}
 	return c.anyType
+}
+
+// Returns the type a binding pattern with inline types stands for, such as `{ a: string; b?: number }` for `{ a:: string, b: c?: number }`.
+func (c *Checker) getTypeFromInlineTypes(pattern *ast.Node) *Type {
+	links := c.typeNodeLinks.Get(pattern)
+	if links.resolvedType == nil {
+		if ast.IsObjectBindingPattern(pattern) {
+			links.resolvedType = c.getTypeFromObjectInlineTypes(pattern)
+		} else {
+			links.resolvedType = c.getTypeFromArrayInlineTypes(pattern)
+		}
+	}
+	return links.resolvedType
+}
+
+// Returns the key type of the index signature that a computed property name declares.
+func (c *Checker) getIndexKeyTypeOfComputedPropertyName(nameType *Type) *Type {
+	switch {
+	case c.isTypeAssignableToKind(nameType, TypeFlagsNumberLike):
+		return c.numberType
+	case c.isTypeAssignableToKind(nameType, TypeFlagsESSymbolLike):
+		return c.esSymbolType
+	}
+	return c.stringType
+}
+
+// Returns a copy of a pattern's type that records the pattern, so that a literal may omit properties that have defaults.
+func (c *Checker) getContextualTypeFromInlineTypes(pattern *ast.Node, t *Type) *Type {
+	var result *Type
+	if ast.IsObjectBindingPattern(pattern) {
+		result = c.getTypeFromObjectInlineTypes(pattern)
+		if result.objectFlags&ObjectFlagsAnonymous == 0 {
+			return t
+		}
+		if core.Some(pattern.Elements(), func(e *ast.Node) bool {
+			name := e.PropertyName()
+			return name != nil && ast.IsComputedPropertyName(name) && !isTypeUsableAsPropertyName(c.getLiteralTypeFromPropertyName(name))
+		}) {
+			result.objectFlags |= ObjectFlagsObjectLiteralPatternWithComputedProperties
+		}
+	} else {
+		if t.objectFlags&ObjectFlagsReference == 0 {
+			return t
+		}
+		result = c.cloneTypeReference(t)
+	}
+	c.patternForType[result] = pattern
+	result.objectFlags |= ObjectFlagsContainsObjectOrArrayLiteral
+	return result
+}
+
+func (c *Checker) getTypeFromObjectInlineTypes(pattern *ast.Node) *Type {
+	members := ast.NewSymbolTable()
+	var restType *Type
+	var indexInfos []*IndexInfo
+	var computedKeyTypes []*Type
+	var computedProperties []*ast.Symbol
+	for _, e := range pattern.Elements() {
+		if hasDotDotDotToken(e) {
+			if typeNode := e.AsBindingElement().InlineType; typeNode != nil {
+				restType = c.getTypeFromTypeNode(typeNode)
+			} else {
+				// An untyped rest accepts any other property.
+				indexInfos = []*IndexInfo{c.newIndexInfo(c.stringType, c.anyType, false /*isReadonly*/, nil, nil)}
+			}
+			continue
+		}
+		name := e.PropertyNameOrName()
+		if name == nil || ast.IsBindingPattern(name) {
+			continue
+		}
+		nameType := c.getLiteralTypeFromPropertyName(name)
+		if !isTypeUsableAsPropertyName(nameType) {
+			// As in a type literal, a computed name of a non-literal type declares an index signature.
+			property := c.newSymbol(ast.SymbolFlagsProperty, ast.InternalSymbolNameComputed)
+			property.SetDeclarations([]*ast.Node{e})
+			c.valueSymbolLinks.Get(property).resolvedType = c.addOptionalityEx(core.OrElse(c.getElementTypeFromInlineTypes(e), c.anyType), true /*isProperty*/, isOptionalBindingElement(e))
+			c.valueSymbolLinks.Get(property).setNameType(c, nameType)
+			computedKeyTypes = append(computedKeyTypes, c.getIndexKeyTypeOfComputedPropertyName(nameType))
+			computedProperties = append(computedProperties, property)
+			continue
+		}
+		propertyName := getPropertyNameFromType(nameType)
+		if members.Get(propertyName) != nil {
+			// The first binding of a property declares it. checkInlineTypeOfBindingElement checks the others.
+			continue
+		}
+		flags := ast.SymbolFlagsProperty | core.IfElse(isOptionalBindingElement(e), ast.SymbolFlagsOptional, 0)
+		symbol := c.newSymbolEx(flags, propertyName, core.IfElse(ast.IsComputedPropertyName(name), ast.CheckFlagsLate, 0))
+		if ast.IsComputedPropertyName(name) {
+			c.valueSymbolLinks.Get(symbol).setNameType(c, nameType)
+		}
+		// The type is resolved on demand by getTypeOfPropertyOfInlineTypes, since it may refer to its own declaration.
+		symbol.SetDeclarations([]*ast.Node{e})
+		members.Set(symbol.Name(), symbol)
+	}
+	if restType != nil && members.Len() == 0 && len(computedProperties) == 0 {
+		return restType
+	}
+	// The pattern is the declaration of the type, which puts the type parameters around it in scope.
+	symbol := c.newSymbol(ast.SymbolFlagsTypeLiteral, ast.InternalSymbolNameType)
+	symbol.SetDeclarations([]*ast.Node{pattern})
+	if len(computedKeyTypes) != 0 {
+		// As in a type literal, the index signature covers the other properties as well.
+		properties := computedProperties
+		for _, e := range pattern.Elements() {
+			if name := e.PropertyNameOrName(); !hasDotDotDotToken(e) && name != nil && !ast.IsBindingPattern(name) {
+				if nameType := c.getLiteralTypeFromPropertyName(name); isTypeUsableAsPropertyName(nameType) {
+					properties = core.AppendIfUnique(properties, members.Get(getPropertyNameFromType(nameType)))
+				}
+			}
+		}
+		for _, keyType := range []*Type{c.stringType, c.numberType, c.esSymbolType} {
+			if slices.Contains(computedKeyTypes, keyType) && findIndexInfo(indexInfos, keyType) == nil {
+				indexInfos = append(indexInfos, c.getObjectLiteralIndexInfo(false /*isReadonly*/, properties, keyType))
+			}
+		}
+	}
+	symbolMembers := members
+	if len(indexInfos) != 0 {
+		// Without this, a type with only an index signature would count as empty.
+		symbolMembers = members.Clone()
+		symbolMembers.Set(ast.InternalSymbolNameIndex, c.newSymbolEx(ast.SymbolFlagsNone, ast.InternalSymbolNameIndex, ast.CheckFlagsLate))
+	}
+	symbol.SetMembers(symbolMembers, &c.symbolExtraArena)
+	result := c.newAnonymousType(symbol, members, nil, nil, indexInfos)
+	if restType != nil {
+		return c.getIntersectionType([]*Type{result, restType})
+	}
+	return result
+}
+
+func (c *Checker) getTypeFromArrayInlineTypes(pattern *ast.Node) *Type {
+	elements := pattern.Elements()
+	elementTypes := make([]*Type, 0, len(elements)+1)
+	elementInfos := make([]TupleElementInfo, 0, len(elements)+1)
+	for _, e := range elements {
+		t := c.anyType
+		flags := ElementFlagsRequired
+		switch {
+		case e.Name() == nil:
+			// A hole, as in `[, b: string]`
+			t = c.unknownType
+		case hasDotDotDotToken(e):
+			flags = ElementFlagsRest
+			if declaredType := c.getElementTypeFromInlineTypes(e); declaredType != nil {
+				t = declaredType
+				flags = ElementFlagsVariadic
+			}
+		default:
+			if declaredType := c.getElementTypeFromInlineTypes(e); declaredType != nil {
+				t = declaredType
+			}
+			if isOptionalBindingElement(e) {
+				flags = ElementFlagsOptional
+			}
+		}
+		elementTypes = append(elementTypes, t)
+		elementInfos = append(elementInfos, TupleElementInfo{flags: flags})
+	}
+	// Normalization spreads tuple rests and adds 'undefined' to an optional element before a required one.
+	return c.createNormalizedTupleType(c.getTupleTargetType(elementInfos, false /*readonly*/), elementTypes)
+}
+
+// Returns the type a binding element contributes to the type of its pattern.
+func (c *Checker) getElementTypeFromInlineTypes(element *ast.Node) *Type {
+	if typeNode := element.AsBindingElement().InlineType; typeNode != nil {
+		return c.getTypeFromTypeNode(typeNode)
+	}
+	if hasDotDotDotToken(element) {
+		// An untyped rest accepts anything, unless its own pattern has inline types, as in `[a: string, ...[b: number]]`.
+		if name := element.Name(); name != nil && ast.IsBindingPattern(name) && ast.HasInlineTypes(name) {
+			return c.getTypeFromInlineTypes(name)
+		}
+		return nil
+	}
+	if name := element.Name(); name != nil && ast.IsBindingPattern(name) && ast.HasCompleteInlineTypes(name) {
+		// The default of a fully typed nested pattern is checked against its type rather than added to it.
+		return c.getTypeFromInlineTypes(name)
+	}
+	// An untyped element contributes what it would in a pattern without inline types.
+	return c.getTypeFromBindingElement(element, false /*includePatternInType*/, false /*reportErrors*/)
+}
+
+// Returns the type of a binding with an inline type, or nil if the binding gets its type from the value being destructured.
+// An object rest does in a pattern that types its declaration: `{ a:: T, ...rest: R }` is `{ a, ...rest }: { a: T } & R`.
+func (c *Checker) getDeclaredTypeOfBindingElement(element *ast.Node) *Type {
+	typeNode := element.AsBindingElement().InlineType
+	if typeNode == nil || isObjectRestElement(element) && c.isInPatternTypingDeclaration(element) || isTypedByPatternAnnotation(element) {
+		return nil
+	}
+	t := c.getTypeFromTypeNode(typeNode)
+	if element.AsBindingElement().InlineQuestionToken != nil && element.Initializer() == nil {
+		t = c.addOptionalityEx(t, false /*isProperty*/, true /*isOptional*/)
+	}
+	return t
+}
+
+func isOptionalBindingElement(element *ast.Node) bool {
+	return element.AsBindingElement().InlineQuestionToken != nil || element.Initializer() != nil
+}
+
+func hasInlineType(declaration *ast.Node) bool {
+	return ast.IsBindingElement(declaration) && declaration.AsBindingElement().InlineType != nil
+}
+
+// Indicates whether inline types determine the type of a parameter or variable. In a function expression, a partly typed
+// parameter gets its type from the context instead.
+func isDeclarationTypedByPattern(node *ast.Node) bool {
+	return ast.HasPatternAnnotation(node) || ast.IsParameterDeclaration(node) && node.Type() == nil && node.Initializer() == nil &&
+		!ast.IsFunctionExpressionOrArrowFunction(node.Parent) && !ast.IsObjectLiteralMethod(node.Parent)
+}
+
+// Indicates whether a binding element, at any depth, belongs to a declaration typed by its pattern.
+func (c *Checker) isInPatternTypingDeclaration(element *ast.Node) bool {
+	host := getDeclarationOutsideInlineTypes(element)
+	return host != nil && (isDeclarationTypedByPattern(host) ||
+		ast.IsParameterDeclaration(host) && host.Type() == nil && host.Initializer() == nil && c.getContextuallyTypedParameterType(host) == nil)
+}
+
+// Returns the parameter or variable of a binding element, or nil if an enclosing element has an inline type.
+func getDeclarationOutsideInlineTypes(element *ast.Node) *ast.Node {
+	host := element.Parent.Parent
+	for ast.IsBindingElement(host) {
+		if hasInlineType(host) {
+			return nil
+		}
+		host = host.Parent.Parent
+	}
+	return host
+}
+
+// Indicates whether a binding element gets its type from the annotation that its pattern stands for.
+func isTypedByPatternAnnotation(element *ast.Node) bool {
+	host := getDeclarationOutsideInlineTypes(element)
+	if host == nil || !ast.HasPatternAnnotation(host) {
+		return false
+	}
+	for ; ast.IsBindingElement(element); element = element.Parent.Parent {
+		if isBindingOfEarlierProperty(element) {
+			return false
+		}
+	}
+	return true
+}
+
+// Indicates whether an earlier element binds the same property. Compares names only, as resolving types could be circular.
+func isBindingOfEarlierProperty(element *ast.Node) bool {
+	if !ast.IsObjectBindingPattern(element.Parent) || hasDotDotDotToken(element) {
+		return false
+	}
+	name, ok := ast.TryGetTextOfPropertyName(element.PropertyNameOrName())
+	if !ok {
+		return false
+	}
+	for _, e := range element.Parent.Elements() {
+		if e == element {
+			break
+		}
+		if other, ok := ast.TryGetTextOfPropertyName(e.PropertyNameOrName()); ok && other == name && !hasDotDotDotToken(e) {
+			return true
+		}
+	}
+	return false
+}
+
+func hasTypeOrPatternAnnotation(declaration *ast.Node) bool {
+	return declaration.Type() != nil || ast.HasPatternAnnotation(declaration)
 }
 
 func (c *Checker) declarationBelongsToPrivateAmbientMember(declaration *ast.Node) bool {
@@ -19359,7 +19764,7 @@ func (c *Checker) reportCircularityError(symbol *ast.Symbol) *Type {
 	declaration := symbol.ValueDeclaration()
 	// Check if variable has type annotation that circularly references the variable itself
 	if declaration != nil {
-		if declaration.Type() != nil {
+		if hasTypeOrPatternAnnotation(declaration) {
 			c.error(symbol.ValueDeclaration(), diagnostics.X_0_is_referenced_directly_or_indirectly_in_its_own_type_annotation, c.symbolToString(symbol))
 			return c.errorType
 		}
@@ -20473,7 +20878,7 @@ func (c *Checker) isSymbolWithSymbolName(symbol *ast.Symbol) bool {
 		return true
 	}
 	if len(symbol.Declarations()) != 0 {
-		name := symbol.Declarations()[0].Name()
+		name := getNameOfPropertyDeclaration(symbol)
 		return name != nil && ast.IsComputedPropertyName(name) && c.isTypeAssignableToKind(c.checkComputedPropertyName(name), TypeFlagsESSymbol)
 	}
 	return false
@@ -20484,10 +20889,18 @@ func (c *Checker) isSymbolWithNumericName(symbol *ast.Symbol) bool {
 		return true
 	}
 	if len(symbol.Declarations()) != 0 {
-		name := symbol.Declarations()[0].Name()
+		name := getNameOfPropertyDeclaration(symbol)
 		return name != nil && c.isNumericName(name)
 	}
 	return false
+}
+
+// Returns the name of a property's declaration. For `{ a: b: string }` that is `a`, not the variable `b`.
+func getNameOfPropertyDeclaration(symbol *ast.Symbol) *ast.Node {
+	if element := ast.GetBindingElementDeclarationOfProperty(symbol); element != nil {
+		return element.PropertyNameOrName()
+	}
+	return symbol.Declarations()[0].Name()
 }
 
 func (c *Checker) isSymbolWithComputedName(symbol *ast.Symbol) bool {
@@ -20829,6 +21242,11 @@ func (c *Checker) getAnnotatedAccessorType(accessor *ast.Node) *Type {
 	node := c.getAnnotatedAccessorTypeNode(accessor)
 	if node != nil {
 		return c.getTypeFromTypeNode(node)
+	}
+	if accessor != nil && ast.IsSetAccessorDeclaration(accessor) {
+		if parameter := GetSetAccessorValueParameter(accessor); parameter != nil {
+			return c.tryGetTypeFromTypeNode(parameter)
+		}
 	}
 	return nil
 }
@@ -21545,6 +21963,9 @@ func isThislessVariableLikeDeclaration(node *ast.Node) bool {
 	typeNode := node.Type()
 	if typeNode != nil {
 		return isThislessType(typeNode)
+	}
+	if name := node.Name(); name != nil && ast.IsBindingPattern(name) && ast.HasInlineTypes(name) {
+		return false
 	}
 	return node.Initializer() == nil
 }
@@ -23662,6 +24083,9 @@ func (c *Checker) tryGetTypeFromTypeNode(node *ast.Node) *Type {
 	if typeNode != nil {
 		return c.getTypeFromTypeNode(typeNode)
 	}
+	if ast.HasPatternAnnotation(node) {
+		return c.getTypeFromInlineTypes(node.Name())
+	}
 	return nil
 }
 
@@ -23776,7 +24200,7 @@ func (c *Checker) getTypeFromThisTypeNode(node *ast.Node) *Type {
 
 func (c *Checker) getThisType(node *ast.Node) *Type {
 	container := ast.GetThisContainer(node /*includeArrowFunctions*/, false /*includeClassComputedPropertyName*/, false)
-	if container != nil {
+	if container != nil && !isInInlineTypeOfDeclaredProperty(node) {
 		parent := container.Parent
 		if parent != nil && (ast.IsClassLike(parent) || ast.IsInterfaceDeclaration(parent)) {
 			if !ast.IsStatic(container) && (!ast.IsConstructorDeclaration(container) || isNodeDescendantOf(node, container.Body())) {
@@ -23786,6 +24210,23 @@ func (c *Checker) getThisType(node *ast.Node) *Type {
 	}
 	c.error(node, diagnostics.A_this_type_is_available_only_in_a_non_static_member_of_a_class_or_interface)
 	return c.errorType
+}
+
+// Indicates whether a node is in an inline type that declares a property, as in `({ a:: T }) => {}`.
+func isInInlineTypeOfDeclaredProperty(node *ast.Node) bool {
+	element := ast.FindAncestor(node, ast.IsBindingElement)
+	if element == nil || !hasInlineType(element) || !isNodeDescendantOf(node, element.AsBindingElement().InlineType) {
+		return false
+	}
+	isProperty := false
+	for ast.IsBindingElement(element) {
+		isProperty = isProperty || ast.IsObjectBindingPattern(element.Parent) && !hasDotDotDotToken(element)
+		element = element.Parent.Parent
+		if hasInlineType(element) {
+			return false
+		}
+	}
+	return isProperty && isDeclarationTypedByPattern(element)
 }
 
 func (c *Checker) getTypeFromLiteralTypeNode(node *ast.Node) *Type {
@@ -30575,9 +31016,13 @@ func (c *Checker) getContextualTypeForInitializerExpression(node *ast.Node, cont
 }
 
 func (c *Checker) getContextualTypeForVariableLikeDeclaration(declaration *ast.Node, contextFlags ContextFlags) *Type {
-	typeNode := declaration.Type()
-	if typeNode != nil {
-		return c.getTypeFromTypeNode(typeNode)
+	if declaredType := c.tryGetTypeFromTypeNode(declaration); declaredType != nil {
+		return declaredType
+	}
+	if ast.IsBindingElement(declaration) && !isTypedByPatternAnnotation(declaration) {
+		if declaredType := c.getDeclaredTypeOfBindingElement(declaration); declaredType != nil {
+			return declaredType
+		}
 	}
 	switch declaration.Kind {
 	case ast.KindParameter:

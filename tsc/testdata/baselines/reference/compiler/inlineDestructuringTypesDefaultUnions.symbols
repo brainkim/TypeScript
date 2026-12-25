@@ -28,7 +28,7 @@ export function f4([a?: string | number, b: number]) { return [a, b]; }
 
 export function f5({ a: { b }: { b: string } | { b: number } = { b: "" } }) { return b; }
 >f5 : Symbol(f5, Decl(inlineDestructuringTypesDefaultUnions.ts, 4, 71))
->a : Symbol(a)
+>a : Symbol(a, Decl(inlineDestructuringTypesDefaultUnions.ts, 5, 20))
 >b : Symbol(b, Decl(inlineDestructuringTypesDefaultUnions.ts, 5, 25))
 >b : Symbol(b, Decl(inlineDestructuringTypesDefaultUnions.ts, 5, 32))
 >b : Symbol(b, Decl(inlineDestructuringTypesDefaultUnions.ts, 5, 48))

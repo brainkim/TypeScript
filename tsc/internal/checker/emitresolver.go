@@ -104,6 +104,21 @@ func (r *EmitResolver) IsLateBound(node *ast.Node) bool {
 	return symbol.CheckFlags()&ast.CheckFlagsLate != 0
 }
 
+// GetPropertyNameOfBindingElement returns the name of the property that an element of an object binding pattern binds,
+// if it is known.
+func (r *EmitResolver) GetPropertyNameOfBindingElement(element *ast.Node) (name string, ok bool) {
+	if !ast.IsParseTreeNode(element) {
+		return "", false
+	}
+	r.checkerMu.Lock()
+	defer r.checkerMu.Unlock()
+	nameType := r.checker.getLiteralTypeFromPropertyName(element.PropertyNameOrName())
+	if !isTypeUsableAsPropertyName(nameType) {
+		return "", false
+	}
+	return getPropertyNameFromType(nameType), true
+}
+
 func (r *EmitResolver) GetEnumMemberValue(node *ast.Node) evaluator.Result {
 	// node = r.emitContext.ParseNode(node)
 	if !ast.IsParseTreeNode(node) {

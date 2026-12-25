@@ -12,7 +12,7 @@ export function g({ a:?: number = 1 }) {} // error
 
 export function h({ a: b?: number = 1 }) {} // error
 >h : Symbol(h, Decl(inlineDestructuringTypesOptionalDefault.ts, 2, 41))
->a : Symbol(a)
+>a : Symbol(a, Decl(inlineDestructuringTypesOptionalDefault.ts, 3, 19))
 >b : Symbol(b, Decl(inlineDestructuringTypesOptionalDefault.ts, 3, 19))
 
 export function i([a?: number = 1]) {} // error

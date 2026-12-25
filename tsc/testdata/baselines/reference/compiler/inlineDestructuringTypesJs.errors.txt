@@ -1,18 +1,12 @@
-a.js(1,14): error TS7031: Binding element 'a' implicitly has an 'any' type.
 a.js(1,18): error TS8010: Type annotations can only be used in TypeScript files.
-a.js(1,29): error TS7031: Binding element 'b' implicitly has an 'any' type.
 a.js(1,32): error TS8010: Type annotations can only be used in TypeScript files.
 a.js(2,15): error TS8010: Type annotations can only be used in TypeScript files.
 
 
-==== a.js (5 errors) ====
+==== a.js (3 errors) ====
     function f({ a:: string }, [b: number]) {}
-                 ~
-!!! error TS7031: Binding element 'a' implicitly has an 'any' type.
                      ~~~~~~
 !!! error TS8010: Type annotations can only be used in TypeScript files.
-                                ~
-!!! error TS7031: Binding element 'b' implicitly has an 'any' type.
                                    ~~~~~~
 !!! error TS8010: Type annotations can only be used in TypeScript files.
     const { c: d: string } = { c: "" };
