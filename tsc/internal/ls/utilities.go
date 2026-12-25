@@ -68,6 +68,10 @@ func getNonModuleSymbolOfMergedModuleSymbol(symbol *ast.Symbol) *ast.Symbol {
 	if len(symbol.Declarations()) == 0 || (symbol.Flags()&(ast.SymbolFlagsModule|ast.SymbolFlagsTransient)) == 0 {
 		return nil
 	}
+	if ast.GetBindingElementDeclarationOfProperty(symbol) != nil {
+		// The symbol of the binding element is its variable, not the property that it also declares.
+		return nil
+	}
 
 	if decl := core.Find(symbol.Declarations(), func(d *ast.Node) bool { return !ast.IsSourceFile(d) && !ast.IsModuleDeclaration(d) }); decl != nil {
 		return decl.Symbol()

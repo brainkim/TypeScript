@@ -107,7 +107,36 @@ func (l *LanguageService) provideDefinitionAtPosition(ctx context.Context, progr
 		}
 		declarations = append(declarations, calledDeclaration)
 	}
-	return l.createDefinitionLocations(originSelectionRange, clientSupportsLink, declarations, reference, spanmap.FeatureDefinition)
+	return l.createDefinitionLocationsWithNames(originSelectionRange, clientSupportsLink, declarations, getPropertyNamesOfBindingElements(c, node), reference, spanmap.FeatureDefinition)
+}
+
+// A binding element with an inline type annotation (e.g. `{ a: b: string }`) declares a property as well as its
+// variable. When the given location refers to such a property, this maps the binding element to the name of the
+// property, which is the name to go to rather than the name of the variable.
+func getPropertyNamesOfBindingElements(c *checker.Checker, node *ast.Node) map[*ast.Node]*ast.Node {
+	var result map[*ast.Node]*ast.Node
+	add := func(symbol *ast.Symbol) {
+		if symbol == nil {
+			return
+		}
+		for _, root := range c.GetRootSymbols(symbol) {
+			if element := ast.GetBindingElementDeclarationOfProperty(root); element != nil {
+				if result == nil {
+					result = make(map[*ast.Node]*ast.Node)
+				}
+				result[element] = element.PropertyNameOrName()
+			}
+		}
+	}
+	add(c.GetSymbolAtLocation(node))
+	if element := getContainingObjectLiteralElement(node); element != nil {
+		if contextualType := c.GetContextualType(element.Parent, checker.ContextFlagsNone); contextualType != nil {
+			for _, property := range c.GetPropertySymbolsFromContextualType(element, contextualType, false /*unionSymbolOk*/) {
+				add(property)
+			}
+		}
+	}
+	return result
 }
 
 func (l *LanguageService) ProvideTypeDefinition(
@@ -217,6 +246,19 @@ func (l *LanguageService) createDefinitionLocations(
 	reference *refInfo,
 	feature spanmap.Feature,
 ) lsproto.DefinitionResponse {
+	return l.createDefinitionLocationsWithNames(originSelectionRange, clientSupportsLink, declarations, nil /*names*/, reference, feature)
+}
+
+// Creates definition locations for the given declarations. A declaration that is a key of names is located by the
+// name it is mapped to instead of by its own name.
+func (l *LanguageService) createDefinitionLocationsWithNames(
+	originSelectionRange lsproto.Range,
+	clientSupportsLink bool,
+	declarations []*ast.Node,
+	names map[*ast.Node]*ast.Node,
+	reference *refInfo,
+	feature spanmap.Feature,
+) lsproto.DefinitionResponse {
 	locations := make([]*lsproto.LocationLink, 0)
 	locationRanges := collections.Set[fileRange]{}
 
@@ -250,7 +292,7 @@ func (l *LanguageService) createDefinitionLocations(
 			}
 			continue
 		}
-		name := core.OrElse(ast.GetNameOfDeclaration(decl), decl)
+		name := core.OrElse(core.OrElse(names[decl], ast.GetNameOfDeclaration(decl)), decl)
 		var nameRange core.TextRange
 		if name.Kind == ast.KindEmptyStatement {
 			nameRange = core.NewTextRange(name.Pos(), name.Pos())

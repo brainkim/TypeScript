@@ -156,6 +156,13 @@ func (l *LanguageService) symbolAndEntriesToRename(ctx context.Context, params *
 		newText := jsxAttributeText
 		if newText == "" {
 			newText = l.getTextForRename(data.OriginalNode, entry, params.NewName, ch, quotePreference, useAliasesForRename)
+			if newText != params.NewName {
+				// In `{ a:: T }` the name between the colons is elided. Adding a name there, as in `{ a: b: T }`, has
+				// to reuse the first colon, so the edit replaces `a:` rather than just `a`.
+				if colonRange, ok := l.getRangeThroughElidedNameColon(entry); ok {
+					rng = colonRange
+				}
+			}
 		}
 		textEdit := &lsproto.TextEdit{
 			Range:   rng,
@@ -205,6 +212,26 @@ func (l *LanguageService) renameEditRange(entry *ReferenceEntry) (lsproto.Range,
 		return l.getRangeOfEntry(entry), true
 	}
 	lspRange, fidelity := l.converters.ToLSPRange(sourceFile, *entry.textRange)
+	return lspRange, fidelity.IsExact()
+}
+
+// If the entry is the name of an object binding element with an inline type and no property name, as in
+// `{ a:: T }` or `{ a:?: T }`, returns the range from the start of the name through the colon that follows it.
+func (l *LanguageService) getRangeThroughElidedNameColon(entry *ReferenceEntry) (lsproto.Range, bool) {
+	node := entry.node
+	if node == nil || entry.textRange == nil || !ast.IsIdentifier(node) || !isObjectBindingElementWithoutPropertyName(node.Parent) {
+		return lsproto.Range{}, false
+	}
+	element := node.Parent.AsBindingElement()
+	if element.InlineType == nil || element.DotDotDotToken != nil || element.Name() != node {
+		return lsproto.Range{}, false
+	}
+	sourceFile := ast.GetSourceFileOfNode(node)
+	colonPos := scanner.SkipTrivia(sourceFile.Text(), node.End())
+	if colonPos >= len(sourceFile.Text()) || sourceFile.Text()[colonPos] != ':' {
+		return lsproto.Range{}, false
+	}
+	lspRange, fidelity := l.converters.ToLSPRange(sourceFile, core.NewTextRange(entry.textRange.Pos(), colonPos+1))
 	return lspRange, fidelity.IsExact()
 }
 

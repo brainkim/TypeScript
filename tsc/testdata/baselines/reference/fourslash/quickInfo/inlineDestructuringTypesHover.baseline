@@ -1,0 +1,874 @@
+// === QuickInfo ===
+=== /inlineDestructuringTypesHover.ts ===
+// interface Options { timeout?: number }
+//           ^^^^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | interface Options
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//                     ^^^^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (property) Options.timeout?: number | undefined
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+// type Id = string;
+//      ^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | type Id = string
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+// function connect({
+//     host:: Id,
+//     ^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) host: string
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//            ^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | type Id = string
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//     user: username: Id,
+//     ^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (property) user: string
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//           ^^^^^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) username: string
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//                     ^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | type Id = string
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//     password:?: string,
+//     ^^^^^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) password: string | undefined
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//     cb:: (o: { x: Id }) => void,
+//     ^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) cb: (o: {
+// |     x: Id;
+// | }) => void
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//           ^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) o: {
+// |     x: Id;
+// | }
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//                ^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (property) x: string
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//                   ^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | type Id = string
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//     ...rest: Options
+//        ^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) rest: {
+// |     timeout?: number;
+// | }
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//              ^^^^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | interface Options
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+// }, [first: Id, ...others: Id[]]) {
+//     ^^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) first: string
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//            ^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | type Id = string
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//                   ^^^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) others: string[]
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//                           ^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | type Id = string
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//     return [host, username, password, cb, rest.timeout, first, others];
+//             ^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) host: string
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//                   ^^^^^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) username: string
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//                                                ^^^^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (property) Options.timeout?: number | undefined
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+// }
+// connect({ host: "", user: "", cb: ({ x }) => {} }, [""]);
+//           ^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (property) host: string
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//                     ^^^^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (property) user: string
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+//                                      ^
+// | ----------------------------------------------------------------------
+// | ```typescript
+// | (parameter) x: string
+// | ```
+// | 
+// | ----------------------------------------------------------------------
+[
+  {
+    "marker": {
+      "Position": 10,
+      "LSPosition": {
+        "line": 0,
+        "character": 10
+      },
+      "Name": "optionsDecl",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\ninterface Options\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 0,
+          "character": 10
+        },
+        "end": {
+          "line": 0,
+          "character": 17
+        }
+      },
+      "canIncreaseVerbosity": true
+    }
+  },
+  {
+    "marker": {
+      "Position": 20,
+      "LSPosition": {
+        "line": 0,
+        "character": 20
+      },
+      "Name": "timeoutDecl",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(property) Options.timeout?: number | undefined\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 0,
+          "character": 20
+        },
+        "end": {
+          "line": 0,
+          "character": 27
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 44,
+      "LSPosition": {
+        "line": 1,
+        "character": 5
+      },
+      "Name": "idDecl",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\ntype Id = string\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 1,
+          "character": 5
+        },
+        "end": {
+          "line": 1,
+          "character": 7
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 80,
+      "LSPosition": {
+        "line": 3,
+        "character": 4
+      },
+      "Name": "host",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) host: string\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 3,
+          "character": 4
+        },
+        "end": {
+          "line": 3,
+          "character": 8
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 87,
+      "LSPosition": {
+        "line": 3,
+        "character": 11
+      },
+      "Name": "hostType",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\ntype Id = string\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 3,
+          "character": 11
+        },
+        "end": {
+          "line": 3,
+          "character": 13
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 95,
+      "LSPosition": {
+        "line": 4,
+        "character": 4
+      },
+      "Name": "user",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(property) user: string\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 4,
+          "character": 4
+        },
+        "end": {
+          "line": 4,
+          "character": 8
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 101,
+      "LSPosition": {
+        "line": 4,
+        "character": 10
+      },
+      "Name": "username",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) username: string\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 4,
+          "character": 10
+        },
+        "end": {
+          "line": 4,
+          "character": 18
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 111,
+      "LSPosition": {
+        "line": 4,
+        "character": 20
+      },
+      "Name": "userType",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\ntype Id = string\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 4,
+          "character": 20
+        },
+        "end": {
+          "line": 4,
+          "character": 22
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 119,
+      "LSPosition": {
+        "line": 5,
+        "character": 4
+      },
+      "Name": "password",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) password: string | undefined\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 5,
+          "character": 4
+        },
+        "end": {
+          "line": 5,
+          "character": 12
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 143,
+      "LSPosition": {
+        "line": 6,
+        "character": 4
+      },
+      "Name": "cb",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) cb: (o: {\n    x: Id;\n}) => void\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 6,
+          "character": 4
+        },
+        "end": {
+          "line": 6,
+          "character": 6
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 149,
+      "LSPosition": {
+        "line": 6,
+        "character": 10
+      },
+      "Name": "cbParam",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) o: {\n    x: Id;\n}\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 6,
+          "character": 10
+        },
+        "end": {
+          "line": 6,
+          "character": 11
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 154,
+      "LSPosition": {
+        "line": 6,
+        "character": 15
+      },
+      "Name": "x",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(property) x: string\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 6,
+          "character": 15
+        },
+        "end": {
+          "line": 6,
+          "character": 16
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 157,
+      "LSPosition": {
+        "line": 6,
+        "character": 18
+      },
+      "Name": "xType",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\ntype Id = string\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 6,
+          "character": 18
+        },
+        "end": {
+          "line": 6,
+          "character": 20
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 179,
+      "LSPosition": {
+        "line": 7,
+        "character": 7
+      },
+      "Name": "rest",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) rest: {\n    timeout?: number;\n}\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 7,
+          "character": 7
+        },
+        "end": {
+          "line": 7,
+          "character": 11
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 185,
+      "LSPosition": {
+        "line": 7,
+        "character": 13
+      },
+      "Name": "restType",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\ninterface Options\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 7,
+          "character": 13
+        },
+        "end": {
+          "line": 7,
+          "character": 20
+        }
+      },
+      "canIncreaseVerbosity": true
+    }
+  },
+  {
+    "marker": {
+      "Position": 197,
+      "LSPosition": {
+        "line": 8,
+        "character": 4
+      },
+      "Name": "first",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) first: string\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 8,
+          "character": 4
+        },
+        "end": {
+          "line": 8,
+          "character": 9
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 204,
+      "LSPosition": {
+        "line": 8,
+        "character": 11
+      },
+      "Name": "firstType",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\ntype Id = string\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 8,
+          "character": 11
+        },
+        "end": {
+          "line": 8,
+          "character": 13
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 211,
+      "LSPosition": {
+        "line": 8,
+        "character": 18
+      },
+      "Name": "others",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) others: string[]\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 8,
+          "character": 18
+        },
+        "end": {
+          "line": 8,
+          "character": 24
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 219,
+      "LSPosition": {
+        "line": 8,
+        "character": 26
+      },
+      "Name": "othersType",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\ntype Id = string\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 8,
+          "character": 26
+        },
+        "end": {
+          "line": 8,
+          "character": 28
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 240,
+      "LSPosition": {
+        "line": 9,
+        "character": 12
+      },
+      "Name": "hostUse",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) host: string\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 9,
+          "character": 12
+        },
+        "end": {
+          "line": 9,
+          "character": 16
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 246,
+      "LSPosition": {
+        "line": 9,
+        "character": 18
+      },
+      "Name": "usernameUse",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) username: string\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 9,
+          "character": 18
+        },
+        "end": {
+          "line": 9,
+          "character": 26
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 275,
+      "LSPosition": {
+        "line": 9,
+        "character": 47
+      },
+      "Name": "timeoutUse",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(property) Options.timeout?: number | undefined\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 9,
+          "character": 47
+        },
+        "end": {
+          "line": 9,
+          "character": 54
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 312,
+      "LSPosition": {
+        "line": 11,
+        "character": 10
+      },
+      "Name": "hostArg",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(property) host: string\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 11,
+          "character": 10
+        },
+        "end": {
+          "line": 11,
+          "character": 14
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 322,
+      "LSPosition": {
+        "line": 11,
+        "character": 20
+      },
+      "Name": "userArg",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(property) user: string\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 11,
+          "character": 20
+        },
+        "end": {
+          "line": 11,
+          "character": 24
+        }
+      }
+    }
+  },
+  {
+    "marker": {
+      "Position": 339,
+      "LSPosition": {
+        "line": 11,
+        "character": 37
+      },
+      "Name": "xArg",
+      "Data": {}
+    },
+    "item": {
+      "contents": {
+        "kind": "markdown",
+        "value": "```typescript\n(parameter) x: string\n```\n"
+      },
+      "range": {
+        "start": {
+          "line": 11,
+          "character": 37
+        },
+        "end": {
+          "line": 11,
+          "character": 38
+        }
+      }
+    }
+  }
+]
