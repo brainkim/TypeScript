@@ -425,7 +425,7 @@ export function nestedObjects({
 
 export function typedRest({ known:: string, ...rest: Extra }) {}
 export function onlyRest({ ...rest: Extra }) {}
-export function genericRest<T>({ id:: string, ...rest: Omit<T, "id"> }) {}
+export function genericRest<T>({ id:: string, ...rest: T }) { return rest; }
 
 // \u2500\u2500\u2500 Array binding elements \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
 
@@ -506,6 +506,9 @@ for (const { a:: string } of items) {}
 
 // Optional rest elements.
 function f([...rest?: string[]]) {}
+
+// \`?\` with a default, which already makes the property optional.
+function retry({ attempts:?: number = 3 }) {}
 
 // These are syntax errors. Uncomment one to see it
 // (a syntax error hides the errors above).
