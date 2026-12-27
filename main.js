@@ -501,9 +501,8 @@ declare function externalApi({ id:: string }): void;
 declare const { version:: string };
 
 // catch clauses and for...of heads, which have no annotations today either.
-declare const items: { a: string }[];
 try {} catch ({ message:: string }) {}
-for (const { a:: string } of items) {}
+for (const { a:: string } of [{ a: "" }]) {}
 
 // Optional rest elements.
 function f([...rest?: string[]]) {}
@@ -517,7 +516,7 @@ function retry({ attempts:?: number = 3 }) {}
 function connect({ port:: number = "80" }) {}
 
 // A value or an outer type that doesn't match.
-const { a:: number } = items[0];
+const { a:: number } = { a: "" };
 function show({ a:: number }: { a: string }) {}
 
 // A binding with no type, and nothing to infer it from.
@@ -526,7 +525,7 @@ function partial({ a:: string, b }) {}
 // A missing property, and an array that may be too short.
 function point({ x:: number, y:: number }) {}
 point({ x: 1 });
-const [first: string] = items.map(item => item.a);
+const [first: string] = "a b".split(" ");
 
 // These are syntax errors. Uncomment one to see it
 // (a syntax error hides the errors above).
